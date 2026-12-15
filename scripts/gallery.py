@@ -122,6 +122,25 @@ def model(data, write, key=None, label=None):
                 vertices=c["vertices"], triangles=c["triangles"], art=sheets, views=views, spin=frames)
 
 
+def pack_spin(folder, item):
+    """Keep the first frame immediately visible. Serve the rest in small groups."""
+    frames = item["spin"]
+    for first in range(1, len(frames), 15):
+        data, spans = bytearray(), []
+        for i in range(first, min(len(frames), first + 15)):
+            image = folder / f"turn-{i:03}.webp"
+            raw = image.read_bytes()
+            spans.append((i, len(data), len(raw)))
+            data.extend(raw)
+            image.unlink()
+        name = f"spin-{first:03}.bin"
+        (folder / name).write_bytes(data)
+        digest = hashlib.sha256(data).hexdigest()[:16]
+        url = f"models/{item['id']}/{name}?v={digest}"
+        for i, offset, length in spans:
+            frames[i] = dict(pack=url, offset=offset, length=length)
+
+
 def offline(directory, data):
     """Share the same UI offline, without a server, CDN or hosted account."""
     item = model(data, lambda slug, path, digest, raw, uri: uri)
@@ -187,6 +206,7 @@ def publish_files(site, entries, project, key=None, label=None):
             item = model(verified(directory, project), write, key, label)
             slug = item["id"]
             fit.require(slug not in updated, "Duplicate model ID. Export individually with --id.")
+            pack_spin(work / slug, item)
             updated[slug] = item
             items[slug] = item
         catalog["models"] = list(items.values())

@@ -24,6 +24,31 @@ function button(parent, label, action) {
   return el;
 }
 
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+async function retry(operation) {
+  for(let attempt=0;;attempt++) {
+    try {return await operation(attempt);}
+    catch(error) {
+      if(attempt>=4) throw error;
+      await wait(250*2**attempt);
+    }
+  }
+}
+function assetUrl(src,attempt) {
+  return attempt && !window.gallery && !src.startsWith("blob:")
+    ? src+(src.includes("?")?"&":"?")+"retry="+attempt : src;
+}
+function recoverImage(img) {
+  let attempts=0;
+  img.addEventListener("load",()=>attempts=0);
+  img.addEventListener("error", async ()=>{
+    const url=img.getAttribute("src");
+    if(!url || window.gallery || attempts>=4) {message("Image unavailable. Reload to try again.");return;}
+    const next=++attempts;
+    await wait(250*2**(next-1));
+    if (url===img.getAttribute("src")) img.src=assetUrl(url.split("&retry=")[0],next);
+  });
+}
 function createPanel(root, prefix) {
   const area = root.querySelector(".viewport"), img = area.querySelector("img");
   const tools = root.querySelector(".tools"), isModel = root === display;
@@ -146,7 +171,7 @@ function createPanel(root, prefix) {
   };
   new ResizeObserver(() => update(false)).observe(area);
   img.onload = () => update(false);
-  img.onerror = () => message("Image unavailable. Reload to try again.");
+  recoverImage(img);
   return {img, fit, expand, update,
     store(q) {
       if (z !== 1 || x || y) q.set(prefix,[z,x,y].map(v=>Number(v.toFixed(4))).join(","));
@@ -182,17 +207,60 @@ function syncURL() {
   },Math.max(0,160-(performance.now()-lastWrite)));
 }
 
-const frames = new Map();
+const frames = new Map(), packs = new Map(), urls = new Map();
 let ticket = 0;
+function clearFrames() {
+  frames.clear(); packs.clear();
+  for(const url of urls.values()) URL.revokeObjectURL(url);
+  urls.clear();
+}
+async function source(entry, model) {
+  if (typeof entry === "string") return entry;
+  if(urls.has(entry)) return urls.get(entry);
+  const url = entry.pack;
+  if(!packs.has(url)) {
+    const request=retry(async attempt=>{
+      const result=await fetch(assetUrl(url, attempt));
+      if(!result.ok) throw Error("Unavailable spin group");
+      const bytes=await result.arrayBuffer();
+      const expected=url.split("?v=")[1];
+      if(window.crypto?.subtle && expected){
+        const hash=new Uint8Array(await crypto.subtle.digest("SHA-256",bytes));
+        const hex=Array.from(hash.slice(0,8),v=>v.toString(16).padStart(2,"0")).join("");
+        if(hex!==expected) throw Error("Incomplete spin group");
+      }
+      return new Blob([bytes]);
+    });
+    packs.set(url,request);
+    request.catch(()=>{if(packs.get(url)===request) packs.delete(url);});
+  }
+  const group=await packs.get(url);
+  if(model!==state.current) throw Error("Model changed");
+  if(!urls.has(entry)) {
+    const blob=group.slice(entry.offset,entry.offset+entry.length,"image/webp");
+    urls.set(entry,URL.createObjectURL(blob));
+  }
+  return urls.get(entry);
+}
 function frame(i) {
-  const list=state.current.spin, n = (i+list.length)%list.length;
+  const model=state.current, list=model.spin, n = (i+list.length)%list.length;
   if (frames.has(n)) return frames.get(n);
   const image = new Image();
   image.decoding = "async";
-  image.src = list[n];
-  frames.set(n,image);
+  const loaded=source(list[n],model).then(src=>retry(async attempt=>{
+    if(state.current!==model) throw Error("Model changed");
+    image.src=assetUrl(src,attempt);
+    await image.decode();
+    return image;
+  }));
+  const entry={loaded,image,ready:false};
+  loaded.then(()=>{entry.ready=true;},()=>{
+    entry.failed=true;
+    if(frames.get(n)===entry) frames.delete(n);
+  });
+  frames.set(n,entry);
   if (frames.size>28) frames.delete(frames.keys().next().value);
-  return image;
+  return entry;
 }
 function turn(angle, sync=true) {
   const n = Math.round(angle/2);
@@ -201,14 +269,14 @@ function turn(angle, sync=true) {
   range.style.setProperty("--pct",state.angle/3.6+"%");
   $("#readout").textContent = state.angle+"°";
   const id = ++ticket, img = frame(n);
-  const show = () => {
+  const show = image => {
     if (id !== ticket || !isSpin()) return;
-    subject.img.src=img.src;
+    subject.img.src=image.src;
     subject.img.alt=state.current.name+" at "+state.angle+" degrees";
-    if (timer) for (let k=1;k<6;k++) frame(n+k);
+    if (timer) for (let k=1;k<=10;k++) frame(n+k);
   };
-  if (img.complete && img.naturalWidth) show();
-  else img.decode().then(show).catch(() => {
+  if (img.ready) show(img.image);
+  else img.loaded.then(show).catch(() => {
     if (id===ticket) {stop(); message("Unable to load this angle. Try a different frame.");}
   });
   if (sync) syncURL();
@@ -223,8 +291,12 @@ $("#playback").onclick=()=>{
   for(let i=1;i<6;i++) frame(state.angle/2+i);
   timer=setInterval(()=>{
     const next=(state.angle+2)%360, img=frame(next/2);
-    if(img.complete && img.naturalWidth) turn(next);
-    else if (img.complete) {stop();message("Playback paused. A frame could not load.");}
+    if(img.ready) turn(next);
+    else if(!img.watched){
+      img.watched=true;
+      const timerId=timer;
+      img.loaded.catch(()=>{if(timer===timerId){stop();message("Playback paused. Press Play to retry.");}});
+    }
   },66);
 };
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});
@@ -262,7 +334,7 @@ function sheet(n) {
   [...$("#pages").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===n));
 }
 function select(item,q=new URLSearchParams()) {
-  frames.clear(); state.current=item;
+  clearFrames(); state.current=item;
   picker.value=item.id;
   document.title=item.name+" | Model Viewer";
   $("#name").textContent=item.name;
@@ -281,7 +353,7 @@ function select(item,q=new URLSearchParams()) {
     if(detail){
       const thumb=new Image();
       thumb.alt=""; thumb.loading="lazy"; thumb.decoding="async"; thumb.fetchPriority="low";
-      thumb.src=v.src; b.append(thumb);
+      recoverImage(thumb); thumb.src=v.src; b.append(thumb);
     }
     const text=document.createElement("span");
     text.textContent=v.label;
@@ -308,7 +380,11 @@ $("#copy").onclick=async()=>{
   catch { window.prompt("Copy this view link",link); }
 };
 async function start(){
-  const data=window.gallery || await (await fetch("catalog.json",{cache:"no-store"})).json();
+  const data=window.gallery || await retry(async attempt=>{
+    const reply=await fetch(assetUrl("catalog.json",attempt),{cache:"no-store"});
+    if(!reply.ok) throw Error("Gallery unavailable");
+    return reply.json();
+  });
   if(!data.models?.length) throw Error("No models");
   state.models=data.models;
   for(const item of state.models) picker.add(new Option(item.name,item.id));

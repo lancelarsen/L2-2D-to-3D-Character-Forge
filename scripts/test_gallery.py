@@ -70,6 +70,14 @@ class GalleryTests(unittest.TestCase):
         models = fit.read(self.catalog)["models"]
         self.assertEqual([m["id"] for m in models],["one","two"])
         self.assertEqual(len(models[0]["spin"]),180)
+        for item, expected in zip(models, (b"onenew", b"twoone")):
+            self.assertEqual(len({v["pack"] for v in item["spin"][1:]}), 12)
+            for frame in item["spin"][1:]:
+                path, digest = frame["pack"].split("?v=")
+                package = (self.site / "dist" / path).read_bytes()
+                self.assertEqual(hashlib.sha256(package).hexdigest()[:16], digest)
+                start = frame["offset"]
+                self.assertEqual(package[start:start + frame["length"]], expected)
         root = self.site / "dist/models"
         self.assertEqual({p.read_bytes() for p in root.rglob("*.webp")},{b"reference",b"onenew",b"twoone"})
         self.assertNotIn(str(self.project),self.catalog.read_text())
