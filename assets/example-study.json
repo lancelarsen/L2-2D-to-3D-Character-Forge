@@ -1,0 +1,99 @@
+{
+  "title": "Clasp Study",
+  "asset": "res://art/figure.res",
+  "render_scale": 2,
+  "defaults": {
+    "height": 1.024,
+    "up": [
+      0,
+      1,
+      0
+    ]
+  },
+  "views": [
+    {
+      "id": "Front",
+      "source": "sheet.png",
+      "box": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "details": [
+        {
+          "name": "Clasp",
+          "box": [
+            250,
+            360,
+            80,
+            80
+          ],
+          "inspect": "Check the stone, bezel and both attachment loops."
+        }
+      ]
+    },
+    {
+      "id": "Profile",
+      "source": "sheet.png",
+      "box": [
+        512,
+        0,
+        512,
+        1024
+      ],
+      "direction": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Back",
+      "source": "sheet.png",
+      "box": [
+        1024,
+        0,
+        512,
+        1024
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "Oblique",
+      "size": [
+        800,
+        1024
+      ],
+      "direction": [
+        1,
+        0.25,
+        1
+      ]
+    }
+  ],
+  "points": {
+    "Clasp": {
+      "pixels": {
+        "Front": [
+          292,
+          400
+        ],
+        "Profile": [
+          232,
+          400
+        ]
+      },
+      "tolerance_px": 2
+    }
+  }
+}

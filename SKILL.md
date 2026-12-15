@@ -1,0 +1,79 @@
+---
+name: l2-multiview-to-3d
+description: Build or refine an editable, highly detailed 3D model from a 2D turnaround, three-position sheet, front/side/back drawing, or multiple views of one subject. Use for requests like "make this 3D" with a multi-view image. Work in Godot with named parts and optional equipment swaps. Maintain a shared model viewer on Codex Sites for configured projects. Check likeness, visible joins and coverage as well as silhouettes. Measure each snapshot, fix defects and deliver the verified comparison with 360° Spin.
+---
+
+# Multi-View Images to 3D
+
+Treat a short request with a turnaround as a request to build, inspect and correct the model before showing it to the user. You are the first visual reviewer. Complete the [AI inspection](references/inspection.md) yourself on both the preview and the saved result. Use a local editable Godot sculpt, reference paint and offline mesh bake by default. Keep one consistent subject and pose in all cameras. A character can have several independently replaceable parts.
+
+Follow the user's explicit target, format and scope. Work in the intended project when it is identifiable. Otherwise build a standalone Godot asset with its source and dependencies. Ask only for a blocking input, such as missing artwork or a design choice that changes the subject. Keep generation local. Publish only the artwork and current renders the owner has approved for the destination.
+
+## Check the Viewer Destination
+
+Read [Viewer Publishing](references/publishing.md) when creating a viewer or running a model turn. Use the project folder containing `project.godot` for the binding lookup. On every turn that produces a verified model or changes the configured viewer, finish the update to the same Site before replying. Keep unconfigured projects local unless the user requests hosting. Never use another project's Site by default.
+
+## Read the Whole Design First
+
+1. Inspect the original sheet at native resolution and every supplied detail study. Label the subject's left and right, the near side in profile, support plane, orientation, units, and any known size. Keep the originals intact. Use crop coordinates to separate views. Preserve tiny tips, trailing cloth, and gaps between parts.
+2. Identify the source for each feature. A corrected palm study can govern thumb placement while the full drawing governs the wrist and pose. Track conflicting views, mirrored details and hidden surfaces. Preserve intentional asymmetry. Do not let enhancement, generated guesses or convenient symmetry redesign the subject.
+3. Record visible parts, counts, handedness, seams, text, colors, symbols and attachment points by region. Include the back and both sides. For each distinctive feature capture its best view, expected outline or location, how to build it, and how to check it. Give small identity details the same priority as the overall silhouette.
+4. For clothing or equipment, read [Outfits and Equipment](references/equipment.md) now. Plan the underlying surfaces, removable boundaries, shared anchors and allowed combinations before building the body.
+5. Translate this inventory into the study before sculpting. Account for every supplied angle, detail reference, distinctive region and previous user correction. Add named close-ups and extra cameras for details that are small, occluded or risky. Include profile depth, both sides, rear, contact points and gaps. Preserve these checks through revisions.
+
+## Measure Every Comparison Snapshot
+
+Make the [registered comparison](references/tools.md#measure-every-snapshot) the default for every asset. Before editing, freeze the previous model in a separate `baseline` folder. For a new model, use the first working sculpt and label it as a preview. Keep identical cameras, source scale, poses, crop boundaries and sample rules for both versions. Reuse the original baseline through the entire repair cycle.
+
+- Show **Reference Artwork · Previous Model · Updated Model**. For every full view, detail and study crop give the measure, previous and current mean absolute error in source pixels, point count, percentage improvement or regression, and largest remaining miss. Describe the residual in plain language when sharing a snapshot. Include the 95th percentile and location in the comparison. Use the actual numbers from `measurements.json`.
+- Prefer a named silhouette scan for critical contours. Label internal edge estimates separately. Keep reference disagreement, model error and movement distinct. For angles without matching art, including Spin, report same-angle change only. If a baseline or usable evidence is missing, state that and show only supported measurements. Never invent a gain, reuse the example’s numbers, or treat improvement as overall accuracy.
+- Where parts overlap, [check which surface shows](references/tools.md#measure-visible-surfaces) from the revealing angles. Measure gaps along the join and protect a nearby feature that must stay visible. Include these checks even if the silhouette is stationary. Distinguish gaps in the render from errors against the drawing.
+- Investigate each regression, missed edge and outlier against the images. Correct the cause, repeat the same measurements and record the outcome. Keep adverse results visible. Passing numbers alone cannot approve a model.
+
+## Give the Face and Each Hand a Separate Review
+
+On characters, make the [face and hands](references/inspection.md#face-and-hand-checks) the first detail pass after blocking the pose and the last detail pass before delivery. Include an `anatomy` entry for the face and for each visible hand in the study. Inspect native-resolution close-ups, opposing angles and a turn through each profile. Match the likeness, expression and gaze, the anatomy and gesture of individual fingers, and the contact with every held item. Look under headwear at both temples. Trace the roots into the inner rim and check the eyes, brows and ears. Fix the surface and pose before painting wrinkles, hair and nails. Keep face, left hand and right hand findings separate. Do this in the preview and again on the saved asset.
+
+## Fit Once and Sculpt in Parts
+
+Use [the sculpting method](references/sculpt.md) for construction and [the local tools](references/tools.md) for calibrated cameras, named 3D points, quick previews and comparisons. Save the study beside the editable source. Use it again for revisions.
+
+- Match cameras to the artwork. Register an orthographic sheet by common landmarks, scale and ground plane. Match perspective photos with separate cameras. Mark which measurements come from the source and which are estimates. Fit corresponding visible points in 3D. Resolve inconsistent marks before chasing shape errors. Keep cameras fixed for comparisons.
+- Build editable, named components around shared dimensions. Fit the head, stance, limb lengths, silhouette and depth from several views before refining them. Keep the full assembly available for checking occlusion and contacts.
+- When a rigid item's angle hides its true shape or skews a marking, [build the item separately](references/equipment.md#build-rigid-parts-separately). Check it face-on in its own coordinates, then fit that same part to the subject. If it looks right alone, check the mount before changing the design.
+- Address the difficult joins early. Inspect the face, both hands, closed grips, layered hems, shoulder and collar fit, straps, books, boots and support points when present. Check analogous small features on props, creatures and products. Use close inspection angles even where the main views look convincing.
+- Model every feature that changes the outline, parallax, gaps, contact or cast shadow. Match the drawing's surface detail using stable texture coordinates, material boundaries and painted or traced motifs. Preserve the number, direction and placement of markings across folds. Inspect geometry in plain clay, then inspect the finish in neutral and project lighting.
+
+## Catch Errors Before the Final Bake
+
+Run one coordinated review of the full geometry with inexpensive shading. Use the same topology, part ownership and mounts planned for delivery. With the procedural sculpt API, call `sculpt()` then `bake(0)` in memory for this preview. Keep previews separate from the runtime resource. See [preview and comparison commands](references/tools.md).
+
+- Compare the actual mesh with **every** reference from matching cameras, and inspect oblique views between them. Review matched close-ups and the actual play distance. A painted line cannot substitute for a missing edge or an open gap.
+- Measure high-risk details in source pixels or real units. Check orientation, counts, local contours, contacts, clearances and intersections. Exercise each allowed swap and restoration. Use tolerances justified by the source and scale. Record sample coverage, largest misses and unresolved details. Keep reference disagreement separate from model error.
+- Turn a user-marked defect into a repeatable [local check](references/inspection.md#check-a-reported-defect) in the subject's study. Reproduce it on the old model, repair the shared geometry and test the same patch and its neighbors in the preview and saved model. Keep the user's preferred part even when another version scored closer to the outline.
+- Collect discrepancies across all views. Correct common causes first, then fix related parts together. Protect accepted geometry, UVs, paint, poses and mounts. Review the affected regions and their neighbors, then rescan the assembly. Continue within the same request. Avoid restarting the whole sculpt or asking the user to spot each defect.
+- If a visible feature still differs, correct it where the references allow. For irreconcilable views, keep one physically coherent solution, name the governing view and show the remaining difference. Mark hidden areas as inferred. Do not report an exact match for an unresolved feature.
+
+## Inspect Every Comparison and Correct the Model
+
+Run [the AI inspection](references/inspection.md) as part of conversion. Use the image viewer to actually examine every numbered sheet from `review.py`. Compare artwork, Paint, Clay and Wipe for every full view and named detail, inspect both finishes on extra angles and inspect **every Spin frame** in order. Open original pixels for small details, questionable areas and transitions. Review the model between views, even when the outline measurements pass.
+
+Record view-specific findings in `inspection/notes.json`. Fix visible errors in the editable model, rerender, and check the whole set again, including prior defects and adjacent parts. Never hand the first pass to the user as a list of things for them to find. Run `review.py --verify` as described in the inspection guide. Pending checks, repairable defects, stale evidence and failed limits block handoff. Keep working until they are resolved. If genuinely blocked, identify what remains and withhold approval.
+
+## Bake and Verify the Saved Model
+
+After the geometry and swaps pass, bake the changed model at final quality. Reuse the project's settings. Choose density and texture resolution according to the smallest real features, close-up distance and runtime budget. Keep a detailed editable master if a lighter runtime copy is needed.
+
+Reopen the saved resource in the target engine. Repeat the full AI inspection on fresh final captures, outfit changes and relevant motion checks. Confirm scale, axes, pivot, shading, UVs, texture resolution, normals, part tags and attachment behavior survived export. Inspect both detail and normal viewing distances. When delivering a build, [check the exported asset](references/tools.md#verify-the-delivered-model) against the reviewed resource. Report desktop and device evidence separately.
+
+Deliver the editable sculpt, reference mapping, runtime model, required materials, and a visual comparison. Include dimensions, mesh statistics, supported swaps, checks performed, deviations and inferred areas. Prefer a native Godot scene or mesh plus dependencies for custom shaders. When a portable model is needed, supply a GLB with compatible materials and named parts and verify its import. Keep the creation source available for the next revision.
+
+## Deliver the Viewer and Local Comparison
+
+For every new model and revision, open the verified `viewer.html` on Spin with the full original artwork above it. Check the standard views, model details, zoom, pan and reset. Keep the [offline comparison](references/tools.md#deliver-the-interactive-comparison) in `review.html` for inspection. Share the current viewer first and link the local comparison separately. Summarize what you found, fixed and checked again, with any irreconcilable reference differences or hidden details you inferred.
+
+- Show every reference beside its matching render. Include Changes, the snapshot measurements, Paint, Clay, Wipe, registered detail close-ups and the model's mesh counts. Label extra inspection angles separately from supplied artwork.
+- Include **Spin** with a 0° to 360° slider. Render a full turn of the same painted geometry at a fixed scale and pivot. Keep the whole model visible, including equipment. Return to the exact starting image at 360°.
+- Open the finished page offline. Check the comparisons, detail controls and rotation at desktop and narrow widths. Inspect the quarter turns and the angles between them. Correct capture or framing issues and regenerate the page after any model changes. Report any remaining gaps.
+
+Finish the [publishing steps](references/publishing.md#finish-each-model-turn) for an enabled Site after the final local review. Verify the deployed model link. If a check or deployment fails, preserve the last good viewer, report what remains local and give the specific blocker.

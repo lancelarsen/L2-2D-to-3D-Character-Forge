@@ -1,0 +1,65 @@
+# Viewer Publishing
+
+One verified capture feeds two local pages. Open `viewer.html` first for the original artwork above the current Spin. Use `review.html` for the baseline, clay, wipe and inspection measurements. Neither file needs a server. Only the viewer's current artwork and renders belong on the shared Site.
+
+## Find the Destination
+
+Run this from the skill checkout, using the absolute path of the Godot project that owns the model.
+
+```sh
+python -B scripts/gallery.py --project "<project>" --binding
+```
+
+If this returns `null`, keep the viewer local unless the owner requested a Site. For an existing binding, use that project ID and the owner's authorized audience. For a local-only request, add `--local-only` to `review.py --verify` and skip the Site steps. Do not reuse another user's Site, create duplicate Sites on revisions or copy credentials into a file.
+
+## Set Up a Site
+
+Use the installed Codex Sites skill for registration, source access and deployment. Create one static Site in its own empty folder with `dist` as the static directory. Keep the Site's audience private unless the owner requests sharing. For an existing Site, open its latest source first. Use a dedicated viewer checkout.
+
+For continuing updates, record the owner's choice outside version control in `$CODEX_HOME/l2-multiview-to-3d/sites.json` (default `~/.codex/l2-multiview-to-3d/sites.json`). Preserve settings for other projects. The key is the resolved absolute project directory. Use the actual Site ID and audience. This example uses placeholders.
+
+```json
+{
+  "/absolute/path/to/project": {
+    "project_id": "<returned Site ID>",
+    "after_verified_turn": true,
+    "audience": "public",
+    "checkout": "/absolute/path/to/site"
+  }
+}
+```
+
+Use `after_verified_turn` only when the owner has authorized continuing updates. Turning it off stops queueing and syncing. Registration alone grants no permission to publish. Keep a one-time deployment unbound.
+
+## Finish Each Model Turn
+
+1. A successful final `review.py --verify` writes the viewer and queues the latest review per asset for an enabled project. Previews and failed verification never queue. Check that the viewer shows the intended subject and only artwork the owner wants shared. The export includes each complete primary source sheet, including margins and embedded metadata. Use a separate approved sheet if necessary. Supplemental detail studies, previous models, clay, mesh files, source paths and notes stay local.
+2. After the last verification in the turn, use Codex Sites to open the bound Site and refresh its source. Confirm its identity and audience. Run the sync command below against the returned checkout. This stages all pending models while retaining other entries. To change the viewer itself, re-export at least one approved current review so the shared template is refreshed. Skip deployment for an unchanged, already live version.
+3. Check the staged gallery at desktop and narrow widths. Verify the model picker, original artwork, Spin, detail cameras, links, zoom, pan, reset and a copied link. Package, save and deploy with Codex Sites. Wait for success and confirm the live catalog matches the staged revision. Only then run the completion command. Return the live link with the selected model and the local inspection link.
+4. If a tool, deployment or check fails, keep the queue, retry from the last successful step and report the exact state. Do not mark a staged export as published. For a turn with no new model, template change or pending update, keep the existing live link.
+
+```sh
+python -B scripts/gallery.py --project "<project>" --site "<checkout>" --sync
+# After confirming the same catalog is live
+python -B scripts/gallery.py --project "<project>" --site "<checkout>" --complete
+```
+
+Codex performs the publication during the skill turn. The Python tools only write local files. They never send credentials or deploy a Site. A shell-only run can prepare a viewer offline. It does not schedule a cloud job.
+
+## Reuse Verified Reviews
+
+For an earlier release with its inspection folder, generate the local viewer and queue it for a configured project. Supply one or more final directories.
+
+```sh
+python -B scripts/gallery.py --project "<project>" "<final>"
+```
+
+For a one-time Site or explicit selection, stage the same release directly in an open viewer checkout.
+
+```sh
+python -B scripts/gallery.py --project "<project>" --site "<checkout>" "<final>"
+```
+
+The default model ID comes from the saved asset filename. Keep it stable and unique across the gallery. For colliding IDs, use a distinct asset filename or export each one explicitly with `--id` and, optionally, `--name`. The display title can be `Model Name | Collection`. Use `Front`, `Profile` and `Back` as camera IDs when applicable. Additional camera labels become that model's detail buttons. Supply the actual view names for asymmetric subjects. Keep Spin reserved for the turntable.
+
+Install ImageMagick 7 on the publishing machine for smaller WebP downloads of static painted views. The exporter preserves the original source files and all 180 spin frames. For a large catalog, stage new models in smaller batches and check the hosting provider's current limits.

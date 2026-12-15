@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Review</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#141318;color:#f1ede7;font:15px/1.48 "Segoe UI",system-ui,sans-serif;--edge:#3c3842;--gold:#f4ca8d;--muted:#bdb6c5}
+main{max-width:1700px;margin:auto;padding:20px clamp(14px,3vw,44px) 32px}
+header,.bar,nav,.seg,.h,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,.bar,.h,footer{justify-content:space-between}
+header{border-bottom:1px solid var(--edge);padding-bottom:14px}
+h1{font:normal clamp(24px,2.3vw,35px) Georgia,serif;margin:2px 0}
+small,figcaption{font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:650;color:var(--gold)}
+p{margin:6px 0;color:var(--muted)}
+.bar{margin:15px 0}
+button,select{cursor:pointer;background:#242129;color:#d7d1de;border:1px solid var(--edge);padding:8px 12px;font:inherit;font-size:14px;font-weight:600;line-height:1.25;border-radius:6px}
+button:hover,select:hover{border-color:#998572;color:white}
+button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#251c18}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(244px,23vw,332px);gap:20px;align-items:start}
+#panels{display:flex;gap:10px}
+figure{flex:1;min-width:0;margin:0;position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--edge);background:#221f25}
+figcaption{position:absolute;top:10px;left:10px;background:#18171bd9;border:1px solid #61556970;color:#faf4e9;padding:4px 9px;border-radius:4px;pointer-events:none}
+svg{display:block;width:100%;height:clamp(400px,calc(100svh - 244px),960px);cursor:crosshair}
+aside{padding:0 0 0 6px}
+h2{font-size:16px;margin:0 0 10px}
+div#regions{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+#summary{margin:14px 0 20px;font-size:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;border-top:1px solid var(--edge);padding:8px 0}
+.row span:last-child{color:var(--gold);text-align:right;font-variant-numeric:tabular-nums}
+#panels.progress figure{padding-top:30px}
+#panels.progress figcaption{left:6px;top:5px;letter-spacing:.07em;font-size:10px}
+#panels.progress svg{height:clamp(270px,calc(100svh - 318px),840px)}
+#surface,#score,#spinScore{margin:12px 0 16px}
+#surface h2,#score h2,#spinScore h2{margin-bottom:6px}
+.scoreNote{color:var(--muted);font-size:13px;line-height:1.42}
+#score .verdict,#spinScore .verdict{margin-top:6px;color:var(--gold);font-size:14px;font-weight:600}
+#score .worse,.worse{color:#ffb399}
+details{margin-top:18px;border-top:1px solid var(--edge);padding-top:14px}
+summary{color:var(--gold);font-size:16px;font-weight:600;cursor:pointer}
+#all{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;margin-top:18px}
+#all h2{margin:0;color:var(--gold)}
+#all section{min-width:0}
+#all button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;text-align:left;width:100%;padding:9px 10px;margin:5px 0;font-size:13px;font-variant-numeric:tabular-nums}
+#all span:nth-child(even){text-align:right}
+#all span:nth-child(n+3){font-weight:400;font-size:12px}
+#all span:nth-child(3){color:var(--muted)}
+#all .lower{color:#98dbc2}
+#all button:hover{border-color:var(--gold)}
+#surface,#score,#spinScore{border-left:2px solid var(--gold);padding-left:12px}
+#surface:empty,#score:empty,#spinScore:empty{display:none}
+#surface .row small{display:block;text-transform:none;letter-spacing:0;font-weight:400;font-size:12px}
+@media(max-width:720px){
+#panels.progress{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#panels.progress figure:first-child:nth-last-child(3){grid-column:1/-1}
+#panels.progress svg{height:clamp(210px,61vw,355px)!important}
+#panels.progress figcaption{font-size:9px}}
+#stats{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}
+#refinfo{font-size:13px;margin-bottom:12px}
+footer{font-size:13px;color:var(--muted);margin-top:10px}
+#slider{display:flex;gap:10px;align-items:center;width:100%;margin:5px 0}
+input{accent-color:var(--gold);flex:1}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#views{display:contents}
+#spinTab{display:flex;align-items:center;justify-content:center;gap:6px}
+#spinTab::before{content:"";width:16px;height:16px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 12l4 4-4 4M12 16C6 16 2 14 2 11s4-5 10-5 10 2 10 5c0 1.6-1.3 3-4 4'/%3E%3C/svg%3E") center/contain}
+#stage{background:radial-gradient(ellipse at 50% 46%,#322c38,#221f25 72%);touch-action:pan-y;user-select:none;cursor:grab}
+#stage:active{cursor:grabbing}
+#turn{display:block;width:100%;height:clamp(350px,calc(100svh - 260px),1100px);object-fit:contain;pointer-events:none}
+#angle{position:absolute;right:14px;top:9px;font-size:23px;font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums;pointer-events:none}
+#rotation{display:flex;gap:12px;align-items:center;margin-top:8px;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+#degrees{min-width:0;cursor:ew-resize;height:36px;touch-action:pan-y}
+#angles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#angles button{padding:8px 4px 6px}
+#angles img{width:100%;height:clamp(90px,16svh,170px);display:block;object-fit:contain;margin-bottom:4px}
+#angles button[aria-pressed=true]{color:var(--gold);background:#362e2a;box-shadow:inset 0 0 0 1px var(--gold)}
+#spin p{font-size:14px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:950px){#turn{height:clamp(240px,calc(100svh - 420px),65svh)}#angles{grid-template-columns:repeat(4,1fr);gap:6px}
+#angles img{height:clamp(56px,10svh,115px)}#spin{gap:10px}#angle{font-size:18px;top:5px;right:8px}}
+@media(max-width:950px){.layout{grid-template-columns:1fr}aside{padding:0}svg{height:clamp(300px,57svh,765px)}#panels{gap:5px}
+.bar{gap:10px}header{gap:3px}button{font-size:13px;padding:7px 9px}figcaption{font-size:10px;top:5px;left:5px;padding:3px 5px}}
+@media(max-width:600px){main{padding-top:12px}nav,.seg{gap:5px}svg{height:clamp(260px,90vw,450px)}#stats{font-size:12px}.layout{gap:13px}
+nav{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+nav button{padding:8px 2px;overflow-wrap:anywhere}#spin p{margin-top:8px}
+#panels figure{padding-top:24px}
+.bar{margin:10px 0}#angle{padding:1px 4px;background:#18171bd9;border-radius:4px}}
+</style>
+<main>
+<header><div><small id="kind"></small><h1 id="title"></h1></div><div id="stats"></div></header>
+<div class="bar"><nav aria-label="View"><div class="seg" id="views"></div><button id="spinTab" aria-controls="spin">Spin</button></nav><div class="seg" id="modes" role="group" aria-label="Compare"></div></div>
+<div class="layout" id="compare"><section>
+<div id="panels"></div>
+<footer>
+<div id="slider" hidden>Artwork<input type="range" min="0" max="100" value="50" aria-label="Reveal artwork">Model</div>
+<span id="dims"></span><span id="cursor">Move over a view for pixel coordinates</span>
+</footer></section>
+<aside><h2>Inspect a Detail</h2><div id="regions"></div><div id="surface"></div><div id="score"></div><div id="summary"></div>
+<div id="fit"><h2>Agreement Between Views</h2>
+<p id="refinfo">Largest gap between a marked point and its 3D fit across the original views, in source pixels. This checks the references before sculpting.</p><div id="rows"></div></div>
+</aside></div>
+<div class="layout" id="spin" hidden>
+<section aria-label="Model Rotation">
+<figure id="stage"><img id="turn" draggable="false" alt=""><figcaption>Paint</figcaption><output id="angle" for="degrees">0°</output></figure>
+<label id="rotation">0°<input id="degrees" type="range" aria-label="Rotate Model" min="0" max="360" value="0">360°</label>
+</section>
+<aside><h2>Jump to an Angle</h2><div id="angles"></div>
+<div id="spinScore"></div><p id="spinHelp"></p></aside>
+</div>
+<details id="measurements">
+<summary>All Snapshot Measurements</summary>
+<p>Choose a snapshot to inspect its edges. Each pair shows the previous and updated mean error in the original drawing. Extra views show movement between models. Spin shows the shift for the selected angle.</p>
+<div id="all"></div>
+</details></main>
+<script>
+"use strict";
+const data = /*STUDY_DATA*/;
+const $ = s=>document.querySelector(s);
+const write = (s,t)=>$(s).textContent=t;
+const fmt = n=>n.toLocaleString("en-US");
+const capture = data.capture;
+document.title = data.title;
+write("#title",data.title);
+write("#kind",capture.draft && Object.keys(capture.draft).length ? "Sculpt Preview  /  No Baked Shadows" : "Godot  /  Model Comparison");
+write("#stats",fmt(capture.vertices)+" vertices    ·    "+fmt(capture.triangles)+" triangles");
+let which=0,part=-1,mode=data.baseline?"Changes":"Paint",spinning=false;
+function make(parent,tag,txt){
+ const el=document.createElement(tag);
+ el.textContent=txt||"";
+ parent.appendChild(el);
+ return el;
+}
+function row(parent,key,val){
+ const el=make(parent,"div");el.className="row";
+ make(el,"span",key);make(el,"span",val);
+}
+function pick(target,labels,selected,change){
+ const el=$(target);el.replaceChildren();
+ labels.forEach((s,i)=>{
+  const b=make(el,"button",s);
+  b.setAttribute("aria-pressed",i===selected);
+  b.onclick=()=>{change(i);draw();el.children[i]?.focus({preventScroll:true});};
+ });
+}
+function svgNode(parent,tag,props){
+ const n=document.createElementNS("http://www.w3.org/2000/svg",tag);
+ Object.entries(props).forEach(([k,v])=>n.setAttribute(k,v));
+ parent.append(n);return n;
+}
+const spin=capture.spin,range=$("#degrees"),stage=$("#stage"),turn=$("#turn");
+range.step=spin.step;
+write("#spinHelp","Drag the slider or the model to rotate. Select the slider and use the arrow keys to turn "+spin.step+"° at a time.");
+const frameAt=angle=>data.media[spin.frames[(angle%360)/spin.step]];
+function showSurfaces(checks) {
+ const el=$("#surface");el.replaceChildren();
+ if(!checks?.length)return;
+ for(const t of checks){
+  const {name,spec,current:c,previous:p}=t;
+  if(!spec.after)continue;
+  const px=v=>v==null?"Missing":v.toFixed(2)+" px";
+  const pair=k=>(p?px(p[k])+" → ":"")+px(c[k]);
+  make(el,"h2",name);
+  row(el,"Mean Gap",pair("mean"));
+  row(el,"95th Percentile",pair("p95"));
+  row(el,"Largest Gap",pair("maximum"));
+  const axis=["left","right"].includes(spec.edge)?"Row":"Column";
+  row(el,axis+"s Within "+spec.within_px+" px",(p?p.hits+" → ":"")+c.hits+" of "+c.count);
+  if(c.maximum>0)row(el,"Worst "+axis,String(c.worst));
+  if(p?.missing||c.missing)row(el,"Missing "+axis+"s",(p?p.missing+" → ":"")+c.missing);
+  if(t.improvement)make(el,"p",Math.abs(t.improvement).toFixed(1)+"% "+(t.regressed?"higher":"lower")+" mean gap").className=t.regressed?"worse":"";
+  make(el,"p","At least "+(spec.min_hits||c.count)+" "+axis.toLowerCase()+"s must be within "+spec.within_px+" "+(spec.grid||"view")+" px. Maximum gap "+spec.max_px+" px.").className="scoreNote";
+  if(!c.passed)make(el,"p","Check the gap and missing layers.").className="worse";
+ }
+ const patches=checks.filter(t=>!t.spec.after);
+ if(!patches.length)return;
+ make(el,"h2","Visible Surfaces");
+ for(const {name,spec,current:c,previous:p} of patches){
+  row(el,name,(p&&p.hits!==c.hits?fmt(p.hits)+" → ":"")+fmt(c.hits)+" of "+fmt(c.count));
+  if(c.count!==c.hits||spec.min_hits)make(el.lastChild.firstChild,"small","Minimum "+fmt(spec.min_hits||c.count)).className="scoreNote";
+  if(!c.passed)make(el,"p","Check the visible layer for "+name+".").className="worse";
+ }
+ make(el,"div","Samples where the expected surface is closest to the camera.").className="scoreNote";
+}
+function showScore(el, score) {
+ el.replaceChildren();
+ if(!score){make(el,"p","No matching artwork or earlier capture for this angle.");return;}
+ const scan=score.kind==="Edge Scan";
+ const title=score.change?"Change From Previous Model":score.kind==="Detail Edges"?"Detail Edge Error":scan?"Silhouette Error · Edge Scan":"Silhouette Error";
+ make(el,"h2",title);
+ if(!score.current){
+  make(el,"p","No comparable edges in this crop. Inspect the feature visually.");
+  return;
+ }
+ const val=f=>f.toFixed(2)+" px";
+ const pair=k=>(score.previous?val(score.previous[k])+" → ":"")+val(score.current[k]);
+ row(el,"Measured Points",fmt(score.count));
+ if(score.excluded)row(el,"Unmatched Rows or Columns",fmt(score.excluded));
+ row(el,score.change?"Mean Shift":"Mean Error",pair("mean"));
+ row(el,"95th Percentile",pair("p95"));
+ row(el,"Largest Gap",pair("maximum"));
+ const worst=score.current.worst;
+ row(el,"Worst Point","X "+worst[0].toFixed(1)+" · Y "+worst[1].toFixed(1));
+ if(score.previous){
+  const diff=score.previous.mean-score.current.mean;
+  const pct=score.improvement;
+  const verb=diff>0?"lower":"higher";
+  const delta=Math.abs(diff)<1e-6?"No change in mean error":Number.isFinite(pct)?
+   Math.abs(pct).toFixed(1)+"% "+verb+" mean error":val(-diff)+" higher mean error";
+  make(el,"div",delta).className="verdict"+(score.regressed?" worse":"");
+ }
+ const kind=score.kind==="Detail Edges"?"high-contrast detail":"outline";
+ const version=data.baseline?.version;
+ const label=data.baseline?.draft?" (preview)":version?" ("+version+")":"";
+ const explanation=score.change?
+  "No registered artwork at this angle. Shift from the previous model"+label+" uses "+kind+" edges in "+score.units+". This measures movement only.":
+  (score.previous?"Previous"+label+" → updated. ":"")+(scan?"Distance along the same rows or columns in source pixels.":"Distance from fixed artwork points to the nearest "+kind+" edge, in source pixels.")+
+  (score.kind==="Detail Edges"?" This estimate uses Paint and can vary with lighting and texture.":"");
+ make(el,"div",explanation).className="scoreNote";
+ if(score.kind==="Detail Edges" && score.previous && Boolean(data.baseline?.draft)!==Boolean(Object.keys(capture.draft||{}).length))
+  make(el,"p","Preview shading differs from the baked model. Recheck the painted details after baking.").className="scoreNote";
+}
+// Study rows describe registered crops only. Separate drawings can have a different pose.
+for(const [i,v] of data.views.entries()){
+ const group=make($("#all"),"section");
+ make(group,"h2",v.label);
+ for(const s of v.studies||[])v.details.push(s);
+ [v,...v.details].forEach((r,j)=>{
+  const s=r.score,b=make(group,"button");
+  make(b,"span",j?r.name:"Full View");
+  const value=x=>x.mean.toFixed(2);
+  const pair=s?.previous?value(s.previous)+" → ":"";
+  make(b,"span",s?.current?pair+value(s.current)+" "+s.units:"Unavailable");
+  make(b,"span",s?.current?s.kind+" · "+fmt(s.count)+" points":"No matching evidence");
+  let delta=s?.change?"Mean shift":"Mean error";
+  if(s?.previous&&s.current){
+   const pct=s.improvement;
+   delta=Math.abs(s.previous.mean-s.current.mean)<1e-6?"Unchanged":
+    Number.isFinite(pct)?Math.abs(pct).toFixed(1)+"% "+(s.regressed?"higher":"lower"):"Higher from zero";
+  }
+  make(b,"span",delta).className=s?.regressed?"worse":s?.improvement>0?"lower":"";
+  b.onclick=()=>{which=i;part=j-1;spinning=false;mode=v.previous?"Changes":"Paint";draw();$("#regions [aria-pressed=true]").focus({preventScroll:true});document.querySelector(".bar").scrollIntoView();};
+ });
+}
+function showAngle(){
+ const angle=range.valueAsNumber;
+ range.setAttribute("aria-valuetext",angle+" degrees");
+ write("#angle",angle+"°");
+ turn.alt=data.title+" at "+angle+"°";
+ turn.src=frameAt(angle);
+ showScore($("#spinScore"),data.motion?.[(angle%360)/spin.step]);
+ Array.from($("#angles").children).forEach((b,i)=>b.setAttribute("aria-pressed",angle%360===i*90));
+}
+function openSpin(){
+ if(!$("#angles").childElementCount){
+  for(const angle of [0,90,180,270]){
+   const b=make($("#angles"),"button");
+   const img=make(b,"img");img.alt="";img.src=frameAt(angle);
+   b.append(angle+"°");
+   b.onclick=()=>{range.value=angle;showAngle();};
+  }
+ }
+ showAngle();
+}
+range.oninput=showAngle;
+let drag;
+stage.onpointerdown=e=>{
+ if(e.button!==0||!e.isPrimary)return;
+ drag={x:e.clientX,angle:range.valueAsNumber};
+ stage.setPointerCapture(e.pointerId);
+};
+stage.onpointermove=e=>{
+ if(!drag||!stage.hasPointerCapture(e.pointerId))return;
+ const angle=drag.angle+360*(e.clientX-drag.x)/stage.clientWidth;
+ const previous=range.value;
+ range.value=((angle%360)+360)%360;
+ if(range.value!==previous)showAngle();
+};
+stage.onlostpointercapture=()=>drag=null;
+$("#spinTab").onclick=()=>{spinning=true;draw();};
+function draw(){
+ $("#compare").hidden=$("#modes").hidden=spinning;
+ $("#spin").hidden=!spinning;
+ $("#spinTab").setAttribute("aria-pressed",spinning);
+ pick("#views",data.views.map(i=>i.label),spinning?-1:which,i=>{
+  if(!spinning||i!==which)part=-1;
+  which=i;spinning=false;
+ });
+ if(spinning){openSpin();return;}
+ const v=data.views[which], src=Boolean(v.source);
+ const options=src?["Paint","Clay","Wipe"]:["Paint","Clay","Both"];
+ if(v.previous)options.unshift("Changes");
+ if(!options.includes(mode))mode=src?"Paint":"Both";
+ pick("#modes",options,options.indexOf(mode),i=>mode=options[i]);
+ pick("#regions",["Full View",...v.details.map(d=>d.name)],part+1,i=>part=i-1);
+ const detail=v.details[part], [w,h]=v.size;
+ const rect=detail?detail.box:[0,0,w,h];
+ const [x,y,rw,rh]=rect;
+ const panels=$("#panels");panels.replaceChildren();
+ panels.classList.toggle("progress",mode==="Changes");
+ showSurfaces((detail||v).surfaces);
+ showScore($("#score"),(detail||v).score);
+ $("#slider").hidden=mode!=="Wipe";
+ function panel(kind,label){
+  const frame=make(panels,"figure");
+  const outer=svgNode(frame,"svg",{viewBox:rect.join(" "),role:"img","aria-label":label});
+  if(detail)outer.style.height="clamp(190px, "+(mode==="Wipe"?76:40)*rh/rw+"vw, 60svh)";
+  const inner=svgNode(outer,"svg",{x,y,width:rw,height:rh,viewBox:rect.join(" "),overflow:"hidden"});
+  function layer(key,parent){
+   const artwork=key==="source",ox=artwork?-v.offset[0]:0,oy=artwork?-v.offset[1]:0;
+   const a={x:ox,y:oy,href:data.media[v[key]]};
+   if(!artwork){a.width=w;a.height=h;}
+   svgNode(parent,"image",a);
+  }
+  if(mode==="Wipe"){
+   function clipped(key){
+    const id="clip-"+key;
+    const clip=svgNode(inner,"clipPath",{id});
+    const rect=svgNode(clip,"rect",{x,y,height:rh});
+    layer(key,svgNode(inner,"g",{"clip-path":"url(#"+id+")"}));
+    return rect;
+   }
+   const art=clipped("source"),model=clipped("paint");
+   const line=svgNode(inner,"line",{y1:y,y2:y+rh,stroke:"#ffde9d","stroke-width":1.5,"vector-effect":"non-scaling-stroke"});
+   const move=()=>{
+     const width=rw*$("#slider input").value/100;
+     art.setAttribute("width",width);
+     model.setAttribute("x",x+width);
+     model.setAttribute("width",rw-width);
+     ["x1","x2"].forEach(k=>line.setAttribute(k,x+width));
+   };
+   $("#slider input").oninput=move;move();
+  }else layer(kind,inner);
+  make(frame,"figcaption",label);
+  outer.onpointermove=e=>{
+   const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(outer.getScreenCTM().inverse());
+   if(q.x>=x&&q.x<=x+rw&&q.y>=y&&q.y<=y+rh)
+    write("#cursor","X "+q.x.toFixed(1)+"    Y "+q.y.toFixed(1)+" px");
+  };
+ }
+ if(mode==="Changes"){
+  if(src)panel("source","Reference Artwork");
+  panel("previous","Previous Model");
+  panel("paint","Updated Model");
+ }
+ else if(mode==="Wipe")panel("paint","Artwork / Model");
+ else{
+  if(src)panel("source","Artwork");
+  if(mode!=="Clay")panel("paint","Paint");
+  if(mode!=="Paint")panel("clay","Clay");
+ }
+ write("#dims",(src?"Source":"View")+" "+w+" × "+h+"   ·   Render "+w*data.scale+" × "+h*data.scale);
+ const s=$("#summary");s.replaceChildren();
+ make(s,"p",detail?detail.inspect:src?"Choose a detail to inspect it at the same scale in both views. Use Wipe to check alignment.":"Additional camera for checking the same model from another angle.");
+ if(detail?.art){
+  make(s,"h2","Separate Study");
+  const svg=svgNode(s,"svg",{viewBox:detail.crop.join(" "),role:"img","aria-label":detail.name+" study"});
+  svg.style.height="auto";svg.style.maxHeight="310px";
+  svgNode(svg,"image",{href:data.media[detail.art]});
+  make(s,"p","Use this pose for visual inspection. The measurements above use the fixed camera crop only.");
+ }
+ const m=detail?.measurement;
+ if(m){
+  make(s,"h2","Local Edge Scan");
+  row(s,"Edge",detail.edge+" · "+m.status);
+  row(s,"Paired Samples",m.paired.toString());
+  row(s,"Missing / Extra",m.missing+" / "+m.extra);
+  if(m.paired){
+   if(!detail.score || detail.score.count!==m.paired)row(s,"Mean Gap",m.mean_px.toFixed(2)+" px");
+   if(!detail.score || detail.score.count!==m.paired){
+    row(s,"95th Percentile",m.p95_px.toFixed(2)+" px");
+    row(s,"Largest Gap",m.max_px.toFixed(2)+" px");
+   }
+   const axis=["top","bottom"].includes(detail.edge)?"X":"Y";
+   row(s,"Worst Sample",axis+" = "+m.worst_sample);
+  }
+ }
+ const keys=Object.entries(data.points).filter(([,p])=>p.pixels[v.id]);
+ $("#fit").hidden=!keys.length;$("#rows").replaceChildren();
+ for(const [key,p] of keys){
+  const name=key.replace(/([a-z])([A-Z])/g,"$1 $2");
+  row($("#rows"),name,p.status==="Unresolved Depth"?"Depth unknown":p.max_px.toFixed(1)+" px · "+p.status);
+ }
+}
+draw();
+</script></html>

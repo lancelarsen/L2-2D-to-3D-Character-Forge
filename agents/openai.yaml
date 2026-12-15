@@ -1,0 +1,4 @@
+interface:
+  display_name: "L2 Multi-View to 3D"
+  short_description: "Create detailed Godot models from multi-view artwork"
+  default_prompt: "Use $l2-multiview-to-3d to build and verify an editable Godot model, deliver the local viewer, and update the project's configured gallery."

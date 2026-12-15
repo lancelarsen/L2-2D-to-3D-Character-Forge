@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.godot/
+build/
+dist/
+.env
+.DS_Store
+# Local study from earlier installations
+/assets/wizard-study.json

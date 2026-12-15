@@ -1,0 +1,321 @@
+"use strict";
+const $ = s => document.querySelector(s);
+const art = $("#art"), display = $("#display"), range = $("#angle"), picker = $("#model");
+const state = {models: [], current: null, view: "spin", page: 0, angle: 0};
+let timer, messageTimer, pending = 0;
+const isSpin = () => state.view === "spin";
+const bound = (v, min, max) => Math.max(min, Math.min(max, Number(v) || 0));
+function message(t, persist = false) {
+  clearTimeout(messageTimer);
+  $("#message").hidden = !t;
+  $("#message").textContent = t;
+  if (!persist) messageTimer = setTimeout(() => $("#message").hidden = true, 2600);
+}
+function icon(btn, name, label) {
+  btn.title = label;
+  btn.setAttribute("aria-label", label);
+  btn.innerHTML = '<svg aria-hidden="true"><use href="#' + name + '"/></svg>';
+}
+function button(parent, label, action) {
+  const el = document.createElement("button");
+  el.textContent = label;
+  el.onclick = action;
+  parent.append(el);
+  return el;
+}
+
+function createPanel(root, prefix) {
+  const area = root.querySelector(".viewport"), img = area.querySelector("img");
+  const tools = root.querySelector(".tools"), isModel = root === display;
+  const touches = new Map();
+  let z = 1, x = 0, y = 0, last, pinch, panMode = false;
+  const add = (sym, label, run) => {
+    const b = button(tools, "", run);
+    icon(b, sym, label);
+    return b;
+  };
+  const minus = add("minus", "Zoom Out", () => zoom(z / 1.3));
+  const reset = button(tools, "100%", () => fit());
+  reset.className = "reset";
+  reset.title = "Reset Zoom and Pan";
+  reset.setAttribute("aria-label", reset.title);
+  const plus = add("plus", "Zoom In", () => zoom(z * 1.3));
+  const hand = add("hand", "Pan", () => { stop(); panMode = !panMode; update(); });
+  const full = add("expand", "Expand", () => expand());
+  full.className = "expand";
+  function expand() {
+    const active = root.classList.toggle("full");
+    for (const child of [$("header"), $("aside"), isModel ? art : display]) child.inert = active;
+    icon(full, active ? "close" : "expand", active ? "Close Expanded View" : "Expand");
+    full.focus({preventScroll: true});
+    update();
+  }
+  function fit(sync = true) {
+    z = 1; x = y = 0; panMode = false;
+    update(sync);
+  }
+  function update(sync = true) {
+    const w = area.clientWidth, h = area.clientHeight;
+    if (!w || !h) return;
+    const ratio = img.naturalWidth / img.naturalHeight || w/h;
+    // Keep part of the actual image inside the panel even for narrow objects.
+    const limitX = Math.max(0, (1 + Math.min(1, ratio*h/w) * z)/2 - .15);
+    const limitY = Math.max(0, (1 + Math.min(1, w/h/ratio) * z)/2 - .15);
+    x = bound(x, -limitX, limitX); y = bound(y, -limitY, limitY);
+    img.style.transform = "translate(" + x*100 + "%," + y*100 + "%) scale(" + z + ")";
+    reset.textContent = Math.round(z*100) + "%";
+    minus.disabled = z <= 1;
+    plus.disabled = z >= 8;
+    hand.hidden = !isModel || !isSpin();
+    area.classList.toggle("scrollable", z === 1 && !panMode && !root.classList.contains("full"));
+    hand.setAttribute("aria-pressed", panMode);
+    if (isModel) {
+      const spin = isSpin();
+      const touch = matchMedia("(pointer:coarse)").matches;
+      $("#hint").textContent = touch ? (spin && !panMode && z === 1
+        ? "Swipe to spin · Pinch to zoom" : "Pinch to zoom · Drag to pan") : spin && !panMode && z === 1
+        ? "Drag to spin · Scroll to zoom · Shift + drag to pan"
+        : "Drag to pan · Scroll to zoom · Double-click to fit";
+    }
+    if (sync) syncURL();
+  }
+  function zoom(value, a = 0, b = 0) {
+    const next = bound(value, 1, 8);
+    x = a - (a-x)*next/z;
+    y = b - (b-y)*next/z;
+    z = next;
+    if (z === 1) x = y = 0;
+    update();
+  }
+  function point(e) {
+    const rect = area.getBoundingClientRect();
+    return {x: (e.clientX-rect.left)/rect.width-.5, y: (e.clientY-rect.top)/rect.height-.5};
+  }
+  function distance() {
+    const [a,b] = touches.values();
+    return Math.max(1, Math.hypot((a.x-b.x)*area.clientWidth, (a.y-b.y)*area.clientHeight));
+  }
+  area.onwheel = e => {
+    if (z === 1 && e.deltaY > 0 && !root.classList.contains("full")) return;
+    if (e.ctrlKey && !root.classList.contains("full") && e.deltaMode !== 0) return;
+    e.preventDefault();
+    const p = point(e);
+    zoom(z*Math.exp(-bound(e.deltaY*(e.deltaMode ? 16 : 1),-240,240)*.0018), p.x,p.y);
+  };
+  area.ondblclick = () => fit();
+  area.oncontextmenu = e => e.preventDefault();
+  area.onpointerdown = e => {
+    if (isModel) stop();
+    area.setPointerCapture(e.pointerId);
+    const p = point(e);
+    touches.set(e.pointerId,p);
+    if (touches.size === 2) pinch = distance();
+    last = {...p, pan: !isModel || !isSpin() || z>1 || panMode || e.shiftKey || e.button>0, angle: state.angle};
+  };
+  area.onpointermove = e => {
+    if (!touches.has(e.pointerId)) return;
+    const p = point(e);
+    touches.set(e.pointerId,p);
+    if (touches.size >= 2) {
+      const [a,b] = touches.values(), d = distance();
+      zoom(z*d/pinch,(a.x+b.x)/2,(a.y+b.y)/2);
+      pinch = d;
+    } else if (last.pan) {
+      x += p.x-last.x; y += p.y-last.y;
+      last = {...p,pan:true};
+      update();
+    } else {
+      const degrees = (p.x-last.x)*Math.max(400,area.clientWidth*.54);
+      turn(((last.angle - Math.round(degrees/2)*2)%360+360)%360);
+    }
+  };
+  area.onpointerup = area.onpointercancel = area.onlostpointercapture = e => {
+    if (touches.delete(e.pointerId) && touches.size) last = {...touches.values().next().value,pan:true};
+  };
+  area.onkeydown = e => {
+    const delta = {ArrowLeft:[1,0],ArrowRight:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];
+    if (delta) {
+      if (isModel && isSpin() && delta[0] && z===1 && !panMode && !e.shiftKey) {
+        stop(); turn((state.angle-delta[0]*2+360)%360);
+      } else { x+=delta[0]*.06; y+=delta[1]*.06; update(); }
+    } else if (e.key==="+" || e.key==="=") zoom(z*1.3);
+    else if (e.key==="-") zoom(z/1.3);
+    else if (e.key==="0") fit();
+    else return;
+    e.preventDefault();
+  };
+  new ResizeObserver(() => update(false)).observe(area);
+  img.onload = () => update(false);
+  img.onerror = () => message("Image unavailable. Reload to try again.");
+  return {img, fit, expand, update,
+    store(q) {
+      if (z !== 1 || x || y) q.set(prefix,[z,x,y].map(v=>Number(v.toFixed(4))).join(","));
+    },
+    restore(q) {
+      const fields = (q.get(prefix)||"").split(",");
+      z = bound(fields[0],1,8); x = bound(fields[1],-8,8); y = bound(fields[2],-8,8);
+      panMode = false;
+      update(false);
+    }
+  };
+}
+const artwork = createPanel(art, "art"), subject = createPanel(display, "zoom");
+
+function urlState() {
+  const q = new URLSearchParams({model:state.current.id,view:state.view});
+  if (isSpin()) q.set("angle",state.angle);
+  if (state.page) q.set("sheet",state.page);
+  artwork.store(q); subject.store(q);
+  return "#" + q;
+}
+let lastWrite = 0;
+function syncURL() {
+  if (!state.current || pending) return;
+  // Browsers limit history calls during continuous dragging.
+  pending = setTimeout(() => {
+    pending = 0;
+    lastWrite = performance.now();
+    const hash = urlState();
+    if (location.hash !== hash) {
+      try {history.replaceState(null,"",hash);} catch { /* file origin may restrict state */ }
+    }
+  },Math.max(0,160-(performance.now()-lastWrite)));
+}
+
+const frames = new Map();
+let ticket = 0;
+function frame(i) {
+  const list=state.current.spin, n = (i+list.length)%list.length;
+  if (frames.has(n)) return frames.get(n);
+  const image = new Image();
+  image.decoding = "async";
+  image.src = list[n];
+  frames.set(n,image);
+  if (frames.size>28) frames.delete(frames.keys().next().value);
+  return image;
+}
+function turn(angle, sync=true) {
+  const n = Math.round(angle/2);
+  state.angle = n*2;
+  range.value = state.angle;
+  range.style.setProperty("--pct",state.angle/3.6+"%");
+  $("#readout").textContent = state.angle+"°";
+  const id = ++ticket, img = frame(n);
+  const show = () => {
+    if (id !== ticket || !isSpin()) return;
+    subject.img.src=img.src;
+    subject.img.alt=state.current.name+" at "+state.angle+" degrees";
+    if (timer) for (let k=1;k<6;k++) frame(n+k);
+  };
+  if (img.complete && img.naturalWidth) show();
+  else img.decode().then(show).catch(() => {
+    if (id===ticket) {stop(); message("Unable to load this angle. Try a different frame.");}
+  });
+  if (sync) syncURL();
+}
+function stop() {
+  clearInterval(timer); timer=null;
+  icon($("#playback"),"play","Play Spin");
+}
+$("#playback").onclick=()=>{
+  if(timer){stop();return;}
+  icon($("#playback"),"pause","Pause Spin");
+  for(let i=1;i<6;i++) frame(state.angle/2+i);
+  timer=setInterval(()=>{
+    const next=(state.angle+2)%360, img=frame(next/2);
+    if(img.complete && img.naturalWidth) turn(next);
+    else if (img.complete) {stop();message("Playback paused. A frame could not load.");}
+  },66);
+};
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});
+range.oninput = () => {stop();turn(Number(range.value));};
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape") {
+    const expanded=$(".full");
+    if(expanded) (expanded===art?artwork:subject).expand();
+    stop();
+  }
+});
+
+function choose(id, angle=0, sync=true) {
+  stop(); ++ticket;
+  const v = state.current.views.find(v=>v.id===id);
+  state.view = v ? v.id : "spin";
+  $("#viewTitle").textContent = v ? v.label : "360° Spin";
+  $(".rail").hidden = !!v;
+  for (const b of document.querySelectorAll("[data-view]")) b.setAttribute("aria-pressed",b.dataset.view===state.view);
+  subject.fit(false);
+  if(v) {
+    subject.img.src=v.src;
+    subject.img.alt=state.current.name+" · "+v.label;
+  } else turn(angle,false);
+  if(sync) {
+    syncURL();
+    if (display.getBoundingClientRect().top < -8) display.scrollIntoView({block:"start"});
+  }
+}
+function sheet(n) {
+  state.page = n;
+  artwork.img.src = state.current.art[n];
+  artwork.img.alt=state.current.name+" original artwork";
+  artwork.fit(false);
+  [...$("#pages").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===n));
+}
+function select(item,q=new URLSearchParams()) {
+  frames.clear(); state.current=item;
+  picker.value=item.id;
+  document.title=item.name+" | Model Viewer";
+  $("#name").textContent=item.name;
+  $("#collection").textContent=item.collection;
+  $("#stats").textContent=item.vertices.toLocaleString("en-US")+" vertices · "+item.triangles.toLocaleString("en-US")+" triangles";
+  $("#standard").replaceChildren(); $("#special").replaceChildren();
+  const spinBtn=button($("#standard"),"",()=>choose("spin"));
+  spinBtn.innerHTML='<svg aria-hidden="true"><use href="#spin"/></svg>Spin';
+  spinBtn.dataset.view="spin";
+  const rank = v => ["front","profile","side","back","rear"].indexOf(v.id.toLowerCase());
+  const order = v => rank(v)<0 ? 10 : rank(v);
+  for(const v of [...item.views].sort((a,b)=>order(a)-order(b))) {
+    const detail=rank(v)<0;
+    const b=button($(detail?"#special":"#standard"),"",()=>choose(v.id));
+    b.dataset.view=v.id;
+    if(detail){
+      const thumb=new Image();
+      thumb.alt=""; thumb.loading="lazy"; thumb.decoding="async"; thumb.fetchPriority="low";
+      thumb.src=v.src; b.append(thumb);
+    }
+    const text=document.createElement("span");
+    text.textContent=v.label;
+    b.append(text);
+  }
+  $("#detailGroup").hidden=!$("#special").childElementCount;
+  $("#pages").replaceChildren();
+  $("#pages").hidden=item.art.length===1;
+  if (item.art.length>1) item.art.forEach((url,i)=>button($("#pages"),String(i+1),()=>{sheet(i);syncURL();}));
+  sheet(Math.round(bound(q.get("sheet"),0,item.art.length-1)));
+  choose(q.get("view"),bound(q.get("angle"),0,360),false);
+  artwork.restore(q); subject.restore(q);
+  syncURL();
+}
+function restore(){
+  const q = new URLSearchParams(location.hash.slice(1));
+  select(state.models.find(m=>m.id===q.get("model"))||state.models[0],q);
+}
+picker.onchange=()=>select(state.models[picker.selectedIndex]);
+$("#copy").onclick=async()=>{
+  stop();
+  const link=location.href.split("#")[0]+urlState();
+  try { await navigator.clipboard.writeText(link); message("View link copied"); }
+  catch { window.prompt("Copy this view link",link); }
+};
+async function start(){
+  const data=window.gallery || await (await fetch("catalog.json",{cache:"no-store"})).json();
+  if(!data.models?.length) throw Error("No models");
+  state.models=data.models;
+  for(const item of state.models) picker.add(new Option(item.name,item.id));
+  picker.disabled=state.models.length===1;
+  if(location.protocol==="file:") $("#copy").hidden=true;
+  $("main").hidden=false;
+  restore();
+  addEventListener("hashchange",restore);
+}
+start().catch(()=>message("The model gallery could not load. Please reload the page.", true));
