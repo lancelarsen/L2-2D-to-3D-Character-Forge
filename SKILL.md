@@ -1,9 +1,11 @@
 ---
 name: l2-multiview-to-3d
-description: Build or refine an editable, highly detailed 3D model from a 2D turnaround, three-position sheet, front/side/back drawing, or multiple views of one subject. Use for requests like "make this 3D" with a multi-view image. Work in Godot with named parts and optional equipment swaps. Maintain a shared model viewer on Codex Sites for configured projects. Check likeness, visible joins and coverage as well as silhouettes. Measure each snapshot, fix defects and deliver the verified comparison with 360° Spin.
+description: Write a prompt for a square-on, three-view 2D turnaround or build and refine an editable 3D model from front, side and back artwork or multiple views of one subject. Use for requests like "make this 3D" with a multi-view image. Work in Godot with named parts and optional equipment swaps. Check physical symmetry, likeness, joins and silhouettes. Measure each snapshot, fix defects and deliver the verified comparison with 360° Spin. Maintain a shared model viewer on Codex Sites for configured projects.
 ---
 
 # Multi-View Images to 3D
+
+For a new reference sheet, use the [Three-View Turnaround Prompt](references/turnaround.md). Keep the camera instructions fixed and fill in the model brief. If the user asks only for a prompt, return the assembled prompt and stop there. For existing artwork, check the actual viewing angles before taking measurements.
 
 Treat a short request with a turnaround as a request to build, inspect and correct the model before showing it to the user. You are the first visual reviewer. Complete the [AI inspection](references/inspection.md) yourself on both the preview and the saved result. Use a local editable Godot sculpt, reference paint and offline mesh bake by default. Keep one consistent subject and pose in all cameras. A character can have several independently replaceable parts.
 
@@ -20,6 +22,12 @@ Read [Viewer Publishing](references/publishing.md) when creating a viewer or run
 3. Record visible parts, counts, handedness, seams, text, colors, symbols and attachment points by region. Include the back and both sides. For each distinctive feature capture its best view, expected outline or location, how to build it, and how to check it. Give small identity details the same priority as the overall silhouette.
 4. For clothing or equipment, read [Outfits and Equipment](references/equipment.md) now. Plan the underlying surfaces, removable boundaries, shared anchors and allowed combinations before building the body.
 5. Translate this inventory into the study before sculpting. Account for every supplied angle, detail reference, distinctive region and previous user correction. Add named close-ups and extra cameras for details that are small, occluded or risky. Include profile depth, both sides, rear, contact points and gaps. Preserve these checks through revisions.
+
+## Match Paired Parts in 3D
+
+When a design has a natural center plane, assume corresponding parts on either side are mirror counterparts unless the brief or clear evidence shows an intentional difference. Give them the same physical dimensions and mirror their attachment points in the unposed design. Preserve handedness, deliberate offsets, one-sided equipment and differences in pose.
+
+An angled view can make one shoulder gem look smaller. Build both stones and their settings from one set of dimensions. Fit each mount to its shoulder and let the camera, tilt and occlusion explain the apparent difference. [Measure the pair](references/sculpt.md#check-paired-parts) in the preview and saved model. Never shrink one side just to match its width in pixels.
 
 ## Measure Every Comparison Snapshot
 

@@ -16,6 +16,15 @@ Record a small feature table. For example, for a cloak note which view owns the 
 
 Where the drawings disagree, check crop, scale, pose, handedness, perspective and occlusion first. Use the clearest explicit source for each feature. Let the profile determine depth, the rear determine the pattern on the back and a corrected close-up determine the thumb. Preserve the strongest shared constraints across views. Do not stretch each render independently to force agreement.
 
+## Check Paired Parts
+
+1. Identify the center plane of the body or component that owns the pair. Compare corresponding landmarks in a neutral pose. A turned torso, a tilted mount or a partly hidden edge can change the visible width. Use the clearest face-on view and check depth from another angle. Keep a difference when the brief calls for it or the views consistently show it after accounting for pose and projection.
+2. Build one master part or share its dimensions. Mirror the mount in the owner's local frame, then apply each side's pose. Keep lettering readable and preserve any side-specific decoration. For paired gems, share the stone diameter, dome height and bezel width. Keep the original view angle when comparing the assembled model to the drawing.
+3. Measure each side along corresponding local axes in the same units, including any scale inherited from its parents. Check that the mount centers coincide when reflected across the center plane before posing. Record both sizes, their absolute difference, the mount offset and the tolerance in the study. Identical copies should agree to numerical precision.
+4. Inspect both parts face-on at the same scale, then turn the assembly to check fit and clearance. Repeat the measurements and visual checks on the saved model.
+
+If the measurements agree and one gem still looks smaller, inspect its tilt, overlap and camera registration. If the measurements differ without a design reason, correct the shared dimensions or inherited scale. Record any remaining disagreement with the artwork.
+
 ## Build the Editable Master
 
 - Implement the sculpt as deterministic, named functions. Use a table of landmarks and cross sections, then derive joints, parts, seams and attachments from them. Store each part's local frame, vertex and index ranges or stable node ID so a fix can be isolated. Use one seed for any procedural variation.

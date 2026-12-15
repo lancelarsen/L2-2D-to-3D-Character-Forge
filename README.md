@@ -16,6 +16,8 @@ If you use a custom `CODEX_HOME`, substitute it for `$HOME/.codex`. Use Python 3
 
 ## Try It
 
+Need the artwork first? Copy the [Three-View Turnaround Prompt](references/turnaround.md) and fill in the model brief. The [armored warrior example](references/turnaround.md#armored-warrior-example) shows how to specify matching shoulder gems while keeping the shield on one arm.
+
 Attach a turnaround you can use and ask Codex to build a model.
 
 > Use $l2-multiview-to-3d to model this figure in Godot. Keep the mask as a separate editable part. Check its fit in profile and show me the finished model in Spin.
