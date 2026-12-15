@@ -342,7 +342,6 @@ function sheet(n) {
 function select(item,q=new URLSearchParams()) {
   clearFrames(); state.current=item;
   picker.value=item.id;
-  document.title=item.name+" | Model Viewer";
   $("#name").textContent=item.name;
   $("#collection").textContent=item.collection;
   $("#stats").textContent=item.vertices.toLocaleString("en-US")+" vertices · "+item.triangles.toLocaleString("en-US")+" triangles";

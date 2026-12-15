@@ -149,6 +149,11 @@ output{color:var(--gold);min-width:40px;text-align:right;font-weight:650;font-va
  .rail{gap:12px}
  h3{margin-bottom:8px}
 }
+@media(max-width:440px){
+ h1{grid-column:1/-1}
+ .picker{grid-area:2/1}
+ nav{grid-area:2/2}
+}
 @media(pointer:coarse){.viewport.scrollable{touch-action:pan-y}}
-@media(max-width:370px){h1 svg{display:none}nav{gap:8px}.tools button.reset{width:35px}.wrap{width:calc(100% - 16px)}}
+@media(max-width:370px){nav{gap:8px}.tools button.reset{width:35px}.wrap{width:calc(100% - 16px)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
