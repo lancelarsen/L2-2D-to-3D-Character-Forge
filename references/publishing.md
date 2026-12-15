@@ -4,18 +4,19 @@ One verified capture feeds two local pages. Open `viewer.html` first for the ori
 
 ## Link the Art Prompts
 
-When the owner wants to share the prompt used for a sheet, put the approved generation text and edits in `viewer-prompts.json` beside `project.godot`. Key each list by the SHA-256 of the exact original image. Keep the steps in order. Include only the title and prompt text for each step. Omit chat history, local paths and private references.
+For a similar result, share one short example that works without the original images. Describe the three views and style first, then the subject as it appears in the finished sheet. Fold later corrections into the description. Label it **Three-View Example**. If the owner asks for the exact generation history, keep the original prompts and edits in order instead.
+
+Put approved examples or original steps in `viewer-prompts.json` beside `project.godot`. Key each list by the SHA-256 of the exact original image. Include only the title and prompt text for each step. Omit chat history, local paths and private references.
 
 ```json
 {
   "<lowercase SHA-256 of the artwork file>": [
-    {"title": "Original Turnaround", "text": "…"},
-    {"title": "Pose Correction", "text": "…"}
+    {"title": "Three-View Example", "text": "…"}
   ]
 }
 ```
 
-Run the gallery export again for each affected review. Check **Prompt** beside the artwork in both viewers. Switch models or sheets and confirm the text follows the artwork. The link stays hidden for unmatched images. If the original wording is unavailable, share the [reusable template](turnaround.md) as a separate resource.
+Run the gallery export again for each affected review. Check **Prompt** beside the artwork in both viewers. Switch models or sheets and confirm the text follows the artwork. The link stays hidden for unmatched images. Keep the [**Reusable Three-View Template**](turnaround.md) linked below the prompt for future sheets. Check that **Copy Prompt** copies only the prompt text.
 
 ## Find the Destination
 

@@ -343,7 +343,7 @@ function showPrompts() {
   for (const [i,step] of steps.entries()) {
     const row = document.createElement("div");
     const heading = document.createElement("h3");
-    heading.textContent = (i+1) + ". " + step.title;
+    heading.textContent = steps.length === 1 ? step.title : (i+1) + ". " + step.title;
     row.append(heading);
     const copy = button(row,"Copy Prompt",async () => {
       try {
