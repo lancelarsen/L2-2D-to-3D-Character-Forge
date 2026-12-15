@@ -24,7 +24,7 @@ Codex fits reference cameras, builds the geometry and inspects the result from t
 
 ## Explore and Share
 
-- Open `viewer.html` to see the artwork above the current model. Drag to rotate, scroll to zoom, and drag while zoomed to pan. Double-click to reset. Spin uses 180 rendered views of the saved model.
+- Open `viewer.html` to see the artwork above the rotating model. Spin starts automatically when you open the viewer or switch models, unless you prefer reduced motion. Drag to rotate, scroll to zoom, and drag while zoomed to pan. Double-click to reset. Copy Link holds the chosen angle for the recipient.
 - Use the private `review.html` for before-and-after comparisons, clay views, overlays and measurements.
 - To share a collection, ask Codex to [set up your own Site](references/publishing.md) and specify who should see it. Hosting is optional. The owner can enable updates at the end of each verified model turn. The public viewer includes complete primary artwork sheets, so check their contents and sharing rights first.
 

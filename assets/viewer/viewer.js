@@ -285,8 +285,8 @@ function stop() {
   clearInterval(timer); timer=null;
   icon($("#playback"),"play","Play Spin");
 }
-$("#playback").onclick=()=>{
-  if(timer){stop();return;}
+function play() {
+  if (timer || !isSpin()) return;
   icon($("#playback"),"pause","Pause Spin");
   for(let i=1;i<6;i++) frame(state.angle/2+i);
   timer=setInterval(()=>{
@@ -298,7 +298,8 @@ $("#playback").onclick=()=>{
       img.loaded.catch(()=>{if(timer===timerId){stop();message("Playback paused. Press Play to retry.");}});
     }
   },66);
-};
+}
+$("#playback").onclick = () => timer ? stop() : play();
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});
 range.oninput = () => {stop();turn(Number(range.value));};
 document.addEventListener("keydown",e=>{
@@ -309,7 +310,7 @@ document.addEventListener("keydown",e=>{
   }
 });
 
-function choose(id, angle=0, sync=true) {
+function choose(id, angle=0, sync=true, autoplay=true) {
   stop(); ++ticket;
   const v = state.current.views.find(v=>v.id===id);
   state.view = v ? v.id : "spin";
@@ -320,7 +321,10 @@ function choose(id, angle=0, sync=true) {
   if(v) {
     subject.img.src=v.src;
     subject.img.alt=state.current.name+" · "+v.label;
-  } else turn(angle,false);
+  } else {
+    turn(angle,false);
+    if (autoplay && !matchMedia("(prefers-reduced-motion: reduce)").matches) play();
+  }
   if(sync) {
     syncURL();
     if (display.getBoundingClientRect().top < -8) display.scrollIntoView({block:"start"});
@@ -364,7 +368,7 @@ function select(item,q=new URLSearchParams()) {
   $("#pages").hidden=item.art.length===1;
   if (item.art.length>1) item.art.forEach((url,i)=>button($("#pages"),String(i+1),()=>{sheet(i);syncURL();}));
   sheet(Math.round(bound(q.get("sheet"),0,item.art.length-1)));
-  choose(q.get("view"),bound(q.get("angle"),0,360),false);
+  choose(q.get("view"),bound(q.get("angle"),0,360),false,q.get("paused")!=="1");
   artwork.restore(q); subject.restore(q);
   syncURL();
 }
@@ -375,7 +379,8 @@ function restore(){
 picker.onchange=()=>select(state.models[picker.selectedIndex]);
 $("#copy").onclick=async()=>{
   stop();
-  const link=location.href.split("#")[0]+urlState();
+  // A shared inspection angle should stay put until the recipient presses Play.
+  const link=location.href.split("#")[0]+urlState()+(isSpin() ? "&paused=1" : "");
   try { await navigator.clipboard.writeText(link); message("View link copied"); }
   catch { window.prompt("Copy this view link",link); }
 };
