@@ -9,7 +9,7 @@ For a new reference sheet, use the [Three-View Turnaround Prompt](references/tur
 
 Treat a short request with a turnaround as a request to build, inspect and correct the model before showing it to the user. You are the first visual reviewer. Complete the [AI inspection](references/inspection.md) yourself on both the preview and the saved result. Use a local editable Godot sculpt, reference paint and offline mesh bake by default. Keep one consistent subject and pose in all cameras. A character can have several independently replaceable parts.
 
-Follow the user's explicit target, format and scope. Work in the intended project when it is identifiable. Otherwise build a standalone Godot asset with its source and dependencies. Ask only for a blocking input, such as missing artwork or a design choice that changes the subject. Keep generation local. Publish only the artwork and current renders the owner has approved for the destination.
+Follow the user's explicit target, format and scope. Work in the intended project when it is identifiable. Otherwise build a standalone Godot asset with its source and dependencies. Ask only for a blocking input, such as missing artwork or a design choice that changes the subject. Keep generation local. Publish only the artwork, current renders and optional [art prompts](references/publishing.md#link-the-art-prompts) the owner has approved for the destination.
 
 ## Check the Viewer Destination
 

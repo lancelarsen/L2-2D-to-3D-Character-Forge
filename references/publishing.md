@@ -1,6 +1,21 @@
 # Viewer Publishing
 
-One verified capture feeds two local pages. Open `viewer.html` first for the original artwork above the current Spin. Use `review.html` for the baseline, clay, wipe and inspection measurements. Neither file needs a server. Only the viewer's current artwork and renders belong on the shared Site.
+One verified capture feeds two local pages. Open `viewer.html` first for the original artwork above the current Spin. Use `review.html` for the baseline, clay, wipe and inspection measurements. Neither file needs a server. The shared Site shows the current artwork, renders and any approved art prompts.
+
+## Link the Art Prompts
+
+When the owner wants to share the prompt used for a sheet, put the approved generation text and edits in `viewer-prompts.json` beside `project.godot`. Key each list by the SHA-256 of the exact original image. Keep the steps in order. Include only the title and prompt text for each step. Omit chat history, local paths and private references.
+
+```json
+{
+  "<lowercase SHA-256 of the artwork file>": [
+    {"title": "Original Turnaround", "text": "…"},
+    {"title": "Pose Correction", "text": "…"}
+  ]
+}
+```
+
+Run the gallery export again for each affected review. Check **Prompt** beside the artwork in both viewers. Switch models or sheets and confirm the text follows the artwork. The link stays hidden for unmatched images. If the original wording is unavailable, share the [reusable template](turnaround.md) as a separate resource.
 
 ## Find the Destination
 

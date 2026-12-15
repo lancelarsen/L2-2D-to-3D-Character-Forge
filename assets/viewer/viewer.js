@@ -1,6 +1,7 @@
 "use strict";
 const $ = s => document.querySelector(s);
 const art = $("#art"), display = $("#display"), range = $("#angle"), picker = $("#model");
+const prompts = $("#prompts"), promptLink = $("#artPrompt");
 const state = {models: [], current: null, view: "spin", page: 0, angle: 0};
 let timer, messageTimer, pending = 0;
 const isSpin = () => state.view === "spin";
@@ -192,6 +193,7 @@ function urlState() {
   const q = new URLSearchParams({model:state.current.id,view:state.view});
   if (isSpin()) q.set("angle",state.angle);
   if (state.page) q.set("sheet",state.page);
+  if (prompts.open) q.set("prompt","1");
   artwork.store(q); subject.store(q);
   return "#" + q;
 }
@@ -305,7 +307,7 @@ $("#playback").onclick = () => timer ? stop() : play();
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});
 range.oninput = () => {stop();turn(Number(range.value));};
 document.addEventListener("keydown",e=>{
-  if(e.key==="Escape") {
+  if(e.key==="Escape" && !prompts.open) {
     const expanded=$(".full");
     if(expanded) (expanded===art?artwork:subject).expand();
     stop();
@@ -332,8 +334,42 @@ function choose(id, angle=0, sync=true, autoplay=true) {
     if (display.getBoundingClientRect().top < -8) display.scrollIntoView({block:"start"});
   }
 }
+function showPrompts() {
+  const steps = state.current.prompts?.[state.page];
+  if (!steps?.length) return;
+  $("#promptHeading").textContent = state.current.name + (steps.length===1 ? " Art Prompt" : " Art Prompts");
+  const list = $("#promptSteps");
+  list.replaceChildren();
+  for (const [i,step] of steps.entries()) {
+    const row = document.createElement("div");
+    const heading = document.createElement("h3");
+    heading.textContent = (i+1) + ". " + step.title;
+    row.append(heading);
+    const copy = button(row,"Copy Prompt",async () => {
+      try {
+        await navigator.clipboard.writeText(step.text);
+        copy.textContent = "Copied";
+        setTimeout(() => copy.textContent = "Copy Prompt",1800);
+      } catch { window.prompt("Copy this prompt",step.text); }
+    });
+    const p = document.createElement("p");
+    p.textContent = step.text;
+    list.append(row,p);
+  }
+  prompts.showModal();
+  prompts.scrollTop = 0;
+  syncURL();
+}
+promptLink.onclick = e => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  showPrompts();
+};
+prompts.onclose = syncURL;
 function sheet(n) {
   state.page = n;
+  promptLink.hidden = !state.current.prompts?.[n]?.length;
+  promptLink.href = "#" + new URLSearchParams({model:state.current.id,sheet:n,prompt:1});
   artwork.img.src = state.current.art[n];
   artwork.img.alt=state.current.name+" original artwork";
   artwork.fit(false);
@@ -375,7 +411,9 @@ function select(item,q=new URLSearchParams()) {
 }
 function restore(){
   const q = new URLSearchParams(location.hash.slice(1));
+  if (prompts.open) prompts.close();
   select(state.models.find(m=>m.id===q.get("model"))||state.models[0],q);
+  if (q.get("prompt")==="1") showPrompts();
 }
 picker.onchange=()=>select(state.models[picker.selectedIndex]);
 $("#copy").onclick=async()=>{

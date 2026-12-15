@@ -91,14 +91,14 @@ def verified(directory, project):
     return data
 
 
-def model(data, write, key=None, label=None):
-    """Allowlist only turnaround artwork, painted camera views and current Spin."""
+def model(data, write, key=None, label=None, *, project=None):
+    """Export current artwork, approved prompts, painted views and Spin."""
     c = data["capture"]
     name, _, group = data["title"].partition("|")
     slug = key or re.sub(r"[^a-z0-9]+", "-", Path(c["asset"]).stem.lower()).strip("-")
     fit.require(re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,79}", slug) and
                 not re.fullmatch(r"con|nul|prn|aux|com[0-9]|lpt[0-9]", slug), "Supply a simple --id")
-    views, sheets, sources = [], [], set()
+    views, sheets, sources = [], [], {}
 
     def emit(digest, stem):
         uri = data["media"][digest]
@@ -113,13 +113,30 @@ def model(data, write, key=None, label=None):
         ident = fit.ident(view["id"])
         if view.get("source") and view["source"] not in sources:
             sheets.append(emit(view["source"], f"art-{len(sheets)}"))
-            sources.add(view["source"])
+            sources[view["source"]] = len(sheets)-1
         fit.require(c["files"][ident + "-paint.png"] == view["paint"], "Unexpected model image")
         views.append(dict(id=ident, label=view["label"], src=emit(view["paint"], "view-" + ident)))
     fit.require(sheets, "A reference sheet is required")
     frames = [emit(h, f"turn-{i:03}") for i, h in enumerate(c["spin"]["frames"])]
-    return dict(id=slug, name=label or name.strip(), collection=re.sub(r"\s+\d+\.\d+\.\d+$", "", group.strip()),
+    item = dict(id=slug, name=label or name.strip(), collection=re.sub(r"\s+\d+\.\d+\.\d+$", "", group.strip()),
                 vertices=c["vertices"], triangles=c["triangles"], art=sheets, views=views, spin=frames)
+    # Match the exact published sheet, even if the owner reorders the views
+    # or later replaces a file under the same name.
+    if project is not None:
+        path = project / "viewer-prompts.json"
+        if path.is_file():
+            approved = fit.read(path)
+            fit.require(isinstance(approved, dict), "Expected prompts keyed by artwork SHA-256")
+            for digest, page in sources.items():
+                if digest not in approved:
+                    continue
+                steps = approved[digest]
+                fit.require(isinstance(steps, list) and steps and all(
+                    isinstance(step, dict) and set(step) == {"title", "text"} and
+                    all(isinstance(v, str) and v.strip() for v in step.values()) for step in steps
+                ), "Each published prompt needs a title and text")
+                item.setdefault("prompts", {})[str(page)] = steps
+    return item
 
 
 def pack_spin(folder, item):
@@ -141,9 +158,9 @@ def pack_spin(folder, item):
             frames[i] = dict(pack=url, offset=offset, length=length)
 
 
-def offline(directory, data):
+def offline(directory, data, project=None):
     """Share the same UI offline, without a server, CDN or hosted account."""
-    item = model(data, lambda slug, path, digest, raw, uri: uri)
+    item = model(data, lambda slug, path, digest, raw, uri: uri, project=project)
     doc = (TEMPLATE / "index.html").read_text(encoding="utf-8")
     css = (TEMPLATE / "viewer.css").read_text(encoding="utf-8")
     js = (TEMPLATE / "viewer.js").read_text(encoding="utf-8")
@@ -159,7 +176,7 @@ def offline(directory, data):
 
 
 def finish(directory, project, data, local_only=False):
-    offline(directory, data)
+    offline(directory, data, project)
     if local_only:
         return
     site = binding(project)
@@ -203,7 +220,7 @@ def publish_files(site, entries, project, key=None, label=None):
 
         updated = {}
         for directory in entries:
-            item = model(verified(directory, project), write, key, label)
+            item = model(verified(directory, project), write, key, label, project=project)
             slug = item["id"]
             fit.require(slug not in updated, "Duplicate model ID. Export individually with --id.")
             pack_spin(work / slug, item)

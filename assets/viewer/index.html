@@ -41,7 +41,9 @@
 <main class="wrap" hidden>
  <section id="art" class="panel" aria-label="Original artwork">
   <div class="viewport" tabindex="0" aria-label="Original artwork. Scroll to zoom. Drag to pan."><img draggable="false" alt=""></div>
-  <div class="caption"><span class="badge">2D</span>Original Artwork</div>
+  <div class="caption"><span class="badge">2D</span><span><span class="original">Original </span>Artwork</span>
+   <a id="artPrompt" hidden aria-haspopup="dialog" aria-controls="prompts"><svg aria-hidden="true"><use href="#doc"/></svg>Prompt</a>
+  </div>
   <div class="tools"></div>
   <div id="pages" hidden></div>
  </section>
@@ -68,6 +70,14 @@
   <div id="detailGroup" class="group"><h3>Model Details</h3><div id="special"></div></div>
  </aside>
 </main>
+<dialog id="prompts" aria-labelledby="promptHeading">
+ <div class="promptHeader">
+  <h2 id="promptHeading"></h2>
+  <form method="dialog"><button aria-label="Close Prompts" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button></form>
+ </div>
+ <div id="promptSteps"></div>
+ <a class="template" href="https://github.com/lancelarsen/l2-multiview-to-3d/blob/main/references/turnaround.md" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#doc"/></svg>Reusable Three-View Template</a>
+</dialog>
 <div id="message" role="status" hidden></div>
 <noscript>Enable JavaScript to explore the model.</noscript>
 <script src="viewer.js"></script>

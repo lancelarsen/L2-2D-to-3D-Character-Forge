@@ -62,6 +62,25 @@ class GalleryTests(unittest.TestCase):
             "decision":decision, "observed":"Test fixture with a single front camera."}}))
         return folder
 
+    def test_art_prompts_follow_only_the_approved_sheet_offline_and_online(self):
+        directory = self.release("one")
+        data = gallery.verified(directory, self.project)
+        source = data["views"][0]["source"]
+        steps = [{"title":"Original", "text":"A red gem </script>"},
+                 {"title":"Edit", "text":"Change the background"}]
+        fit.save(self.project/"viewer-prompts.json", {source:steps, "other":"Never published"})
+        gallery.finish(directory, self.project, data, local_only=True)
+        page = (directory/"viewer.html").read_text(encoding="utf-8")
+        self.assertIn("Change the background", page)
+        self.assertNotIn("A red gem </script>", page)
+        self.assertNotIn("Never published", page)
+        item, = gallery.publish_files(self.site, [directory], self.project)
+        self.assertEqual(item["prompts"], {"0":steps})
+        # Replacing a sheet must also retire its old prompt.
+        fit.save(self.project/"viewer-prompts.json", {"other":steps})
+        item, = gallery.publish_files(self.site, [directory], self.project)
+        self.assertNotIn("prompts", item)
+
     def test_gallery_replaces_one_entry_and_excludes_private_media(self):
         a, b = self.release("one"), self.release("two")
         gallery.publish_files(self.site, [a,b], self.project)
