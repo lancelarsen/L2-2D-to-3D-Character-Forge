@@ -98,8 +98,8 @@ function createPanel(root, prefix) {
       const spin = isSpin();
       const touch = matchMedia("(pointer:coarse)").matches;
       $("#hint").textContent = touch ? (spin && !panMode && z === 1
-        ? "Swipe to spin · Pinch to zoom" : "Pinch to zoom · Drag to pan") : spin && !panMode && z === 1
-        ? "Drag to spin · Scroll to zoom · Shift + drag to pan"
+        ? "Swipe to spin · Pinch to zoom" : "Pinch to zoom · Drag to pan") : spin && !panMode
+        ? "Left-drag to rotate · Right-drag to pan · Scroll to zoom"
         : "Drag to pan · Scroll to zoom · Double-click to fit";
     }
     if (sync) syncURL();
@@ -135,7 +135,9 @@ function createPanel(root, prefix) {
     const p = point(e);
     touches.set(e.pointerId,p);
     if (touches.size === 2) pinch = distance();
-    last = {...p, pan: !isModel || !isSpin() || z>1 || panMode || e.shiftKey || e.button>0, angle: state.angle};
+    const touchPan = e.pointerType === "touch" && z > 1;
+    const pan = !isModel || !isSpin() || touchPan || panMode || e.shiftKey || e.button > 0;
+    last = {...p, pan, angle: state.angle};
   };
   area.onpointermove = e => {
     if (!touches.has(e.pointerId)) return;
