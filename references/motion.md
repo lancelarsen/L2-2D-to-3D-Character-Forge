@@ -11,7 +11,7 @@ Keep the approved still model and its camera study intact. Animate a separate co
 
 ## Build a Complete Cycle
 
-Start and end on successive contacts of the same foot. Record the duration in seconds and forward travel in meters for that full cycle, including both steps. Use in-place motion for the viewer. Keep the pelvis free to rise, settle, shift sideways and rotate while the ground travels backward. Check the passage from the last sample to the first at normal speed and in slow motion.
+Start and end on right heel contact. A cycle can contain one or more complete strides. Record the duration in seconds and forward travel in meters for the full loop. Use in-place motion for the viewer. Keep the pelvis free to rise, settle, shift sideways and rotate while the ground travels backward. Check the passage from the last sample to the first at normal speed and in slow motion.
 
 | Clip | What to Inspect |
 | --- | --- |
@@ -22,11 +22,13 @@ Start and end on successive contacts of the same foot. Record the duration in se
 
 For each clip, inspect every angle through a full turn at the key phases. Watch complete cycles from the front, back, both profiles and oblique views. Inspect the soles from below. Check knee direction, hip height, shoulder movement, balance, grip, equipment clearance and loose surfaces. Look for intersections or snaps between keys and across the loop.
 
+For multiple strides or uneven steps, add an optional `contacts` object beside `strides` in [the motion entry](publishing.md#approve-an-animated-model). For example, `"contacts": {"Walk": [0, 0.24, 0.5, 0.76, 1]}` describes two strides. Each value is a fraction of elapsed loop time. Alternate right and left contacts in strictly increasing order from 0 to 1, including the final right contact. Set `strides.Walk` to the distance traveled over both strides. Switch gaits during each step and check that the support leg stays the same.
+
 ## Measure Foot Drift
 
 Measure the exported, skinned sole at playback sample times, including between animation keys. Mark the planted interval for each foot. Follow the heel during heel contact, the planted sole during flat support and the ball or toe during push-off. Start a new interval when the pivot changes. Check swing and flight separately for clearance.
 
-For an in-place clip, add `stride × elapsed seconds / cycle seconds` to the contact point's forward coordinate. This puts the point in the ground's frame. For a clip that already travels in world space, use its world coordinates directly. Across a loop boundary, continue the elapsed time into the next cycle.
+For an in-place clip, add `full loop distance × elapsed seconds / cycle seconds` to the contact point's forward coordinate. This puts the point in the ground's frame. For a clip that already travels in world space, use its world coordinates directly. Across a loop boundary, continue the elapsed time into the next cycle.
 
 For each planted interval, find the largest horizontal distance from the first planted position. Divide by that boot's length and multiply by 100. Keep the maximum **below 2%** for each foot in each gait. A 25 cm boot allows less than 5 mm of drift. Report the worst value, foot, phase and sample count for each clip. Measure vertical gaps and penetration separately. Fix contact timing, placement or skin weights and repeat the check after export.
 

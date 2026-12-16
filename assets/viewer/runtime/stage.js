@@ -179,7 +179,7 @@ export async function create(canvas, motion, signal) {
     scene.add(gltf.scene);
     signal.throwIfAborted();
     const mixer = new AnimationMixer(gltf.scene);
-    const cycle = new Stride(mixer, gltf.animations, motion.strides);
+    const cycle = new Stride(mixer, gltf.animations, motion.strides, motion.contacts);
     // Fit other characters to this studio without changing their authored
     // stride-to-height ratio. The rig and belt share one scale factor.
     gltf.scene.updateMatrixWorld(true);

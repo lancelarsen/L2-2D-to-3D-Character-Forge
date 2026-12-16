@@ -2,23 +2,43 @@
 // Match both heels while mixing clips with different stance times.
 const leftHeel = { Walk: .5, Run: .5, LimpLeft: .575, LimpRight: .425 };
 
+// Map a loop to alternating right/left footfalls. Keep the whole step
+// number through blends so a late switch cannot jump back to stride one.
+function stepAt(phase, marks) {
+  const loops = Math.floor(phase), t = phase - loops;
+  let i = 0;
+  while (i < marks.length - 2 && t >= marks[i+1]) i++;
+  return loops * (marks.length - 1) + i + (t - marks[i]) / (marks[i+1] - marks[i]);
+}
+
+function phaseAt(step, marks) {
+  const i = Math.floor(step), j = i % (marks.length - 1);
+  return Math.floor(i / (marks.length - 1)) + marks[j] + (step - i) * (marks[j+1] - marks[j]);
+}
+
 export function transfer(phase, from, to) {
-  const a = leftHeel[from], b = leftHeel[to];
-  return phase <= a ? phase * b / a : b + (phase - a) * (1 - b) / (1 - a);
+  return phaseAt(stepAt(phase, [0, leftHeel[from], 1]), [0, leftHeel[to], 1]);
 }
 
 export class Stride {
-  constructor(mixer, clips, strides) {
+  constructor(mixer, clips, strides, contacts = {}) {
+    this.origin = 0;
     this.mixer = mixer;
     this.actions = Object.entries(strides).map(([name, length]) => {
       const clip = clips.find(c => c.name === name);
       if (!(clip?.duration > 0 && Number.isFinite(length) && length > 0 && name in leftHeel)) {
         throw new Error("Invalid movement clip " + name);
       }
+      const marks = contacts[name] ?? [0, leftHeel[name], 1];
+      if (!Array.isArray(marks) || marks.length < 3 || marks.length % 2 !== 1 ||
+          marks[0] !== 0 || marks.at(-1) !== 1 ||
+          marks.some((t, i) => !Number.isFinite(t) || (i && t <= marks[i-1]))) {
+        throw new Error("Invalid heel contacts for " + name);
+      }
       const action = mixer.clipAction(clip);
       action.paused = true;
       action.setEffectiveWeight(0).play();
-      return {name, length, action, duration: clip.duration};
+      return {name, length, action, marks, duration: clip.duration};
     });
   }
 
@@ -26,8 +46,12 @@ export class Stride {
     const previous = this.current;
     this.current = this.actions.find(c => c.name === name);
     if (!this.current) throw new Error("Missing movement clip " + name);
-    if (previous) phase = transfer(phase, previous.name, name);
-    else this.distance = this.current.length * phase;
+    if (previous) {
+      const step = this.origin + stepAt(phase, previous.marks);
+      const count = this.current.marks.length - 1;
+      this.origin = Math.floor(step / count) * count;
+      phase = phaseAt(step - this.origin, this.current.marks);
+    } else this.distance = this.current.length * phase;
     // Preserve the actual mix when the user switches again mid-transition.
     this.weights = this.actions.map(c => c.action.getEffectiveWeight());
     this.fade = previous && blend ? 0 : 1;
@@ -39,19 +63,21 @@ export class Stride {
     const advance = playing ? speed * elapsed / active.duration : 0;
     const frame = phase + advance;
     const delta = frame - this.phase;
+    const start = this.origin + stepAt(phase, active.marks);
+    const end = this.origin + stepAt(frame, active.marks);
+    if (playing) this.origin += Math.floor(frame) * (active.marks.length - 1);
     this.phase = playing ? frame % 1 : frame;
     this.fade = playing ? Math.min(1, this.fade + elapsed / .18) : 1;
     const f = this.fade * this.fade * (3 - 2 * this.fade);
     for (const [i, clip] of this.actions.entries()) {
       const weight = this.weights[i] * (1 - f) + (clip === active ? f : 0);
       clip.action.setEffectiveWeight(weight);
-      const t = transfer(this.phase, active.name, clip.name);
-      clip.action.time = t * clip.duration;
+      const t = phaseAt(end, clip.marks);
+      clip.action.time = (clip === active ? this.phase : t % 1) * clip.duration;
       if (weight) {
         // Account for toe-off timing during a transition. Keep the floor
         // continuous when looping, and reversible during manual scrubbing.
-        const start = transfer(phase, active.name, clip.name);
-        const step = clip === active || !playing ? delta : t - start + Math.floor(frame);
+        const step = clip === active || !playing ? delta : t - phaseAt(start, clip.marks);
         this.distance += weight * clip.length * step;
       }
     }

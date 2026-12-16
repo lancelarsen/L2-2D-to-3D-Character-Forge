@@ -303,8 +303,9 @@ def motion(project, sources, slug, write):
     match = None
     for source in sources.keys() & approved.keys():
         entry = approved[source]
-        fit.require(isinstance(entry, dict) and entry.keys() == {"model", "file", "sha256", "strides"},
-                    "Expected model, file, sha256 and strides in viewer-motion.json")
+        required = {"model", "file", "sha256", "strides"}
+        fit.require(isinstance(entry, dict) and required <= entry.keys() <= required | {"contacts"},
+                    "Expected model, file, sha256, strides and optional contacts in viewer-motion.json")
         fit.require(isinstance(entry["model"], str) and re.fullmatch(r"[a-z0-9][a-z0-9-]{0,79}", entry["model"]),
                     "Motion requires the default model ID")
         if entry["model"] != slug:
@@ -317,6 +318,13 @@ def motion(project, sources, slug, write):
     fit.require(isinstance(strides, dict) and strides.keys() == GAITS and
                 all(type(v) in (int, float) and 0 < v < math.inf for v in strides.values()),
                 "Specify a positive stride in meters per cycle for each gait")
+    contacts = match.get("contacts", {})
+    fit.require(isinstance(contacts, dict) and contacts.keys() <= GAITS, "Unknown contact clip")
+    for marks in contacts.values():
+        fit.require(isinstance(marks, list) and len(marks) >= 3 and len(marks) % 2 == 1 and
+                    all(type(t) in (float, int) and 0 <= t <= 1 for t in marks) and
+                    marks[0] == 0 and marks[-1] == 1 and all(x < y for x, y in zip(marks, marks[1:])),
+                    "Heel contacts must alternate right and left from 0 to 1, ending on the right")
     filename = match["file"]
     fit.require(isinstance(filename, str) and re.fullmatch(r"(?:[A-Za-z0-9_-][\w.-]*/)*[\w-][\w.-]*\.glb", filename),
                 "Use a project-relative GLB path")
@@ -332,7 +340,10 @@ def motion(project, sources, slug, write):
     except (KeyError, TypeError, IndexError, struct.error, OSError, SyntaxError) as error:
         raise ValueError("Invalid motion GLB") from error
     uri = "data:model/gltf-binary;base64," + base64.b64encode(raw).decode("ascii")
-    return dict(src=write(slug, "motion.glb", digest, raw, uri), strides=strides)
+    result = dict(src=write(slug, "motion.glb", digest, raw, uri), strides=strides)
+    if contacts:
+        result["contacts"] = contacts
+    return result
 
 
 def model(data, write, key=None, label=None, *, project=None):

@@ -8,7 +8,7 @@ import { create } from "./stage.js";
 
 const strides = { Walk:.07, Run:.11, LimpLeft:.05, LimpRight:.05 };
 const near = (a, b) => assert.ok(Math.abs(a-b) < 1e-6, a + " vs " + b);
-function character() {
+function character(contacts) {
   const obj = new Object3D();
   const clips = Object.keys(strides).map((name, i) => {
     const duration = i === 1 ? .75 : 1;
@@ -16,7 +16,7 @@ function character() {
       new NumberKeyframeTrack(".position[y]", [0,duration], [i,i+1])
     ]);
   });
-  return {obj, cycle:new Stride(new AnimationMixer(obj), clips, strides)};
+  return {obj, cycle:new Stride(new AnimationMixer(obj), clips, strides, contacts)};
 }
 
 test("Boot contact survives gait and affected-leg changes", () => {
@@ -53,6 +53,40 @@ test("A second gait change midway through a fade keeps the actual pose", () => {
   near(obj.position.y, phase + .5);
   cycle.pose(newPhase, 1, false, 0);
   near(obj.position.y, 3 + newPhase);
+});
+
+test("Longer clips keep the correct foot, stride and floor across a fade", () => {
+  const marks = [0,.16,.33,.5,.67,.84,1];
+  for (const [i, t] of marks.slice(0,-1).entries()) {
+    const {cycle, obj} = character({Walk:marks});
+    cycle.select("Walk", t, false);
+    cycle.pose(t, 1, false, 0);
+    const phase = cycle.select("LimpLeft", t, true);
+    near(phase, i % 2 ? .575 : 0);
+    cycle.pose(phase, 1, true, 0);
+    near(obj.position.y,t);
+    near(cycle.select("Walk",phase,true), t);
+  }
+  const {cycle} = character({Walk:marks});
+  cycle.select("Walk", .95, false);
+  cycle.pose(.95,1,false,0);
+  near(cycle.pose(.95,1,true,.10),.05);
+  near(cycle.distance,1.05*strides.Walk);
+  cycle.pose(.82,1,false,0);
+  near(cycle.distance,1.82*strides.Walk);
+  const pos = cycle.select("Run",.82,true);
+  const distance = cycle.distance;
+  cycle.pose(pos,1,true,.09);
+  // During the blend the walk crosses the .84 contact, where the next
+  // half-stride has a different duration. Integrate both floor distances.
+  const walkEnd = .84 + (pos + .12 - .5) * .16 / .5;
+  near(cycle.distance - distance, .5*((walkEnd - .82)*strides.Walk + .12*strides.Run));
+});
+
+test("Reject ambiguous contact timelines", () => {
+  for (const marks of [[0,1],[0,.3,.7,1],[0,.2,.2,.4,1],[0,NaN,1]]) {
+    assert.throws(() => character({Walk:marks}), /contacts/);
+  }
 });
 
 test("Missing WebGL reports an actionable fallback before downloading a GLB", async () => {
