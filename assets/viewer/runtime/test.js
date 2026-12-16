@@ -8,15 +8,15 @@ import { create } from "./stage.js";
 
 const strides = { Walk:.07, Run:.11, LimpLeft:.05, LimpRight:.05 };
 const near = (a, b) => assert.ok(Math.abs(a-b) < 1e-6, a + " vs " + b);
-function character(contacts) {
+function character(contacts, lengths = strides) {
   const obj = new Object3D();
-  const clips = Object.keys(strides).map((name, i) => {
+  const clips = Object.keys(lengths).map((name, i) => {
     const duration = i === 1 ? .75 : 1;
     return new AnimationClip(name, duration, [
       new NumberKeyframeTrack(".position[y]", [0,duration], [i,i+1])
     ]);
   });
-  return {obj, cycle:new Stride(new AnimationMixer(obj), clips, strides, contacts)};
+  return {obj, cycle:new Stride(new AnimationMixer(obj), clips, lengths, contacts)};
 }
 
 test("Boot contact survives gait and affected-leg changes", () => {
@@ -81,6 +81,55 @@ test("Longer clips keep the correct foot, stride and floor across a fade", () =>
   // half-stride has a different duration. Integrate both floor distances.
   const walkEnd = .84 + (pos + .12 - .5) * .16 / .5;
   near(cycle.distance - distance, .5*((walkEnd - .82)*strides.Walk + .12*strides.Run));
+});
+
+test("Intensity preserves the supporting foot, scrub position and ground travel", () => {
+  for (const leg of ["LimpLeft","LimpRight"]) {
+    const strong = leg+"5";
+    const usual = leg === "LimpLeft" ? .27 : .23;
+    const strike = leg === "LimpLeft" ? .31 : .19;
+    const {cycle} = character({
+      [leg]:[0,usual,.5,.5+usual,1],
+      [strong]:[0,strike,.5,.5+strike,1]
+    }, {...strides, [strong]:.035});
+    for (const pos of [.5+usual, .5+usual/2, 1]) {
+      cycle.select(leg, pos, false);
+      cycle.pose(pos, 1, false, 0);
+      const floor = cycle.distance;
+      const mapped = cycle.select(strong, pos, false);
+      near(mapped, pos === 1 ? 1 : .5+(pos-.5)*strike/usual);
+      near(cycle.pose(mapped, .75, false, .1), mapped);
+      near(cycle.distance, floor);
+      near(cycle.select(leg, mapped, false), pos);
+    }
+  }
+});
+
+test("Quick intensity changes blend from the current pose and continue the floor", () => {
+  const {cycle,obj} = character({
+    LimpRight1:[0,.48,1], LimpRight:[0,.42,1], LimpRight9:[0,.34,1]
+  }, {...strides, LimpRight1:.061, LimpRight9:.033});
+  cycle.select("LimpRight1", .48, false);
+  cycle.pose(.48, 1, false, 0);
+  const atHeel = cycle.select("LimpRight", .48, true);
+  near(atHeel,.42);
+  const moving = cycle.pose(atHeel, .75, true, .06);
+  const height = obj.position.y, distance = cycle.distance;
+  const phase = cycle.select("LimpRight9", moving, true);
+  cycle.pose(phase, .75, true, 0);
+  near(obj.position.y, height);
+  near(cycle.distance, distance);
+  near(cycle.pose(phase, .75, true, .2), phase+.15);
+  near(cycle.distance, distance+.033*.15);
+});
+
+test("Numbered variants require contact data and a single level digit between 1 and 9", () => {
+  for (const name of ["LimpLeft1", "LimpRight9"]) {
+    assert.throws(() => character({}, {...strides, [name]:.05}), /contacts/);
+  }
+  for (const name of ["LimpLeft0", "LimpRight10", "Run2"]) {
+    assert.throws(() => character({[name]:[0,.5,1]}, {...strides, [name]:.05}), /clip/);
+  }
 });
 
 test("Reject ambiguous contact timelines", () => {

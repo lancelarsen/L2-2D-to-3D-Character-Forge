@@ -16,6 +16,8 @@ Commit the rebuilt `../motion.js` alongside any source changes. The bundle inclu
 
 ## Check Playback
 
-Each model can supply a self-contained GLB through `motion.src` and the distance in metres per full cycle through `motion.strides`. The four keys match the animation names `Walk`, `Run`, `LimpLeft`, and `LimpRight`. The studio camera fits a miniature about 0.15 metres tall, with its feet at ground level, +Y up, and +Z forward. Soft foot shadows follow the optional Foot_L, Foot_R, Toe_L, and Toe_R nodes.
+Each model can supply a self-contained GLB through `motion.src` and the distance in metres per full cycle through `motion.strides`. The four standard keys match the animation names `Walk`, `Run`, `LimpLeft`, and `LimpRight`. The studio camera fits a miniature about 0.15 metres tall, with its feet at ground level, +Y up, and +Z forward. Soft foot shadows follow the optional Foot_L, Foot_R, Toe_L, and Toe_R nodes.
+
+To offer **Limp Intensity**, add `motion.limpLevels` with an integer `count` from 2 through 9 and an integer `default` from 1 through `count`. The default uses `LimpLeft` and `LimpRight`. For every other level append its number to each name. For example, level 2 uses `LimpLeft2` and `LimpRight2` when the default is 3. Supply each clip's distance in `motion.strides` and alternating heel contacts in `motion.contacts`, keyed by its exact name. A link with `view=limp&leg=right&intensity=2` restores that level on the right leg.
 
 Check the hosted and standalone viewers at desktop and phone widths. Confirm Spin starts as usual, switch gaits midway through a stride, and inspect both limping legs. Test orbit, pan, zoom, speed, pause, and scrubbing. Reopen a copied link to a paused pose and check the framing. Switch back to a still view, then select a model without motion. On a browser without WebGL 2, verify the still views and Spin remain available.

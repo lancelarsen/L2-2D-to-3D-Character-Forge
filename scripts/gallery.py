@@ -22,7 +22,7 @@ import inspection
 TEMPLATE = Path(__file__).resolve().parent.parent / "assets" / "viewer"
 PREFERENCES = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex") / "l2-multiview-to-3d" / "sites.json"
 SCHEMA = "l2-model-viewer/1"
-GAITS = {"Walk", "Run", "LimpLeft", "LimpRight"}
+GAITS = frozenset({"Walk", "Run", "LimpLeft", "LimpRight"})
 SHA256 = re.compile(r"[a-f0-9]{64}")
 
 
@@ -134,7 +134,20 @@ def at(rows, index):
     return rows[index]
 
 
-def check_motion(raw):
+def gait_names(entry):
+    """Keep the original clip names at the configured default intensity."""
+    if "limpLevels" not in entry:
+        return GAITS
+    levels = entry["limpLevels"]
+    fit.require(isinstance(levels, dict) and levels.keys() == {"count", "default"} and
+                type(levels["count"]) is int and 2 <= levels["count"] <= 9 and
+                type(levels["default"]) is int and 1 <= levels["default"] <= levels["count"],
+                "limpLevels needs an integer count from 2 to 9 and a default from 1 to count")
+    return GAITS.union(f"{side}{level}" for side in ("LimpLeft", "LimpRight")
+                       for level in range(1, levels["count"] + 1) if level != levels["default"])
+
+
+def check_motion(raw, expected=GAITS):
     """Accept a narrow, self-contained subset of GLB 2.0 for public download."""
     fit.require(len(raw) >= 28 and struct.unpack_from("<4sII", raw) == (b"glTF", 2, len(raw)),
                 "Expected a GLB 2.0 file")
@@ -247,10 +260,10 @@ def check_motion(raw):
             if index in animated:
                 fit.require(all(at(accessors, attrs[tag])["type"] == "VEC4" for tag in ("JOINTS_0", "WEIGHTS_0")),
                             "Motion needs skin joints and weights")
-    check_gaits(doc, binary, joints)
+    check_gaits(doc, binary, joints, expected)
 
 
-def check_gaits(doc, binary, joints):
+def check_gaits(doc, binary, joints, expected=GAITS):
     """Check the actual samples, including the wrap from the last key to the first."""
     def samples(index, shape):
         acc = at(doc["accessors"], index)
@@ -264,8 +277,8 @@ def check_gaits(doc, binary, joints):
         return data
 
     clips = doc["animations"]
-    fit.require(len(clips) == len(GAITS) and {clip["name"] for clip in clips} == GAITS,
-                "Expected Walk, Run, LimpLeft and LimpRight")
+    fit.require(len(clips) == len(expected) and {clip["name"] for clip in clips} == expected,
+                "Expected one GLB clip for each gait in " + ", ".join(sorted(expected)))
     for clip in clips:
         fields(clip, "name channels samplers")
         for sampler in clip["samplers"]:
@@ -304,8 +317,8 @@ def motion(project, sources, slug, write):
     for source in sources.keys() & approved.keys():
         entry = approved[source]
         required = {"model", "file", "sha256", "strides"}
-        fit.require(isinstance(entry, dict) and required <= entry.keys() <= required | {"contacts"},
-                    "Expected model, file, sha256, strides and optional contacts in viewer-motion.json")
+        fit.require(isinstance(entry, dict) and required <= entry.keys() <= required | {"contacts", "limpLevels"},
+                    "Expected model, file, sha256, strides and optional contacts and limpLevels in viewer-motion.json")
         fit.require(isinstance(entry["model"], str) and re.fullmatch(r"[a-z0-9][a-z0-9-]{0,79}", entry["model"]),
                     "Motion requires the default model ID")
         if entry["model"] != slug:
@@ -314,12 +327,16 @@ def motion(project, sources, slug, write):
         match = entry
     if match is None:
         return None
+    expected = gait_names(match)
     strides = match["strides"]
-    fit.require(isinstance(strides, dict) and strides.keys() == GAITS and
+    fit.require(isinstance(strides, dict) and strides.keys() == expected and
                 all(type(v) in (int, float) and 0 < v < math.inf for v in strides.values()),
                 "Specify a positive stride in meters per cycle for each gait")
     contacts = match.get("contacts", {})
-    fit.require(isinstance(contacts, dict) and contacts.keys() <= GAITS, "Unknown contact clip")
+    fit.require(isinstance(contacts, dict) and contacts.keys() <= expected, "Unknown contact clip")
+    if "limpLevels" in match:
+        fit.require(expected - {"Walk", "Run"} <= contacts.keys(),
+                    "Provide contacts for both legs at every limp level, including the default")
     for marks in contacts.values():
         fit.require(isinstance(marks, list) and len(marks) >= 3 and len(marks) % 2 == 1 and
                     all(type(t) in (float, int) and 0 <= t <= 1 for t in marks) and
@@ -336,13 +353,15 @@ def motion(project, sources, slug, write):
     digest = hashlib.sha256(raw).hexdigest()
     fit.require(digest == match["sha256"], "Motion digest mismatch")
     try:
-        check_motion(raw)
+        check_motion(raw, expected)
     except (KeyError, TypeError, IndexError, struct.error, OSError, SyntaxError) as error:
         raise ValueError("Invalid motion GLB") from error
     uri = "data:model/gltf-binary;base64," + base64.b64encode(raw).decode("ascii")
     result = dict(src=write(slug, "motion.glb", digest, raw, uri), strides=strides)
     if contacts:
         result["contacts"] = contacts
+    if "limpLevels" in match:
+        result["limpLevels"] = match["limpLevels"]
     return result
 
 

@@ -26,10 +26,11 @@ export class Stride {
     this.mixer = mixer;
     this.actions = Object.entries(strides).map(([name, length]) => {
       const clip = clips.find(c => c.name === name);
-      if (!(clip?.duration > 0 && Number.isFinite(length) && length > 0 && name in leftHeel)) {
+      const variant = /^Limp(Left|Right)[1-9]$/.test(name);
+      if (!(clip?.duration > 0 && Number.isFinite(length) && length > 0 && (Object.hasOwn(leftHeel,name) || variant))) {
         throw new Error("Invalid movement clip " + name);
       }
-      const marks = contacts[name] ?? [0, leftHeel[name], 1];
+      const marks = contacts[name] ?? (variant ? null : [0, leftHeel[name], 1]);
       if (!Array.isArray(marks) || marks.length < 3 || marks.length % 2 !== 1 ||
           marks[0] !== 0 || marks.at(-1) !== 1 ||
           marks.some((t, i) => !Number.isFinite(t) || (i && t <= marks[i-1]))) {
@@ -50,6 +51,8 @@ export class Stride {
       const step = this.origin + stepAt(phase, previous.marks);
       const count = this.current.marks.length - 1;
       this.origin = Math.floor(step / count) * count;
+      // An explicitly scrubbed end frame is the end of this cycle.
+      if (phase === 1 && step === this.origin) this.origin -= count;
       phase = phaseAt(step - this.origin, this.current.marks);
     } else this.distance = this.current.length * phase;
     // Preserve the actual mix when the user switches again mid-transition.

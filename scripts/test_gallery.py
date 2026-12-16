@@ -15,7 +15,8 @@ import fit
 import gallery
 
 
-def animated_triangle(edit=None, metadata=False, seconds=(0,.5,1), heights=(0,.1,0)):
+def animated_triangle(edit=None, metadata=False, seconds=(0,.5,1), heights=(0,.1,0),
+                      names=("Walk", "Run", "LimpLeft", "LimpRight")):
     """A self-contained skinned mesh with three samples for each gait."""
     views = []
     binary = bytearray()
@@ -38,7 +39,7 @@ def animated_triangle(edit=None, metadata=False, seconds=(0,.5,1), heights=(0,.1
     poses = attribute("VEC3", [v for y in heights for v in (0,y,0)])
     clips = [dict(name=name, samplers=[dict(input=times, output=poses)],
                   channels=[dict(sampler=0, target=dict(node=1, path="translation"))])
-             for name in ("Walk", "Run", "LimpLeft", "LimpRight")]
+             for name in names]
     texture = io.BytesIO()
     Image.new("RGB", (1,1)).save(texture, format="PNG")
     image = view(texture.getvalue() + (b"private" if metadata else b""))
@@ -198,6 +199,83 @@ class GalleryTests(unittest.TestCase):
                       strides=dict(Walk=1, Run=2.3, LimpLeft=.7, LimpRight=.8))
         fit.save(self.project/"viewer-motion.json", {source:motion})
         return source, motion
+
+    def approve_levels(self, data, suffixes=("1", "2", "", "4", "5")):
+        limps = [side + suffix for side in ("LimpLeft", "LimpRight") for suffix in suffixes]
+        source, entry = self.approve_motion(data, animated_triangle(names=["Walk", "Run", *limps]))
+        entry["limpLevels"] = {"count":len(suffixes), "default":suffixes.index("")+1}
+        entry["strides"].update({name: .9-i*.01 for i, name in enumerate(limps)})
+        entry["contacts"] = {name: [0, .4+i*.01, 1] for i, name in enumerate(limps)}
+        fit.save(self.project/"viewer-motion.json", {source:entry})
+        return source, entry
+
+    def test_limp_levels_offline_and_hosted(self):
+        folder = self.release("one")
+        data = gallery.verified(folder, self.project)
+        source, entry = self.approve_levels(data)
+        entry["contacts"]["Walk"] = [0, .23, .5, .74, 1]
+        fit.save(self.project/"viewer-motion.json", {source:entry})
+        gallery.finish(folder, self.project, data, local_only=True)
+        page = (folder/"viewer.html").read_text(encoding="utf-8")
+        local, _ = json.JSONDecoder().raw_decode(page.split("window.gallery=",1)[1])
+        gallery.publish_files(self.site, [folder], self.project)
+        for catalog in (local, fit.read(self.catalog)):
+            motion = catalog["models"][0]["motion"]
+            self.assertEqual(motion.keys(), {"src", "strides", "contacts", "limpLevels"})
+            for key in ("strides", "contacts", "limpLevels"):
+                self.assertEqual(motion[key], entry[key])
+
+    def test_limp_levels_bounds_and_legacy_contacts(self):
+        data = gallery.verified(self.release("one"), self.project)
+        for suffixes in (("", "2"), ("1","2","3","4","5","6","7","8","")):
+            source, entry = self.approve_levels(data, suffixes)
+            result = gallery.motion(self.project, {source:0}, "one", lambda *args: "ok")
+            self.assertEqual(result["limpLevels"], entry["limpLevels"])
+            self.assertEqual(len(result["strides"]), 2 + 2 * len(suffixes))
+        source, entry = self.approve_motion(data)
+        entry["contacts"] = {"Walk":[0, .24, .5, .76, 1]}
+        fit.save(self.project/"viewer-motion.json", {source:entry})
+        result = gallery.motion(self.project, {source:0}, "one", lambda *args: "ok")
+        self.assertNotIn("limpLevels", result)
+        self.assertEqual(result["contacts"], entry["contacts"])
+
+    def test_limp_levels_reject_bad_metadata_and_incomplete_timing(self):
+        data = gallery.verified(self.release("one"), self.project)
+        source, entry = self.approve_levels(data)
+        levels = entry["limpLevels"]
+        invalid = [None, {}, [], {"count":5}, {"default":3}, dict(levels, private="hidden")]
+        invalid.extend(dict(levels, count=n) for n in (True, 1, 10, 5.0, "5"))
+        invalid.extend(dict(levels, default=n) for n in (True, 0, 6, 3.0, "3"))
+        for value in invalid:
+            with self.subTest(levels=value), self.assertRaisesRegex(ValueError, "limpLevels"):
+                gallery.gait_names(dict(entry, limpLevels=value))
+        def omit(values, key):
+            return {k:v for k,v in values.items() if k != key}
+        contacts, strides = entry["contacts"], entry["strides"]
+        for override in (dict(contacts={}), dict(contacts=omit(contacts, "LimpLeft")),
+                         dict(contacts=omit(contacts, "LimpRight2")),
+                         dict(contacts=dict(contacts, LimpLeft3=[0,.5,1])),
+                         dict(contacts=dict(contacts, LimpLeft5=[0,.6,.5,.8,1])),
+                         dict(strides=omit(strides, "LimpLeft4")),
+                         dict(strides=dict(strides, LimpLeft5=0)),
+                         dict(strides=dict(strides, LimpLeft3=.5))):
+            fit.save(self.project/"viewer-motion.json", {source:dict(entry, **override)})
+            with self.assertRaises(ValueError):
+                gallery.motion(self.project, {source:0}, "one", lambda *args: self.fail("Unexpected write"))
+
+    def test_limp_levels_require_exact_glb_names_and_approval(self):
+        data = gallery.verified(self.release("one"), self.project)
+        source, entry = self.approve_levels(data)
+        file = self.project/entry["file"]
+        with self.assertRaises(ValueError):
+            gallery.check_motion(file.read_bytes())  # Extra clips require explicit levels.
+        names = list(entry["strides"])
+        for bad in (names[:-1], names + ["LimpLeft3"], names[:-1] + ["LimpLeft"],
+                    names[:-1] + ["LimpRight3"], names[:-1] + ["Walk5"]):
+            file.write_bytes(animated_triangle(names=bad))
+            fit.save(self.project/"viewer-motion.json", {source:dict(entry, sha256=fit.sha(file))})
+            with self.assertRaises(ValueError):
+                gallery.motion(self.project, {source:0}, "one", lambda *args: self.fail("Unexpected write"))
 
     def test_motion_offline_and_hosted_use_identical_approved_bytes(self):
         folder = self.release("one")

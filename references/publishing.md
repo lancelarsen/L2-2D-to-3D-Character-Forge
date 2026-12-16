@@ -24,7 +24,7 @@ Anyone with access to the viewer can save the complete animated mesh, skeleton, 
 
 Build and [verify the motion](motion.md) first. Store only the optimized, self-contained GLB at the selected project path. Keep editable sources, credentials, source paths, notes, generator details, custom metadata and external resource links out of the GLB. Review the remaining rig and mesh names and inspect the texture for anything private. The viewer serves these bytes intact.
 
-Put `viewer-motion.json` beside `project.godot`. Key each entry by the lowercase SHA-256 of the exact primary artwork file. Use the model's default ID, a regular project-relative GLB path with forward slashes and the lowercase SHA-256 of the approved GLB. Measure each stride in meters per full cycle. Replace the sample values with the actual measurements.
+Put `viewer-motion.json` beside `project.godot`. Key each entry by the lowercase SHA-256 of the exact primary artwork file. Use the model's default ID, a regular project-relative GLB path with forward slashes and the lowercase SHA-256 of the approved GLB. For each clip, set `strides` to the distance in meters over the full loop. Replace the sample values with the actual measurements.
 
 ```json
 {
@@ -36,6 +36,10 @@ Put `viewer-motion.json` beside `project.godot`. Key each entry by the lowercase
   }
 }
 ```
+
+For [adjustable limping](motion.md#vary-limp-intensity), add `"limpLevels": {"count": 5, "default": 3}` alongside `strides`. Use whole numbers from 2 to 9 for the count and from 1 to the count for the default. Keep `Walk` and `Run` unchanged. The default clips stay `LimpLeft` and `LimpRight`. Append the level number to each other clip, so this example adds levels 1, 2, 4 and 5 for each leg, from `LimpLeft1` through `LimpRight5`.
+
+Give every clip its own `strides` entry. Include [heel contact times](motion.md#build-a-complete-cycle) in `contacts` for every limp clip, including the default pair. The five-level example has 12 clips and 10 required contact lists. For the original four clips, omit `limpLevels` and supply contact lists as needed.
 
 Re-export the verified review. The exporter checks the model ID, artwork, file digest, embedded resources and clip structure. An ID override cannot transfer approval. A changed GLB needs a fresh check and an updated digest. A missing entry or a new artwork hash leaves that model on Spin and the static views. To withdraw motion, remove the entry and republish that model. Check that the old file has left the Site. This cannot recall copies people already saved.
 

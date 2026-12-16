@@ -7,7 +7,7 @@ let timer, messageTimer, pending = 0;
 let motion, runtime;
 const homePitch = 6;
 const gaitNames = {walk:"Walk", run:"Run", limp:"Limp"};
-const speed = $("#speed");
+const speed = $("#speed"), intensity = $("#intensity");
 const isSpin = () => state.view === "spin";
 const bound = (v, min, max) => Math.max(min, Math.min(max, Number(v) || 0));
 function message(t, persist = false) {
@@ -232,7 +232,10 @@ function urlState() {
   if (isSpin()) q.set("angle",state.angle);
   if (motion) {
     for (const key of ["yaw","pitch","speed","phase"]) q.set(key, Number(motion[key].toFixed(4)));
-    if (state.view === "limp") q.set("leg", motion.leg);
+    if (state.view === "limp") {
+      q.set("leg", motion.leg);
+      if (motion.levels) q.set("intensity", motion.intensity);
+    }
     if (!motion.playing) q.set("paused","1");
   }
   if (state.page) q.set("sheet",state.page);
@@ -371,6 +374,17 @@ function showRate() {
   $("#rate output").textContent = motion.speed+"×";
   speed.setAttribute("aria-valuetext", motion.speed+" times");
 }
+function showIntensity() {
+  const levels = motion.levels;
+  const row = $("#limpRate");
+  row.hidden = state.view !== "limp" || !levels;
+  if (row.hidden) return;
+  intensity.max = levels.count;
+  intensity.value = motion.intensity;
+  intensity.style.setProperty("--pct", (motion.intensity-1)*100/(levels.count-1)+"%");
+  row.querySelector("output").textContent = motion.intensity+" / "+levels.count;
+  intensity.setAttribute("aria-valuetext", "Level "+motion.intensity+" of "+levels.count);
+}
 function requestDraw() {
   if (!motion?.stage || motion.frame) return;
   motion.frame = requestAnimationFrame(now => {
@@ -404,7 +418,10 @@ function fallback(error) {
   message(reason);
 }
 function clipName() {
-  return state.view === "limp" ? (motion.leg==="left" ? "LimpLeft" : "LimpRight") : gaitNames[state.view];
+  if (state.view !== "limp") return gaitNames[state.view];
+  const name = motion.leg === "left" ? "LimpLeft" : "LimpRight";
+  // The original pair always represents the model's default setting.
+  return motion.levels && motion.intensity !== motion.levels.default ? name + motion.intensity : name;
 }
 async function loadModel(session, data) {
   const {canvas, abort} = session;
@@ -449,6 +466,13 @@ function movement(gait, q, leg) {
       speed:Math.round(bound(q?.get("speed") ?? 1,.5,1.5)*20)/20,
       leg:q?.get("leg")==="right" ? "right" : "left"
     };
+    const levels = state.current.motion.limpLevels;
+    if (Number.isInteger(levels?.count) && levels.count >= 2 && levels.count <= 9 &&
+        Number.isInteger(levels.default) && levels.default >= 1 && levels.default <= levels.count) {
+      motion.levels = levels;
+      const value = Number(q?.get("intensity"));
+      motion.intensity = Number.isInteger(value) && value >= 1 && value <= levels.count ? value : levels.default;
+    }
     subject.fit(false);
     motion.yaw = bound(q?.get("yaw"),-360,360);
     motion.pitch = bound(q?.get("pitch") ?? homePitch,-88,88);
@@ -463,11 +487,22 @@ function movement(gait, q, leg) {
   if (fresh) loadModel(motion, state.current.motion);
   else if (motion.stage) motion.phase = motion.stage.select(clipName(), motion.phase, motion.playing);
   showRate();
+  showIntensity();
   showCycle();
   if (!q && display.getBoundingClientRect().top < -8) display.scrollIntoView({block:"start"});
 }
 for (const btn of document.querySelectorAll("[data-gait]")) btn.onclick = () => movement(btn.dataset.gait);
 for (const btn of document.querySelectorAll("[data-leg]")) btn.onclick = () => movement("limp",null,btn.dataset.leg);
+intensity.oninput = () => {
+  if (!motion?.levels || state.view !== "limp") return;
+  motion.intensity = Number(intensity.value);
+  // Preserve the playback clock and user's camera while the slider moves.
+  if (motion.stage) motion.phase = motion.stage.select(clipName(), motion.phase, motion.playing);
+  showIntensity();
+  showCycle();
+  requestDraw();
+  syncURL();
+};
 speed.oninput = () => {
   motion.speed = Number(speed.value);
   showRate();
