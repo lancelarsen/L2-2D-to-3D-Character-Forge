@@ -6,7 +6,7 @@ const state = {models: [], current: null, view: "spin", page: 0, angle: 0};
 let timer, messageTimer, pending = 0;
 let motion, runtime;
 const homePitch = 6;
-const gaitNames = {walk:"Walk", run:"Run", limp:"Limp"};
+const gaitNames = {walk:"Walk", run:"Run", limp:"Limp", jump:"Jump"};
 const speed = $("#speed"), intensity = $("#intensity");
 const wind = $("#wind");
 const isSpin = () => state.view === "spin";
@@ -233,6 +233,10 @@ function urlState() {
   if (isSpin()) q.set("angle",state.angle);
   if (motion) {
     for (const key of ["yaw","pitch","speed","phase"]) q.set(key, Number(motion[key].toFixed(4)));
+    if (state.view === "jump") {
+      q.set("height",motion.height);
+      q.set("length",motion.length);
+    }
     if (motion.wind != null) q.set("wind",motion.wind);
     if (state.view === "limp") {
       q.set("leg", motion.leg);
@@ -377,6 +381,27 @@ function showRate() {
   $("#rate output").textContent = motion.speed+"×";
   speed.setAttribute("aria-valuetext", motion.speed+" times");
 }
+function jumpSetting(key,q) {
+  const input = $("#"+key);
+  const raw = q?.get(key)?.trim();
+  const value = raw && Number.isFinite(Number(raw)) ? raw : input.defaultValue;
+  input.value = value;
+  return Number(input.value);
+}
+
+function showJump() {
+  $("#jumpControls").hidden = state.view !== "jump";
+  if ($("#jumpControls").hidden) return;
+  for (const key of ["height","length"]) {
+    const input = $("#"+key), v = motion[key];
+    input.value = v;
+    input.style.setProperty("--pct",100*(v-input.min)/(input.max-input.min)+"%");
+    input.setAttribute("aria-valuetext",v+" meters");
+    $('#jumpControls output[for="'+key+'"]').textContent = v.toFixed(key === "height" ? 2 : 1)+" m";
+  }
+  $("#airtime").textContent = Math.sqrt(8*motion.height/9.81).toFixed(2)+" s";
+}
+
 function showWind() {
   wind.max = motion.stage.maxWind;
   wind.value = motion.wind;
@@ -405,6 +430,7 @@ function requestDraw() {
     try {
       motion.phase = motion.stage.draw(motion, dt);
       showCycle();
+      if (state.view === "jump" && motion.playing && motion.phase >= 1) setPlaying(false);
       if (motion.playing) { requestDraw(); syncURL(); }
     } catch (error) { fallback(error); }
   });
@@ -451,6 +477,13 @@ async function loadModel(session, data) {
       message("Wind couldn’t load. Using the original movement.");
       syncURL();
     }
+    if (data.jump && !stage.canJump) {
+      $('[data-gait="jump"]').hidden = true;
+      if (state.view === "jump") {
+        movement("walk");
+        message("Jump couldn’t load. Showing Walk instead.");
+      }
+    }
     showStats(stage.stats);
     stage.select(clipName(), session.phase, false);
     canvas.addEventListener("webglcontextlost", () => {
@@ -462,6 +495,7 @@ async function loadModel(session, data) {
   } catch (error) { if (motion === session) fallback(error); }
 }
 function setPlaying(playing) {
+  if (playing && state.view === "jump" && motion.phase >= 1) motion.phase = 0;
   motion.playing = playing;
   motion.time = 0;
   icon($("#playback"),playing ? "pause" : "play", (playing ? "Pause " : "Play ") + gaitNames[state.view]);
@@ -490,6 +524,8 @@ function movement(gait, q, leg) {
       const value = q?.get("wind")?.trim();
       motion.wind = value && Number.isFinite(Number(value)) ? Math.round(Number(value)*10)/10 : 1;
     }
+    motion.height = jumpSetting("height",q);
+    motion.length = jumpSetting("length",q);
     const levels = state.current.motion.limpLevels;
     if (Number.isInteger(levels?.count) && levels.count >= 2 && levels.count <= 9 &&
         Number.isInteger(levels.default) && levels.default >= 1 && levels.default <= levels.count) {
@@ -501,6 +537,7 @@ function movement(gait, q, leg) {
     motion.yaw = bound(q?.get("yaw"),-360,360);
     motion.pitch = bound(q?.get("pitch") ?? homePitch,-88,88);
   }
+  if (!fresh && (gait === "jump" || state.view === "jump")) motion.phase = 0;
   state.view = gait;
   if (leg) motion.leg = leg;
   $("#viewTitle").textContent = gaitNames[gait] + (gait === "limp" ? " · " + (motion.leg==="right"?"Right":"Left") : "");
@@ -511,6 +548,7 @@ function movement(gait, q, leg) {
   if (fresh) loadModel(motion, state.current.motion);
   else if (motion.stage) motion.phase = motion.stage.select(clipName(), motion.phase, motion.playing);
   showRate();
+  showJump();
   showIntensity();
   showCycle();
   if (!q && display.getBoundingClientRect().top < -8) display.scrollIntoView({block:"start"});
@@ -523,6 +561,22 @@ intensity.oninput = () => {
   // Preserve the playback clock and user's camera while the slider moves.
   if (motion.stage) motion.phase = motion.stage.select(clipName(), motion.phase, motion.playing);
   showIntensity();
+  showCycle();
+  requestDraw();
+  syncURL();
+};
+for (const key of ["height","length"]) $("#"+key).oninput = e => {
+  if (!motion || state.view !== "jump") return;
+  motion[key] = Number(e.target.value);
+  if (motion.phase >= 1) setPlaying(true);
+  showJump();
+  requestDraw();
+  syncURL();
+};
+$("#apex").onclick = () => {
+  if (!motion || state.view !== "jump") return;
+  setPlaying(false);
+  motion.phase = .5;
   showCycle();
   requestDraw();
   syncURL();
@@ -650,6 +704,7 @@ function select(item,q=new URLSearchParams()) {
   exitMotion();
   clearFrames(); state.current=item;
   $("#movement").hidden = !item.motion?.src;
+  $('[data-gait="jump"]').hidden = !item.motion?.jump;
   picker.value=item.id;
   $("#name").textContent=item.name;
   $("#collection").textContent=item.collection;
@@ -678,7 +733,8 @@ function select(item,q=new URLSearchParams()) {
   $("#pages").hidden=item.art.length===1;
   if (item.art.length>1) item.art.forEach((url,i)=>button($("#pages"),String(i+1),()=>{sheet(i);syncURL();}));
   sheet(Math.round(bound(q.get("sheet"),0,item.art.length-1)));
-  if (item.motion?.src && Object.hasOwn(gaitNames,q.get("view"))) movement(q.get("view"),q);
+  const gait = q.get("view");
+  if (item.motion?.src && Object.hasOwn(gaitNames,gait) && (gait !== "jump" || item.motion.jump)) movement(gait,q);
   else choose(q.get("view"),bound(q.get("angle"),0,360),false,q.get("paused")!=="1");
   artwork.restore(q); subject.restore(q);
   syncURL();

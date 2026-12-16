@@ -5,6 +5,7 @@ import { Script } from "node:vm";
 import { AnimationClip, AnimationMixer, NumberKeyframeTrack, Object3D } from "three";
 import { Stride, transfer } from "./animation.js";
 import { create } from "./stage.js";
+import { jumpFrame } from "./jump.js";
 import { readWind, sampleWind } from "./wind.js";
 
 const strides = { Walk:.07, Run:.11, LimpLeft:.05, LimpRight:.05 };
@@ -136,6 +137,28 @@ test("Numbered variants require contact data and a single level digit between 1 
 test("Reject ambiguous contact timelines", () => {
   for (const marks of [[0,1],[0,.3,.7,1],[0,.2,.2,.4,1],[0,NaN,1]]) {
     assert.throws(() => character({Walk:marks}), /contacts/);
+  }
+});
+
+test("Jump contacts, peak and travel match the sliders at every height", () => {
+  const ground = 38/60;
+  for (let cm=10; cm<=60; cm+=5) {
+    for (let dm=0; dm<=20; dm++) {
+      const h=cm/100, length=dm/10;
+      const at=p=>jumpFrame(p,h,length,ground);
+      const {duration}=at(0);
+      const launch=at(ground/duration), apex=at(.5), landing=at(1-ground/duration);
+      near(launch.rise,0);
+      near(landing.rise,0);
+      near(apex.rise,h);
+      near(apex.travel,0);
+      near(landing.travel-launch.travel,length);
+      near(launch.sample,38/60);
+      near(apex.sample,54/60);
+      near(landing.sample,70/60);
+      near(at(1).sample,108/60);
+      near(duration-2*ground,2*Math.sqrt(2*h/9.81));
+    }
   }
 });
 

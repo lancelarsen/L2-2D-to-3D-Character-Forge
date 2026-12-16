@@ -73,6 +73,7 @@
     <button data-gait="walk">Walk</button>
     <button data-gait="run">Run</button>
     <button data-gait="limp">Limp</button>
+    <button data-gait="jump" hidden>Jump</button>
    </div>
    <div id="motionControls" hidden>
     <div id="leg" role="group" aria-labelledby="legLabel" hidden>
@@ -84,6 +85,20 @@
      <input type="range" id="intensity" min="1" step="1" aria-label="Limp Intensity">
      <output for="intensity"></output>
     </label>
+    <div id="jumpControls" hidden>
+     <label>Jump Height
+      <input type="range" id="height" min="0.1" max="0.6" step="0.05" value="0.35" aria-label="Jump Height">
+      <output for="height">0.35 m</output>
+     </label>
+     <label>Jump Length
+      <input type="range" id="length" min="0" max="2" step="0.1" value="1.2" aria-label="Jump Length">
+      <output for="length">1.2 m</output>
+     </label>
+     <div class="flight">
+      <span>Airtime <output id="airtime" for="height">0.53 s</output></span>
+      <button id="apex" title="Pause at the highest point">View Apex</button>
+     </div>
+    </div>
     <label id="rate">Speed
      <input type="range" id="speed" min=".5" max="1.5" step=".05" value="1" aria-label="Playback Speed">
      <output for="speed">1×</output>

@@ -184,8 +184,8 @@ export function attachWind(root, track, actions) {
   const surfaces=meshes.map((mesh,i)=>splitMesh(mesh,track.bindings[i],track)).filter(Boolean);
   const cage=new Float32Array(track.stride), framesFor=clothFrames(track);
   for (const surface of surfaces) surface.attach(root);
-  return wind => {
-    sampleWind(track,actions,wind,cage);
+  return (wind, sources=actions) => {
+    sampleWind(track,sources,wind,cage);
     const frames=framesFor(cage);
     for (const surface of surfaces) surface.update(frames);
   };

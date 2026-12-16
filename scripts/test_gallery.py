@@ -285,9 +285,14 @@ class GalleryTests(unittest.TestCase):
         path.write_bytes(b"WND1" + bytes.fromhex(entry["sha256"]) + b"cache")
         url = "models/one/wind.bin?v=" + fit.sha(path)[:16]
         item["motion"]["wind"] = url
+        jump = path.with_name("jump.bin")
+        jump.write_bytes(b"JMP1" + bytes.fromhex(entry["sha256"]) + b"poses")
+        item["motion"]["jump"] = "models/one/jump.bin?v=" + fit.sha(jump)[:16]
         fit.save(self.catalog, {"schema":gallery.SCHEMA, "models":[item]})
         updated, = gallery.publish_files(self.site, [folder], self.project)
         self.assertEqual(updated["motion"]["wind"], url)
+        self.assertEqual(updated["motion"]["jump"], item["motion"]["jump"])
+        self.assertTrue(jump.is_file())
         self.assertTrue(path.is_file())
         path.write_bytes(b"unexpected replacement")
         with self.assertRaisesRegex(ValueError, "wind track changed"):
@@ -295,6 +300,7 @@ class GalleryTests(unittest.TestCase):
         (self.project / "viewer-motion.json").unlink()
         gallery.publish_files(self.site, [folder], self.project)
         self.assertFalse(path.exists())
+        self.assertFalse(jump.exists())
 
     def test_motion_offline_and_hosted_use_identical_approved_bytes(self):
         folder = self.release("one")

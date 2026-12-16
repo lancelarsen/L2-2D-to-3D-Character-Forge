@@ -6,22 +6,25 @@ import {
 } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { readJump } from "./jump.js";
 import { Stride } from "./animation.js";
 import { attachWind, readWind, windReach } from "./wind.js";
 
 // Distances are metres. Character up is +Y, forward +Z and right -X.
 const centre = new Vector3(0, .074, 0);
-function setView(camera, {yaw, pitch, x, y, zoom, wind}, aspect, reach) {
+function setView(camera, {yaw, pitch, x, y, zoom, wind, height, length}, aspect, reach, jumpScale) {
   // Fit the whole wind envelope on narrow screens, independent of stride phase.
   const a = yaw * Math.PI / 180, b = pitch * Math.PI / 180;
-  const width = Math.max(.086 * aspect, .073);
-  const extra = reach ? Math.max(0, reach(wind, a) - width) / 2 : 0;
+  const run = jumpScale ? length*jumpScale/2 : 0;
+  const rise = jumpScale ? height*jumpScale/2 : 0;
+  const width = Math.max((.086 + rise + run*Math.abs(Math.sin(b))) * aspect, .073 + run*Math.abs(Math.cos(a)));
+  const extra = reach ? Math.max(0, reach(wind, a) + run*Math.abs(Math.cos(a)) - width) / 2 : 0;
   const shift = -Math.sign(Math.cos(a)) * extra;
   const w = (width + extra) / zoom, h = w / aspect;
   camera.left = shift + w * (-1 - 2*x);
   camera.right = shift + w * (1 - 2*x);
-  camera.top = h * (1 + 2*y);
-  camera.bottom = h * (-1 + 2*y);
+  camera.top = rise*Math.cos(b) + h * (1 + 2*y);
+  camera.bottom = rise*Math.cos(b) + h * (-1 + 2*y);
   camera.updateProjectionMatrix();
   camera.position.set(-Math.cos(a) * Math.cos(b), Math.sin(b), Math.sin(a) * Math.cos(b))
     .multiplyScalar(.32).add(centre);
@@ -122,7 +125,18 @@ function studioFloor(scene, rig) {
     shade.visible = !!foot;
     return {foot, toe, shade, a:new Vector3(), b:new Vector3()};
   });
-  return distance => {
+  const marks = [-1,1].map(() => {
+    const mark = patch(new MeshBasicMaterial({
+      color:0xedc98b, transparent:true, opacity:.55, depthWrite:false
+    }), .043, -.00005);
+    mark.scale.z = .0015;
+    return mark;
+  });
+  return (distance, span=0) => {
+    marks.forEach((mark,i) => {
+      mark.visible = span > 0;
+      mark.position.z = (i-.5)*span;
+    });
     // V increases toward -Z on this plane, so a negative offset carries
     // the pattern under the planted boot, opposite the direction of travel.
     grain.offset.y = -(distance % tile) / tile;
@@ -175,6 +189,7 @@ export async function create(canvas, motion, signal) {
     gl.getExtension("WEBGL_lose_context")?.loseContext();
   }
   try {
+    const jumpFile = motion.jump && download(motion.jump, signal).catch(() => null);
     const windFile = motion.wind && download(motion.wind, signal).catch(() => null);
     const bytes = await download(motion.src, signal);
     signal.throwIfAborted();
@@ -207,18 +222,32 @@ export async function create(canvas, motion, signal) {
       // A rest-pose bounding sphere can reject a raised foot at high zoom.
       obj.frustumCulled = false;
     });
-    let wind, maxWind, reach;
-    if (windFile) {
+    let wind, maxWind, reach, track, digest, jump, jumping = false;
+    if (windFile || jumpFile) {
       try {
         const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
-        const digest = Array.from(hash, x => x.toString(16).padStart(2,"0")).join("");
-        const track = readWind(await windFile, digest, cycle.actions);
+        digest = Array.from(hash, x => x.toString(16).padStart(2,"0")).join("");
+      } catch (error) {
+        if (!signal.aborted) console.warn("Rig verification unavailable", error);
+      }
+    }
+    if (windFile && digest) {
+      try {
+        track = readWind(await windFile, digest, cycle.actions);
         wind = attachWind(gltf.scene, track, cycle.actions);
         maxWind = track.maxWind;
         reach = windReach(track, unit);
       } catch (error) {
         // The original skin remains playable if a supplemental track is unavailable.
         if (!signal.aborted) console.warn("Wind unavailable", error);
+      }
+      signal.throwIfAborted();
+    }
+    if (jumpFile && digest) {
+      try {
+        jump = readJump(await jumpFile, digest, gltf.scene, mixer, wind && track);
+      } catch (error) {
+        if (!signal.aborted) console.warn("Jump unavailable", error);
       }
       signal.throwIfAborted();
     }
@@ -231,16 +260,33 @@ export async function create(canvas, motion, signal) {
     const camera = new OrthographicCamera(-1,1,1,-1,.001,.9);
     let w = 0, h = 0;
     return {
-      stats, maxWind,
-      select: (name, phase, blend) => cycle.select(name, phase, blend),
+      stats, maxWind, canJump:!!jump,
+      select(name, phase, blend) {
+        if (name === "Jump") {
+          for (const clip of cycle.actions) clip.action.setEffectiveWeight(0);
+          jump.start();
+          jumping = true;
+          return phase;
+        }
+        if (jumping) {
+          jump.stop();
+          gltf.scene.position.set(0,0,0);
+          jumping = false;
+          cycle.current = undefined;
+          cycle.origin = 0;
+          phase = 0;
+        }
+        return cycle.select(name, phase, blend);
+      },
       draw(view, dt) {
         const width = canvas.clientWidth, height = canvas.clientHeight;
         if (!width || !height) return view.phase;
         if (w !== width || h !== height) renderer.setSize(w=width, h=height, false);
-        setView(camera, view, w/h, reach);
-        const phase = cycle.pose(view.phase, view.speed, view.playing, dt);
-        wind?.(view.wind);
-        floor(cycle.distance * unit);
+        const scale = jumping ? jump.scale*unit : 0;
+        setView(camera, view, w/h, reach, scale);
+        const phase = jumping ? jump.draw(view, dt) : cycle.pose(view.phase, view.speed, view.playing, dt);
+        wind?.(view.wind, jumping ? jump.sources : undefined);
+        floor(jumping ? 0 : cycle.distance*unit, jumping ? scale*view.length : 0);
         renderer.render(scene, camera);
         return phase;
       },
