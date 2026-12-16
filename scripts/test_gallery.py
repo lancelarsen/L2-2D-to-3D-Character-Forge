@@ -285,6 +285,9 @@ class GalleryTests(unittest.TestCase):
         path.write_bytes(b"WND1" + bytes.fromhex(entry["sha256"]) + b"cache")
         url = "models/one/wind.bin?v=" + fit.sha(path)[:16]
         item["motion"]["wind"] = url
+        drape = path.with_name("drape.bin")
+        drape.write_bytes(b"WND1" + bytes.fromhex(entry["sha256"]) + b"second garment")
+        item["motion"]["drape"] = "models/one/drape.bin?v=" + fit.sha(drape)[:16]
         jump = path.with_name("jump.bin")
         jump.write_bytes(b"JMP1" + bytes.fromhex(entry["sha256"]) + b"poses")
         item["motion"]["jump"] = "models/one/jump.bin?v=" + fit.sha(jump)[:16]
@@ -292,6 +295,8 @@ class GalleryTests(unittest.TestCase):
         updated, = gallery.publish_files(self.site, [folder], self.project)
         self.assertEqual(updated["motion"]["wind"], url)
         self.assertEqual(updated["motion"]["jump"], item["motion"]["jump"])
+        self.assertEqual(updated["motion"]["drape"], item["motion"]["drape"])
+        self.assertTrue(drape.is_file())
         self.assertTrue(jump.is_file())
         self.assertTrue(path.is_file())
         path.write_bytes(b"unexpected replacement")
@@ -301,6 +306,7 @@ class GalleryTests(unittest.TestCase):
         gallery.publish_files(self.site, [folder], self.project)
         self.assertFalse(path.exists())
         self.assertFalse(jump.exists())
+        self.assertFalse(drape.exists())
 
     def test_motion_offline_and_hosted_use_identical_approved_bytes(self):
         folder = self.release("one")

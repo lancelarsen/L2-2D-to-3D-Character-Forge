@@ -480,7 +480,7 @@ def retain_tracks(target, previous, item, staged):
     if not motion or old.get("src") != motion["src"]:
         return
     slug = item["id"]
-    for name, magic in (("wind", b"WND1"), ("jump", b"JMP1")):
+    for name, magic in (("wind", b"WND1"), ("jump", b"JMP1"), ("drape", b"WND1")):
         if not old.get(name):
             continue
         path = target / "models" / slug / (name + ".bin")

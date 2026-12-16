@@ -191,6 +191,7 @@ export async function create(canvas, motion, signal) {
   try {
     const jumpFile = motion.jump && download(motion.jump, signal).catch(() => null);
     const windFile = motion.wind && download(motion.wind, signal).catch(() => null);
+    const drapeFile = motion.wind && motion.drape && download(motion.drape, signal).catch(() => null);
     const bytes = await download(motion.src, signal);
     signal.throwIfAborted();
     // A gallery GLB must be self-contained even when the viewer is offline.
@@ -222,7 +223,7 @@ export async function create(canvas, motion, signal) {
       // A rest-pose bounding sphere can reject a raised foot at high zoom.
       obj.frustumCulled = false;
     });
-    let wind, maxWind, reach, track, digest, jump, jumping = false;
+    let wind, drape, maxWind, reach, track, digest, jump, jumping = false;
     if (windFile || jumpFile) {
       try {
         const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
@@ -248,6 +249,19 @@ export async function create(canvas, motion, signal) {
         jump = readJump(await jumpFile, digest, gltf.scene, mixer, wind && track);
       } catch (error) {
         if (!signal.aborted) console.warn("Jump unavailable", error);
+      }
+      signal.throwIfAborted();
+    }
+    // A second garment can use its own cage and bindings while sharing the
+    // wind control, pose weights and retimed jump clock with the main cloth.
+    if (drapeFile && wind) {
+      try {
+        const sources = jump ? cycle.actions.concat(jump.sources) : cycle.actions;
+        const garment = readWind(await drapeFile, digest, sources);
+        if (garment.maxWind !== maxWind) throw Error("Incompatible drape wind range");
+        drape = attachWind(gltf.scene, garment, cycle.actions);
+      } catch (error) {
+        if (!signal.aborted) console.warn("Drape unavailable", error);
       }
       signal.throwIfAborted();
     }
@@ -285,7 +299,9 @@ export async function create(canvas, motion, signal) {
         const scale = jumping ? jump.scale*unit : 0;
         setView(camera, view, w/h, reach, scale);
         const phase = jumping ? jump.draw(view, dt) : cycle.pose(view.phase, view.speed, view.playing, dt);
-        wind?.(view.wind, jumping ? jump.sources : undefined);
+        const sources = jumping ? jump.sources : undefined;
+        wind?.(view.wind, sources);
+        drape?.(view.wind, sources);
         floor(jumping ? 0 : cycle.distance*unit, jumping ? scale*view.length : 0);
         renderer.render(scene, camera);
         return phase;
