@@ -48,6 +48,17 @@ h3{margin-bottom:12px}
 #windRate output,#jumpControls output{min-width:4.3em;white-space:nowrap}
 #leg span{margin-right:auto}
 #leg button{padding:7px 12px;min-width:62px}
+.gearHeader,.gearHeader div{display:flex;gap:6px;align-items:center}
+.gearHeader{justify-content:space-between;flex-wrap:wrap;margin-bottom:9px}
+.gearHeader h3{margin:0}
+.gearHeader button{padding:7px 10px;font-size:.84rem}
+#gearSlots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}
+#gearSlots label{min-width:0;font-size:.82rem;font-weight:600;color:#e1dbe5;overflow-wrap:anywhere}
+#gearSlots label:first-child:nth-last-child(odd){grid-column:1/-1}
+#gearSlots .picker{display:block;margin-top:3px}
+#gearSlots select{font-size:.875rem;padding:7px 26px 7px 9px}
+#gearSlots svg{right:7px;width:16px}
+#gearNote{margin-top:8px;font-size:.82rem}
 #readout.cycle{min-width:3.3em}
 #special{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 #special button{padding:0;display:flex;flex-direction:column;gap:0;overflow:hidden;position:relative}
@@ -104,10 +115,10 @@ output{color:var(--gold);min-width:40px;text-align:right;font-weight:650;font-va
 #message{position:fixed;z-index:40;bottom:22px;left:50%;transform:translateX(-50%);max-width:90vw;width:max-content;overflow-wrap:anywhere;padding:12px 18px;color:var(--paper);background:#302b34;border-radius:8px;border:1px solid #796447;box-shadow:0 8px 36px #0008}
 /* A long strip of detail thumbnails must not push the feet below the fold. */
 @media(min-width:871px){
- #display:not(.full):has(canvas){position:sticky;top:12px;align-self:start;height:clamp(395px,calc(71svh - 132px),920px)}
+ #display:not(.full):has(canvas),main:has(#equipment:not([hidden])) #display:not(.full){position:sticky;top:12px;align-self:start;height:clamp(395px,calc(71svh - 132px),920px)}
 }
 @media(max-height:850px) and (min-width:871px){
- #display:not(.full):has(canvas){height:max(380px,calc(73svh - 98px))}
+ #display:not(.full):has(canvas),main:has(#equipment:not([hidden])) #display:not(.full){height:max(380px,calc(73svh - 98px))}
  header .wrap{min-height:62px}
  main{padding:12px 0;gap:10px 22px;grid-template-rows:max(182px,27svh) minmax(max(389px,calc(73svh - 98px)),1fr)}
  #special img{height:clamp(40px,6.6vh,60px)}
@@ -135,7 +146,7 @@ output{color:var(--gold);min-width:40px;text-align:right;font-weight:650;font-va
  #art .tools{gap:0}
  aside{display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:2px 0}
  .group{border:0;margin:0;padding:0}
- #detailGroup,#movement{grid-column:1/-1}
+ #detailGroup,#movement,#equipment{grid-column:1/-1}
  #special{grid-template-columns:repeat(4,minmax(0,1fr))}
  #special img{height:82px}
  .identity{align-self:center}
@@ -151,6 +162,11 @@ output{color:var(--gold);min-width:40px;text-align:right;font-weight:650;font-va
  #movement h3{grid-column:1/-1}
  #motionControls{grid-column:2;grid-row:2}
  #movement #leg,#movement #rate,#movement #limpRate,#movement #windRate,#jumpControls label,#jumpControls .flight{margin-top:0}
+}
+@media(min-width:540px) and (max-width:870px){
+ #gearSlots{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #gearSlots label:first-child:nth-last-child(odd){grid-column:auto}
+ #gearSlots label:first-child:nth-last-child(3n+2){grid-column:span 2}
 }
 @media(max-width:685px){
  header .wrap{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px 0}

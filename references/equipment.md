@@ -49,6 +49,8 @@ For a compatible indexed mesh with tags encoded in UV.x, add this top-level fiel
 
 The capture checks that each triangle has one known owner and every named region exists. Compare `parts` in the preview and final `capture.json` files. Each hash covers the region's triangle positions in order, independent of vertex numbering. A changed hash means positions or triangle order changed. Use the labels in [visible surface checks](tools.md#measure-visible-surfaces) to test which part shows at an overlap. Check UVs, paint and in-game behavior separately. Omit this field for standard texture UVs, separate nodes or another ownership scheme.
 
+For an animated gallery, map each choice to the surfaces it owns in the [equipment settings](publishing.md#offer-equipment-choices). Check the empty slot from both sides, including any previously hidden underlayer, handle, straps and shadows.
+
 ## Check Replacements in the First Preview
 
 1. Save the default view at a fixed camera and pose. Equip each item through the real application path. Compare the default, equipped and replacement-hidden states. With only the replacement hidden, the expected original layer should be absent. For an additive item the underlying figure should match the baseline.

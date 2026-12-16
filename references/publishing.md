@@ -74,6 +74,33 @@ For continuing updates, record the owner's choice outside version control in `$C
 
 Use `after_verified_turn` only when the owner has authorized continuing updates. Turning it off stops queueing and syncing. Registration alone grants no permission to publish. Keep a one-time deployment unbound.
 
+## Offer Equipment Choices
+
+Add an optional `gear` object beside `strides` in the approved [motion settings](../assets/viewer/runtime/README.md). Use one skinned mesh. Each entry in `parts` is a zero-based index into its glTF primitive list. Keep each removable piece on separate surfaces. Split the [cloth bindings](cloth.md) in the same order.
+
+```json
+{
+  "gear": {
+    "slots": [
+      {
+        "id": "shield",
+        "label": "Shield",
+        "options": [
+          {"id": "kite", "label": "Kite", "parts": [1, 2]},
+          {"id": "round", "label": "Round", "parts": [1, 3]},
+          {"id": "none", "label": "None", "parts": []}
+        ]
+      }
+    ],
+    "disarmed": ["shield"]
+  }
+}
+```
+
+**Full Kit** uses the first option in each slot. **Disarmed** uses the `none` option for each listed slot and restores the others to their defaults. A `none` option can reveal a lining. Options in the same slot can share parts, such as the handle in this example. Each part belongs to at most one slot. Unlisted parts always stay visible.
+
+Use stable lowercase IDs so saved links survive later edits. Test both presets, every option, a copied link and a switch to another model. Check the [exposed surfaces](equipment.md#decide-what-comes-off) in Spin and during motion. Still images show the original kit. Other GLB readers need the same visibility rules to avoid drawing all choices together.
+
 ## Export Cloth and Jump Tracks
 
 With the owner's approval, add a `tracks` object to the model's entry in `viewer-motion.json`. Each entry needs a project-relative file and the full lowercase SHA-256 of that file. The exporter checks the rig digest inside each track and includes the same bytes in both viewers.

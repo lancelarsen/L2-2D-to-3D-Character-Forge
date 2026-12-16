@@ -163,9 +163,17 @@ function splitMesh(mesh,binding,track) {
   cloth.material.side=DoubleSide;
   cloth.castShadow=cloth.receiveShadow=true;
   cloth.frustumCulled=false;
+  // Keep the fitted garment for the standing pose. Hide its simulated
+  // copy with the source, including shadows, even while changing gait.
+  const original = src.index;
+  let rigid;
   return {
-    attach(root) { src.setIndex(body); root.add(cloth); },
+    attach(root) { src.setIndex(body); rigid = src.index; root.add(cloth); },
+    rest() { src.setIndex(original); cloth.visible = false; },
     update(frames) {
+      src.setIndex(rigid);
+      cloth.visible = mesh.visible;
+      if (!cloth.visible) return;
       for (let i=0; i<n; i++) {
         const k=slots[i], x=offsets[3*i], y=offsets[3*i+1], z=offsets[3*i+2];
         for (let j=0;j<3;j++) pos.array[3*i+j]=frames[k+j]+x*frames[k+j+3]+y*frames[k+j+6]+z*frames[k+j+9];
@@ -184,9 +192,11 @@ export function attachWind(root, track, actions) {
   const surfaces=meshes.map((mesh,i)=>splitMesh(mesh,track.bindings[i],track)).filter(Boolean);
   const cage=new Float32Array(track.stride), framesFor=clothFrames(track);
   for (const surface of surfaces) surface.attach(root);
-  return (wind, sources=actions) => {
+  const animate = (wind, sources=actions) => {
     sampleWind(track,sources,wind,cage);
     const frames=framesFor(cage);
     for (const surface of surfaces) surface.update(frames);
   };
+  animate.rest = () => { for (const surface of surfaces) surface.rest(); };
+  return animate;
 }

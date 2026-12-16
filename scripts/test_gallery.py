@@ -339,6 +339,28 @@ class GalleryTests(unittest.TestCase):
         gallery.scheduled(self.project, self.site, False)
         self.assertFalse(out.exists())
 
+    def test_equipment_only_publishes_valid_choices_for_one_mesh(self):
+        folder = self.release("one")
+        data = gallery.verified(folder, self.project)
+        source, entry = self.approve_motion(data)
+        slot = dict(id="cape", label="Cape", options=[dict(id="red", label="Red", parts=[0]),
+                                                      dict(id="none", label="None", parts=[])])
+        entry["gear"] = dict(slots=[slot], disarmed=["cape"])
+        fit.save(self.project/"viewer-motion.json", {source:entry})
+        motion = gallery.motion(self.project, {source:None}, "one", lambda *args: "model")
+        self.assertEqual(motion["gear"], entry["gear"])
+        doc = gallery.check_motion(animated_triangle())
+        for parts in ([True], [-1], [1], [0,0], ["0"]):
+            slot["options"][0]["parts"] = parts
+            with self.assertRaises(ValueError):
+                gallery.check_gear(entry["gear"], doc)
+        slot["options"][0]["parts"] = [0]
+        for invalid in [dict(label="</script>"), dict(id="bad.name"), dict(options=[])]:
+            with self.assertRaises(ValueError):
+                gallery.check_gear(dict(slots=[{**slot,**invalid}],disarmed=["cape"]), doc)
+        with self.assertRaises(ValueError):
+            gallery.check_gear(dict(slots=[slot,dict(slot,id="other")],disarmed=["cape"]), doc)
+
     def test_motion_offline_and_hosted_use_identical_approved_bytes(self):
         folder = self.release("one")
         data = gallery.verified(folder, self.project)

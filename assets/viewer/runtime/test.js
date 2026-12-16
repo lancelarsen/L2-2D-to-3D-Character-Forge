@@ -4,10 +4,31 @@ import { readFileSync } from "node:fs";
 import { Script } from "node:vm";
 import { AnimationClip, AnimationMixer, NumberKeyframeTrack, Object3D } from "three";
 import { Stride, transfer } from "./animation.js";
-import { create } from "./stage.js";
+import { create, fitGear } from "./stage.js";
 import { jumpFrame } from "./jump.js";
 import { readWind, sampleWind } from "./wind.js";
 import { readBoneWind, attachBoneWind } from "./bone-wind.js";
+
+test("equipment keeps shared fittings, the base and the original surface counts", () => {
+  const gear = {slots:[
+    {id:"left", options:[{id:"a",parts:[1,2]}, {id:"b",parts:[2,3]}, {id:"none",parts:[]}]},
+    {id:"cloth", options:[{id:"full",parts:[4]}, {id:"none",parts:[5]}]}
+  ]};
+  const surfaces = Array.from({length:6}, () => ({visible:true,
+    geometry:{attributes:{position:{count:4}},index:{count:6}}}));
+  const stats = {};
+  const equip = fitGear(surfaces, gear, stats);
+  const check = (selection, shown) => {
+    equip(selection);
+    assert.deepEqual(surfaces.flatMap((s,i) => s.visible ? [i] : []), shown);
+    assert.deepEqual(stats, {vertices:4*shown.length, triangles:2*shown.length});
+  };
+  check(undefined, [0,1,2,4]);
+  surfaces[4].geometry.index.count = 0; // dynamic garment moved to its own geometry
+  check({left:"b"}, [0,2,3,4]);
+  check({left:"none",cloth:"none"}, [0,5]);
+  check({left:"unknown"}, [0,1,2,4]);
+});
 
 test("joint cloth blends wind, wraps phases and stays fixed on repeated draws", () => {
   let meta=JSON.stringify({scale:.001,bones:[1],maxWind:1,clips:{Walk:2}});

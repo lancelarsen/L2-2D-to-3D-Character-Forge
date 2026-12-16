@@ -6,7 +6,7 @@ const state = {models: [], current: null, view: "spin", page: 0, angle: 0};
 let timer, messageTimer, pending = 0;
 let motion, runtime;
 const homePitch = 6;
-const gaitNames = {walk:"Walk", run:"Run", limp:"Limp", jump:"Jump"};
+const gaitNames = {spin:"Spin", walk:"Walk", run:"Run", limp:"Limp", jump:"Jump"};
 const speed = $("#speed"), intensity = $("#intensity");
 const wind = $("#wind");
 const isSpin = () => state.view === "spin";
@@ -85,7 +85,10 @@ function createPanel(root, prefix) {
   }
   function fit(sync = true) {
     z = 1; x = y = 0; panMode = false;
-    if (moving()) { motion.yaw = 0; motion.pitch = homePitch; }
+    if (moving()) {
+      motion.yaw = 0; motion.pitch = homePitch;
+      if (sync && isSpin()) spinAngle(0);
+    }
     update(sync);
   }
   function update(sync = true) {
@@ -193,7 +196,10 @@ function createPanel(root, prefix) {
     if (touches.delete(e.pointerId) && touches.size) last = {...touches.values().next().value,pan:true};
   };
   function orbit(dx, dy) {
-    motion.yaw = ((motion.yaw + dx) % 360 + 360) % 360;
+    if (isSpin()) {
+      if (motion.playing) setPlaying(false);
+      spinAngle(((state.angle - dx) % 360 + 360) % 360);
+    } else motion.yaw = ((motion.yaw + dx) % 360 + 360) % 360;
     motion.pitch = bound(motion.pitch + dy, -88, 88);
     requestDraw();
     syncURL();
@@ -230,9 +236,16 @@ const artwork = createPanel(art, "art"), subject = createPanel(display, "zoom");
 
 function urlState() {
   const q = new URLSearchParams({model:state.current.id,view:state.view});
-  if (isSpin()) q.set("angle",state.angle);
+  if (isSpin()) q.set("angle", Number(state.angle.toFixed(3)));
+  if (state.gear) {
+    for (const slot of state.current.motion.gear.slots) {
+      if (state.gear[slot.id] !== slot.options[0].id) q.set("gear."+slot.id, state.gear[slot.id]);
+    }
+  }
   if (motion) {
-    for (const key of ["yaw","pitch","speed","phase"]) q.set(key, Number(motion[key].toFixed(4)));
+    if (isSpin()) q.set("live","1");
+    const fields = isSpin() ? ["pitch","speed"] : ["yaw","pitch","speed","phase"];
+    for (const key of fields) q.set(key, Number(motion[key].toFixed(4)));
     if (state.view === "jump") {
       q.set("height",motion.height);
       q.set("length",motion.length);
@@ -353,21 +366,114 @@ function loadRuntime() {
   return runtime;
 }
 
-function setTransport(cycle) {
+// Keep one selection per model view. Still images always show the original
+// full kit. A live model consumes the same slot IDs across every movement.
+function setupGear(q) {
+  const group = $("#equipment"), list = $("#gearSlots");
+  const data = state.current.motion;
+  const spec = data?.src && data.gear;
+  list.replaceChildren();
+  state.gear = null;
+  group.hidden = !spec?.slots?.length;
+  if (group.hidden) return;
+
+  const selected = Object.create(null);
+  for (const slot of spec.slots) {
+    const label = document.createElement("label");
+    label.textContent = slot.label;
+    const box = document.createElement("span");
+    box.className = "picker";
+    const input = document.createElement("select");
+    input.dataset.slot = slot.id;
+    input.setAttribute("aria-label",slot.label);
+    const saved = q.get("gear."+slot.id);
+    for (const option of slot.options) input.add(new Option(option.label,option.id));
+    selected[slot.id] = slot.options.some(o => o.id === saved) ? saved : slot.options[0].id;
+    input.onchange = () => {
+      if (slot.options.some(o => o.id === input.value)) applyGear({...state.gear, [slot.id]:input.value});
+    };
+    box.append(input, $(".picker svg").cloneNode(true));
+    label.append(box);
+    list.append(label);
+  }
+  state.gear = selected;
+  $("#disarmed").hidden = !spec.disarmed?.length;
+  showGear();
+}
+
+function kit(disarm) {
+  const {slots,disarmed} = state.current.motion.gear;
+  return Object.fromEntries(slots.map(slot => [slot.id,
+    disarm && disarmed?.includes(slot.id) ? "none" : slot.options[0].id]));
+}
+function wearing(preset) {
+  return Object.keys(preset).every(id => state.gear[id] === preset[id]);
+}
+function showGear() {
+  if (!state.gear) return;
+  const full = wearing(kit(false));
+  $("#fullKit").setAttribute("aria-pressed",full);
+  $("#disarmed").setAttribute("aria-pressed",wearing(kit(true)));
+  for (const input of $("#gearSlots").querySelectorAll("select")) input.value = state.gear[input.dataset.slot];
+  $("#gearNote").hidden = full || isSpin() || !!motion;
+}
+function applyGear(selected) {
+  if (wearing(selected)) return;
+  state.gear = selected;
+  if (motion) {
+    motion.gear = selected;
+    requestDraw();
+    syncURL();
+    showGear();
+  } else {
+    // Carry over the exact angle, framing and pause state from the turntable.
+    const q = new URLSearchParams();
+    if (isSpin()) {
+      q.set("angle",state.angle);
+      if (!timer) q.set("paused","1");
+      subject.store(q);
+    } else {
+      const view = state.view.toLowerCase();
+      q.set("angle", ["side","profile"].includes(view) ? 90 : ["back","rear"].includes(view) ? 180 : 0);
+    }
+    movement("spin",q);
+    subject.restore(q);
+  }
+  if (display.getBoundingClientRect().bottom < 100) display.scrollIntoView({block:"start"});
+}
+$("#fullKit").onclick = () => applyGear(kit(false));
+$("#disarmed").onclick = () => applyGear(kit(true));
+
+// Captured frames start at front and reach the right profile at 90°.
+// Live movement cameras start at the right profile instead.
+function spinAngle(angle) {
+  state.angle = angle;
+  motion.phase = angle / 360;
+  motion.yaw = 90 - angle;
+}
+function setTransport(active) {
+  const cycle = active && !isSpin();
   range.max = cycle ? "1000" : "360";
-  range.step = cycle ? "1" : "2";
+  range.step = active ? "1" : "2";
   range.setAttribute("aria-label", cycle ? "Movement Cycle" : "Spin Angle");
   range.removeAttribute("aria-valuetext");
-  $("#motionControls").hidden = !cycle;
-  $("#windRate").hidden = true;
+  $("#motionControls").hidden = !active;
+  if (!active) $("#windRate").hidden = true;
   $("#readout").classList.toggle("cycle", cycle);
 }
 function markView() {
+  showGear();
   for (const btn of document.querySelectorAll("[data-view],[data-gait]")) {
     btn.setAttribute("aria-pressed", (btn.dataset.gait || btn.dataset.view) === state.view);
   }
 }
 function showCycle() {
+  if (isSpin()) {
+    range.value = Math.round(state.angle);
+    range.style.setProperty("--pct", state.angle/3.6+"%");
+    $("#readout").textContent = Math.round(state.angle)+"°";
+    return;
+  }
   const pct = motion.phase * 100;
   range.value = Math.round(pct * 10);
   range.style.setProperty("--pct", pct+"%");
@@ -408,7 +514,7 @@ function showWind() {
   wind.style.setProperty("--pct", 100*motion.wind/wind.max+"%");
   $("#windRate output").textContent = motion.wind.toFixed(1)+" m/s";
   wind.setAttribute("aria-valuetext", motion.wind.toFixed(1)+" meters per second");
-  $("#windRate").hidden = false;
+  $("#windRate").hidden = isSpin();
 }
 function showIntensity() {
   const levels = motion.levels;
@@ -428,7 +534,12 @@ function requestDraw() {
     const dt = motion.time ? bound((now-motion.time)/1000,0,.1) : 0;
     motion.time = now;
     try {
+      if (isSpin() && motion.playing) spinAngle((state.angle + dt*motion.speed*30) % 360);
       motion.phase = motion.stage.draw(motion, dt);
+      if (motion.gear && motion.gear !== motion.drawnGear) {
+        showStats(motion.stage.stats);
+        motion.drawnGear = motion.gear;
+      }
       showCycle();
       if (state.view === "jump" && motion.playing && motion.phase >= 1) setPlaying(false);
       if (motion.playing) { requestDraw(); syncURL(); }
@@ -449,6 +560,7 @@ function exitMotion() {
   showStats(state.current);
 }
 function fallback(error) {
+  if (state.gear) state.gear = kit(false);
   choose("spin",state.angle,true,false);
   const reason = error?.message?.includes("WebGL") ? error.message :
     "Movement couldn’t load. Spin and the still views are available. Select a movement to try again.";
@@ -510,12 +622,11 @@ function movement(gait, q, leg) {
     const canvas = document.createElement("canvas");
     canvas.setAttribute("aria-hidden","true");
     subject.img.parentElement.append(canvas);
-    $("#motionStatus").textContent = "Loading Movement…";
+    $("#motionStatus").textContent = gait === "spin" ? "Loading Equipment…" : "Loading Movement…";
     $("#motionStatus").hidden = false;
     $(".rail").hidden = false;
-    setTransport(true);
     motion = {
-      canvas, abort:new AbortController(),
+      canvas, abort:new AbortController(), gear:state.gear,
       phase:bound(q?.get("phase"),0,1),
       speed:Math.round(bound(q?.get("speed") ?? 1,.5,1.5)*20)/20,
       leg:q?.get("leg")==="right" ? "right" : "left"
@@ -537,17 +648,21 @@ function movement(gait, q, leg) {
     motion.yaw = bound(q?.get("yaw"),-360,360);
     motion.pitch = bound(q?.get("pitch") ?? homePitch,-88,88);
   }
-  if (!fresh && (gait === "jump" || state.view === "jump")) motion.phase = 0;
+  if (gait === "spin") spinAngle(fresh ? bound(q?.get("angle"),0,360) : (450-motion.yaw)%360);
+  else if (!fresh && (isSpin() || gait === "jump" || state.view === "jump")) motion.phase = 0;
   state.view = gait;
+  setTransport(true);
   if (leg) motion.leg = leg;
-  $("#viewTitle").textContent = gaitNames[gait] + (gait === "limp" ? " · " + (motion.leg==="right"?"Right":"Left") : "");
+  $("#viewTitle").textContent = isSpin() ? "Live Spin" : gaitNames[gait] + (gait === "limp" ? " · " + (motion.leg==="right"?"Right":"Left") : "");
   $("#leg").hidden = gait !== "limp";
   for (const b of document.querySelectorAll("[data-leg]")) b.setAttribute("aria-pressed",b.dataset.leg === motion.leg);
   markView();
-  setPlaying(leg ? motion.playing : q?.get("paused")!=="1");
+  const autoplay = q?.get("paused")!=="1" && (!isSpin() || !matchMedia("(prefers-reduced-motion: reduce)").matches);
+  setPlaying(leg ? motion.playing : autoplay);
   if (fresh) loadModel(motion, state.current.motion);
   else if (motion.stage) motion.phase = motion.stage.select(clipName(), motion.phase, motion.playing);
   showRate();
+  if (motion.stage?.maxWind) showWind();
   showJump();
   showIntensity();
   showCycle();
@@ -622,7 +737,8 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});
 range.oninput = () => {
   stop();
   if (motion) {
-    motion.phase = Number(range.value)/1000;
+    if (isSpin()) spinAngle(Number(range.value));
+    else motion.phase = Number(range.value)/1000;
     showCycle();
     requestDraw();
   } else turn(Number(range.value));
@@ -703,6 +819,7 @@ function showStats(item) {
 function select(item,q=new URLSearchParams()) {
   exitMotion();
   clearFrames(); state.current=item;
+  setupGear(q);
   $("#movement").hidden = !item.motion?.src;
   $('[data-gait="jump"]').hidden = !item.motion?.jump;
   picker.value=item.id;
@@ -710,7 +827,10 @@ function select(item,q=new URLSearchParams()) {
   $("#collection").textContent=item.collection;
   showStats(item);
   $("#standard").replaceChildren(); $("#special").replaceChildren();
-  const spinBtn=button($("#standard"),"",()=>choose("spin"));
+  const spinBtn=button($("#standard"),"",()=>{
+    if (state.gear && !wearing(kit(false))) movement("spin");
+    else choose("spin");
+  });
   spinBtn.innerHTML='<svg aria-hidden="true"><use href="#spin"/></svg>Spin';
   spinBtn.dataset.view="spin";
   const rank = v => ["front","profile","side","back","rear"].indexOf(v.id.toLowerCase());
@@ -734,7 +854,9 @@ function select(item,q=new URLSearchParams()) {
   if (item.art.length>1) item.art.forEach((url,i)=>button($("#pages"),String(i+1),()=>{sheet(i);syncURL();}));
   sheet(Math.round(bound(q.get("sheet"),0,item.art.length-1)));
   const gait = q.get("view");
-  if (item.motion?.src && Object.hasOwn(gaitNames,gait) && (gait !== "jump" || item.motion.jump)) movement(gait,q);
+  const live = state.gear && (q.get("live")==="1" || !wearing(kit(false)));
+  if (live && (!gait || gait==="spin")) movement("spin",q);
+  else if (gait !== "spin" && item.motion?.src && Object.hasOwn(gaitNames,gait) && (gait !== "jump" || item.motion.jump)) movement(gait,q);
   else choose(q.get("view"),bound(q.get("angle"),0,360),false,q.get("paused")!=="1");
   artwork.restore(q); subject.restore(q);
   syncURL();
@@ -749,7 +871,7 @@ picker.onchange=()=>select(state.models[picker.selectedIndex]);
 $("#copy").onclick=async()=>{
   if (!motion) stop();
   // A shared inspection angle should stay put until the recipient presses Play.
-  const link=location.href.split("#")[0]+urlState()+(isSpin() ? "&paused=1" : "");
+  const link=location.href.split("#")[0]+urlState()+(isSpin() && !motion ? "&paused=1" : "");
   try { await navigator.clipboard.writeText(link); message("View link copied"); }
   catch { window.prompt("Copy this view link",link); }
 };

@@ -178,6 +178,30 @@ async function download(src, signal) {
   return response.arrayBuffer();
 }
 
+// The manifest addresses skinned primitives in glTF order. An option may
+// reuse a component of its sibling (for example a shared handle).
+export function fitGear(meshes, gear, stats) {
+  if (!gear) return () => {};
+  const counts = meshes.map(({geometry:g}) => [g.attributes.position.count,
+    (g.index?.count ?? g.attributes.position.count)/3]);
+  const parts = gear.slots.map(slot => new Set(slot.options.flatMap(option => option.parts)));
+  let previous;
+  return (selected = null) => {
+    if (previous === selected) return;
+    previous = selected;
+    gear.slots.forEach((slot, i) => {
+      const option = slot.options.find(o => o.id === selected?.[slot.id]) ?? slot.options[0];
+      for (const index of parts[i]) meshes[index].visible = option.parts.includes(index);
+    });
+    stats.vertices = stats.triangles = 0;
+    meshes.forEach((mesh, i) => {
+      if (!mesh.visible) return;
+      stats.vertices += counts[i][0];
+      stats.triangles += counts[i][1];
+    });
+  };
+}
+
 export async function create(canvas, motion, signal) {
   const gl = canvas.getContext("webgl2", {alpha:true, antialias:true});
   if (!gl) throw new Error("Movement needs WebGL 2. Spin and the still views are available.");
@@ -209,13 +233,10 @@ export async function create(canvas, motion, signal) {
     // Fit other characters to this studio without changing their authored
     // stride-to-height ratio. The rig and belt share one scale factor.
     gltf.scene.updateMatrixWorld(true);
-    const extent = new Box3().setFromObject(gltf.scene).getSize(new Vector3());
-    const unit = .141 / Math.max(extent.y, extent.x * 1.1, extent.z * 1.1);
-    if (!Number.isFinite(unit) || unit <= 0) throw new Error("Invalid model size");
-    gltf.scene.scale.multiplyScalar(unit);
-    const stats = {vertices:0, triangles:0};
+    const stats = {vertices:0, triangles:0}, meshes = [];
     gltf.scene.traverse(obj => {
       if (!obj.isMesh) return;
+      if (obj.isSkinnedMesh) meshes.push(obj);
       const count = obj.geometry.attributes.position.count;
       stats.vertices += count;
       stats.triangles += (obj.geometry.index?.count ?? count) / 3;
@@ -224,6 +245,19 @@ export async function create(canvas, motion, signal) {
       // A rest-pose bounding sphere can reject a raised foot at high zoom.
       obj.frustumCulled = false;
     });
+    const equip = fitGear(meshes, motion.gear, stats);
+    // Frame the original kit once. A taller optional hat or staff must
+    // not shrink the original character or recenter a paused close-up.
+    equip();
+    const box = new Box3();
+    if (motion.gear) {
+      for (const mesh of meshes) if (mesh.visible) box.expandByObject(mesh);
+    } else box.setFromObject(gltf.scene);
+    const extent = box.getSize(new Vector3());
+    const unit = .141 / Math.max(extent.y, extent.x * 1.1, extent.z * 1.1);
+    if (!Number.isFinite(unit) || unit <= 0) throw new Error("Invalid model size");
+    gltf.scene.scale.multiplyScalar(unit);
+    let spinning = false;
     let wind, drape, maxWind, reach, track, digest, jump, jumping = false;
     if (windFile || jumpFile) {
       try {
@@ -279,6 +313,17 @@ export async function create(canvas, motion, signal) {
     return {
       stats, maxWind, canJump:!!jump,
       select(name, phase, blend) {
+        spinning = name === "Spin";
+        if (spinning) {
+          if (jumping) jump.stop();
+          jumping = false;
+          cycle.current = undefined;
+          cycle.origin = 0;
+          for (const clip of cycle.actions) clip.action.setEffectiveWeight(0);
+          mixer.update(0);
+          gltf.scene.position.set(0,0,0);
+          return phase;
+        }
         if (name === "Jump") {
           for (const clip of cycle.actions) clip.action.setEffectiveWeight(0);
           jump.start();
@@ -300,7 +345,15 @@ export async function create(canvas, motion, signal) {
         if (!width || !height) return view.phase;
         if (w !== width || h !== height) renderer.setSize(w=width, h=height, false);
         const scale = jumping ? jump.scale*unit : 0;
-        setView(camera, view, w/h, reach, scale);
+        equip(view.gear);
+        setView(camera, view, w/h, spinning ? null : reach, scale);
+        if (spinning) {
+          wind?.rest?.();
+          drape?.rest?.();
+          floor(0,0);
+          renderer.render(scene, camera);
+          return view.phase;
+        }
         const phase = jumping ? jump.draw(view, dt) : cycle.pose(view.phase, view.speed, view.playing, dt);
         const sources = jumping ? jump.sources : undefined;
         wind?.(view.wind, sources);

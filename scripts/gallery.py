@@ -306,6 +306,44 @@ def check_gaits(doc, binary, joints, expected=GAITS):
         fit.require(rigged, "Each gait must animate the skeleton")
 
 
+def check_gear(gear, doc):
+    """Identify optional surfaces in one skinned mesh. Never publish arbitrary model metadata."""
+    fit.require(isinstance(gear, dict) and set(gear) == {"slots", "disarmed"} and
+                isinstance(gear["slots"], list) and 1 <= len(gear["slots"]) <= 16,
+                "Expected equipment slots and a Disarmed preset")
+    nodes = [node for node in doc["nodes"] if "mesh" in node]
+    fit.require(len(doc["meshes"]) == len(nodes) == 1 and "skin" in nodes[0],
+                "Equipment requires one skinned mesh")
+    count = len(doc["meshes"][0]["primitives"])
+    slots, assigned = set(), set()
+
+    def item(obj, child, seen):
+        fit.require(isinstance(obj, dict) and set(obj) == {"id", "label", child} and
+                    isinstance(obj["id"], str) and re.fullmatch(r"[a-z][a-z0-9-]{0,39}", obj["id"]) and
+                    obj["id"] not in seen and isinstance(obj["label"], str) and
+                    re.fullmatch(r"[\w][\w '+-]{0,39}", obj["label"]) and
+                    isinstance(obj[child], list), "Invalid equipment ID, label or choices")
+        seen.add(obj["id"])
+
+    for slot in gear["slots"]:
+        item(slot, "options", slots)
+        fit.require(2 <= len(slot["options"]) <= 32, "Expected two or more equipment choices")
+        choices, owned = set(), set()
+        for option in slot["options"]:
+            item(option, "parts", choices)
+            parts = option["parts"]
+            fit.require(all(type(p) is int and 0 <= p < count for p in parts) and
+                        len(set(parts)) == len(parts), "Invalid equipment surface")
+            owned.update(parts)
+        fit.require("none" in choices and owned and not assigned.intersection(owned),
+                    "Use a None option and independent equipment slots")
+        assigned.update(owned)
+    preset = gear["disarmed"]
+    fit.require(isinstance(preset, list) and preset and all(isinstance(k, str) and k in slots for k in preset)
+                and len(set(preset)) == len(preset), "Invalid Disarmed preset")
+    return gear
+
+
 def motion(project, sources, slug, write):
     """The owner approves the artwork, model ID and precise downloadable bytes together."""
     path = project / "viewer-motion.json"
@@ -318,8 +356,8 @@ def motion(project, sources, slug, write):
     for source in sources.keys() & approved.keys():
         entry = approved[source]
         required = {"model", "file", "sha256", "strides"}
-        fit.require(isinstance(entry, dict) and required <= entry.keys() <= required | {"contacts", "limpLevels", "tracks"},
-                    "Expected model, file, sha256, strides and optional contacts, limpLevels and tracks in viewer-motion.json")
+        fit.require(isinstance(entry, dict) and required <= entry.keys() <= required | {"contacts", "limpLevels", "tracks", "gear"},
+                    "Expected model, file, sha256, strides and optional contacts, limpLevels, tracks and gear in viewer-motion.json")
         fit.require(isinstance(entry["model"], str) and re.fullmatch(r"[a-z0-9][a-z0-9-]{0,79}", entry["model"]),
                     "Motion requires the default model ID")
         if entry["model"] != slug:
@@ -359,6 +397,8 @@ def motion(project, sources, slug, write):
         raise ValueError("Invalid motion GLB") from error
     uri = "data:model/gltf-binary;base64," + base64.b64encode(raw).decode("ascii")
     result = dict(src=write(slug, "motion.glb", digest, raw, uri), strides=strides)
+    if "gear" in match:
+        result["gear"] = check_gear(match["gear"], doc)
     if contacts:
         result["contacts"] = contacts
     if "limpLevels" in match:
