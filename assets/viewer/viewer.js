@@ -8,6 +8,7 @@ let motion, runtime;
 const homePitch = 6;
 const gaitNames = {walk:"Walk", run:"Run", limp:"Limp"};
 const speed = $("#speed"), intensity = $("#intensity");
+const wind = $("#wind");
 const isSpin = () => state.view === "spin";
 const bound = (v, min, max) => Math.max(min, Math.min(max, Number(v) || 0));
 function message(t, persist = false) {
@@ -232,6 +233,7 @@ function urlState() {
   if (isSpin()) q.set("angle",state.angle);
   if (motion) {
     for (const key of ["yaw","pitch","speed","phase"]) q.set(key, Number(motion[key].toFixed(4)));
+    if (motion.wind != null) q.set("wind",motion.wind);
     if (state.view === "limp") {
       q.set("leg", motion.leg);
       if (motion.levels) q.set("intensity", motion.intensity);
@@ -353,6 +355,7 @@ function setTransport(cycle) {
   range.setAttribute("aria-label", cycle ? "Movement Cycle" : "Spin Angle");
   range.removeAttribute("aria-valuetext");
   $("#motionControls").hidden = !cycle;
+  $("#windRate").hidden = true;
   $("#readout").classList.toggle("cycle", cycle);
 }
 function markView() {
@@ -373,6 +376,14 @@ function showRate() {
   speed.style.setProperty("--pct", (motion.speed - .5)*100+"%");
   $("#rate output").textContent = motion.speed+"×";
   speed.setAttribute("aria-valuetext", motion.speed+" times");
+}
+function showWind() {
+  wind.max = motion.stage.maxWind;
+  wind.value = motion.wind;
+  wind.style.setProperty("--pct", 100*motion.wind/wind.max+"%");
+  $("#windRate output").textContent = motion.wind.toFixed(1)+" m/s";
+  wind.setAttribute("aria-valuetext", motion.wind.toFixed(1)+" meters per second");
+  $("#windRate").hidden = false;
 }
 function showIntensity() {
   const levels = motion.levels;
@@ -431,6 +442,15 @@ async function loadModel(session, data) {
     const stage = await api.create(canvas, data, abort.signal);
     if (motion !== session) { stage.dispose(); return; }
     session.stage = stage;
+    if (stage.maxWind) {
+      session.wind = bound(session.wind,0,stage.maxWind);
+      showWind();
+      syncURL();
+    } else if (data.wind) {
+      delete session.wind;
+      message("Wind couldn’t load. Using the original movement.");
+      syncURL();
+    }
     showStats(stage.stats);
     stage.select(clipName(), session.phase, false);
     canvas.addEventListener("webglcontextlost", () => {
@@ -466,6 +486,10 @@ function movement(gait, q, leg) {
       speed:Math.round(bound(q?.get("speed") ?? 1,.5,1.5)*20)/20,
       leg:q?.get("leg")==="right" ? "right" : "left"
     };
+    if (state.current.motion.wind) {
+      const value = q?.get("wind")?.trim();
+      motion.wind = value && Number.isFinite(Number(value)) ? Math.round(Number(value)*10)/10 : 1;
+    }
     const levels = state.current.motion.limpLevels;
     if (Number.isInteger(levels?.count) && levels.count >= 2 && levels.count <= 9 &&
         Number.isInteger(levels.default) && levels.default >= 1 && levels.default <= levels.count) {
@@ -500,6 +524,13 @@ intensity.oninput = () => {
   if (motion.stage) motion.phase = motion.stage.select(clipName(), motion.phase, motion.playing);
   showIntensity();
   showCycle();
+  requestDraw();
+  syncURL();
+};
+wind.oninput = () => {
+  if (!motion?.stage?.maxWind) return;
+  motion.wind = Number(wind.value);
+  showWind();
   requestDraw();
   syncURL();
 };

@@ -7,18 +7,22 @@ import {
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { Stride } from "./animation.js";
+import { attachWind, readWind, windReach } from "./wind.js";
 
 // Distances are metres. Character up is +Y, forward +Z and right -X.
 const centre = new Vector3(0, .074, 0);
-function setView(camera, {yaw, pitch, x, y, zoom}, aspect) {
-  // Fixed frame for all gaits. A stride should never pump the camera.
-  const h = Math.max(.086, .073 / aspect) / zoom, w = h * aspect;
-  camera.left = w * (-1 - 2*x);
-  camera.right = w * (1 - 2*x);
+function setView(camera, {yaw, pitch, x, y, zoom, wind}, aspect, reach) {
+  // Fit the whole wind envelope on narrow screens, independent of stride phase.
+  const a = yaw * Math.PI / 180, b = pitch * Math.PI / 180;
+  const width = Math.max(.086 * aspect, .073);
+  const extra = reach ? Math.max(0, reach(wind, a) - width) / 2 : 0;
+  const shift = -Math.sign(Math.cos(a)) * extra;
+  const w = (width + extra) / zoom, h = w / aspect;
+  camera.left = shift + w * (-1 - 2*x);
+  camera.right = shift + w * (1 - 2*x);
   camera.top = h * (1 + 2*y);
   camera.bottom = h * (-1 + 2*y);
   camera.updateProjectionMatrix();
-  const a = yaw * Math.PI / 180, b = pitch * Math.PI / 180;
   camera.position.set(-Math.cos(a) * Math.cos(b), Math.sin(b), Math.sin(a) * Math.cos(b))
     .multiplyScalar(.32).add(centre);
   camera.lookAt(centre);
@@ -153,6 +157,12 @@ function release(scene) {
   }
 }
 
+async function download(src, signal) {
+  const response = await fetch(src, {signal});
+  if (!response.ok) throw new Error("Movement file unavailable");
+  return response.arrayBuffer();
+}
+
 export async function create(canvas, motion, signal) {
   const gl = canvas.getContext("webgl2", {alpha:true, antialias:true});
   if (!gl) throw new Error("Movement needs WebGL 2. Spin and the still views are available.");
@@ -165,9 +175,8 @@ export async function create(canvas, motion, signal) {
     gl.getExtension("WEBGL_lose_context")?.loseContext();
   }
   try {
-    const response = await fetch(motion.src, {signal});
-    if (!response.ok) throw new Error("Movement file unavailable");
-    const bytes = await response.arrayBuffer();
+    const windFile = motion.wind && download(motion.wind, signal).catch(() => null);
+    const bytes = await download(motion.src, signal);
     signal.throwIfAborted();
     // A gallery GLB must be self-contained even when the viewer is offline.
     const manager = new LoadingManager();
@@ -198,6 +207,21 @@ export async function create(canvas, motion, signal) {
       // A rest-pose bounding sphere can reject a raised foot at high zoom.
       obj.frustumCulled = false;
     });
+    let wind, maxWind, reach;
+    if (windFile) {
+      try {
+        const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+        const digest = Array.from(hash, x => x.toString(16).padStart(2,"0")).join("");
+        const track = readWind(await windFile, digest, cycle.actions);
+        wind = attachWind(gltf.scene, track, cycle.actions);
+        maxWind = track.maxWind;
+        reach = windReach(track, unit);
+      } catch (error) {
+        // The original skin remains playable if a supplemental track is unavailable.
+        if (!signal.aborted) console.warn("Wind unavailable", error);
+      }
+      signal.throwIfAborted();
+    }
     renderer = new WebGLRenderer({canvas, context:gl, alpha:true, antialias:true});
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.shadowMap.enabled = true;
@@ -207,14 +231,15 @@ export async function create(canvas, motion, signal) {
     const camera = new OrthographicCamera(-1,1,1,-1,.001,.9);
     let w = 0, h = 0;
     return {
-      stats,
+      stats, maxWind,
       select: (name, phase, blend) => cycle.select(name, phase, blend),
       draw(view, dt) {
         const width = canvas.clientWidth, height = canvas.clientHeight;
         if (!width || !height) return view.phase;
         if (w !== width || h !== height) renderer.setSize(w=width, h=height, false);
-        setView(camera, view, w/h);
+        setView(camera, view, w/h, reach);
         const phase = cycle.pose(view.phase, view.speed, view.playing, dt);
+        wind?.(view.wind);
         floor(cycle.distance * unit);
         renderer.render(scene, camera);
         return phase;

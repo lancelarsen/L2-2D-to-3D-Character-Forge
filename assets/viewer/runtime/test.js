@@ -5,6 +5,7 @@ import { Script } from "node:vm";
 import { AnimationClip, AnimationMixer, NumberKeyframeTrack, Object3D } from "three";
 import { Stride, transfer } from "./animation.js";
 import { create } from "./stage.js";
+import { readWind, sampleWind } from "./wind.js";
 
 const strides = { Walk:.07, Run:.11, LimpLeft:.05, LimpRight:.05 };
 const near = (a, b) => assert.ok(Math.abs(a-b) < 1e-6, a + " vs " + b);
@@ -136,6 +137,36 @@ test("Reject ambiguous contact timelines", () => {
   for (const marks of [[0,1],[0,.3,.7,1],[0,.2,.2,.4,1],[0,NaN,1]]) {
     assert.throws(() => character({Walk:marks}), /contacts/);
   }
+});
+
+test("Wind samples follow phase, speed selection and gait weights, including the loop seam", () => {
+  const track = {scale:1, maxWind:1, clips:new Map([
+    ["Walk", {frames:2, positions:[0,4,8,12]}],
+    ["Run", {frames:2, positions:[16,20,24,28]}]
+  ])};
+  const action = (name,time,weight=1) => ({name,duration:2,action:{time,getEffectiveWeight:()=>weight}});
+  const cage = new Float32Array(1);
+  for (const [time,wind,height] of [[0,0,0],[.5,.25,4],[1.5,1,10],[2,1,8],[2,0,0],[1,2,12]]) {
+    sampleWind(track,[action("Walk",time)],wind,cage);
+    near(cage[0],height);
+  }
+  sampleWind(track,[action("Walk",0,.25),action("Run",0,.75)],.5,cage);
+  near(cage[0],16);
+});
+
+test("Wind decoding rejects another rig, truncated data and missing gaits", () => {
+  const meta = JSON.stringify({rows:2,cols:2,points:1,meshes:[],maxWind:1,scale:.01,clips:{Walk:2}});
+  const header = new TextEncoder().encode(meta.padEnd(Math.ceil(meta.length/4)*4));
+  const bytes = new ArrayBuffer(40+header.length+8+2*2*12*2);
+  const view = new DataView(bytes);
+  view.setUint32(0,0x574e4431);
+  view.setUint32(36,header.length,true);
+  new Uint8Array(bytes,40,header.length).set(header);
+  const digest = "0".repeat(64);
+  assert.equal(readWind(bytes,digest,[{name:"Walk"}]).maxWind,1);
+  assert.throws(()=>readWind(bytes,"1".repeat(64),[]));
+  assert.throws(()=>readWind(bytes.slice(0,-2),digest,[]));
+  assert.throws(()=>readWind(bytes,digest,[{name:"Run"}]));
 });
 
 test("Missing WebGL reports an actionable fallback before downloading a GLB", async () => {

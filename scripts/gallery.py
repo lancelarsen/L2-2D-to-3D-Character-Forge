@@ -473,6 +473,24 @@ def finish(directory, project, data, local_only=False):
               site["project_id"], "using references/publishing.md. Check the live version before reporting.")
 
 
+def retain_wind(target, previous, item, staged):
+    """Carry a Site's existing cloth bake forward only for the exact same rig."""
+    motion = item.get("motion")
+    old = previous.get("motion", {})
+    if not motion or not old.get("wind") or old.get("src") != motion["src"]:
+        return
+    slug = item["id"]
+    path = target / "models" / slug / "wind.bin"
+    fit.require(path.resolve() == path and path.is_file(), "Missing Site wind track")
+    raw = path.read_bytes()
+    url = f"models/{slug}/wind.bin?v={hashlib.sha256(raw).hexdigest()[:16]}"
+    fit.require(old["wind"] == url and raw[:4] == b"WND1" and
+                raw[4:36].hex() == fit.sha(staged / "motion.glb"),
+                "Site wind track changed or does not match the approved rig")
+    (staged / "wind.bin").write_bytes(raw)
+    motion["wind"] = url
+
+
 def publish_files(site, entries, project, key=None, label=None):
     """Update only the selected IDs. Stage all assets before changing the gallery."""
     root = site.resolve()
@@ -507,6 +525,7 @@ def publish_files(site, entries, project, key=None, label=None):
             item = model(verified(directory, project), write, key, label, project=project)
             slug = item["id"]
             fit.require(slug not in updated, "Duplicate model ID. Export individually with --id.")
+            retain_wind(target, items.get(slug, {}), item, work / slug)
             pack_spin(work / slug, item)
             updated[slug] = item
             items[slug] = item

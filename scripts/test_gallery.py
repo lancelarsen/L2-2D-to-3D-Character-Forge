@@ -277,6 +277,25 @@ class GalleryTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 gallery.motion(self.project, {source:0}, "one", lambda *args: self.fail("Unexpected write"))
 
+    def test_wind_follows_only_identical_hosted_motion(self):
+        folder = self.release("one")
+        _, entry = self.approve_motion(gallery.verified(folder, self.project))
+        item, = gallery.publish_files(self.site, [folder], self.project)
+        path = self.catalog.parent / "models/one/wind.bin"
+        path.write_bytes(b"WND1" + bytes.fromhex(entry["sha256"]) + b"cache")
+        url = "models/one/wind.bin?v=" + fit.sha(path)[:16]
+        item["motion"]["wind"] = url
+        fit.save(self.catalog, {"schema":gallery.SCHEMA, "models":[item]})
+        updated, = gallery.publish_files(self.site, [folder], self.project)
+        self.assertEqual(updated["motion"]["wind"], url)
+        self.assertTrue(path.is_file())
+        path.write_bytes(b"unexpected replacement")
+        with self.assertRaisesRegex(ValueError, "wind track changed"):
+            gallery.publish_files(self.site, [folder], self.project)
+        (self.project / "viewer-motion.json").unlink()
+        gallery.publish_files(self.site, [folder], self.project)
+        self.assertFalse(path.exists())
+
     def test_motion_offline_and_hosted_use_identical_approved_bytes(self):
         folder = self.release("one")
         data = gallery.verified(folder, self.project)
