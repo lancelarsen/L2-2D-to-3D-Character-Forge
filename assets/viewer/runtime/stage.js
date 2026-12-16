@@ -6,6 +6,7 @@ import {
 } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { readBoneWind, attachBoneWind } from "./bone-wind.js";
 import { readJump } from "./jump.js";
 import { Stride } from "./animation.js";
 import { attachWind, readWind, windReach } from "./wind.js";
@@ -234,8 +235,10 @@ export async function create(canvas, motion, signal) {
     }
     if (windFile && digest) {
       try {
-        track = readWind(await windFile, digest, cycle.actions);
-        wind = attachWind(gltf.scene, track, cycle.actions);
+        const bytes = await windFile;
+        const bones = new DataView(bytes).getUint32(0) === 0x574e4231;
+        track = (bones ? readBoneWind : readWind)(bytes, digest, cycle.actions);
+        wind = (bones ? attachBoneWind : attachWind)(gltf.scene, track, cycle.actions);
         maxWind = track.maxWind;
         reach = windReach(track, unit);
       } catch (error) {

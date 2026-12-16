@@ -78,7 +78,7 @@ Deliver the editable sculpt, reference mapping, runtime model, required material
 
 ## Rig and Verify Character Motion
 
-For animated characters, follow [Character Motion](references/motion.md). Preserve the approved rest pose and build a separate skinned copy. Inspect every angle through each gait, including the loop seam. Measure both planted feet against the moving ground. Keep drift below 2% of each boot's length. Recheck the exported file in the target player before sharing it. Keep static models on the existing Spin workflow.
+For animated characters, follow [Character Motion](references/motion.md). For garments, drapery or wind, map each attachment and free edge with [Cloth in Motion](references/cloth.md) before skinning. Verify the bare rig and any enhanced cloth playback separately. Preserve the approved rest pose and build a separate skinned copy. Inspect every angle through each gait, including the loop seam. Measure both planted feet against the moving ground. Keep drift below 2% of each boot's length. Recheck the exported file in the target player before sharing it. Keep static models on the existing Spin workflow.
 
 ## Deliver the Viewer and Local Comparison
 

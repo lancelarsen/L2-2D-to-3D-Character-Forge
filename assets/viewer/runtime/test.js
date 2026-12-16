@@ -7,6 +7,28 @@ import { Stride, transfer } from "./animation.js";
 import { create } from "./stage.js";
 import { jumpFrame } from "./jump.js";
 import { readWind, sampleWind } from "./wind.js";
+import { readBoneWind, attachBoneWind } from "./bone-wind.js";
+
+test("joint cloth blends wind, wraps phases and stays fixed on repeated draws", () => {
+  let meta=JSON.stringify({scale:.001,bones:[1],maxWind:1,clips:{Walk:2}});
+  meta=meta.padEnd(Math.ceil(meta.length/4)*4);
+  const bytes=new ArrayBuffer(40+meta.length+24), view=new DataView(bytes);
+  view.setUint32(0,0x574e4231);
+  view.setUint32(36,meta.length,true);
+  new Uint8Array(bytes,40,meta.length).set(new TextEncoder().encode(meta));
+  new Int16Array(bytes,40+meta.length).set([0,0,0,20,0,0,0,0,40,20,0,40]);
+  const actions=[{name:"Walk",duration:1,action:{time:.75,getEffectiveWeight:()=>1}}];
+  const digest="00".repeat(32), bones=[new Object3D(),new Object3D()];
+  assert.throws(()=>readBoneWind(bytes,"11".repeat(32),actions));
+  const track=readBoneWind(bytes,digest,actions);
+  const update=attachBoneWind({traverse:f=>f({isSkinnedMesh:true,skeleton:{bones}})},track,actions);
+  update(.5);
+  const p=bones[1].position.clone();
+  assert.ok(Math.abs(p.x-.01)<1e-6 && Math.abs(p.z-.02)<1e-6);
+  update(.5);
+  assert.ok(bones[1].position.equals(p));
+  assert.equal(bones[0].position.length(),0);
+});
 
 const strides = { Walk:.07, Run:.11, LimpLeft:.05, LimpRight:.05 };
 const near = (a, b) => assert.ok(Math.abs(a-b) < 1e-6, a + " vs " + b);

@@ -261,6 +261,7 @@ def check_motion(raw, expected=GAITS):
                 fit.require(all(at(accessors, attrs[tag])["type"] == "VEC4" for tag in ("JOINTS_0", "WEIGHTS_0")),
                             "Motion needs skin joints and weights")
     check_gaits(doc, binary, joints, expected)
+    return doc
 
 
 def check_gaits(doc, binary, joints, expected=GAITS):
@@ -317,8 +318,8 @@ def motion(project, sources, slug, write):
     for source in sources.keys() & approved.keys():
         entry = approved[source]
         required = {"model", "file", "sha256", "strides"}
-        fit.require(isinstance(entry, dict) and required <= entry.keys() <= required | {"contacts", "limpLevels"},
-                    "Expected model, file, sha256, strides and optional contacts and limpLevels in viewer-motion.json")
+        fit.require(isinstance(entry, dict) and required <= entry.keys() <= required | {"contacts", "limpLevels", "tracks"},
+                    "Expected model, file, sha256, strides and optional contacts, limpLevels and tracks in viewer-motion.json")
         fit.require(isinstance(entry["model"], str) and re.fullmatch(r"[a-z0-9][a-z0-9-]{0,79}", entry["model"]),
                     "Motion requires the default model ID")
         if entry["model"] != slug:
@@ -353,7 +354,7 @@ def motion(project, sources, slug, write):
     digest = hashlib.sha256(raw).hexdigest()
     fit.require(digest == match["sha256"], "Motion digest mismatch")
     try:
-        check_motion(raw, expected)
+        doc = check_motion(raw, expected)
     except (KeyError, TypeError, IndexError, struct.error, OSError, SyntaxError) as error:
         raise ValueError("Invalid motion GLB") from error
     uri = "data:model/gltf-binary;base64," + base64.b64encode(raw).decode("ascii")
@@ -362,7 +363,81 @@ def motion(project, sources, slug, write):
         result["contacts"] = contacts
     if "limpLevels" in match:
         result["limpLevels"] = match["limpLevels"]
+    if "tracks" in match:
+        for name, payload in approved_tracks(root, match["tracks"], digest, doc, expected).items():
+            uri = "data:application/octet-stream;base64," + base64.b64encode(payload).decode("ascii")
+            result[name] = write(slug, name + ".bin", hashlib.sha256(payload).hexdigest(), payload, uri)
     return result
+
+
+def approved_tracks(root, settings, digest, doc, expected):
+    """Only export an explicitly configured set bound to this exact skin."""
+    formats = {"wind": (b"WND1", b"WNB1"), "drape": (b"WND1",), "jump": (b"JMP1",)}
+    fit.require(isinstance(settings, dict) and settings.keys() <= formats.keys(), "Unknown motion track")
+    fit.require("drape" not in settings or "wind" in settings, "Drape requires a wind track")
+    tracks = {}
+    joints = len(doc["skins"][0]["joints"])
+    wind_stride = 0
+    max_wind = None
+    for name, magic in formats.items():
+        if name not in settings:
+            continue
+        spec = settings[name]
+        fit.require(isinstance(spec, dict) and set(spec) == {"file", "sha256"}, "Invalid track entry")
+        filename = spec["file"]
+        fit.require(isinstance(filename, str) and
+                    re.fullmatch(r"(?:[A-Za-z0-9_-][\w.-]*/)*[\w-][\w.-]*\.bin", filename),
+                    "Use project-relative track files")
+        path = root / filename
+        fit.require(path.resolve() == path and path.is_file() and not path.is_reserved(), "Missing track file")
+        raw = path.read_bytes()
+        fit.require(hashlib.sha256(raw).hexdigest() == spec["sha256"] and len(raw) >= 48 and
+                    raw[:4] in magic and raw[4:36].hex() == digest, "Track digest or rig mismatch")
+        if name == "jump":
+            frames, count, scale = struct.unpack_from("<IIf", raw, 36)
+            fit.require(frames == 109 and count == joints and 0 < scale < math.inf and
+                        len(raw) == 48 + frames * joints * 28 + 108 * wind_stride * 2,
+                        "Jump does not match skeleton and cloth")
+            fit.require(np.isfinite(np.frombuffer(raw, "<f4", frames*joints*7, 48)).all(), "Invalid jump data")
+        else:
+            size = struct.unpack_from("<I", raw, 36)[0]
+            fit.require(size % 4 == 0 and 40+size < len(raw), "Bad track header")
+            meta = json.loads(raw[40:40+size], object_pairs_hook=unique_fields)
+            clips = set(expected) | ({"Jump"} if name == "drape" and "jump" in settings else set())
+            attrs = {"maxWind", "scale", "clips"}
+            bone = raw[:4] == b"WNB1"
+            attrs.update({"bones"} if bone else {"rows", "cols", "points", "meshes"})
+            fit.require(isinstance(meta, dict) and set(meta) == attrs and isinstance(meta["clips"], dict)
+                        and set(meta["clips"]) == clips and
+                        all(type(n) is int and n > 1 for n in meta["clips"].values()) and
+                        type(meta["maxWind"]) is int and meta["maxWind"] > 0 and
+                        type(meta["scale"]) in (int, float) and 0 < meta["scale"] < math.inf, "Invalid cloth header")
+            offset = size + 40
+            if bone:
+                ids = meta["bones"]
+                fit.require(isinstance(ids, list) and ids and all(type(i) is int and 0 <= i < joints for i in ids)
+                            and len(set(ids)) == len(ids), "Bad wind joint indices")
+                points = len(ids)
+            else:
+                fit.require(all(type(meta[k]) is int and meta[k] >= 2 for k in ("rows","cols","points")),
+                            "Bad cloth grid")
+                vertices = [doc["accessors"][p["attributes"]["POSITION"]]["count"]
+                            for mesh in doc["meshes"] for p in mesh["primitives"]]
+                pairs = meta["meshes"]
+                fit.require(isinstance(pairs, list) and len(pairs) == len(vertices) and
+                            all(isinstance(p, list) and len(p) == 2 and p[0] == total
+                                and type(p[1]) is int and 0 <= p[1] <= total for p, total in zip(pairs, vertices)),
+                            "Cloth mesh changed")
+                offset += 8 * meta["points"] + 12 * sum(p[1] for p in pairs)
+                points = meta["rows"] * meta["cols"]
+            stride = 3 * points * (1 + meta["maxWind"])
+            if name == "wind":
+                wind_stride = stride
+                max_wind = meta["maxWind"]
+            fit.require(meta["maxWind"] == max_wind and len(raw) == offset + 2 * stride * sum(meta["clips"].values()),
+                        "Bad cloth sample size or wind range")
+        tracks[name] = raw
+    return tracks
 
 
 def model(data, write, key=None, label=None, *, project=None):
@@ -528,7 +603,11 @@ def publish_files(site, entries, project, key=None, label=None):
             item = model(verified(directory, project), write, key, label, project=project)
             slug = item["id"]
             fit.require(slug not in updated, "Duplicate model ID. Export individually with --id.")
-            retain_tracks(target, items.get(slug, {}), item, work / slug)
+            # Explicit settings supersede retained tracks even when a rig is unchanged.
+            approved = project / "viewer-motion.json"
+            if not (approved.is_file() and any(isinstance(v, dict) and v.get("model") == slug
+                    and "tracks" in v for v in fit.read(approved).values())):
+                retain_tracks(target, items.get(slug, {}), item, work / slug)
             pack_spin(work / slug, item)
             updated[slug] = item
             items[slug] = item

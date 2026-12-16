@@ -308,6 +308,37 @@ class GalleryTests(unittest.TestCase):
         self.assertFalse(jump.exists())
         self.assertFalse(drape.exists())
 
+    def test_joint_wind_tracks_follow_verified_rig_and_can_be_removed(self):
+        folder = self.release("one")
+        data = gallery.verified(folder, self.project)
+        source, entry = self.approve_motion(data)
+        meta = json.dumps(dict(bones=[0], maxWind=1, scale=.00001, clips=dict.fromkeys(entry["strides"], 2))).encode()
+        meta += b" " * (-len(meta) % 4)
+        track = self.project / "cloth.bin"
+        raw = b"WNB1" + bytes.fromhex(entry["sha256"]) + struct.pack("<I", len(meta)) + meta + bytes(96)
+        track.write_bytes(raw)
+        spec = dict(file=track.name, sha256=fit.sha(track))
+        settings = self.project / "viewer-motion.json"
+        fit.save(settings, {source:dict(entry, tracks={"wind":spec})})
+        gallery.finish(folder, self.project, data)
+        self.assertIn(base64.b64encode(raw).decode(), (folder/"viewer.html").read_text(encoding="utf-8"))
+        gallery.scheduled(self.project, self.site, False)
+        out = self.catalog.parent / "models/one/wind.bin"
+        self.assertEqual(out.read_bytes(), raw)
+        for bad in [dict(spec, file="../cloth.bin"), dict(spec, sha256="0"*64)]:
+            fit.save(settings, {source:dict(entry, tracks={"wind":bad})})
+            with self.assertRaises(ValueError):
+                gallery.motion(self.project, {source:0}, "one", lambda *args: "")
+        for invalid in (raw[:-2], raw[:4]+bytes(32)+raw[36:]):
+            track.write_bytes(invalid)
+            fit.save(settings, {source:dict(entry, tracks={"wind":dict(spec, sha256=fit.sha(track))})})
+            with self.assertRaises(ValueError):
+                gallery.motion(self.project, {source:0}, "one", lambda *args: "")
+        fit.save(settings, {source:dict(entry, tracks={})})
+        gallery.finish(folder, self.project, data)
+        gallery.scheduled(self.project, self.site, False)
+        self.assertFalse(out.exists())
+
     def test_motion_offline_and_hosted_use_identical_approved_bytes(self):
         folder = self.release("one")
         data = gallery.verified(folder, self.project)

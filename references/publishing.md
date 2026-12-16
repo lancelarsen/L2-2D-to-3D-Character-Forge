@@ -20,7 +20,7 @@ Run the gallery export again for each affected review. Check **Prompt** beside t
 
 ## Approve an Animated Model
 
-Anyone with access to the viewer can save the complete animated mesh, skeleton, textures and clips. Get the owner's explicit permission to share that model with the intended audience before adding it. A public gallery, a previous image release or a Site binding alone does not authorize a public mesh. For a private preview, keep the viewer local and out of the publishing queue.
+Anyone with access to the viewer can save the complete animated mesh, skeleton, textures and clips. Check the owner's explicit permission for that model and audience. Honor standing permission that covers this project and future models. Ask only when the intended release falls outside that permission. A public gallery, a previous image release or a Site binding alone does not authorize a public mesh. For a private preview, keep the viewer local and out of the publishing queue.
 
 Build and [verify the motion](motion.md) first. Store only the optimized, self-contained GLB at the selected project path. Keep editable sources, credentials, source paths, notes, generator details, custom metadata and external resource links out of the GLB. Review the remaining rig and mesh names and inspect the texture for anything private. The viewer serves these bytes intact.
 
@@ -73,6 +73,24 @@ For continuing updates, record the owner's choice outside version control in `$C
 ```
 
 Use `after_verified_turn` only when the owner has authorized continuing updates. Turning it off stops queueing and syncing. Registration alone grants no permission to publish. Keep a one-time deployment unbound.
+
+## Export Cloth and Jump Tracks
+
+With the owner's approval, add a `tracks` object to the model's entry in `viewer-motion.json`. Each entry needs a project-relative file and the full lowercase SHA-256 of that file. The exporter checks the rig digest inside each track and includes the same bytes in both viewers.
+
+```json
+{
+  "tracks": {
+    "wind": {"file": "motion/cape.bin", "sha256": "<wind digest>"},
+    "jump": {"file": "motion/jump.bin", "sha256": "<jump digest>"},
+    "drape": {"file": "motion/skirt.bin", "sha256": "<drape digest>"}
+  }
+}
+```
+
+Only include tracks the model uses. Use `WND1` for a cloth grid, or `WNB1` for several layers driven by joints. A second grid (`drape`) needs a primary wind track and its own jump samples if the rig can jump. The primary track's jump samples go in `JMP1`. See [Cloth in Motion](cloth.md) for the attachment and playback checks.
+
+Use `"tracks": {}` to remove hosted tracks. Omitting the field preserves legacy hosted tracks only when the approved GLB is unchanged. Rebuild and verify bindings whenever the rig, vertex order or materials change. Keep a clean copy of the original simulation so the same correction cannot accumulate on successive exports.
 
 ## Finish Each Model Turn
 

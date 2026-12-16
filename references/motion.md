@@ -2,6 +2,8 @@
 
 Keep the approved still model and its camera study intact. Animate a separate copy so you can compare the finished character with the same artwork and Spin frames.
 
+For layered costumes, read [Cloth in Motion](cloth.md). Preserve the same anchors, gait clock and leg clearance when adding wind or jump tracks.
+
 ## Fit the Skeleton
 
 1. Set the ground at the soles. Use meters, +Y up and +Z forward for the viewer GLB. Mark left and right from the character's perspective. Record height and the heel-to-toe length of each boot.
