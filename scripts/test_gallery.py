@@ -5,12 +5,55 @@ import hashlib
 import io
 import json
 from pathlib import Path
+import struct
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
+from PIL import Image
 
 import fit
 import gallery
+
+
+def animated_triangle(edit=None, metadata=False, seconds=(0,.5,1), heights=(0,.1,0)):
+    """A self-contained skinned mesh with three samples for each gait."""
+    views = []
+    binary = bytearray()
+    accessors = []
+    def view(data):
+        binary.extend(bytes(-len(binary) % 4))
+        views.append(dict(buffer=0, byteOffset=len(binary), byteLength=len(data)))
+        binary.extend(data)
+        return len(views) - 1
+
+    def attribute(kind, numbers, component=5126, **kwargs):
+        data = struct.pack("<" + ("B" if component == 5121 else "f") * len(numbers), *numbers)
+        accessors.append(dict(type=kind, count=3, componentType=component, bufferView=view(data), **kwargs))
+        return len(accessors) - 1
+
+    attributes = dict(POSITION=attribute("VEC3", [0,0,0, 1,0,0, 0,1,0], min=[0,0,0], max=[1,1,0]),
+                      JOINTS_0=attribute("VEC4", [0]*12, 5121),
+                      WEIGHTS_0=attribute("VEC4", [1,0,0,0]*3))
+    times = attribute("SCALAR", seconds, min=[0], max=[1])
+    poses = attribute("VEC3", [v for y in heights for v in (0,y,0)])
+    clips = [dict(name=name, samplers=[dict(input=times, output=poses)],
+                  channels=[dict(sampler=0, target=dict(node=1, path="translation"))])
+             for name in ("Walk", "Run", "LimpLeft", "LimpRight")]
+    texture = io.BytesIO()
+    Image.new("RGB", (1,1)).save(texture, format="PNG")
+    image = view(texture.getvalue() + (b"private" if metadata else b""))
+    doc = dict(asset=dict(version="2.0"), scene=0, scenes=[dict(nodes=[0,1])],
+               nodes=[dict(mesh=0, skin=0), dict(name="Foot_L")], skins=[dict(joints=[1])],
+               meshes=[dict(primitives=[dict(attributes=attributes)])], accessors=accessors,
+               animations=clips, buffers=[dict(byteLength=len(binary))], bufferViews=views,
+               images=[dict(mimeType="image/png", bufferView=image)])
+    if edit:
+        edit(doc)
+    payload = json.dumps(doc).encode()
+    payload += b" " * (-len(payload) % 4)
+    binary.extend(bytes(-len(binary) % 4))
+    return (struct.pack("<4sIII4s", b"glTF", 2, 28 + len(payload) + len(binary), len(payload), b"JSON")
+            + payload + struct.pack("<I4s", len(binary), b"BIN\0") + binary)
 
 
 class GalleryTests(unittest.TestCase):
@@ -145,6 +188,106 @@ class GalleryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             gallery.scheduled(self.project,self.site,True)
         self.assertEqual(len(fit.read(gallery.queue_path(self.project))),1)
+
+    def approve_motion(self, data, raw=None):
+        file = self.project / "private" / "local-name.glb"
+        file.parent.mkdir(exist_ok=True)
+        file.write_bytes(animated_triangle() if raw is None else raw)
+        source = data["views"][0]["source"]
+        motion = dict(model="one", file="private/local-name.glb", sha256=fit.sha(file),
+                      strides=dict(Walk=1, Run=2.3, LimpLeft=.7, LimpRight=.8))
+        fit.save(self.project/"viewer-motion.json", {source:motion})
+        return source, motion
+
+    def test_motion_offline_and_hosted_use_identical_approved_bytes(self):
+        folder = self.release("one")
+        data = gallery.verified(folder, self.project)
+        _, entry = self.approve_motion(data)
+        gallery.finish(folder, self.project, data)
+        page = (folder/"viewer.html").read_text(encoding="utf-8")
+        self.assertLess(page.index('<script id="motionSource" type="text/plain">'), page.index("window.gallery="))
+        local, _ = json.JSONDecoder().raw_decode(page.split("window.gallery=",1)[1])
+        motion = local["models"][0]["motion"]
+        self.assertEqual(motion["strides"], entry["strides"])
+        kind, encoded = motion["src"].split(",", 1)
+        self.assertEqual(kind, "data:model/gltf-binary;base64")
+        raw = base64.b64decode(encoded, validate=True)
+        self.assertEqual(raw, (self.project/entry["file"]).read_bytes())
+        gallery.scheduled(self.project, self.site, False)
+        item, = fit.read(self.catalog)["models"]
+        expected = "models/one/motion.glb?v=" + entry["sha256"][:16]
+        self.assertEqual(item["motion"], dict(src=expected, strides=entry["strides"]))
+        dist = self.catalog.parent
+        self.assertEqual((dist/"models/one/motion.glb").read_bytes(), raw)
+        self.assertEqual(fit.sha(dist/"motion.js"), fit.sha(gallery.TEMPLATE/"motion.js"))
+        self.assertFalse((dist/"runtime").exists())
+        self.assertEqual(set(p.name for p in dist.iterdir()),
+                         {"motion.js", "models", "viewer.css", "viewer.js", "index.html", "catalog.json"})
+        for private in (entry["file"], entry["sha256"], "viewer-motion.json"):
+            self.assertNotIn(private, page)
+            self.assertNotIn(private, self.catalog.read_text())
+        gallery.scheduled(self.project, self.site, True)
+        self.assertFalse(fit.read(gallery.queue_path(self.project)))
+
+    def test_motion_requires_exact_art_model_and_no_alias(self):
+        folder, other = self.release("one"), self.release("two")
+        data = gallery.verified(folder, self.project)
+        _, entry = self.approve_motion(data)
+        gallery.publish_files(self.site, [folder], self.project)
+        other_item, = gallery.publish_files(self.site, [other], self.project)
+        self.assertNotIn("motion", other_item)
+        self.assertIn("motion", fit.read(self.catalog)["models"][0])
+        self.assertTrue((self.catalog.parent/"motion.js").is_file())
+        other_data = gallery.verified(other, self.project)
+        self.assertNotIn("motion", gallery.model(other_data, lambda *args: "", "one", project=self.project))
+        fit.save(self.project/"viewer-motion.json", {"0"*64:entry})
+        item, = gallery.publish_files(self.site, [folder], self.project)
+        self.assertNotIn("motion", item)
+        self.assertFalse((self.catalog.parent/"motion.js").exists())
+        self.assertFalse(list(self.catalog.parent.rglob("*.glb")))
+        gallery.finish(folder, self.project, data, local_only=True)
+        self.assertNotIn('<script id="motionSource"', (folder/"viewer.html").read_text(encoding="utf-8"))
+
+    def test_bad_motion_settings_leave_previous_release_intact(self):
+        folder = self.release("one")
+        data = gallery.verified(folder, self.project)
+        source, entry = self.approve_motion(data)
+        gallery.publish_files(self.site, [folder], self.project)
+        before = self.catalog.read_bytes()
+        invalid = [dict(sha256="0"*64), dict(secret="private"), dict(file="/outside.glb"),
+                   dict(file="../outside.glb"), dict(file="https://example.org/a.glb"),
+                   dict(file="C:/secret.glb"), dict(file="other.glb"), dict(strides={})]
+        invalid.extend(dict(strides=dict(entry["strides"], Walk=v)) for v in (False, 0, -1, "1", 1e309))
+        for override in invalid:
+            with self.subTest(override=override):
+                (self.project/"viewer-motion.json").write_text(json.dumps({source:dict(entry, **override)}))
+                with self.assertRaises(ValueError):
+                    gallery.publish_files(self.site, [folder], self.project)
+                self.assertEqual(before, self.catalog.read_bytes())
+                self.assertEqual(fit.sha(self.catalog.parent/"models/one/motion.glb"), entry["sha256"])
+
+    def test_reject_unusable_or_nonportable_glbs_even_when_hash_matches(self):
+        folder = self.release("one")
+        data = gallery.verified(folder, self.project)
+        for raw in (b"glTF", animated_triangle()[:-1], animated_triangle(metadata=True),
+                    animated_triangle(seconds=(0,1,1)), animated_triangle(heights=(0,0,0)),
+                    animated_triangle(heights=(0,.1,.2)), animated_triangle(heights=(0,float("nan"),0)),
+                    animated_triangle(lambda d: d["buffers"][0].update(uri="https://example.org/buffer")),
+                    animated_triangle(lambda d: d["images"][0].update(uri="file:///private.png")),
+                    animated_triangle(lambda d: d["asset"].update(generator="private")),
+                    animated_triangle(lambda d: d["nodes"][0].update(extras=dict(secret="private"))),
+                    animated_triangle(lambda d: d["nodes"][0].update(name="D:/private")),
+                    animated_triangle(lambda d: d.update(extensions={})),
+                    animated_triangle(lambda d: d["animations"].pop()),
+                    animated_triangle(lambda d: d["animations"][1].update(name="Walk")),
+                    animated_triangle(lambda d: d["animations"][0].update(channels=[])),
+                    animated_triangle(lambda d: d["nodes"][0].pop("skin")),
+                    animated_triangle(lambda d: d["accessors"][1].update(bufferView=99))):
+            self.approve_motion(data, raw)
+            with self.assertRaises(ValueError):
+                gallery.finish(folder, self.project, data)
+            self.assertFalse((folder/"viewer.html").exists())
+            self.assertFalse(gallery.queue_path(self.project).exists())
 
 
 if __name__ == "__main__":

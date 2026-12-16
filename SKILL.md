@@ -9,7 +9,7 @@ For a new reference sheet, use the [Three-View Turnaround Prompt](references/tur
 
 Treat a short request with a turnaround as a request to build, inspect and correct the model before showing it to the user. You are the first visual reviewer. Complete the [AI inspection](references/inspection.md) yourself on both the preview and the saved result. Use a local editable Godot sculpt, reference paint and offline mesh bake by default. Keep one consistent subject and pose in all cameras. A character can have several independently replaceable parts.
 
-Follow the user's explicit target, format and scope. Work in the intended project when it is identifiable. Otherwise build a standalone Godot asset with its source and dependencies. Ask only for a blocking input, such as missing artwork or a design choice that changes the subject. Keep generation local. Publish only the artwork, current renders and optional [art prompts](references/publishing.md#link-the-art-prompts) the owner has approved for the destination.
+Follow the user's explicit target, format and scope. Work in the intended project when it is identifiable. Otherwise build a standalone Godot asset with its source and dependencies. Ask only for a blocking input, such as missing artwork or a design choice that changes the subject. Keep generation local. Publish only the artwork, current renders and optional [art prompts](references/publishing.md#link-the-art-prompts) approved for the destination. A downloadable animated model requires [explicit owner permission](references/publishing.md#approve-an-animated-model).
 
 ## Check the Viewer Destination
 
@@ -75,6 +75,10 @@ After the geometry and swaps pass, bake the changed model at final quality. Reus
 Reopen the saved resource in the target engine. Repeat the full AI inspection on fresh final captures, outfit changes and relevant motion checks. Confirm scale, axes, pivot, shading, UVs, texture resolution, normals, part tags and attachment behavior survived export. Inspect both detail and normal viewing distances. When delivering a build, [check the exported asset](references/tools.md#verify-the-delivered-model) against the reviewed resource. Report desktop and device evidence separately.
 
 Deliver the editable sculpt, reference mapping, runtime model, required materials, and a visual comparison. Include dimensions, mesh statistics, supported swaps, checks performed, deviations and inferred areas. Prefer a native Godot scene or mesh plus dependencies for custom shaders. When a portable model is needed, supply a GLB with compatible materials and named parts and verify its import. Keep the creation source available for the next revision.
+
+## Rig and Verify Character Motion
+
+For animated characters, follow [Character Motion](references/motion.md). Preserve the approved rest pose and build a separate skinned copy. Inspect every angle through each gait, including the loop seam. Measure both planted feet against the moving ground. Keep drift below 2% of each boot's length. Recheck the exported file in the target player before sharing it. Keep static models on the existing Spin workflow.
 
 ## Deliver the Viewer and Local Comparison
 

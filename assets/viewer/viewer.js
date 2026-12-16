@@ -4,6 +4,10 @@ const art = $("#art"), display = $("#display"), range = $("#angle"), picker = $(
 const prompts = $("#prompts"), promptLink = $("#artPrompt");
 const state = {models: [], current: null, view: "spin", page: 0, angle: 0};
 let timer, messageTimer, pending = 0;
+let motion, runtime;
+const homePitch = 6;
+const gaitNames = {walk:"Walk", run:"Run", limp:"Limp"};
+const speed = $("#speed");
 const isSpin = () => state.view === "spin";
 const bound = (v, min, max) => Math.max(min, Math.min(max, Number(v) || 0));
 function message(t, persist = false) {
@@ -54,6 +58,8 @@ function createPanel(root, prefix) {
   const area = root.querySelector(".viewport"), img = area.querySelector("img");
   const tools = root.querySelector(".tools"), isModel = root === display;
   const touches = new Map();
+  const moving = () => isModel && !!motion;
+  const originalLabel = area.getAttribute("aria-label");
   let z = 1, x = 0, y = 0, last, pinch, panMode = false;
   const add = (sym, label, run) => {
     const b = button(tools, "", run);
@@ -66,7 +72,7 @@ function createPanel(root, prefix) {
   reset.title = "Reset Zoom and Pan";
   reset.setAttribute("aria-label", reset.title);
   const plus = add("plus", "Zoom In", () => zoom(z * 1.3));
-  const hand = add("hand", "Pan", () => { stop(); panMode = !panMode; update(); });
+  const hand = add("hand", "Pan", () => { if (!moving()) stop(); panMode = !panMode; update(); });
   const full = add("expand", "Expand", () => expand());
   full.className = "expand";
   function expand() {
@@ -78,12 +84,13 @@ function createPanel(root, prefix) {
   }
   function fit(sync = true) {
     z = 1; x = y = 0; panMode = false;
+    if (moving()) { motion.yaw = 0; motion.pitch = homePitch; }
     update(sync);
   }
   function update(sync = true) {
     const w = area.clientWidth, h = area.clientHeight;
     if (!w || !h) return;
-    const ratio = img.naturalWidth / img.naturalHeight || w/h;
+    const ratio = moving() ? .82 : img.naturalWidth / img.naturalHeight || w/h;
     // Keep part of the actual image inside the panel even for narrow objects.
     const limitX = Math.max(0, (1 + Math.min(1, ratio*h/w) * z)/2 - .15);
     const limitY = Math.max(0, (1 + Math.min(1, w/h/ratio) * z)/2 - .15);
@@ -92,8 +99,8 @@ function createPanel(root, prefix) {
     reset.textContent = Math.round(z*100) + "%";
     minus.disabled = z <= 1;
     plus.disabled = z >= 8;
-    hand.hidden = !isModel || !isSpin();
-    area.classList.toggle("scrollable", z === 1 && !panMode && !root.classList.contains("full"));
+    hand.hidden = !isModel || (!isSpin() && !moving());
+    area.classList.toggle("scrollable", !moving() && z === 1 && !panMode && !root.classList.contains("full"));
     hand.setAttribute("aria-pressed", panMode);
     if (isModel) {
       const spin = isSpin();
@@ -103,6 +110,20 @@ function createPanel(root, prefix) {
         ? "Left-drag to rotate · Right-drag to pan · Scroll to zoom"
         : "Drag to pan · Scroll to zoom · Double-click to fit";
     }
+    if (moving()) {
+      Object.assign(motion, {zoom:z, x, y});
+      reset.title = "Reset Camera";
+      area.setAttribute("aria-label", "Moving model. Drag or use arrow keys to orbit. Right-drag or Shift-drag to pan. Scroll to zoom.");
+      $("#hint").textContent = matchMedia("(pointer:coarse)").matches
+        ? (panMode ? "Drag to pan · Pinch to zoom" : "Drag to orbit · Two fingers to pan or zoom")
+        : (panMode ? "Drag to pan · Scroll to zoom · Double-click to reset"
+          : "Left-drag to orbit · Right-drag to pan · Scroll to zoom");
+      requestDraw();
+    } else {
+      reset.title = "Reset Zoom and Pan";
+      area.setAttribute("aria-label", originalLabel);
+    }
+    reset.setAttribute("aria-label", reset.title);
     if (sync) syncURL();
   }
   function zoom(value, a = 0, b = 0) {
@@ -110,7 +131,7 @@ function createPanel(root, prefix) {
     x = a - (a-x)*next/z;
     y = b - (b-y)*next/z;
     z = next;
-    if (z === 1) x = y = 0;
+    if (!moving() && z === 1) x = y = 0;
     update();
   }
   function point(e) {
@@ -131,21 +152,26 @@ function createPanel(root, prefix) {
   area.ondblclick = () => fit();
   area.oncontextmenu = e => e.preventDefault();
   area.onpointerdown = e => {
-    if (isModel) stop();
+    if (isModel && !moving()) stop();
     area.setPointerCapture(e.pointerId);
     const p = point(e);
     touches.set(e.pointerId,p);
     if (touches.size === 2) pinch = distance();
     const touchPan = e.pointerType === "touch" && z > 1;
-    const pan = !isModel || !isSpin() || touchPan || panMode || e.shiftKey || e.button > 0;
+    const pan = !isModel || (!moving() && (!isSpin() || touchPan)) || panMode || e.shiftKey || e.button > 0;
     last = {...p, pan, angle: state.angle};
   };
   area.onpointermove = e => {
     if (!touches.has(e.pointerId)) return;
     const p = point(e);
+    const previous = touches.get(e.pointerId);
     touches.set(e.pointerId,p);
     if (touches.size >= 2) {
       const [a,b] = touches.values(), d = distance();
+      if (moving()) {
+        x += (p.x-previous.x)/2;
+        y += (p.y-previous.y)/2;
+      }
       zoom(z*d/pinch,(a.x+b.x)/2,(a.y+b.y)/2);
       pinch = d;
     } else if (last.pan) {
@@ -153,6 +179,11 @@ function createPanel(root, prefix) {
       last = {...p,pan:true};
       update();
     } else {
+      if (moving()) {
+        orbit((last.x-p.x)*Math.min(440,area.clientWidth*.57),(p.y-last.y)*170);
+        last = p;
+        return;
+      }
       const degrees = (p.x-last.x)*Math.max(400,area.clientWidth*.54);
       turn(((last.angle - Math.round(degrees/2)*2)%360+360)%360);
     }
@@ -160,10 +191,17 @@ function createPanel(root, prefix) {
   area.onpointerup = area.onpointercancel = area.onlostpointercapture = e => {
     if (touches.delete(e.pointerId) && touches.size) last = {...touches.values().next().value,pan:true};
   };
+  function orbit(dx, dy) {
+    motion.yaw = ((motion.yaw + dx) % 360 + 360) % 360;
+    motion.pitch = bound(motion.pitch + dy, -88, 88);
+    requestDraw();
+    syncURL();
+  }
   area.onkeydown = e => {
     const delta = {ArrowLeft:[1,0],ArrowRight:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];
     if (delta) {
-      if (isModel && isSpin() && delta[0] && z===1 && !panMode && !e.shiftKey) {
+      if (moving() && !panMode && !e.shiftKey) orbit(-delta[0]*5, delta[1]*5);
+      else if (isModel && isSpin() && delta[0] && z===1 && !panMode && !e.shiftKey) {
         stop(); turn((state.angle-delta[0]*2+360)%360);
       } else { x+=delta[0]*.06; y+=delta[1]*.06; update(); }
     } else if (e.key==="+" || e.key==="=") zoom(z*1.3);
@@ -192,6 +230,11 @@ const artwork = createPanel(art, "art"), subject = createPanel(display, "zoom");
 function urlState() {
   const q = new URLSearchParams({model:state.current.id,view:state.view});
   if (isSpin()) q.set("angle",state.angle);
+  if (motion) {
+    for (const key of ["yaw","pitch","speed","phase"]) q.set(key, Number(motion[key].toFixed(4)));
+    if (state.view === "limp") q.set("leg", motion.leg);
+    if (!motion.playing) q.set("paused","1");
+  }
   if (state.page) q.set("sheet",state.page);
   if (prompts.open) q.set("prompt","1");
   artwork.store(q); subject.store(q);
@@ -285,7 +328,154 @@ function turn(angle, sync=true) {
   });
   if (sync) syncURL();
 }
+// The static viewer has no rendering dependency. Load the same classic bundle
+// from a sibling file or the inert text shipped in a standalone viewer.
+function loadRuntime() {
+  if (!runtime) runtime = new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    const embedded = $("#motionSource");
+    const ready = () => window.ModelMotion ? resolve(window.ModelMotion) : reject(new Error("Movement unavailable"));
+    script.onerror = reject;
+    if (embedded) script.textContent = embedded.textContent;
+    else { script.src = "motion.js"; script.onload = ready; }
+    document.head.append(script);
+    if (embedded) ready();
+  }).catch(error => { runtime = null; throw error; });
+  return runtime;
+}
+
+function setTransport(cycle) {
+  range.max = cycle ? "1000" : "360";
+  range.step = cycle ? "1" : "2";
+  range.setAttribute("aria-label", cycle ? "Movement Cycle" : "Spin Angle");
+  range.removeAttribute("aria-valuetext");
+  $("#motionControls").hidden = !cycle;
+  $("#readout").classList.toggle("cycle", cycle);
+}
+function markView() {
+  for (const btn of document.querySelectorAll("[data-view],[data-gait]")) {
+    btn.setAttribute("aria-pressed", (btn.dataset.gait || btn.dataset.view) === state.view);
+  }
+}
+function showCycle() {
+  const pct = motion.phase * 100;
+  range.value = Math.round(pct * 10);
+  range.style.setProperty("--pct", pct+"%");
+  const text = Math.round(pct)+"%";
+  range.setAttribute("aria-valuetext", text);
+  $("#readout").textContent = text;
+}
+function showRate() {
+  speed.value = motion.speed;
+  speed.style.setProperty("--pct", (motion.speed - .5)*100+"%");
+  $("#rate output").textContent = motion.speed+"×";
+  speed.setAttribute("aria-valuetext", motion.speed+" times");
+}
+function requestDraw() {
+  if (!motion?.stage || motion.frame) return;
+  motion.frame = requestAnimationFrame(now => {
+    motion.frame = 0;
+    const dt = motion.time ? bound((now-motion.time)/1000,0,.1) : 0;
+    motion.time = now;
+    try {
+      motion.phase = motion.stage.draw(motion, dt);
+      showCycle();
+      if (motion.playing) { requestDraw(); syncURL(); }
+    } catch (error) { fallback(error); }
+  });
+}
+function exitMotion() {
+  if (!motion) return;
+  const old = motion;
+  motion = null;
+  old.abort.abort();
+  cancelAnimationFrame(old.frame);
+  old.canvas.remove();
+  old.stage?.dispose();
+  subject.img.hidden = false;
+  $("#motionStatus").hidden = true;
+  setTransport(false);
+  showStats(state.current);
+}
+function fallback(error) {
+  choose("spin",state.angle,true,false);
+  const reason = error?.message?.includes("WebGL") ? error.message :
+    "Movement couldn’t load. Spin and the still views are available. Select a movement to try again.";
+  message(reason);
+}
+function clipName() {
+  return state.view === "limp" ? (motion.leg==="left" ? "LimpLeft" : "LimpRight") : gaitNames[state.view];
+}
+async function loadModel(session, data) {
+  const {canvas, abort} = session;
+  try {
+    const api = await loadRuntime();
+    if (motion !== session) return;
+    const stage = await api.create(canvas, data, abort.signal);
+    if (motion !== session) { stage.dispose(); return; }
+    session.stage = stage;
+    showStats(stage.stats);
+    stage.select(clipName(), session.phase, false);
+    canvas.addEventListener("webglcontextlost", () => {
+      if (motion === session) fallback(new Error("WebGL stopped. Select a movement to try again."));
+    }, {once:true});
+    $("#motionStatus").hidden = true;
+    subject.img.hidden = true;
+    requestDraw();
+  } catch (error) { if (motion === session) fallback(error); }
+}
+function setPlaying(playing) {
+  motion.playing = playing;
+  motion.time = 0;
+  icon($("#playback"),playing ? "pause" : "play", (playing ? "Pause " : "Play ") + gaitNames[state.view]);
+  requestDraw();
+  syncURL();
+}
+function movement(gait, q, leg) {
+  if (!state.current.motion?.src) return;
+  const fresh = !motion;
+  if (fresh) {
+    stop(); ++ticket;
+    const canvas = document.createElement("canvas");
+    canvas.setAttribute("aria-hidden","true");
+    subject.img.parentElement.append(canvas);
+    $("#motionStatus").textContent = "Loading Movement…";
+    $("#motionStatus").hidden = false;
+    $(".rail").hidden = false;
+    setTransport(true);
+    motion = {
+      canvas, abort:new AbortController(),
+      phase:bound(q?.get("phase"),0,1),
+      speed:Math.round(bound(q?.get("speed") ?? 1,.5,1.5)*20)/20,
+      leg:q?.get("leg")==="right" ? "right" : "left"
+    };
+    subject.fit(false);
+    motion.yaw = bound(q?.get("yaw"),-360,360);
+    motion.pitch = bound(q?.get("pitch") ?? homePitch,-88,88);
+  }
+  state.view = gait;
+  if (leg) motion.leg = leg;
+  $("#viewTitle").textContent = gaitNames[gait] + (gait === "limp" ? " · " + (motion.leg==="right"?"Right":"Left") : "");
+  $("#leg").hidden = gait !== "limp";
+  for (const b of document.querySelectorAll("[data-leg]")) b.setAttribute("aria-pressed",b.dataset.leg === motion.leg);
+  markView();
+  setPlaying(leg ? motion.playing : q?.get("paused")!=="1");
+  if (fresh) loadModel(motion, state.current.motion);
+  else if (motion.stage) motion.phase = motion.stage.select(clipName(), motion.phase, motion.playing);
+  showRate();
+  showCycle();
+  if (!q && display.getBoundingClientRect().top < -8) display.scrollIntoView({block:"start"});
+}
+for (const btn of document.querySelectorAll("[data-gait]")) btn.onclick = () => movement(btn.dataset.gait);
+for (const btn of document.querySelectorAll("[data-leg]")) btn.onclick = () => movement("limp",null,btn.dataset.leg);
+speed.oninput = () => {
+  motion.speed = Number(speed.value);
+  showRate();
+  syncURL();
+};
+
 function stop() {
+  if (motion) { setPlaying(false); return; }
   clearInterval(timer); timer=null;
   icon($("#playback"),"play","Play Spin");
 }
@@ -303,9 +493,20 @@ function play() {
     }
   },66);
 }
-$("#playback").onclick = () => timer ? stop() : play();
+$("#playback").onclick = () => {
+  if (motion) setPlaying(!motion.playing);
+  else if (timer) stop();
+  else play();
+};
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});
-range.oninput = () => {stop();turn(Number(range.value));};
+range.oninput = () => {
+  stop();
+  if (motion) {
+    motion.phase = Number(range.value)/1000;
+    showCycle();
+    requestDraw();
+  } else turn(Number(range.value));
+};
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape" && !prompts.open) {
     const expanded=$(".full");
@@ -315,12 +516,13 @@ document.addEventListener("keydown",e=>{
 });
 
 function choose(id, angle=0, sync=true, autoplay=true) {
+  exitMotion();
   stop(); ++ticket;
   const v = state.current.views.find(v=>v.id===id);
   state.view = v ? v.id : "spin";
   $("#viewTitle").textContent = v ? v.label : "360° Spin";
   $(".rail").hidden = !!v;
-  for (const b of document.querySelectorAll("[data-view]")) b.setAttribute("aria-pressed",b.dataset.view===state.view);
+  markView();
   subject.fit(false);
   if(v) {
     subject.img.src=v.src;
@@ -375,12 +577,17 @@ function sheet(n) {
   artwork.fit(false);
   [...$("#pages").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===n));
 }
+function showStats(item) {
+  $("#stats").textContent=item.vertices.toLocaleString("en-US")+" vertices · "+item.triangles.toLocaleString("en-US")+" triangles";
+}
 function select(item,q=new URLSearchParams()) {
+  exitMotion();
   clearFrames(); state.current=item;
+  $("#movement").hidden = !item.motion?.src;
   picker.value=item.id;
   $("#name").textContent=item.name;
   $("#collection").textContent=item.collection;
-  $("#stats").textContent=item.vertices.toLocaleString("en-US")+" vertices · "+item.triangles.toLocaleString("en-US")+" triangles";
+  showStats(item);
   $("#standard").replaceChildren(); $("#special").replaceChildren();
   const spinBtn=button($("#standard"),"",()=>choose("spin"));
   spinBtn.innerHTML='<svg aria-hidden="true"><use href="#spin"/></svg>Spin';
@@ -405,7 +612,8 @@ function select(item,q=new URLSearchParams()) {
   $("#pages").hidden=item.art.length===1;
   if (item.art.length>1) item.art.forEach((url,i)=>button($("#pages"),String(i+1),()=>{sheet(i);syncURL();}));
   sheet(Math.round(bound(q.get("sheet"),0,item.art.length-1)));
-  choose(q.get("view"),bound(q.get("angle"),0,360),false,q.get("paused")!=="1");
+  if (item.motion?.src && Object.hasOwn(gaitNames,q.get("view"))) movement(q.get("view"),q);
+  else choose(q.get("view"),bound(q.get("angle"),0,360),false,q.get("paused")!=="1");
   artwork.restore(q); subject.restore(q);
   syncURL();
 }
@@ -417,7 +625,7 @@ function restore(){
 }
 picker.onchange=()=>select(state.models[picker.selectedIndex]);
 $("#copy").onclick=async()=>{
-  stop();
+  if (!motion) stop();
   // A shared inspection angle should stay put until the recipient presses Play.
   const link=location.href.split("#")[0]+urlState()+(isSpin() ? "&paused=1" : "");
   try { await navigator.clipboard.writeText(link); message("View link copied"); }

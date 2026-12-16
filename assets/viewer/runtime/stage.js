@@ -1,0 +1,228 @@
+import {
+  AnimationMixer, CanvasTexture, DirectionalLight, HemisphereLight, LoadingManager,
+  Mesh, MeshBasicMaterial, OrthographicCamera, PCFShadowMap, PlaneGeometry,
+  PMREMGenerator, RepeatWrapping, Scene, ShadowMaterial, SRGBColorSpace,
+  Vector3, WebGLRenderer, Box3
+} from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { Stride } from "./animation.js";
+
+// Distances are metres. Character up is +Y, forward +Z and right -X.
+const centre = new Vector3(0, .074, 0);
+function setView(camera, {yaw, pitch, x, y, zoom}, aspect) {
+  // Fixed frame for all gaits. A stride should never pump the camera.
+  const h = Math.max(.086, .073 / aspect) / zoom, w = h * aspect;
+  camera.left = w * (-1 - 2*x);
+  camera.right = w * (1 - 2*x);
+  camera.top = h * (1 + 2*y);
+  camera.bottom = h * (-1 + 2*y);
+  camera.updateProjectionMatrix();
+  const a = yaw * Math.PI / 180, b = pitch * Math.PI / 180;
+  camera.position.set(-Math.cos(a) * Math.cos(b), Math.sin(b), Math.sin(a) * Math.cos(b))
+    .multiplyScalar(.32).add(centre);
+  camera.lookAt(centre);
+}
+
+function lightStudio(scene, renderer) {
+  const key = new DirectionalLight(0xffeddb, 2.15);
+  key.position.set(-.21, .46, .27);
+  key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024);
+  key.shadow.radius = 4;
+  Object.assign(key.shadow.camera, {near:.1, far:1, top:.16, bottom:-.16, left:-.16, right:.16});
+  key.shadow.camera.updateProjectionMatrix();
+  key.shadow.bias = -.00018;
+  key.shadow.normalBias = .00022;
+  const rim = new DirectionalLight(0xebedff, 1.45);
+  rim.position.set(.21, .19, -.25);
+  scene.add(new HemisphereLight(0xfff7f0, 0xa39bb9, 1.25), key, rim);
+  // Broad reflections give steel edges definition even on the unlit side.
+  if (!renderer.extensions.has("EXT_color_buffer_float")) return;
+  const room = new RoomEnvironment();
+  const probe = new PMREMGenerator(renderer);
+  try {
+    const env = probe.fromScene(room, .06);
+    scene.environment = env.texture;
+    scene.environmentIntensity = .38;
+    return env;
+  } finally {
+    room.dispose();
+    probe.dispose();
+  }
+}
+
+function texture(size, paint) {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  paint(ctx, size);
+  return new CanvasTexture(canvas);
+}
+
+function studioFloor(scene, rig) {
+  const geometry = new PlaneGeometry(1, 1).rotateX(-Math.PI/2);
+  function patch(material, width, height) {
+    const mesh = new Mesh(geometry, material);
+    mesh.scale.set(width, 1, width);
+    mesh.position.y = height;
+    scene.add(mesh);
+    return mesh;
+  }
+  const soft = texture(128, ctx => {
+    const gradient = ctx.createRadialGradient(64,64,0,64,64,64);
+    gradient.addColorStop(0, "#fff");
+    gradient.addColorStop(.3, "#b8b8b8");
+    gradient.addColorStop(.68, "#353535");
+    gradient.addColorStop(1, "#000");
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0,0,128,128);
+  });
+  // A repeatable, subdued slate grain gives the eye a ground-speed cue.
+  const grain = texture(512, (ctx, size) => {
+    let seed = 127;
+    const random = () => (seed = Math.imul(seed, 16807) >>> 0) / 4294967296;
+    ctx.fillStyle = "#464048";
+    ctx.fillRect(0,0,size,size);
+    for (let i = 0; i < 3800; i++) {
+      ctx.fillStyle = i % 3 ? "#a590851e" : "#120e184a";
+      ctx.fillRect(random()*size, random()*size, random()*10, random()*5);
+    }
+    for (let y = 0; y < size; y += 128) {
+      ctx.fillStyle = "#211d25ac";
+      ctx.fillRect(0,y,size,2);
+      ctx.fillStyle = "#baa08a33";
+      ctx.fillRect(0,y+2,size,1);
+    }
+  });
+  const tile = .20;
+  grain.colorSpace = SRGBColorSpace;
+  grain.wrapS = grain.wrapT = RepeatWrapping;
+  grain.repeat.set(2, 2);
+  const floor = patch(new MeshBasicMaterial({
+    map:grain, alphaMap:soft, transparent:true, depthWrite:false, opacity:.83
+  }), tile*2, -.0002);
+  floor.renderOrder = -3;
+  const cast = patch(new ShadowMaterial({
+    color:0x09070b, transparent:true, opacity:.36, depthWrite:false
+  }), .32, -.0001);
+  cast.receiveShadow = true;
+  cast.renderOrder = -2;
+  const feet = ["L","R"].map(side => {
+    const foot = rig.getObjectByName("Foot_" + side);
+    const toe = rig.getObjectByName("Toe_" + side);
+    const shade = patch(new MeshBasicMaterial({
+      color:0x09070b, alphaMap:soft, transparent:true, depthWrite:false
+    }), .026, 0);
+    shade.renderOrder = -1;
+    shade.visible = !!foot;
+    return {foot, toe, shade, a:new Vector3(), b:new Vector3()};
+  });
+  return distance => {
+    // V increases toward -Z on this plane, so a negative offset carries
+    // the pattern under the planted boot, opposite the direction of travel.
+    grain.offset.y = -(distance % tile) / tile;
+    for (const {foot, toe, shade, a, b} of feet) {
+      if (!foot) continue;
+      foot.getWorldPosition(a);
+      if (toe) toe.getWorldPosition(b);
+      else { b.copy(a); b.z += .012; }
+      const lift = Math.max(0, Math.min(a.y-.0115, b.y-.004));
+      shade.position.set((a.x+b.x)/2, 0, (a.z+b.z)/2);
+      shade.rotation.y = Math.atan2(b.x-a.x, b.z-a.z);
+      shade.scale.set(.025+lift, 1, .043+lift);
+      shade.material.opacity = .86*Math.exp(-lift*120);
+    }
+  };
+}
+
+function release(scene) {
+  const resources = new Set();
+  scene.traverse(node => {
+    if (node.skeleton) resources.add(node.skeleton);
+    if (node.shadow) resources.add(node.shadow);
+    if (node.geometry) resources.add(node.geometry);
+    for (const mat of [].concat(node.material || [])) {
+      resources.add(mat);
+      for (const value of Object.values(mat)) if (value?.isTexture) resources.add(value);
+    }
+  });
+  for (const res of resources) {
+    if (res.isTexture) res.image?.close?.();
+    res.dispose();
+  }
+}
+
+export async function create(canvas, motion, signal) {
+  const gl = canvas.getContext("webgl2", {alpha:true, antialias:true});
+  if (!gl) throw new Error("Movement needs WebGL 2. Spin and the still views are available.");
+  const scene = new Scene();
+  let renderer, env;
+  function dispose() {
+    release(scene);
+    env?.dispose();
+    renderer?.dispose();
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+  }
+  try {
+    const response = await fetch(motion.src, {signal});
+    if (!response.ok) throw new Error("Movement file unavailable");
+    const bytes = await response.arrayBuffer();
+    signal.throwIfAborted();
+    // A gallery GLB must be self-contained even when the viewer is offline.
+    const manager = new LoadingManager();
+    manager.setURLModifier(url => {
+      if (!/^(data:|blob:)/.test(url)) throw new Error("External model resource");
+      return url;
+    });
+    const gltf = await new GLTFLoader(manager).parseAsync(bytes, "");
+    scene.add(gltf.scene);
+    signal.throwIfAborted();
+    const mixer = new AnimationMixer(gltf.scene);
+    const cycle = new Stride(mixer, gltf.animations, motion.strides);
+    // Fit other characters to this studio without changing their authored
+    // stride-to-height ratio. The rig and belt share one scale factor.
+    gltf.scene.updateMatrixWorld(true);
+    const extent = new Box3().setFromObject(gltf.scene).getSize(new Vector3());
+    const unit = .141 / Math.max(extent.y, extent.x * 1.1, extent.z * 1.1);
+    if (!Number.isFinite(unit) || unit <= 0) throw new Error("Invalid model size");
+    gltf.scene.scale.multiplyScalar(unit);
+    const stats = {vertices:0, triangles:0};
+    gltf.scene.traverse(obj => {
+      if (!obj.isMesh) return;
+      const count = obj.geometry.attributes.position.count;
+      stats.vertices += count;
+      stats.triangles += (obj.geometry.index?.count ?? count) / 3;
+      obj.castShadow = true;
+      obj.receiveShadow = true;
+      // A rest-pose bounding sphere can reject a raised foot at high zoom.
+      obj.frustumCulled = false;
+    });
+    renderer = new WebGLRenderer({canvas, context:gl, alpha:true, antialias:true});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = PCFShadowMap;
+    env = lightStudio(scene, renderer);
+    const floor = studioFloor(scene, gltf.scene);
+    const camera = new OrthographicCamera(-1,1,1,-1,.001,.9);
+    let w = 0, h = 0;
+    return {
+      stats,
+      select: (name, phase, blend) => cycle.select(name, phase, blend),
+      draw(view, dt) {
+        const width = canvas.clientWidth, height = canvas.clientHeight;
+        if (!width || !height) return view.phase;
+        if (w !== width || h !== height) renderer.setSize(w=width, h=height, false);
+        setView(camera, view, w/h);
+        const phase = cycle.pose(view.phase, view.speed, view.playing, dt);
+        floor(cycle.distance * unit);
+        renderer.render(scene, camera);
+        return phase;
+      },
+      dispose
+    };
+  } catch (error) {
+    dispose();
+    throw error;
+  }
+}

@@ -1,6 +1,6 @@
 # Viewer Publishing
 
-One verified capture feeds two local pages. Open `viewer.html` first for the original artwork above the current Spin. Use `review.html` for the baseline, clay, wipe and inspection measurements. Neither file needs a server. The shared Site shows the current artwork, renders and any approved art prompts.
+One verified capture feeds two local pages. Open `viewer.html` first for the original artwork above the current Spin. Use `review.html` for the baseline, clay, wipe and inspection measurements. Neither file needs a server. The shared Site shows the current artwork, renders and any approved art prompts. Only models with an approved motion file get playback controls.
 
 ## Link the Art Prompts
 
@@ -17,6 +17,29 @@ Put approved examples or original steps in `viewer-prompts.json` beside `project
 ```
 
 Run the gallery export again for each affected review. Check **Prompt** beside the artwork in both viewers. Switch models or sheets and confirm the text follows the artwork. The link stays hidden for unmatched images. Keep the [**Reusable Three-View Template**](turnaround.md) linked below the prompt for future sheets. Check that **Copy Prompt** copies only the prompt text.
+
+## Approve an Animated Model
+
+Anyone with access to the viewer can save the complete animated mesh, skeleton, textures and clips. Get the owner's explicit permission to share that model with the intended audience before adding it. A public gallery, a previous image release or a Site binding alone does not authorize a public mesh. For a private preview, keep the viewer local and out of the publishing queue.
+
+Build and [verify the motion](motion.md) first. Store only the optimized, self-contained GLB at the selected project path. Keep editable sources, credentials, source paths, notes, generator details, custom metadata and external resource links out of the GLB. Review the remaining rig and mesh names and inspect the texture for anything private. The viewer serves these bytes intact.
+
+Put `viewer-motion.json` beside `project.godot`. Key each entry by the lowercase SHA-256 of the exact primary artwork file. Use the model's default ID, a regular project-relative GLB path with forward slashes and the lowercase SHA-256 of the approved GLB. Measure each stride in meters per full cycle. Replace the sample values with the actual measurements.
+
+```json
+{
+  "<artwork SHA-256>": {
+    "model": "traveler",
+    "file": "art/motion/traveler.glb",
+    "sha256": "<GLB SHA-256>",
+    "strides": {"Walk": 1.25, "Run": 2.4, "LimpLeft": 0.95, "LimpRight": 0.98}
+  }
+}
+```
+
+Re-export the verified review. The exporter checks the model ID, artwork, file digest, embedded resources and clip structure. An ID override cannot transfer approval. A changed GLB needs a fresh check and an updated digest. A missing entry or a new artwork hash leaves that model on Spin and the static views. To withdraw motion, remove the entry and republish that model. Check that the old file has left the Site. This cannot recall copies people already saved.
+
+The local viewer embeds the GLB and playback script. The hosted viewer loads `motion.js` and the model's versioned `motion.glb` on demand. Keep the bundled license. Exclude runtime sources, configuration and build tools from the Site. Follow the [playback checks](motion.md#verify-playback-after-export) offline, on the staged Site and again after deployment.
 
 ## Find the Destination
 
@@ -49,7 +72,7 @@ Use `after_verified_turn` only when the owner has authorized continuing updates.
 
 ## Finish Each Model Turn
 
-1. A successful final `review.py --verify` writes the viewer and queues the latest review per asset for an enabled project. Previews and failed verification never queue. Check that the viewer shows the intended subject and only artwork the owner wants shared. The export includes each complete primary source sheet, including margins and embedded metadata. Use a separate approved sheet if necessary. Supplemental detail studies, previous models, clay, mesh files, source paths and notes stay local.
+1. A successful final `review.py --verify` writes the viewer and queues the latest review per asset for an enabled project. Previews and failed verification never queue. Check that the viewer shows the intended subject and only artwork the owner wants shared. The export includes each complete primary source sheet, including margins and embedded metadata. Use a separate approved sheet if necessary. Supplemental detail studies, previous models, clay, editable assets, source paths and notes stay local. Only the [approved animated GLB](#approve-an-animated-model) can accompany the images.
 2. After the last verification in the turn, use Codex Sites to open the bound Site and refresh its source. Confirm its identity and audience. Run the sync command below against the returned checkout. This stages all pending models while retaining other entries. To change the viewer itself, re-export at least one approved current review so the shared template is refreshed. Skip deployment for an unchanged, already live version.
 3. Check the staged gallery at desktop and narrow widths. Verify the model picker, original artwork, Spin, detail cameras, links, zoom, pan, reset and a copied link. Package, save and deploy with Codex Sites. Wait for success and confirm the live catalog matches the staged revision. Only then run the completion command. Return the live link with the selected model and the local inspection link.
 4. If a tool, deployment or check fails, keep the queue, retry from the last successful step and report the exact state. Do not mark a staged export as published. For a turn with no new model, template change or pending update, keep the existing live link.

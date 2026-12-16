@@ -2,13 +2,19 @@
 import argparse
 import base64
 import hashlib
+import io
 import json
+import math
 import os
 from pathlib import Path
 import re
 import shutil
+import struct
 import subprocess
 import tempfile
+
+import numpy as np
+from PIL import Image
 
 import fit
 import inspection
@@ -16,6 +22,8 @@ import inspection
 TEMPLATE = Path(__file__).resolve().parent.parent / "assets" / "viewer"
 PREFERENCES = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex") / "l2-multiview-to-3d" / "sites.json"
 SCHEMA = "l2-model-viewer/1"
+GAITS = {"Walk", "Run", "LimpLeft", "LimpRight"}
+SHA256 = re.compile(r"[a-f0-9]{64}")
 
 
 def binding(project):
@@ -91,11 +99,248 @@ def verified(directory, project):
     return data
 
 
+def unique_fields(pairs):
+    fields = dict(pairs)
+    fit.require(len(fields) == len(pairs), "Duplicate JSON field in motion data")
+    return fields
+
+
+def check_png(raw):
+    """Keep color data, but reject text, EXIF, hidden payloads and extra frames."""
+    fit.require(raw.startswith(b"\x89PNG\r\n\x1a\n"), "Expected an embedded PNG")
+    offset = 8
+    while offset + 12 <= len(raw):
+        size, kind = struct.unpack_from(">I4s", raw, offset)
+        fit.require(kind in (b"IHDR", b"PLTE", b"IDAT", b"IEND", b"tRNS", b"sRGB", b"gAMA", b"cHRM"),
+                    "Strip metadata from the motion texture")
+        offset += 12 + size
+        if kind == b"IEND":
+            fit.require(size == 0 and offset == len(raw), "Unexpected data after motion texture")
+            with Image.open(io.BytesIO(raw), formats=["PNG"]) as image:
+                image.verify()
+            return
+    raise ValueError("Truncated motion texture")
+
+
+def fields(obj, allowed):
+    fit.require(isinstance(obj, dict) and obj.keys() <= set(allowed.split()),
+                "Remove metadata, extensions and external resources from motion data")
+    return obj
+
+
+def at(rows, index):
+    fit.require(isinstance(rows, list) and type(index) is int and 0 <= index < len(rows),
+                "Invalid GLB index")
+    return rows[index]
+
+
+def check_motion(raw):
+    """Accept a narrow, self-contained subset of GLB 2.0 for public download."""
+    fit.require(len(raw) >= 28 and struct.unpack_from("<4sII", raw) == (b"glTF", 2, len(raw)),
+                "Expected a GLB 2.0 file")
+    size, kind = struct.unpack_from("<I4s", raw, 12)
+    start = size + 28
+    fit.require(kind == b"JSON" and size % 4 == 0 and start <= len(raw), "Invalid GLB JSON chunk")
+    size, kind = struct.unpack_from("<I4s", raw, start - 8)
+    fit.require(kind == b"BIN\0" and size % 4 == 0 and start + size == len(raw),
+                "Expected exactly one embedded GLB buffer")
+    doc = json.loads(raw[20:start-8].decode("utf-8"), object_pairs_hook=unique_fields)
+    binary = memoryview(raw)[start:]
+
+    fields(doc, "asset scene scenes nodes meshes skins materials textures images samplers "
+                "buffers bufferViews accessors animations")
+    fit.require(doc["asset"] == {"version": "2.0"}, "Export motion without generator or asset metadata")
+    buffer, = doc["buffers"]
+    length = fields(buffer, "byteLength")["byteLength"]
+    fit.require(type(length) is int and 0 <= size - length <= 3 and not any(binary[length:]),
+                "Incorrect GLB buffer length")
+    spans = []
+    for view in doc["bufferViews"]:
+        fields(view, "buffer byteOffset byteLength byteStride target")
+        offset, n = view.get("byteOffset", 0), view["byteLength"]
+        fit.require(view["buffer"] == 0 and type(offset) is int and type(n) is int and
+                    0 <= offset < offset + n <= length, "Invalid GLB buffer view")
+        spans.append((offset, offset+n))
+    end = 0
+    for a, b in sorted(spans):
+        fit.require(0 <= a - end <= 3 and not any(binary[end:a]), "Unexpected data between GLB views")
+        end = b
+    fit.require(0 <= length - end <= 3 and not any(binary[end:length]), "Unexpected data after GLB views")
+    for image in doc.get("images", []):
+        fields(image, "bufferView mimeType")
+        fit.require(image["mimeType"] == "image/png", "Use an embedded PNG for motion")
+        a, b = at(spans, image["bufferView"])
+        check_png(bytes(binary[a:b]))
+    for texture in doc.get("textures", []):
+        fields(texture, "sampler source")
+        at(doc["images"], texture["source"])
+        if "sampler" in texture:
+            at(doc["samplers"], texture["sampler"])
+    for sampler in doc.get("samplers", []):
+        fields(sampler, "magFilter minFilter wrapS wrapT")
+    for material in doc.get("materials", []):
+        fields(material, "pbrMetallicRoughness normalTexture occlusionTexture emissiveTexture "
+                         "emissiveFactor alphaMode alphaCutoff doubleSided")
+        pbr = fields(material.get("pbrMetallicRoughness", {}), "baseColorFactor baseColorTexture "
+                     "metallicFactor roughnessFactor metallicRoughnessTexture")
+        for prop, value in {**pbr, **material}.items():
+            if prop.endswith("Texture"):
+                at(doc["textures"], fields(value, "index texCoord scale strength")["index"])
+
+    accessors = doc["accessors"]
+    for acc in accessors:
+        fields(acc, "bufferView byteOffset componentType normalized count type min max")
+        view = at(doc["bufferViews"], acc["bufferView"])
+        width = {5120:1, 5121:1, 5122:2, 5123:2, 5125:4, 5126:4}[acc["componentType"]]
+        width *= {"SCALAR":1, "VEC2":2, "VEC3":3, "VEC4":4, "MAT4":16}[acc["type"]]
+        count, stride, offset = acc["count"], view.get("byteStride", width), acc.get("byteOffset", 0)
+        fit.require(type(count) is int and count > 0 and stride >= width and offset >= 0 and
+                    offset + (count-1)*stride + width <= view["byteLength"], "Invalid GLB accessor")
+    nodes = doc["nodes"]
+    for scene in doc["scenes"]:
+        for root in fields(scene, "nodes")["nodes"]:
+            at(nodes, root)
+    at(doc["scenes"], doc.get("scene", 0))
+    for obj in nodes + doc["meshes"]:
+        if "name" in obj:
+            fit.require(re.fullmatch(r"[A-Za-z0-9_]{1,64}", obj["name"]), "Use simple rig and mesh names")
+    animated = set()
+    bound = set()
+    for node in nodes:
+        fields(node, "name children mesh skin translation rotation scale matrix")
+        for child in node.get("children", []):
+            at(nodes, child)
+        if "mesh" in node:
+            at(doc["meshes"], node["mesh"])
+        if "skin" in node:
+            at(doc["skins"], node["skin"])
+            bound.add(node["skin"])
+            animated.add(node["mesh"])
+    fit.require(animated, "Motion requires a skinned mesh")
+    joints = set()
+    for index, skin in enumerate(doc["skins"]):
+        fields(skin, "joints skeleton inverseBindMatrices")
+        fit.require(index in bound and skin["joints"], "Missing or unused motion skin")
+        if "skeleton" in skin:
+            at(nodes, skin["skeleton"])
+        for joint in skin["joints"]:
+            at(nodes, joint)
+            joints.add(joint)
+        if "inverseBindMatrices" in skin:
+            binds = at(accessors, skin["inverseBindMatrices"])
+            fit.require(binds["type"] == "MAT4" and binds["count"] == len(skin["joints"]),
+                        "Invalid inverse bind matrices")
+    for index, mesh in enumerate(doc["meshes"]):
+        fields(mesh, "name primitives")
+        fit.require(mesh["primitives"], "Missing motion geometry")
+        for primitive in mesh["primitives"]:
+            fields(primitive, "attributes indices material mode")
+            if "material" in primitive:
+                at(doc["materials"], primitive["material"])
+            if "indices" in primitive:
+                at(accessors, primitive["indices"])
+            attrs = fields(primitive["attributes"], "POSITION NORMAL TANGENT TEXCOORD_0 TEXCOORD_1 "
+                          "COLOR_0 JOINTS_0 WEIGHTS_0")
+            count = at(accessors, attrs["POSITION"])["count"]
+            fit.require(all(at(accessors, v)["count"] == count for v in attrs.values()),
+                        "Inconsistent motion vertex counts")
+            if index in animated:
+                fit.require(all(at(accessors, attrs[tag])["type"] == "VEC4" for tag in ("JOINTS_0", "WEIGHTS_0")),
+                            "Motion needs skin joints and weights")
+    check_gaits(doc, binary, joints)
+
+
+def check_gaits(doc, binary, joints):
+    """Check the actual samples, including the wrap from the last key to the first."""
+    def samples(index, shape):
+        acc = at(doc["accessors"], index)
+        fit.require(acc["componentType"] == 5126 and acc["type"] == shape, "Invalid gait accessor")
+        view = doc["bufferViews"][acc["bufferView"]]
+        columns = {"SCALAR":1, "VEC3":3, "VEC4":4}[shape]
+        data = np.ndarray((acc["count"], columns), dtype="<f4", buffer=binary,
+                          offset=view.get("byteOffset", 0) + acc.get("byteOffset", 0),
+                          strides=(view.get("byteStride", columns * 4), 4))
+        fit.require(np.isfinite(data).all(), "Non-finite motion keyframes")
+        return data
+
+    clips = doc["animations"]
+    fit.require(len(clips) == len(GAITS) and {clip["name"] for clip in clips} == GAITS,
+                "Expected Walk, Run, LimpLeft and LimpRight")
+    for clip in clips:
+        fields(clip, "name channels samplers")
+        for sampler in clip["samplers"]:
+            fields(sampler, "input output interpolation")
+        rigged = False
+        for channel in clip["channels"]:
+            fields(channel, "target sampler")
+            target = fields(channel["target"], "node path")
+            at(doc["nodes"], target["node"])
+            sampler = at(clip["samplers"], channel["sampler"])
+            shape = {"rotation":"VEC4", "translation":"VEC3"}[target["path"]]
+            times = samples(sampler["input"], "SCALAR")[:, 0]
+            keys = samples(sampler["output"], shape)
+            fit.require(sampler.get("interpolation", "LINEAR") == "LINEAR" and
+                        2 <= len(times) == len(keys) and times[0] >= 0 and np.all(np.diff(times) > 0),
+                        "Invalid motion keyframes")
+            if shape == "VEC4":
+                fit.require(np.allclose(np.linalg.norm(keys, axis=1), 1, atol=1e-4), "Invalid joint rotation")
+                # Opposite unit quaternions describe the same pose.
+                keys = np.where((keys @ keys[0] < 0)[:, None], -keys, keys)
+            fit.require(np.allclose(keys[0], keys[-1], atol=1e-5), "Gait does not close at the loop seam")
+            if target["node"] in joints and not np.allclose(keys, keys[0]):
+                rigged = True
+        fit.require(rigged, "Each gait must animate the skeleton")
+
+
+def motion(project, sources, slug, write):
+    """The owner approves the artwork, model ID and precise downloadable bytes together."""
+    path = project / "viewer-motion.json"
+    if not path.exists():
+        return None
+    approved = json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_fields)
+    fit.require(isinstance(approved, dict) and all(SHA256.fullmatch(h) for h in approved),
+                "Expected motion keyed by artwork SHA-256")
+    match = None
+    for source in sources.keys() & approved.keys():
+        entry = approved[source]
+        fit.require(isinstance(entry, dict) and entry.keys() == {"model", "file", "sha256", "strides"},
+                    "Expected model, file, sha256 and strides in viewer-motion.json")
+        fit.require(isinstance(entry["model"], str) and re.fullmatch(r"[a-z0-9][a-z0-9-]{0,79}", entry["model"]),
+                    "Motion requires the default model ID")
+        if entry["model"] != slug:
+            continue
+        fit.require(match is None, "Only one motion file may match a model")
+        match = entry
+    if match is None:
+        return None
+    strides = match["strides"]
+    fit.require(isinstance(strides, dict) and strides.keys() == GAITS and
+                all(type(v) in (int, float) and 0 < v < math.inf for v in strides.values()),
+                "Specify a positive stride in meters per cycle for each gait")
+    filename = match["file"]
+    fit.require(isinstance(filename, str) and re.fullmatch(r"(?:[A-Za-z0-9_-][\w.-]*/)*[\w-][\w.-]*\.glb", filename),
+                "Use a project-relative GLB path")
+    root = project.resolve()
+    file = root / filename
+    fit.require(file.resolve() == file and file.is_file() and not file.is_reserved(),
+                "Use an ordinary GLB file inside the project")
+    raw = file.read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    fit.require(digest == match["sha256"], "Motion digest mismatch")
+    try:
+        check_motion(raw)
+    except (KeyError, TypeError, IndexError, struct.error, OSError, SyntaxError) as error:
+        raise ValueError("Invalid motion GLB") from error
+    uri = "data:model/gltf-binary;base64," + base64.b64encode(raw).decode("ascii")
+    return dict(src=write(slug, "motion.glb", digest, raw, uri), strides=strides)
+
+
 def model(data, write, key=None, label=None, *, project=None):
     """Export current artwork, approved prompts, painted views and Spin."""
     c = data["capture"]
     name, _, group = data["title"].partition("|")
-    slug = key or re.sub(r"[^a-z0-9]+", "-", Path(c["asset"]).stem.lower()).strip("-")
+    original = re.sub(r"[^a-z0-9]+", "-", Path(c["asset"]).stem.lower()).strip("-")
+    slug = key or original
     fit.require(re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,79}", slug) and
                 not re.fullmatch(r"con|nul|prn|aux|com[0-9]|lpt[0-9]", slug), "Supply a simple --id")
     views, sheets, sources = [], [], {}
@@ -136,6 +381,10 @@ def model(data, write, key=None, label=None, *, project=None):
                     all(isinstance(v, str) and v.strip() for v in step.values()) for step in steps
                 ), "Each published prompt needs a title and text")
                 item.setdefault("prompts", {})[str(page)] = steps
+        if original == slug:
+            animation = motion(project, sources, slug, write)
+            if animation:
+                item["motion"] = animation
     return item
 
 
@@ -166,11 +415,15 @@ def offline(directory, data, project=None):
     js = (TEMPLATE / "viewer.js").read_text(encoding="utf-8")
     catalog = json.dumps({"models": [item]}, ensure_ascii=True).replace("<", "\\u003c")
     doc = doc.replace('<link rel="stylesheet" href="viewer.css">', "<style>" + css + "</style>")
+    scripts = ""
+    if "motion" in item:
+        bundle = (TEMPLATE / "motion.js").read_text(encoding="utf-8")
+        bundle = re.sub(r"</(?=script)", r"<\\/", bundle, flags=re.I)
+        scripts = '<script id="motionSource" type="text/plain">' + bundle + "</script>\n"
+    scripts += "<script>window.gallery=" + catalog + ";\n" + js + "</script>"
     dest = directory / "viewer.html"
     pending = dest.with_suffix(".html.tmp")
-    pending.write_text(doc.replace('<script src="viewer.js"></script>',
-                                   "<script>window.gallery=" + catalog + ";\n" + js + "</script>"),
-                       encoding="utf-8")
+    pending.write_text(doc.replace('<script src="viewer.js"></script>', scripts), encoding="utf-8")
     pending.replace(dest)
     print("Local model viewer:", dest)
 
@@ -203,6 +456,7 @@ def publish_files(site, entries, project, key=None, label=None):
     catalog = fit.read(index) if index.is_file() else {"schema": SCHEMA, "models": []}
     fit.require(catalog["schema"] == SCHEMA, "Unknown gallery schema")
     items = {m["id"]: m for m in catalog["models"]}
+    had_motion = any("motion" in item for item in items.values())
     with tempfile.TemporaryDirectory(dir=root) as temp:
         work = Path(temp)
         def write(slug, filename, digest, raw, uri):
@@ -228,6 +482,11 @@ def publish_files(site, entries, project, key=None, label=None):
             items[slug] = item
         catalog["models"] = list(items.values())
         fit.save(work / "catalog.json", catalog)
+        files = ["viewer.js", "viewer.css", "index.html"]
+        if any("motion" in item for item in items.values()):
+            files.append("motion.js")
+        for file in files:
+            shutil.copyfile(TEMPLATE / file, work / file)
         out = target / "models"
         fit.require(out.resolve() == out, "Do not follow a model directory link")
         out.mkdir(exist_ok=True)
@@ -237,8 +496,10 @@ def publish_files(site, entries, project, key=None, label=None):
             if dest.exists():
                 dest.rename(work / (".old-" + slug))
             (work / slug).rename(dest)
-        for file in ("viewer.js", "viewer.css", "index.html"):
-            shutil.copyfile(TEMPLATE / file, target / file)
+        for file in files:
+            (work / file).replace(target / file)
+        if had_motion and "motion.js" not in files:
+            (target / "motion.js").unlink(missing_ok=True)
         (work / "catalog.json").replace(index)
     print("Prepared", ", ".join(sorted(updated)), "for Site", manifest["project_id"], "with", len(items), "models")
     return list(updated.values())
