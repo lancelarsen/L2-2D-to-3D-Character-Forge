@@ -2,7 +2,8 @@ import {
   AnimationMixer, CanvasTexture, DirectionalLight, HemisphereLight, LoadingManager,
   Mesh, MeshBasicMaterial, OrthographicCamera, PCFShadowMap, PlaneGeometry,
   PMREMGenerator, RepeatWrapping, Scene, ShadowMaterial, SRGBColorSpace,
-  Vector3, WebGLRenderer, Box3
+  Vector3, WebGLRenderer, Box3, Group, SphereGeometry, Sprite, SpriteMaterial,
+  AdditiveBlending, BufferGeometry, BufferAttribute, Line, LineBasicMaterial, MeshMatcapMaterial
 } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
@@ -155,6 +156,94 @@ function studioFloor(scene, rig) {
   };
 }
 
+function wizardOrb(rig) {
+  const grip = rig.getObjectByName("Grip_L");
+  if (!grip?.isBone || !rig.getObjectByName("Wizard") || !rig.getObjectByName("Crown")?.isBone) return;
+
+  // Offset from the wrist in bind-pose millimetres: outward, up, forward.
+  const offset = new Vector3(.722, 8.248, 4.521);
+  const orb = new Group();
+  orb.position.copy(offset).multiplyScalar(.001);
+  orb.scale.setScalar(.001);
+  grip.add(orb);
+  const rest = orb.position.clone();
+  const up = new Vector3(0,1,0).applyQuaternion(orb.quaternion).multiplyScalar(orb.scale.y);
+  const sphere = new SphereGeometry(1, 32, 20);
+  const ice = texture(128, (ctx, size) => {
+    const r = size/2;
+    const gradient = ctx.createRadialGradient(r,r,0,r,r,r);
+    gradient.addColorStop(0, "#ffffff");
+    gradient.addColorStop(.55, "#baffff");
+    gradient.addColorStop(.9, "#12cbff");
+    gradient.addColorStop(1, "#86ffff");
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0,0,size,size);
+  });
+  ice.colorSpace = SRGBColorSpace;
+  const core = new Mesh(sphere, new MeshMatcapMaterial({matcap:ice}));
+  core.scale.setScalar(4.3);
+  orb.add(core);
+
+  const glow = texture(128, (ctx, size) => {
+    const r = size/2;
+    const gradient = ctx.createRadialGradient(r,r,0,r,r,r);
+    gradient.addColorStop(0, "white");
+    gradient.addColorStop(.28, "rgba(255,255,255,.48)");
+    gradient.addColorStop(.65, "rgba(255,255,255,.09)");
+    gradient.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0,0,size,size);
+  });
+  const halo = new Sprite(new SpriteMaterial({
+    map:glow, color:0x39cfff, blending:AdditiveBlending, depthWrite:false
+  }));
+  // A clay inspection must preserve the transparent edge of the sprite.
+  halo.material.allowOverride = false;
+  halo.scale.setScalar(24);
+  orb.add(halo);
+
+  const arcs = Array.from({length:4}, (_, i) => {
+    const points = new BufferAttribute(new Float32Array(33*3), 3);
+    const arc = new Line(new BufferGeometry().setAttribute("position", points),
+      new LineBasicMaterial({color:0xb688ff, transparent:true, depthWrite:false}));
+    arc.frustumCulled = false;
+    arc.rotation.set(i*1.7, i*2.4, i);
+    orb.add(arc);
+    return arc;
+  });
+  const mote = new SphereGeometry(1, 6, 4);
+  const sparks = Array.from({length:12}, (_, i) => {
+    const spark = new Mesh(mote, new MeshBasicMaterial({color:i%2 ? 0xdcbaff : 0x88ffff}));
+    orb.add(spark);
+    return spark;
+  });
+  let t = 0;
+  return dt => {
+    t += dt;
+    orb.position.copy(rest).addScaledVector(up, .48*Math.sin(3*t));
+    halo.material.opacity = .84 + .15*Math.sin(5*t);
+    arcs.forEach((arc, i) => {
+      const phase = t*(2+i*.4) + i*7;
+      arc.material.opacity = .65 + .32*Math.sin(phase*5);
+      const points = arc.geometry.attributes.position;
+      for (let j=0; j<points.count; j++) {
+        const u = j/(points.count-1), a = phase + u*2.6;
+        const bow = Math.sin(Math.PI*u);
+        const ripple = .32*Math.sin(j*2.3+phase*9) + .21*Math.sin(j*5.7-phase*6);
+        const r = 4.1 + bow*(1.8+ripple);
+        points.setXYZ(j, r*Math.cos(a), r*Math.sin(a), bow*(Math.sin(a*3)+ripple));
+      }
+      points.needsUpdate = true;
+    });
+    sparks.forEach((spark, i) => {
+      const u = (t*.65+i/12)%1, a = i*2.4+t;
+      const r = 5 + 3*u;
+      spark.position.set(r*Math.cos(a), 12*u-4, r*Math.sin(a));
+      spark.scale.setScalar(.24*Math.sin(Math.PI*u));
+    });
+  };
+}
+
 function release(scene) {
   const resources = new Set();
   scene.traverse(node => {
@@ -256,6 +345,7 @@ export async function create(canvas, motion, signal) {
     const extent = box.getSize(new Vector3());
     const unit = .141 / Math.max(extent.y, extent.x * 1.1, extent.z * 1.1);
     if (!Number.isFinite(unit) || unit <= 0) throw new Error("Invalid model size");
+    const orb = wizardOrb(gltf.scene);
     gltf.scene.scale.multiplyScalar(unit);
     let spinning = false;
     let wind, drape, maxWind, reach, track, digest, jump, jumping = false;
@@ -347,6 +437,7 @@ export async function create(canvas, motion, signal) {
         const scale = jumping ? jump.scale*unit : 0;
         equip(view.gear);
         setView(camera, view, w/h, spinning ? null : reach, scale);
+        orb?.(view.playing ? dt : 0);
         if (spinning) {
           wind?.rest?.();
           drape?.rest?.();
