@@ -41,6 +41,16 @@ Run `python scripts/gait.py stride.npz` on each exported stride. Supply scalar `
 
 Compare peak-to-peak spans as fractions of pelvis travel across differently sized characters. Positive `lag_ms` means the gaze shifts sideways after the shoulders. A flat trace has no measurable lag. Inspect weak correlations and asymmetric steps visually. A lateral phase difference does not measure the delay in head rotation.
 
+## Inspect Moving Layers and Joints
+
+Watch a complete loop from the front and both sides. Compare the same foot and phase before and after each change. Check every step in a multi-stride clip. A good average can hide a single bad frame.
+
+1. **Waist and attachments.** Track the visible surface of each band, buckle and clasp in a camera aligned with the pelvis. Sample points visible in the approved pose. Compare their depth with the moving garment and report the largest fraction hidden per part and the frame where it happens. Exclude intentional overlaps and allow for depth precision. Collision tests alone can miss a seam that swallows a detail. Bind the tucked edge to the belt frame and blend back to the torso above it.
+2. **Knees and ankles.** Follow heel strike, loading, midstance, heel rise, toe release and recovery. Look for a leg that stays crouched or snaps straight, a thigh that never trails the hip, and a planted boot that twists. Measure a ring of skinned boot vertices around each ankle in a plane perpendicular to the local shin. Compare its area with rest through toe-off. Check the silhouette too. A ring can flatten in one direction while spreading in another.
+3. **Drape.** Measure width and depth at the hip, knee and hem in calm air. Compare with the approved silhouette and the space needed by the moving legs. Bring excess fabric inward where it hangs unsupported. Let each advancing knee lift its own side and let the cloth settle after it passes. Recheck the stride at intermediate wind strengths and across the loop seam.
+
+Use the exported mesh in the target player. Check authored frames and interpolate between them. Keep a failing example for each new regression test. Rerun adjacent gaits and record which views, speeds and variants remain untested.
+
 ## Vary Limp Intensity
 
 Build a separate loop for each leg at each level. As intensity increases, shorten the time spent on the affected foot and let the other leg carry more of the load. Adjust knee flexion, step length and torso lean together. Compare adjacent levels at the same playback speed. Watch the transfer onto the stronger leg for a sudden drop or a sliding foot.

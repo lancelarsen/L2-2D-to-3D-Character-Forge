@@ -23,6 +23,23 @@ function plan(m) {
     for(const yaw of [0,120]) for(let i=0;i<=8;i++) add(name,yaw,0,1,0,0,name,i/8);
     if(bare) for(const phase of [.25,.75]) add(name,45,0,1,0,0,name,phase,bare);
   }
+  // Match the same footfall across rigs with uneven or multiple strides.
+  // Full-length turntables miss transient overlap at the belt and ankles.
+  if(Object.hasOwn(m.strides,"Walk")){
+    const beats=m.contacts?.Walk ?? [0,.5,1];
+    assert(beats.length>=3 && beats[0]===0 && beats.at(-1)===1 &&
+      beats.every((t,i)=>Number.isFinite(t) && (!i || t>beats[i-1])));
+    for(const [group,yaw,zoom,y] of [
+      ["waist",90,4,.12],["boots",0,3,-.98],["drape",180,2,-.38]
+    ]){
+      for(let step=0;step<beats.length-1;step++){
+        for(const f of [0,.25,.5,.75]){
+          const phase=beats[step]+f*(beats[step+1]-beats[step]);
+          add(group,yaw,0,zoom,0,y,"Walk",phase);
+        }
+      }
+    }
+  }
   return frames;
 }
 async function capture(){

@@ -51,7 +51,7 @@ def report(folder, previous=None):
     results = {}
     for group in dict.fromkeys(f["group"] for f in frames):
         items = [f for f in frames if f["group"] == group]
-        size = 320 if group in ("detail", "hands") else 192
+        size = 320 if group in ("detail", "hands", "waist", "boots", "drape") else 192
         sheet = Image.new("RGB", (4*size, ((len(items)+3)//4)*(size+20)), "#16151a")
         draw = ImageDraw.Draw(sheet)
         for i, f in enumerate(items):

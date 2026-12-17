@@ -4,6 +4,8 @@ Run this pass on every revision, including a material-only edit. Keep reports pr
 
 ## Capture the Export
 
+The Walk sweep captures the waist, boots and drape four times per step. Provide normalized footfall times in `motion.contacts.Walk` from 0 through 1 for uneven or repeated strides. The fallback assumes two equal steps. Check framing on each rig. Recapture both versions with the same sweep script before comparing images.
+
 For animated galleries use the staged dist directory with catalog.json. Install the runtime dependencies with `npm ci` in assets/viewer/runtime. Install Playwright separately and set PLAYWRIGHT_PATH to its absolute module directory if needed. Install Chromium with Playwright or set CHROME_CHANNEL to chrome. Use Python with Pillow and NumPy.
 
 ```sh
