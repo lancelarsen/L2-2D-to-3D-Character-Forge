@@ -28,6 +28,19 @@ For each clip, inspect every angle through a full turn at the key phases. Watch 
 
 For multiple strides or uneven steps, add an optional `contacts` object beside `strides` in [the motion entry](publishing.md#approve-an-animated-model). For example, `"contacts": {"Walk": [0, 0.24, 0.5, 0.76, 1]}` describes two strides. Each value is a fraction of elapsed loop time. Alternate right and left contacts in strictly increasing order from 0 to 1, including the final right contact. Set `strides.Walk` to the distance traveled over both strides. Switch gaits during each step and check that the support leg stays the same.
 
+## Check the Walk From the Front
+
+Watch the approved walk and the new character at normal speed and half speed. Match the rhythm of the weight transfer while preserving the new character’s proportions, posture and load. A figure carrying a staff needs a different arm swing from one carrying a shield.
+
+1. Follow the planted foot, pelvis, shoulders and eyes through both steps. Check that the shoulders absorb the transfer and the head responds without snapping or freezing. Keep vertical bounce, lateral travel and rotation separate. Check yaw and roll timing independently of side travel.
+2. Track the midpoint of the eyes or visor and a visible point on the helmet or hat. A quiet neck pivot can still tip a tall crown too far. Measure the posed mesh after export. For a steady walk, investigate eye travel near or above the full hip excursion. Also flag a locked gaze. Tune the neck and torso in small increments and preserve a little follow-through.
+3. Check the staff or weapon at the grip and the far end. Watch for a sliding grip, a stretching forearm or a tip pinned to the floor throughout a carry. For a walking stick, restrict planting to its support phase. Verify clearance against clothing and the ground.
+4. Compare each stride before and after. Recheck both feet, the loop seam, chin clearance, loose clothing and attachments. Verify untouched motions against their previous tracks. Add bounds for that character only after reviewing the result in motion.
+
+Run `python scripts/gait.py stride.npz` on each exported stride. Supply scalar `seconds` and four one-dimensional arrays named `pelvis`, `shoulders`, `gaze` and `crown`. Use lateral positions in one unit and a common frame aligned with the path of travel. Sample uniformly in elapsed time from one heel strike to the next on that foot, excluding the repeated endpoint. Use at least 32 samples, preferably 120 or more.
+
+Compare peak-to-peak spans as fractions of pelvis travel across differently sized characters. Positive `lag_ms` means the gaze shifts sideways after the shoulders. A flat trace has no measurable lag. Inspect weak correlations and asymmetric steps visually. A lateral phase difference does not measure the delay in head rotation.
+
 ## Vary Limp Intensity
 
 Build a separate loop for each leg at each level. As intensity increases, shorten the time spent on the affected foot and let the other leg carry more of the load. Adjust knee flexion, step length and torso lean together. Compare adjacent levels at the same playback speed. Watch the transfer onto the stronger leg for a sudden drop or a sliding foot.
