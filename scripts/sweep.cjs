@@ -1,0 +1,108 @@
+// Capture actual animated gallery assets locally. Never publish review artifacts.
+const fs = require("node:fs"), path = require("node:path"), assert = require("node:assert/strict");
+const {createRequire} = require("node:module");
+const {createHash} = require("node:crypto");
+const [root, out, ...ids] = process.argv.slice(2);
+const digest = bytes => createHash("sha256").update(bytes).digest("hex");
+function plan(m) {
+  const frames = [];
+  function add(group, yaw, pitch=0, zoom=1, x=0, y=0, name="Spin", phase=0, gear=null) {
+    frames.push({group,yaw,pitch,zoom,x,y,name,phase,gear});
+  }
+  for(let i=0;i<24;i++) add("turn",90-i*15);
+  for(const pitch of [-35,35]) for(let i=0;i<4;i++) add("tilt",90-i*90,pitch);
+  for(const mode of ["neutral","clay"]) for(let i=0;i<4;i++) add(mode,90-i*90);
+  for(const yaw of [90,0,180,270]) {
+    for(const y of [1.28,.65,0,-.65,-1.28]) add("detail",yaw,0,4,0,y);
+  }
+  for(const x of [-.8,.8]) for(const y of [.5,0]) add("hands",90,0,4,x,y);
+  const bare=m.gear?.disarmed?.length ? Object.fromEntries(m.gear.disarmed.map(id=>[id,'none'])) : null;
+  if(bare) for(let i=0;i<4;i++) add("disarmed",90-i*90,0,1,0,0,"Spin",0,bare);
+  for(const name of ["Walk","Run","LimpLeft","LimpRight","Jump"]) {
+    if(name==="Jump" ? !m.jump : !Object.hasOwn(m.strides,name)) continue;
+    for(const yaw of [0,120]) for(let i=0;i<=8;i++) add(name,yaw,0,1,0,0,name,i/8);
+    if(bare) for(const phase of [.25,.75]) add(name,45,0,1,0,0,name,phase,bare);
+  }
+  return frames;
+}
+async function capture(){
+  assert(ids.length,"Pass a gallery dist path, fresh output directory and model IDs");
+  const req=createRequire(path.resolve(__dirname,"../assets/viewer/runtime/package.json"));
+  const {chromium}=req(process.env.PLAYWRIGHT_PATH || "playwright");
+  const bundle=req("esbuild").buildSync({stdin:{resolveDir:path.resolve(__dirname,"../assets/viewer/runtime"),
+    contents:`
+      import {WebGLRenderer,MeshStandardMaterial} from "three";
+      import {create} from "./stage.js";
+      const render=WebGLRenderer.prototype.render;
+      const clay=new MeshStandardMaterial({color:0xaaaaaa,roughness:.9});
+      WebGLRenderer.prototype.render=function(scene,camera){
+        if(scene.isScene && camera.isOrthographicCamera && window.mode){
+          if(window.mode==="clay") scene.overrideMaterial=clay;
+          const lights=scene.children.filter(c=>c.isLight);
+          const colors=lights.map(c=>c.color.clone());
+          lights.forEach(c=>c.color.set(0xffffff));
+          try{return render.call(this,scene,camera)}
+          finally{scene.overrideMaterial=null;lights.forEach((c,i)=>c.color.copy(colors[i]))}
+        }
+        return render.call(this,scene,camera)
+      };
+      window.create=create;
+    `},bundle:true,write:false}).outputFiles[0].text;
+  const models=JSON.parse(fs.readFileSync(path.join(root,"catalog.json"))).models;
+  const browser=await chromium.launch({channel:process.env.CHROME_CHANNEL || undefined});
+  try {
+    for(const id of ids){
+      assert(/^[\w-]+$/.test(id));
+      const model=models.find(m=>m.id===id);
+      assert(model?.motion,"Use the static inspection workflow for unrigged assets");
+      const dir=path.join(out,id);
+      fs.mkdirSync(out,{recursive:true});
+      fs.mkdirSync(dir);
+      const p=await browser.newPage();
+      const errors=[],files={};
+      p.on("pageerror",e=>errors.push(e.message));
+      p.on("console",m=>{if(/unavailable|ERROR:/.test(m.text())) errors.push(m.text())});
+      await p.route("**/*",async route=>{
+        const url=new URL(route.request().url());
+        if(url.origin!=="https://review.invalid") return route.abort();
+        if(url.pathname==="/") return route.fulfill({contentType:"text/html",body:'<canvas width="640" height="640"></canvas>'});
+        const file=path.resolve(root,"."+decodeURIComponent(url.pathname));
+        if(!file.startsWith(path.resolve(root)+path.sep)||!fs.existsSync(file)) return route.abort();
+        const body=fs.readFileSync(file);
+        files[url.pathname]=digest(body);
+        await route.fulfill({body});
+      });
+      await p.goto("https://review.invalid/");
+      await p.addScriptTag({content:bundle});
+      await p.evaluate(async motion=>{
+        window.stage=await window.create(document.querySelector("canvas"),motion,new AbortController().signal);
+        if(motion.jump&&!stage.canJump) throw Error("Jump unavailable");
+      },model.motion);
+      const frames=plan(model.motion);
+      for(const [i,f] of frames.entries()){
+        const data=await p.evaluate(f=>{
+          window.mode=["neutral","clay"].includes(f.group)?f.group:null;
+          if(window.last!==f.name) stage.select(f.name,0,false);
+          window.last=f.name;
+          stage.draw({...f,wind:1,height:.4,length:1,speed:1,playing:false},0);
+          return document.querySelector("canvas").toDataURL();
+        },f);
+        const bytes=Buffer.from(data.split(",")[1],"base64");
+        f.file=String(i).padStart(3,"0")+".png";
+        f.sha=digest(bytes);
+        fs.writeFileSync(path.join(dir,f.file),bytes);
+      }
+      assert.deepEqual(errors,[]);
+      for(const group of new Set(frames.map(f=>f.group))){
+        const rows=frames.filter(f=>f.group===group);
+        assert(new Set(rows.map(f=>f.sha)).size>=4,group+" stalled");
+      }
+      for(const group of ["neutral","clay"]) assert.notEqual(frames.find(f=>f.group===group).sha,frames[0].sha);
+      fs.writeFileSync(path.join(dir,"frames.json"),JSON.stringify({files,frames},null,2));
+      console.log(id,frames.length,"captures awaiting review");
+      await p.close();
+    }
+  } finally {await browser.close()}
+}
+if(require.main===module) capture().catch(e=>{console.error(e);process.exitCode=1});
+module.exports=plan;

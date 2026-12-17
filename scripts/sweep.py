@@ -1,0 +1,75 @@
+"""Build evidence sheets and detect visual regressions in matching captures."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+
+def read(folder):
+    frames = json.loads((folder / "frames.json").read_text())["frames"]
+    for f in frames:
+        p = folder / f["file"]
+        if hashlib.sha256(p.read_bytes()).hexdigest() != f["sha"]:
+            raise ValueError(f"Changed capture {p}")
+    return frames
+
+
+def surface(p):
+    with Image.open(p) as image:
+        bg = Image.new("RGB", image.size, "#292830")
+        bg.paste(image, mask=image.getchannel("A"))
+        return bg
+
+
+def edges(a):
+    return np.abs(np.diff(a, axis=0))[:, :-1] + np.abs(np.diff(a, axis=1))[:-1]
+
+
+def compare(before, after):
+    a, b = [np.asarray(im.convert("L"), float) for im in (before, after)]
+    def tiles(x):
+        h, w = np.array(x.shape)//40
+        return x[:40*h, :40*w].reshape(h, 40, w, 40).mean((1, 3))
+    old, new = tiles(edges(a)), tiles(edges(b))
+    lost = (old > 6) & (new < old*.65)
+    dark = tiles(a-b) > 22
+    return dict(rmse=float(np.mean((a-b)**2)**.5),
+                detail_loss=np.argwhere(lost).tolist(), darker=np.argwhere(dark).tolist())
+
+
+def report(folder, previous=None):
+    frames = read(folder)
+    if previous:
+        old = read(previous)
+        if [{k:v for k,v in f.items() if k!="sha"} for f in frames] != [
+                {k:v for k,v in f.items() if k!="sha"} for f in old]:
+            raise ValueError("Camera, equipment or motion mismatch")
+    results = {}
+    for group in dict.fromkeys(f["group"] for f in frames):
+        items = [f for f in frames if f["group"] == group]
+        size = 320 if group in ("detail", "hands") else 192
+        sheet = Image.new("RGB", (4*size, ((len(items)+3)//4)*(size+20)), "#16151a")
+        draw = ImageDraw.Draw(sheet)
+        for i, f in enumerate(items):
+            im = surface(folder / f["file"])
+            if previous:
+                results[f["file"]] = compare(surface(previous / f["file"]), im)
+            x, y = (i%4)*size, (i//4)*(size+20)
+            sheet.paste(im.resize((size,size)), (x,y))
+            label = f'{f["file"][:3]} {f["yaw"]}/{f["pitch"]} {f["phase"]:.3f}'
+            draw.text((x+4,y+size+2), label + (" bare" if f["gear"] else ""), fill="white")
+        sheet.save(folder / (group+".jpg"), quality=92)
+    (folder/"changes.json").write_text(json.dumps(results, indent=2))
+    print(len(frames), "frames,", len(results), "comparisons,",
+          sum(bool(v["detail_loss"] or v["darker"]) for v in results.values()), "flagged for review")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("folder", type=Path)
+    parser.add_argument("--previous", type=Path)
+    args = parser.parse_args()
+    report(args.folder, args.previous)

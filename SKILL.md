@@ -80,6 +80,10 @@ Deliver the editable sculpt, reference mapping, runtime model, required material
 
 For animated characters, follow [Character Motion](references/motion.md). For garments, drapery or wind, map each attachment and free edge with [Cloth in Motion](references/cloth.md) before skinning. Verify the bare rig and any enhanced cloth playback separately. Preserve the approved rest pose and build a separate skinned copy. Inspect every angle through each gait, including the loop seam. Measure both planted feet against the moving ground. Keep drift below 2% of each boot's length. Recheck the exported file in the target player before sharing it. Keep static models on the existing Spin workflow.
 
+## Inspect Every Revision
+
+Run the mandatory [release inspection](references/quality.md) before delivery. Use the capture and regression scripts for animated galleries. Compare components with the artwork and previous export, correct defects and repeat the review. Record omissions explicitly.
+
 ## Deliver the Viewer and Local Comparison
 
 For every new model and revision, open the verified `viewer.html` on Spin with the full original artwork above it. Check the standard views, model details, zoom, pan and reset. Keep the [offline comparison](references/tools.md#deliver-the-interactive-comparison) in `review.html` for inspection. Share the current viewer first and link the local comparison separately. Summarize what you found, fixed and checked again, with any irreconcilable reference differences or hidden details you inferred.
