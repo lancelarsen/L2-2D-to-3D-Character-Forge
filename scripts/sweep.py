@@ -25,7 +25,8 @@ def surface(p):
 
 
 def edges(a):
-    return np.abs(np.diff(a, axis=0))[:, :-1] + np.abs(np.diff(a, axis=1))[:-1]
+    return (np.abs(np.diff(a, axis=0, append=a[-1:, :])) +
+            np.abs(np.diff(a, axis=1, append=a[:, -1:])))
 
 
 def compare(before, after):

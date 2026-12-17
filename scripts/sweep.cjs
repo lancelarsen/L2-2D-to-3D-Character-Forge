@@ -15,7 +15,7 @@ function plan(m) {
   for(const yaw of [90,0,180,270]) {
     for(const y of [1.28,.65,0,-.65,-1.28]) add("detail",yaw,0,4,0,y);
   }
-  for(const x of [-.8,.8]) for(const y of [.5,0]) add("hands",90,0,4,x,y);
+  for(const x of [-.48,.48]) for(const y of [.5,0]) add("hands",90,0,4,x,y);
   const bare=m.gear?.disarmed?.length ? Object.fromEntries(m.gear.disarmed.map(id=>[id,'none'])) : null;
   if(bare) for(let i=0;i<4;i++) add("disarmed",90-i*90,0,1,0,0,"Spin",0,bare);
   for(const name of ["Walk","Run","LimpLeft","LimpRight","Jump"]) {
@@ -31,20 +31,24 @@ async function capture(){
   const {chromium}=req(process.env.PLAYWRIGHT_PATH || "playwright");
   const bundle=req("esbuild").buildSync({stdin:{resolveDir:path.resolve(__dirname,"../assets/viewer/runtime"),
     contents:`
-      import {WebGLRenderer,MeshStandardMaterial} from "three";
+      import {Scene,MeshStandardMaterial} from "three";
       import {create} from "./stage.js";
-      const render=WebGLRenderer.prototype.render;
       const clay=new MeshStandardMaterial({color:0xaaaaaa,roughness:.9});
-      WebGLRenderer.prototype.render=function(scene,camera){
-        if(scene.isScene && camera.isOrthographicCamera && window.mode){
-          if(window.mode==="clay") scene.overrideMaterial=clay;
-          const lights=scene.children.filter(c=>c.isLight);
-          const colors=lights.map(c=>c.color.clone());
-          lights.forEach(c=>c.color.set(0xffffff));
-          try{return render.call(this,scene,camera)}
-          finally{scene.overrideMaterial=null;lights.forEach((c,i)=>c.color.copy(colors[i]))}
+      Scene.prototype.onBeforeRender=function(renderer,scene,camera){
+        if(!camera.isOrthographicCamera || !window.mode) return;
+        if(window.mode==="clay") this.overrideMaterial=clay;
+        this.resetLights=this.children.filter(c=>c.isLight).map(light=>{
+          const color=light.color.clone();
+          light.color.set(0xffffff);
+          return ()=>light.color.copy(color);
+        });
+      };
+      Scene.prototype.onAfterRender=function(){
+        if(this.resetLights){
+          this.overrideMaterial=null;
+          this.resetLights.forEach(reset=>reset());
+          delete this.resetLights;
         }
-        return render.call(this,scene,camera)
       };
       window.create=create;
     `},bundle:true,write:false}).outputFiles[0].text;
