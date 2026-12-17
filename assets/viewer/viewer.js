@@ -10,6 +10,9 @@ const gaitNames = {spin:"Spin", walk:"Walk", run:"Run", limp:"Limp", jump:"Jump"
 const speed = $("#speed"), intensity = $("#intensity");
 const wind = $("#wind");
 const isSpin = () => state.view === "spin";
+const standardAngles = new Map([["front",0],["profile",90],["side",90],["back",180],["rear",180]]);
+const fixedView = () => !!motion && standardAngles.has(state.view.toLowerCase());
+const captureOnly = new WeakSet();
 const bound = (v, min, max) => Math.max(min, Math.min(max, Number(v) || 0));
 function message(t, persist = false) {
   clearTimeout(messageTimer);
@@ -60,6 +63,7 @@ function createPanel(root, prefix) {
   const tools = root.querySelector(".tools"), isModel = root === display;
   const touches = new Map();
   const moving = () => isModel && !!motion;
+  const canOrbit = () => moving() && !fixedView();
   const originalLabel = area.getAttribute("aria-label");
   let z = 1, x = 0, y = 0, last, pinch, panMode = false;
   const add = (sym, label, run) => {
@@ -86,7 +90,7 @@ function createPanel(root, prefix) {
   function fit(sync = true) {
     z = 1; x = y = 0; panMode = false;
     if (moving()) {
-      motion.yaw = 0; motion.pitch = homePitch;
+      if (canOrbit()) { motion.yaw = 0; motion.pitch = homePitch; }
       if (sync && isSpin()) spinAngle(0);
     }
     update(sync);
@@ -103,8 +107,8 @@ function createPanel(root, prefix) {
     reset.textContent = Math.round(z*100) + "%";
     minus.disabled = z <= 1;
     plus.disabled = z >= 8;
-    hand.hidden = !isModel || (!isSpin() && !moving());
-    area.classList.toggle("scrollable", !moving() && z === 1 && !panMode && !root.classList.contains("full"));
+    hand.hidden = !isModel || (!isSpin() && !canOrbit());
+    area.classList.toggle("scrollable", !canOrbit() && z === 1 && !panMode && !root.classList.contains("full"));
     hand.setAttribute("aria-pressed", panMode);
     if (isModel) {
       const spin = isSpin();
@@ -116,13 +120,15 @@ function createPanel(root, prefix) {
     }
     if (moving()) {
       Object.assign(motion, {zoom:z, x, y});
+      requestDraw();
+    }
+    if (canOrbit()) {
       reset.title = "Reset Camera";
       area.setAttribute("aria-label", "Moving model. Drag or use arrow keys to orbit. Right-drag or Shift-drag to pan. Scroll to zoom.");
       $("#hint").textContent = matchMedia("(pointer:coarse)").matches
         ? (panMode ? "Drag to pan · Pinch to zoom" : "Drag to orbit · Two fingers to pan or zoom")
         : (panMode ? "Drag to pan · Scroll to zoom · Double-click to reset"
           : "Left-drag to orbit · Right-drag to pan · Scroll to zoom");
-      requestDraw();
     } else {
       reset.title = "Reset Zoom and Pan";
       area.setAttribute("aria-label", originalLabel);
@@ -162,7 +168,7 @@ function createPanel(root, prefix) {
     touches.set(e.pointerId,p);
     if (touches.size === 2) pinch = distance();
     const touchPan = e.pointerType === "touch" && z > 1;
-    const pan = !isModel || (!moving() && (!isSpin() || touchPan)) || panMode || e.shiftKey || e.button > 0;
+    const pan = !isModel || (!canOrbit() && (!isSpin() || touchPan)) || panMode || e.shiftKey || e.button > 0;
     last = {...p, pan, angle: state.angle};
   };
   area.onpointermove = e => {
@@ -207,7 +213,7 @@ function createPanel(root, prefix) {
   area.onkeydown = e => {
     const delta = {ArrowLeft:[1,0],ArrowRight:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];
     if (delta) {
-      if (moving() && !panMode && !e.shiftKey) orbit(-delta[0]*5, delta[1]*5);
+      if (canOrbit() && !panMode && !e.shiftKey) orbit(-delta[0]*5, delta[1]*5);
       else if (isModel && isSpin() && delta[0] && z===1 && !panMode && !e.shiftKey) {
         stop(); turn((state.angle-delta[0]*2+360)%360);
       } else { x+=delta[0]*.06; y+=delta[1]*.06; update(); }
@@ -244,7 +250,7 @@ function urlState() {
   }
   if (motion) {
     if (isSpin()) q.set("live","1");
-    const fields = isSpin() ? ["pitch","speed"] : ["yaw","pitch","speed","phase"];
+    const fields = fixedView() ? ["speed"] : isSpin() ? ["pitch","speed"] : ["yaw","pitch","speed","phase"];
     for (const key of fields) q.set(key, Number(motion[key].toFixed(4)));
     if (state.view === "jump") {
       q.set("height",motion.height);
@@ -366,12 +372,11 @@ function loadRuntime() {
   return runtime;
 }
 
-// Keep one selection per model view. Still images always show the original
-// full kit. A live model consumes the same slot IDs across every movement.
+// All live views share the selected slot IDs. Detail captures show the original kit.
 function setupGear(q) {
   const group = $("#equipment"), list = $("#gearSlots");
   const data = state.current.motion;
-  const spec = data?.src && data.gear;
+  const spec = data?.src && !captureOnly.has(state.current) && data.gear;
   list.replaceChildren();
   state.gear = null;
   group.hidden = !spec?.slots?.length;
@@ -425,20 +430,7 @@ function applyGear(selected) {
     requestDraw();
     syncURL();
     showGear();
-  } else {
-    // Carry over the exact angle, framing and pause state from the turntable.
-    const q = new URLSearchParams();
-    if (isSpin()) {
-      q.set("angle",state.angle);
-      if (!timer) q.set("paused","1");
-      subject.store(q);
-    } else {
-      const view = state.view.toLowerCase();
-      q.set("angle", ["side","profile"].includes(view) ? 90 : ["back","rear"].includes(view) ? 180 : 0);
-    }
-    movement("spin",q);
-    subject.restore(q);
-  }
+  } else movement("spin");
   if (display.getBoundingClientRect().bottom < 100) display.scrollIntoView({block:"start"});
 }
 $("#fullKit").onclick = () => applyGear(kit(false));
@@ -452,12 +444,13 @@ function spinAngle(angle) {
   motion.yaw = 90 - angle;
 }
 function setTransport(active) {
-  const cycle = active && !isSpin();
+  const cycle = active && !isSpin() && !fixedView();
+  $(".rail").hidden = fixedView();
   range.max = cycle ? "1000" : "360";
   range.step = active ? "1" : "2";
   range.setAttribute("aria-label", cycle ? "Movement Cycle" : "Spin Angle");
   range.removeAttribute("aria-valuetext");
-  $("#motionControls").hidden = !active;
+  $("#motionControls").hidden = !active || fixedView();
   if (!active) $("#windRate").hidden = true;
   $("#readout").classList.toggle("cycle", cycle);
 }
@@ -468,6 +461,7 @@ function markView() {
   }
 }
 function showCycle() {
+  if (fixedView()) return;
   if (isSpin()) {
     range.value = Math.round(state.angle);
     range.style.setProperty("--pct", state.angle/3.6+"%");
@@ -514,7 +508,7 @@ function showWind() {
   wind.style.setProperty("--pct", 100*motion.wind/wind.max+"%");
   $("#windRate output").textContent = motion.wind.toFixed(1)+" m/s";
   wind.setAttribute("aria-valuetext", motion.wind.toFixed(1)+" meters per second");
-  $("#windRate").hidden = isSpin();
+  $("#windRate").hidden = isSpin() || fixedView();
 }
 function showIntensity() {
   const levels = motion.levels;
@@ -560,13 +554,27 @@ function exitMotion() {
   showStats(state.current);
 }
 function fallback(error) {
-  if (state.gear) state.gear = kit(false);
-  choose("spin",state.angle,true,false);
-  const reason = error?.message?.includes("WebGL") ? error.message :
+  const target = fixedView() ? state.view : "spin";
+  const q = new URLSearchParams({angle:state.angle});
+  if (!isSpin() || !motion?.playing) q.set("paused","1");
+  subject.store(q);
+  if (state.gear) {
+    // Stay on captures for this model after a renderer failure. In particular,
+    // choosing Spin or loading another standard view must not re-enter WebGL.
+    captureOnly.add(state.current);
+    setupGear(q);
+    $("#movement").hidden = true;
+  }
+  choose(target,q);
+  subject.restore(q);
+  syncURL();
+  const reason = captureOnly.has(state.current) ? "Live views are unavailable. Showing original captures of the full kit." :
+    error?.message?.includes("WebGL") ? error.message :
     "Movement couldn’t load. Spin and the still views are available. Select a movement to try again.";
   message(reason);
 }
 function clipName() {
+  if (fixedView()) return "Spin";
   if (state.view !== "limp") return gaitNames[state.view];
   const name = motion.leg === "left" ? "LimpLeft" : "LimpRight";
   // The original pair always represents the model's default setting.
@@ -608,23 +616,25 @@ async function loadModel(session, data) {
 }
 function setPlaying(playing) {
   if (playing && state.view === "jump" && motion.phase >= 1) motion.phase = 0;
-  motion.playing = playing;
+  motion.playing = playing && !fixedView();
   motion.time = 0;
-  icon($("#playback"),playing ? "pause" : "play", (playing ? "Pause " : "Play ") + gaitNames[state.view]);
+  if (!fixedView()) icon($("#playback"),playing ? "pause" : "play", (playing ? "Pause " : "Play ") + gaitNames[state.view]);
   requestDraw();
   syncURL();
 }
 function movement(gait, q, leg) {
-  if (!state.current.motion?.src) return;
+  if (!state.current.motion?.src || captureOnly.has(state.current)) return;
   const fresh = !motion;
+  const angle = standardAngles.get(gait.toLowerCase());
+  const fixed = angle !== undefined;
   if (fresh) {
     stop(); ++ticket;
     const canvas = document.createElement("canvas");
     canvas.setAttribute("aria-hidden","true");
     subject.img.parentElement.append(canvas);
-    $("#motionStatus").textContent = gait === "spin" ? "Loading Equipment…" : "Loading Movement…";
+    subject.img.hidden = true;
+    $("#motionStatus").textContent = fixed || gait === "spin" ? "Loading Equipment…" : "Loading Movement…";
     $("#motionStatus").hidden = false;
-    $(".rail").hidden = false;
     motion = {
       canvas, abort:new AbortController(), gear:state.gear,
       phase:bound(q?.get("phase"),0,1),
@@ -648,16 +658,23 @@ function movement(gait, q, leg) {
     motion.yaw = bound(q?.get("yaw"),-360,360);
     motion.pitch = bound(q?.get("pitch") ?? homePitch,-88,88);
   }
-  if (gait === "spin") spinAngle(fresh ? bound(q?.get("angle"),0,360) : (450-motion.yaw)%360);
-  else if (!fresh && (isSpin() || gait === "jump" || state.view === "jump")) motion.phase = 0;
+  // A standard view is a square-on, stationary view of the same equipped rig.
+  // Keep the viewer's zoom and pan while switching between live cameras.
+  if (fixed) {
+    spinAngle(angle);
+    motion.pitch = 0;
+  } else if (gait === "spin") spinAngle(fresh ? bound(q?.get("angle"),0,360) : (450-motion.yaw)%360);
+  else if (!fresh && (isSpin() || fixedView() || gait === "jump" || state.view === "jump")) motion.phase = 0;
   state.view = gait;
   setTransport(true);
+  subject.update(false);
   if (leg) motion.leg = leg;
-  $("#viewTitle").textContent = isSpin() ? "Live Spin" : gaitNames[gait] + (gait === "limp" ? " · " + (motion.leg==="right"?"Right":"Left") : "");
+  $("#viewTitle").textContent = fixed ? state.current.views.find(v=>v.id===gait).label :
+    isSpin() ? "Live Spin" : gaitNames[gait] + (gait === "limp" ? " · " + (motion.leg==="right"?"Right":"Left") : "");
   $("#leg").hidden = gait !== "limp";
   for (const b of document.querySelectorAll("[data-leg]")) b.setAttribute("aria-pressed",b.dataset.leg === motion.leg);
   markView();
-  const autoplay = q?.get("paused")!=="1" && (!isSpin() || !matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const autoplay = !fixed && q?.get("paused")!=="1" && (!isSpin() || !matchMedia("(prefers-reduced-motion: reduce)").matches);
   setPlaying(leg ? motion.playing : autoplay);
   if (fresh) loadModel(motion, state.current.motion);
   else if (motion.stage) motion.phase = motion.stage.select(clipName(), motion.phase, motion.playing);
@@ -751,12 +768,17 @@ document.addEventListener("keydown",e=>{
   }
 });
 
-function choose(id, angle=0, sync=true, autoplay=true) {
+function choose(id, q) {
+  const v = state.current.views.find(view=>view.id===id);
+  if (state.gear && (!v || standardAngles.has(v.id.toLowerCase()))) {
+    movement(v?.id ?? "spin",q);
+    return;
+  }
   exitMotion();
   stop(); ++ticket;
-  const v = state.current.views.find(v=>v.id===id);
   state.view = v ? v.id : "spin";
-  $("#viewTitle").textContent = v ? v.label : "360° Spin";
+  const capture = state.current.motion?.gear && v;
+  $("#viewTitle").textContent = v ? (capture ? "Capture · " : "") + v.label : "360° Spin";
   $(".rail").hidden = !!v;
   markView();
   subject.fit(false);
@@ -764,10 +786,10 @@ function choose(id, angle=0, sync=true, autoplay=true) {
     subject.img.src=v.src;
     subject.img.alt=state.current.name+" · "+v.label;
   } else {
-    turn(angle,false);
-    if (autoplay && !matchMedia("(prefers-reduced-motion: reduce)").matches) play();
+    turn(bound(q?.get("angle"),0,360),false);
+    if (q?.get("paused")!=="1" && !matchMedia("(prefers-reduced-motion: reduce)").matches) play();
   }
-  if(sync) {
+  if(!q) {
     syncURL();
     if (display.getBoundingClientRect().top < -8) display.scrollIntoView({block:"start"});
   }
@@ -820,23 +842,20 @@ function select(item,q=new URLSearchParams()) {
   exitMotion();
   clearFrames(); state.current=item;
   setupGear(q);
-  $("#movement").hidden = !item.motion?.src;
+  $("#movement").hidden = !item.motion?.src || captureOnly.has(item);
+  $("#detailGroup h3").textContent = item.motion?.gear ? "Original Detail Captures" : "Model Details";
   $('[data-gait="jump"]').hidden = !item.motion?.jump;
   picker.value=item.id;
   $("#name").textContent=item.name;
   $("#collection").textContent=item.collection;
   showStats(item);
   $("#standard").replaceChildren(); $("#special").replaceChildren();
-  const spinBtn=button($("#standard"),"",()=>{
-    if (state.gear && !wearing(kit(false))) movement("spin");
-    else choose("spin");
-  });
+  const spinBtn=button($("#standard"),"",()=>choose("spin"));
   spinBtn.innerHTML='<svg aria-hidden="true"><use href="#spin"/></svg>Spin';
   spinBtn.dataset.view="spin";
-  const rank = v => ["front","profile","side","back","rear"].indexOf(v.id.toLowerCase());
-  const order = v => rank(v)<0 ? 10 : rank(v);
+  const order = v => standardAngles.get(v.id.toLowerCase()) ?? 360;
   for(const v of [...item.views].sort((a,b)=>order(a)-order(b))) {
-    const detail=rank(v)<0;
+    const detail=order(v)===360;
     const b=button($(detail?"#special":"#standard"),"",()=>choose(v.id));
     b.dataset.view=v.id;
     if(detail){
@@ -854,10 +873,8 @@ function select(item,q=new URLSearchParams()) {
   if (item.art.length>1) item.art.forEach((url,i)=>button($("#pages"),String(i+1),()=>{sheet(i);syncURL();}));
   sheet(Math.round(bound(q.get("sheet"),0,item.art.length-1)));
   const gait = q.get("view");
-  const live = state.gear && (q.get("live")==="1" || !wearing(kit(false)));
-  if (live && (!gait || gait==="spin")) movement("spin",q);
-  else if (gait !== "spin" && item.motion?.src && Object.hasOwn(gaitNames,gait) && (gait !== "jump" || item.motion.jump)) movement(gait,q);
-  else choose(q.get("view"),bound(q.get("angle"),0,360),false,q.get("paused")!=="1");
+  if (gait !== "spin" && !$("#movement").hidden && Object.hasOwn(gaitNames,gait) && (gait !== "jump" || item.motion.jump)) movement(gait,q);
+  else choose(gait,q);
   artwork.restore(q); subject.restore(q);
   syncURL();
 }

@@ -99,7 +99,7 @@ Add an optional `gear` object beside `strides` in the approved [motion settings]
 
 **Full Kit** uses the first option in each slot. **Disarmed** uses the `none` option for each listed slot and restores the others to their defaults. A `none` option can reveal a lining. Options in the same slot can share parts, such as the handle in this example. Each part belongs to at most one slot. Unlisted parts always stay visible.
 
-Use stable lowercase IDs so saved links survive later edits. Test both presets, every option, a copied link and a switch to another model. Check the [exposed surfaces](equipment.md#decide-what-comes-off) in Spin and during motion. Still images show the original kit. Other GLB readers need the same visibility rules to avoid drawing all choices together.
+Use stable lowercase IDs so saved links survive later edits. Test both presets, every option, a copied link and a switch to another model. Check the [exposed surfaces](equipment.md#decide-what-comes-off) in Spin and during motion. On models with equipment choices, Front, Profile, Back and Spin show the selected outfit. Detail captures and the still images used when WebGL is unavailable show the original kit. Other GLB readers need the same visibility rules to avoid drawing all choices together.
 
 ## Export Cloth and Jump Tracks
 
