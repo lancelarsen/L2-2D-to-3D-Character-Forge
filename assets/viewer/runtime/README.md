@@ -16,7 +16,7 @@ Commit the rebuilt `../motion.js` alongside any source changes. The bundle inclu
 
 ## Stride Length
 
-Walk and Run share a stride multiplier from 85% to 115%. Speed controls playback timing independently. The default 100% uses the original animation. Give each leg a Thigh, Shin and Foot chain with matching _R and _L suffixes. For multi-stride clips supply every alternating heel contact so the runtime can count strides. Verify ankle height and orientation, knee tracking, planted foot travel and garment clearance at both endpoints.
+Walk and Run share a stride multiplier from 50% to 150% in 1% steps. Speed controls playback timing independently. The default 100% uses the original animation. Give each leg a Thigh, Shin and Foot chain with matching _R and _L suffixes. For multi-stride clips supply every alternating heel contact so the runtime can count strides. Verify ankle height and orientation, knee tracking, planted foot travel and garment clearance at both endpoints.
 
 ## Check Playback
 

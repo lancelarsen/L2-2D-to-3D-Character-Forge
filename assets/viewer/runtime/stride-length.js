@@ -24,7 +24,7 @@ function leg(root, suffix) {
   if (!foot || foot.parent !== shin || shin.parent !== thigh) return;
   const knee = thigh.children.find(child => child.name === "Knee" + suffix);
 
-  return (offset, saved) => {
+  return (offset, saved, extra) => {
     if (!offset) return;
     const hip = position(thigh), joint = position(shin), ankle = position(foot);
     const upper = joint.sub(hip), lower = ankle.clone().sub(hip).sub(upper);
@@ -37,11 +37,11 @@ function leg(root, suffix) {
 
     // Leave a little bend at full reach. Blend into the socket drop over
     // a narrow band so the hip velocity stays continuous at the limit.
-    const reach = a + b - .001 * Math.min(a,b);
+    const reach = a + b - (.001 + .014*extra) * Math.min(a,b);
     const height = -target.dot(up);
     const horizontalSq = target.lengthSq() - height * height;
     const excess = height - Math.sqrt(Math.max(0, reach * reach - horizontalSq));
-    const band = .005 * reach;
+    const band = (.005 + .03*extra) * reach;
     const drop = excess >= band ? excess : Math.max(0, excess + band) ** 2 / (4 * band);
     target.addScaledVector(up, drop);
     const distance = MathUtils.clamp(target.length(), Math.abs(a-b) + .001 * Math.min(a,b), reach);
@@ -105,17 +105,28 @@ export function strideRig(root) {
     restore,
     apply(rightOffset, leftOffset, change=0, runWeight=0) {
       restore();
-      right?.(rightOffset, saved);
-      left?.(leftOffset, saved);
       const amount = Math.abs(change);
+      const extension = Math.max(0,(change-1)*3/7);
+      right?.(rightOffset, saved, extension);
+      left?.(leftOffset, saved, extension);
       if (amount) {
         for (const [bone,front,fall] of cloth) {
           saved.push([bone,bone.position.clone(),bone.quaternion.clone()]);
           bone.position.z += fall * (front ? (change>0 ? .003 : .0016)*amount : -.0042*Math.max(0,change));
         }
-        if (hem && change>0 && runWeight) {
+        const extra = Math.max(0,(amount-1)*3/7);
+        if (hem && extra) {
+          for (const [name,x,z] of [["Tabard",0,.00075*(1-runWeight)],["Fold",0,change>0 ? .008:.003]]) {
+            const bone = root.getObjectByName(name);
+            if (!bone) continue;
+            saved.push([bone,bone.position.clone(),bone.quaternion.clone()]);
+            bone.position.add(new Vector3(x,0,z).multiplyScalar(extra).applyQuaternion(rotation(bone.parent).invert()));
+          }
+        }
+        const clearance = change*runWeight + 2*extra*(1-runWeight);
+        if (hem && change>0 && clearance) {
           saved.push([hem,hem.position.clone(),hem.quaternion.clone()]);
-          const delta = new Vector3(0,0,-.006*change*runWeight).applyQuaternion(rotation(hem.parent).invert());
+          const delta = new Vector3(0,0,-.006*clearance).applyQuaternion(rotation(hem.parent).invert());
           hem.position.add(delta);
         }
       }

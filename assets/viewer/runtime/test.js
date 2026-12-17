@@ -66,7 +66,7 @@ function character(contacts, lengths = strides) {
 }
 
 test("Stride changes travel, preserves cadence and cancels floor travel through stance", () => {
-  for (const name of ["Walk","Run","LimpLeft"]) for (const factor of [.85,1,1.15]) {
+  for (const name of ["Walk","Run","LimpLeft"]) for (const factor of [.5,.85,1,1.15,1.5]) {
     const {cycle} = character({Walk:[0,.163,.33,.5,.668,.838,1]});
     cycle.select(name,0,false);
     const clip = cycle.current;

@@ -454,7 +454,8 @@ export async function create(canvas, motion, signal) {
         const sources = jumping ? jump.sources : undefined;
         const runWeight = jumping ? 0 : cycle.actions.find(c=>c.name==="Run")?.action.getEffectiveWeight() ?? 0;
         const change = (factor-1)/.15;
-        wind?.(view.wind, sources, Math.max(0,change)*runWeight);
+        const walkWeight = jumping ? 0 : cycle.actions.find(c=>c.name==="Walk")?.action.getEffectiveWeight() ?? 0;
+        wind?.(view.wind, sources, Math.max(0,change)*runWeight + Math.max(0,change-1)*6/7*walkWeight);
         drape?.(view.wind, sources);
         if (!jumping && factor !== 1) {
           let right = 0, left = 0;
@@ -465,7 +466,6 @@ export async function create(canvas, motion, signal) {
             right += weight * strideOffset(clip,t,factor,false);
             left += weight * strideOffset(clip,t,factor,true);
           }
-          const walkWeight = cycle.actions.find(c=>c.name==="Walk")?.action.getEffectiveWeight() ?? 0;
           legs.apply(right,left,change*(walkWeight+runWeight),runWeight);
         }
         floor(jumping ? 0 : cycle.distance*unit, jumping ? scale*view.length : 0);
