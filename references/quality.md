@@ -18,6 +18,15 @@ python scripts/sweep.py /work/after/model-id --previous /work/before/model-id --
 
 Supply additional model IDs on the same capture command. Use a fresh output folder. The local renderer uses the viewer stage, a 640-pixel square canvas and the gallery's camera scale. For static assets and other runtimes, use their native capture tools with the same applicable views. Check the actual release player separately, including any prerendered Spin.
 
+## Check Paired Anatomy and Gear
+
+Inventory left and right pairs before export. Record the authoritative side and any intentional differences. A staggered stance, bent knee or camera angle can hide a mismatch. Preserve the inside and outside of each foot, the big toe and the thumb when changing handedness.
+
+1. Anchor each part to its own joint. Remove the pose using the ankle and toe direction for the shoe and the ankle and knee for the shaft. Keep the same physical units. Never rescale either half or center it on its bounding box. Check joint spacing and socket offsets separately.
+2. Mirror the approved geometry, normals, material boundaries, seams and hardware. Reverse triangle winding and correct tangent handedness. Remap skin weights to the opposite joints and fit adjoining layers independently.
+3. Sample the exported parts with `scripts/symmetry.py`. Store the shoe and shaft as separate pairs. For disconnected pieces use equal and opposite lateral offsets and reverse the second sample order. Check heel height, sole thickness, toe profile, cuff width, strap slope and buckle position. Report the worst local offset and mismatched labels per pair. A stable ankle cross section alone cannot establish a matching boot.
+4. Compare opposite feet at equivalent heel strike, stance, toe-off and recovery from both sides. Confirm sole contact, toe clearance, cuff overlap and cloth clearance after rebaking. Preserve a deliberate limp or unequal load. Document any unsampled features.
+
 ## Verify Surface Symmetry
 
 Identify each physical center plane before looking at apparent widths. Remove the pose and camera turn. Trace one half and wrap its reflection onto the actual surface. Test the finished composite, including underlying paint, embossed channels, border thickness, attachments and spacing between ribs. Compare a square view and two opposing oblique views with occluding gear removed. Preserve intentional heraldry, wear and handed equipment. Record each exemption and its evidence.

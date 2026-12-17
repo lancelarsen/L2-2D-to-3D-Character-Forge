@@ -12,6 +12,16 @@ class MirrorTest(unittest.TestCase):
         xyz[0][1][0] = .1
         self.assertFalse(measure(xyz, mask, .01)["passed"])
 
+    def test_paired_boot_in_joint_frames(self):
+        # Mirrored toe and buckle with opposite ankle offsets removed.
+        pair = np.array([[[-12., 1, 8], [-9, 4, 2], [9, 4, 2], [12, 1, 8]]])
+        labels = [[1, 2, 2, 1]]
+        self.assertTrue(measure(pair, labels, .01)["passed"])
+        self.assertFalse(measure(pair, [[1, 2, 1, 1]], .01)["passed"])
+        pair[0, 1, 2] += .25
+        self.assertAlmostEqual(measure(pair, labels, .01)["max_offset"], .25)
+        self.assertFalse(measure(pair, labels, .01)["passed"])
+
     def test_both_sides_can_clip(self):
         import io
         from symmetry import check
