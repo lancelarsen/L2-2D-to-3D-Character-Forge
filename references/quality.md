@@ -26,6 +26,12 @@ Use a project adapter to export a NumPy archive from the saved mesh. Include sca
 - `P_tol` is a scalar geometric tolerance in those units. Set it before testing from export precision and the smallest meaningful feature.
 - `P_labels` is a dense integer grid of final material or ornament classes in the same orientation. Sample equal physical positions on both halves. Exclude lighting. Inspect classification against the artwork so a blank mask cannot pass for missing detail. Test each layer separately where needed.
 
+### Check Layer Fit On Both Sides
+
+Test each fitted pair against the surrounding surfaces on the exported mesh. Count unwanted triangle crossings separately for each side. Check that fasteners still touch their supports. Distinguish intended overlaps from exposed intersections. After resizing a shell, inspect the lining and trim from the original camera angle and the opposite side. Repeat at maximum joint flexion and extension.
+
+Include optional `contacts` in the NPZ as a list of unique test names. For each name, save `<name>_failures` as a nonnegative integer count. Any positive count fails the check. Use separate names for rest and motion. An empty contact report means fit is unverified.
+
 Run `python scripts/symmetry.py samples.npz` for a quick check. The sweep also checks the model hash and writes symmetry.json. Any mismatched label or excessive position error fails. If data is missing, use `--symmetry-gap "reason"` to generate the other sheets with an explicit failed status. For a fully asymmetric design document why the test does not apply. Never treat a skipped check as proof of symmetry.
 
 ## Review Every Sheet

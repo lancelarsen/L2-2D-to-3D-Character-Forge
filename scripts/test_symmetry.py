@@ -12,6 +12,21 @@ class MirrorTest(unittest.TestCase):
         xyz[0][1][0] = .1
         self.assertFalse(measure(xyz, mask, .01)["passed"])
 
+    def test_both_sides_can_clip(self):
+        import io
+        from symmetry import check
+        for count in (0, 1, -1):
+            f = io.BytesIO()
+            np.savez(f, sha256="test", parts=["plate"], plate_tol=.01,
+                     plate_xyz=[[[-1, 0, 0], [0, 1, 0], [1, 0, 0]]],
+                     plate_labels=[[1, 1]], contacts=["left", "right"],
+                     left_failures=count, right_failures=count)
+            f.seek(0)
+            if count < 0:
+                self.assertRaises(ValueError, check, f)
+            else:
+                self.assertEqual(check(f)["passed"], count == 0)
+
     def test_uneven_relief(self):
         result = measure([[[-1, 0, .2], [0, 0, 0], [1, 0, 0]]], [[1, 1]], .01)
         self.assertAlmostEqual(result["max_offset"], .2)

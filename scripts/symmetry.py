@@ -37,7 +37,16 @@ def check(path, hashes=None):
             parts[name] = measure(data[name+"_xyz"], data[name+"_labels"], float(data[name+"_tol"]))
         if not parts:
             raise ValueError("No components supplied")
-        return dict(sha256=sha, parts=parts, passed=all(p["passed"] for p in parts.values()))
+        contacts = {}
+        for name in data.get("contacts", []):
+            if not isinstance(name, str) or not name or name in contacts:
+                raise ValueError("Expected unique contact names")
+            count = data[name+"_failures"]
+            if count.ndim or count.dtype.kind not in "iu" or count < 0:
+                raise ValueError("Expected a nonnegative integer contact failure count")
+            contacts[str(name)] = int(count)
+        return dict(sha256=sha, parts=parts, contacts=contacts,
+                    passed=all(p["passed"] for p in parts.values()) and not any(contacts.values()))
 
 
 if __name__ == "__main__":
