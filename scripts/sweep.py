@@ -72,5 +72,16 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     parser.add_argument("--previous", type=Path)
+    evidence = parser.add_mutually_exclusive_group(required=True)
+    evidence.add_argument("--symmetry", type=Path, help="Matched samples from this export")
+    evidence.add_argument("--symmetry-gap", help="Explain missing evidence or a fully asymmetric design")
     args = parser.parse_args()
     report(args.folder, args.previous)
+    from symmetry import check
+    manifest = json.loads((args.folder / "frames.json").read_text())
+    hashes = [sha for key, sha in manifest["files"].items() if key.lower().endswith(".glb")]
+    result = (check(args.symmetry, hashes) if args.symmetry else
+              dict(passed=False, gap=args.symmetry_gap))
+    (args.folder / "symmetry.json").write_text(json.dumps(result, indent=2))
+    if not result["passed"]:
+        raise SystemExit("Symmetry unverified. Review symmetry.json before release.")

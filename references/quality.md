@@ -8,13 +8,25 @@ For animated galleries use the staged dist directory with catalog.json. Install 
 
 ```sh
 node scripts/sweep.cjs /path/to/dist /work/before model-id
-python scripts/sweep.py /work/before/model-id
+python scripts/sweep.py /work/before/model-id --symmetry before.npz
 # After the repair and export
 node scripts/sweep.cjs /path/to/revised/dist /work/after model-id
-python scripts/sweep.py /work/after/model-id --previous /work/before/model-id
+python scripts/sweep.py /work/after/model-id --previous /work/before/model-id --symmetry after.npz
 ```
 
 Supply additional model IDs on the same capture command. Use a fresh output folder. The local renderer uses the viewer stage, a 640-pixel square canvas and the gallery's camera scale. For static assets and other runtimes, use their native capture tools with the same applicable views. Check the actual release player separately, including any prerendered Spin.
+
+## Verify Surface Symmetry
+
+Identify each physical center plane before looking at apparent widths. Remove the pose and camera turn. Trace one half and wrap its reflection onto the actual surface. Test the finished composite, including underlying paint, embossed channels, border thickness, attachments and spacing between ribs. Compare a square view and two opposing oblique views with occluding gear removed. Preserve intentional heraldry, wear and handed equipment. Record each exemption and its evidence.
+
+Use a project adapter to export a NumPy archive from the saved mesh. Include scalar string `sha256` of the GLB and a string vector `parts` naming every checked region. For each name P supply these arrays.
+
+- `P_xyz` holds rows of corresponding surface points in the part's local coordinates, shaped rows × columns × 3. Local X is perpendicular to the mirror plane at zero. Pair the first and last columns inward, including the center column when present. Include edge and relief landmarks. Never recenter individual rows to hide drift.
+- `P_tol` is a scalar geometric tolerance in those units. Set it before testing from export precision and the smallest meaningful feature.
+- `P_labels` is a dense integer grid of final material or ornament classes in the same orientation. Sample equal physical positions on both halves. Exclude lighting. Inspect classification against the artwork so a blank mask cannot pass for missing detail. Test each layer separately where needed.
+
+Run `python scripts/symmetry.py samples.npz` for a quick check. The sweep also checks the model hash and writes symmetry.json. Any mismatched label or excessive position error fails. If data is missing, use `--symmetry-gap "reason"` to generate the other sheets with an explicit failed status. For a fully asymmetric design document why the test does not apply. Never treat a skipped check as proof of symmetry.
 
 ## Review Every Sheet
 

@@ -27,6 +27,8 @@ Read [Viewer Publishing](references/publishing.md) when creating a viewer or run
 
 When a design has a natural center plane, assume corresponding parts on either side are mirror counterparts unless the brief or clear evidence shows an intentional difference. Give them the same physical dimensions and mirror their attachment points in the unposed design. Preserve handedness, deliberate offsets, one-sided equipment and differences in pose.
 
+Apply the same rule inside each component. Mirror the relief, engraved strokes, border widths, material boundaries and repeating motifs around the physical centerline. Check the center rib itself. A mirrored overlay can hide an asymmetric base texture or uneven surface spacing. [Test the exported surface](references/quality.md#verify-surface-symmetry) independently of the screenshot and previous version.
+
 An angled view can make one shoulder gem look smaller. Build both stones and their settings from one set of dimensions. Fit each mount to its shoulder and let the camera, tilt and occlusion explain the apparent difference. [Measure the pair](references/sculpt.md#check-paired-parts) in the preview and saved model. Never shrink one side just to match its width in pixels.
 
 ## Measure Every Comparison Snapshot
