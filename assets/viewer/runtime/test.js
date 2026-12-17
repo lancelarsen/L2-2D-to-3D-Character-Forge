@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { Script } from "node:vm";
 import { AnimationClip, AnimationMixer, NumberKeyframeTrack, Object3D } from "three";
 import { strideOffset, strideRig } from "./stride-length.js";
-import { Stride, transfer } from "./animation.js";
+import { Stride, poseFactor, runPhase, transfer } from "./animation.js";
 import { create, fitGear } from "./stage.js";
 import { jumpFrame } from "./jump.js";
 import { readWind, sampleWind } from "./wind.js";
@@ -54,6 +54,48 @@ test("joint cloth blends wind, wraps phases and stays fixed on repeated draws", 
 
 const strides = { Walk:.07, Run:.11, LimpLeft:.05, LimpRight:.05 };
 const near = (a, b) => assert.ok(Math.abs(a-b) < 1e-6, a + " vs " + b);
+
+test("only extended Run strides change pose scale and timing", () => {
+  for (let percent=50; percent<=150; percent++) {
+    const stride = percent/100;
+    for (const name of ["Walk","LimpLeft","LimpRight","Idle","run"])
+      assert.equal(poseFactor(name,stride),stride);
+    if (stride > 1) continue;
+    assert.equal(poseFactor("Run",stride),stride);
+    for (const phase of [0,.18,.36,.43,.5,.82,.98,1.2])
+      assert.equal(runPhase(phase,stride),phase);
+  }
+});
+
+test("Run matches floor speed through stance and eases continuously into each half-cycle", () => {
+  for (let percent=100; percent<=150; percent++) {
+    const stride = percent/100, factor = poseFactor("Run",stride);
+    near(factor,1+.20*(stride-1));
+    const release = .36*factor/stride;
+    for (const start of [0,.5,1]) {
+      const at = u => runPhase(start+u,stride)-start;
+      near(at(0),0);
+      near(at(release),.36);
+      near(at(.5),.5);
+      for (const join of [release,.5]) {
+        near(at(join-1e-8),at(join));
+        near(at(join+1e-8),at(join));
+      }
+      let previous = at(0);
+      for (const [from,to] of [[0,release],[release,.5]]) {
+        const step = (to-from)/500;
+        for (let i=1; i<=500; i++) {
+          const u = from+i*step, current = at(u);
+          const speed = (current-previous)/step;
+          if (from === 0) near(speed*factor,stride);
+          assert.ok(speed > .39 && speed <= stride/factor+1e-6, `${percent}% at ${start+u}`);
+          near(current,runPhase(u,stride));
+          previous = current;
+        }
+      }
+    }
+  }
+});
 function character(contacts, lengths = strides) {
   const obj = new Object3D();
   const clips = Object.keys(lengths).map((name, i) => {
@@ -111,6 +153,36 @@ test("Leg adjustment preserves boot angle, ankle height and paused pose", () => 
   rig.restore();
   root.updateMatrixWorld();
   assert.deepEqual(foot.matrixWorld,rest);
+});
+
+test("Unreachable strides lower the body without separating either hip", () => {
+  const root = new Object3D(), pelvis = new Object3D();
+  root.add(pelvis);
+  for (const side of ["_R","_L"]) {
+    let parent = pelvis;
+    for (const [bone,y,z] of [["Thigh",.06,0],["Shin",-.025,.004],["Foot",-.025,-.004]]) {
+      const node=new Object3D();
+      node.name=bone+side;
+      node.position.set(0,y,z);
+      parent.add(node);
+      parent=node;
+    }
+  }
+  const rig=strideRig(root);
+  for (const [right,left] of [[-.02,.005],[.005,-.02]]) {
+    rig.apply(right,left,1,1,right<0 ? 0 : .5);
+    assert.ok(root.position.y < 0);
+    for (const side of ["_R","_L"]) {
+      const thigh=root.getObjectByName("Thigh"+side);
+      near(thigh.position.y,.06);
+      const foot=root.getObjectByName("Foot"+side);
+      const p=foot.getWorldPosition(foot.position.clone());
+      near(p.y,.01);
+      near(p.z,side==="_R"?right:left);
+    }
+  }
+  rig.restore();
+  near(root.position.y,0);
 });
 
 test("Boot contact survives gait and affected-leg changes", () => {

@@ -9,6 +9,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { readBoneWind, attachBoneWind } from "./bone-wind.js";
 import { readJump } from "./jump.js";
+import { poseFactor } from "./animation.js";
 import { strideRig, strideOffset } from "./stride-length.js";
 import { Stride } from "./animation.js";
 import { attachWind, readWind, windReach } from "./wind.js";
@@ -453,20 +454,24 @@ export async function create(canvas, motion, signal) {
         const phase = jumping ? jump.draw(view, dt) : cycle.pose(view.phase, view.speed, view.playing, dt, factor);
         const sources = jumping ? jump.sources : undefined;
         const runWeight = jumping ? 0 : cycle.actions.find(c=>c.name==="Run")?.action.getEffectiveWeight() ?? 0;
+        const runFactor = poseFactor("Run",factor);
         const change = (factor-1)/.15;
+        const runChange = (runFactor-1)/.15;
         const walkWeight = jumping ? 0 : cycle.actions.find(c=>c.name==="Walk")?.action.getEffectiveWeight() ?? 0;
-        wind?.(view.wind, sources, Math.max(0,change)*runWeight + Math.max(0,change-1)*6/7*walkWeight);
+        wind?.(view.wind, sources, Math.max(0,runChange)*runWeight + Math.max(0,change-1)*6/7*walkWeight);
         drape?.(view.wind, sources);
         if (!jumping && factor !== 1) {
-          let right = 0, left = 0;
+          let right = 0, left = 0, runPhase = 0;
           for (const clip of cycle.actions) {
             const weight = clip.action.getEffectiveWeight();
             if (!weight) continue;
             const t = clip.action.time / clip.duration;
-            right += weight * strideOffset(clip,t,factor,false);
-            left += weight * strideOffset(clip,t,factor,true);
+            const scale = poseFactor(clip.name,factor);
+            if (clip.name === "Run") runPhase = t;
+            right += weight * strideOffset(clip,t,scale,false);
+            left += weight * strideOffset(clip,t,scale,true);
           }
-          legs.apply(right,left,change*(walkWeight+runWeight),runWeight);
+          legs.apply(right,left,change*walkWeight+runChange*runWeight,runWeight,runPhase);
         }
         floor(jumping ? 0 : cycle.distance*unit, jumping ? scale*view.length : 0);
         renderer.render(scene, camera);

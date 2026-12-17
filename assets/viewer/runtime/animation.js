@@ -20,6 +20,25 @@ export function transfer(phase, from, to) {
   return phaseAt(stepAt(phase, [0, leftHeel[from], 1]), [0, leftHeel[to], 1]);
 }
 
+export function poseFactor(name, stride) {
+  return name === "Run" && stride > 1 ? 1 + .2 * (stride - 1) : stride;
+}
+
+// Keep ground travel linear. During contact the sampled clip advances
+// faster, then both feet have more time off the floor before the next step.
+export function runPhase(phase, stride) {
+  if (stride <= 1) return phase;
+  const rate = stride / poseFactor("Run", stride);
+  const start = Math.floor(phase * 2) / 2;
+  const u = phase - start;
+  const release = .36 / rate;
+  const t = Math.max(0, (u - release) / (.5 - release));
+  // Ramp into a steady recovery speed. A single cubic over the whole
+  // flight nearly freezes the pose at the midpoint of a long stride.
+  const eased = t < .2 ? t*t/.32 : t > .8 ? 1-(1-t)*(1-t)/.32 : (t-.1)/.8;
+  return start + u * rate + .5 * (1 - rate) * eased;
+}
+
 export class Stride {
   constructor(mixer, clips, strides, contacts = {}) {
     this.origin = 0;
@@ -76,7 +95,8 @@ export class Stride {
       const weight = this.weights[i] * (1 - f) + (clip === active ? f : 0);
       clip.action.setEffectiveWeight(weight);
       const t = phaseAt(end, clip.marks);
-      clip.action.time = (clip === active ? this.phase : t % 1) * clip.duration;
+      const clock = clip === active ? this.phase : t % 1;
+      clip.action.time = (clip.name === "Run" ? runPhase(clock, stride) : clock) * clip.duration;
       if (weight) {
         // Account for toe-off timing during a transition. Keep the floor
         // continuous when looping, and reversible during manual scrubbing.

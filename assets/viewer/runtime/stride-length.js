@@ -25,7 +25,6 @@ function leg(root, suffix) {
   const knee = thigh.children.find(child => child.name === "Knee" + suffix);
 
   return (offset, saved, extra) => {
-    if (!offset) return;
     const hip = position(thigh), joint = position(shin), ankle = position(foot);
     const upper = joint.sub(hip), lower = ankle.clone().sub(hip).sub(upper);
     const a = upper.length(), b = lower.length();
@@ -35,44 +34,44 @@ function leg(root, suffix) {
     const up = new Vector3(0,1,0).applyQuaternion(rotation(root));
     const target = axis.clone().addScaledVector(forward, offset * root.getWorldScale(new Vector3()).x);
 
-    // Leave a little bend at full reach. Blend into the socket drop over
-    // a narrow band so the hip velocity stays continuous at the limit.
+    // Estimate the lowering needed to retain a small knee bend.
     const reach = a + b - (.001 + .014*extra) * Math.min(a,b);
     const height = -target.dot(up);
     const horizontalSq = target.lengthSq() - height * height;
     const excess = height - Math.sqrt(Math.max(0, reach * reach - horizontalSq));
     const band = (.005 + .03*extra) * reach;
     const drop = excess >= band ? excess : Math.max(0, excess + band) ** 2 / (4 * band);
-    target.addScaledVector(up, drop);
-    const distance = MathUtils.clamp(target.length(), Math.abs(a-b) + .001 * Math.min(a,b), reach);
-    if (!target.lengthSq()) return;
+    return {drop, solve(shared) {
+      target.addScaledVector(up, Math.max(drop, shared));
+      const distance = MathUtils.clamp(target.length(), Math.abs(a-b) + .001 * Math.min(a,b), reach);
+      if (!target.lengthSq()) return;
 
-    // Swing the authored bend plane with the hip-to-ankle direction.
-    axis.normalize();
-    target.normalize();
-    const bend = upper.clone().projectOnPlane(axis);
-    if (bend.lengthSq() < 1e-12 * a * a) bend.copy(forward).projectOnPlane(axis);
-    if (!bend.lengthSq()) bend.copy(up).projectOnPlane(axis);
-    bend.normalize().applyQuaternion(new Quaternion().setFromUnitVectors(axis, target));
-    const along = (a*a - b*b + distance*distance) / (2*distance);
-    const next = target.clone().multiplyScalar(along)
-      .addScaledVector(bend, Math.sqrt(Math.max(0, a*a - along*along)));
-    const thighDelta = new Quaternion().setFromUnitVectors(upper.normalize(), next.clone().normalize());
-    const shinDelta = new Quaternion().setFromUnitVectors(lower.normalize(), target.multiplyScalar(distance).sub(next).normalize());
+      // Swing the authored bend plane with the hip-to-ankle direction.
+      axis.normalize();
+      target.normalize();
+      const bend = upper.clone().projectOnPlane(axis);
+      if (bend.lengthSq() < 1e-12 * a * a) bend.copy(forward).projectOnPlane(axis);
+      if (!bend.lengthSq()) bend.copy(up).projectOnPlane(axis);
+      bend.normalize().applyQuaternion(new Quaternion().setFromUnitVectors(axis, target));
+      const along = (a*a - b*b + distance*distance) / (2*distance);
+      const next = target.clone().multiplyScalar(along)
+        .addScaledVector(bend, Math.sqrt(Math.max(0, a*a - along*along)));
+      const thighDelta = new Quaternion().setFromUnitVectors(upper.normalize(), next.clone().normalize());
+      const shinDelta = new Quaternion().setFromUnitVectors(lower.normalize(), target.multiplyScalar(distance).sub(next).normalize());
 
-    for (const bone of [thigh, shin, foot, knee]) {
-      if (bone) saved.push([bone, bone.position.clone(), bone.quaternion.clone()]);
-    }
-    const thighWorld = rotation(thigh), shinWorld = rotation(shin), footWorld = rotation(foot);
-    const kneeWorld = knee && rotation(knee);
-    thigh.position.copy(thigh.parent.worldToLocal(hip.addScaledVector(up, -drop)));
-    setRotation(thigh, thighWorld.premultiply(thighDelta));
-    setRotation(shin, shinWorld.premultiply(shinDelta));
-    setRotation(foot, footWorld);
-    if (knee) {
-      knee.position.copy(shin.position);
-      setRotation(knee, kneeWorld.premultiply(thighDelta.slerp(shinDelta, .5)));
-    }
+      for (const bone of [thigh, shin, foot, knee]) {
+        if (bone) saved.push([bone, bone.position.clone(), bone.quaternion.clone()]);
+      }
+      const thighWorld = rotation(thigh), shinWorld = rotation(shin), footWorld = rotation(foot);
+      const kneeWorld = knee && rotation(knee);
+      setRotation(thigh, thighWorld.premultiply(thighDelta));
+      setRotation(shin, shinWorld.premultiply(shinDelta));
+      setRotation(foot, footWorld);
+      if (knee) {
+        knee.position.copy(shin.position);
+        setRotation(knee, kneeWorld.premultiply(thighDelta.slerp(shinDelta, .5)));
+      }
+    }};
   };
 }
 
@@ -92,6 +91,8 @@ export function strideRig(root) {
     cloth.push([bone,part==="Front" || part==="Stole",fall*rear]);
   });
   const hem = root.getObjectByName("Hem");
+  const arm = root.getObjectByName("Arm_R");
+  const grip = arm?.getObjectByName("Grip_R");
   const saved = [];
   function restore() {
     for (const [bone, pos, quat] of saved) {
@@ -103,12 +104,35 @@ export function strideRig(root) {
   return {
     available: !!right && !!left,
     restore,
-    apply(rightOffset, leftOffset, change=0, runWeight=0) {
+    apply(rightOffset, leftOffset, change=0, runWeight=0, phase=0) {
       restore();
       const amount = Math.abs(change);
       const extension = Math.max(0,(change-1)*3/7);
-      right?.(rightOffset, saved, extension);
-      left?.(leftOffset, saved, extension);
+      if (!right || !left || (!rightOffset && !leftOffset && !amount)) return;
+      const r = right(rightOffset, saved, extension);
+      const l = left(leftOffset, saved, extension);
+      if (!r || !l) return;
+      // Both legs share a single pelvis. A recovering boot may lift instead
+      // of dragging the whole character down after toe-off.
+      const support = p => change > 0 ? 1 - runWeight *
+        MathUtils.smoothstep(p,.36,.45) * (1-MathUtils.smoothstep(p,.84,.98)) : 1;
+      const drop = Math.max(r.drop * support(phase), l.drop * support((phase+.5)%1));
+      r.solve(drop);
+      l.solve(drop);
+      if (drop > 0) {
+        saved.push([root,root.position.clone(),root.quaternion.clone()]);
+        root.position.y -= drop / (root.parent?.getWorldScale(new Vector3()).y ?? 1);
+      }
+      // On the Wizard's longest walks the lowered stance brings his staff
+      // close to the floor. Raise the arm as a unit, keeping the staff upright.
+      if (!hem && grip && change > 2 && runWeight < 1) {
+        const lift = .14 * MathUtils.smoothstep(change,2,10/3) * (1-runWeight);
+        const held = rotation(grip);
+        for (const b of [arm,grip]) saved.push([b,b.position.clone(),b.quaternion.clone()]);
+        const tilt = new Quaternion().setFromAxisAngle(new Vector3(1,0,0),-lift);
+        setRotation(arm,tilt.multiply(rotation(arm)));
+        setRotation(grip,held);
+      }
       if (amount) {
         for (const [bone,front,fall] of cloth) {
           saved.push([bone,bone.position.clone(),bone.quaternion.clone()]);
