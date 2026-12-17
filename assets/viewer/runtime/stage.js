@@ -9,6 +9,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { readBoneWind, attachBoneWind } from "./bone-wind.js";
 import { readJump } from "./jump.js";
+import { strideRig, strideOffset } from "./stride-length.js";
 import { Stride } from "./animation.js";
 import { attachWind, readWind, windReach } from "./wind.js";
 
@@ -347,6 +348,7 @@ export async function create(canvas, motion, signal) {
     if (!Number.isFinite(unit) || unit <= 0) throw new Error("Invalid model size");
     const orb = wizardOrb(gltf.scene);
     gltf.scene.scale.multiplyScalar(unit);
+    const legs = strideRig(gltf.scene);
     let spinning = false;
     let wind, drape, maxWind, reach, track, digest, jump, jumping = false;
     if (windFile || jumpFile) {
@@ -403,6 +405,7 @@ export async function create(canvas, motion, signal) {
     return {
       stats, maxWind, canJump:!!jump,
       select(name, phase, blend) {
+        legs.restore();
         spinning = name === "Spin";
         if (spinning) {
           if (jumping) jump.stop();
@@ -445,10 +448,26 @@ export async function create(canvas, motion, signal) {
           renderer.render(scene, camera);
           return view.phase;
         }
-        const phase = jumping ? jump.draw(view, dt) : cycle.pose(view.phase, view.speed, view.playing, dt);
+        legs.restore();
+        const factor = legs.available ? view.stride ?? 1 : 1;
+        const phase = jumping ? jump.draw(view, dt) : cycle.pose(view.phase, view.speed, view.playing, dt, factor);
         const sources = jumping ? jump.sources : undefined;
-        wind?.(view.wind, sources);
+        const runWeight = jumping ? 0 : cycle.actions.find(c=>c.name==="Run")?.action.getEffectiveWeight() ?? 0;
+        const change = (factor-1)/.15;
+        wind?.(view.wind, sources, Math.max(0,change)*runWeight);
         drape?.(view.wind, sources);
+        if (!jumping && factor !== 1) {
+          let right = 0, left = 0;
+          for (const clip of cycle.actions) {
+            const weight = clip.action.getEffectiveWeight();
+            if (!weight) continue;
+            const t = clip.action.time / clip.duration;
+            right += weight * strideOffset(clip,t,factor,false);
+            left += weight * strideOffset(clip,t,factor,true);
+          }
+          const walkWeight = cycle.actions.find(c=>c.name==="Walk")?.action.getEffectiveWeight() ?? 0;
+          legs.apply(right,left,change*(walkWeight+runWeight),runWeight);
+        }
         floor(jumping ? 0 : cycle.distance*unit, jumping ? scale*view.length : 0);
         renderer.render(scene, camera);
         return phase;

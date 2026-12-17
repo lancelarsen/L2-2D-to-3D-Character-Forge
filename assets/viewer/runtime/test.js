@@ -3,6 +3,7 @@ import { test } from "node:test";
 import { readFileSync } from "node:fs";
 import { Script } from "node:vm";
 import { AnimationClip, AnimationMixer, NumberKeyframeTrack, Object3D } from "three";
+import { strideOffset, strideRig } from "./stride-length.js";
 import { Stride, transfer } from "./animation.js";
 import { create, fitGear } from "./stage.js";
 import { jumpFrame } from "./jump.js";
@@ -63,6 +64,54 @@ function character(contacts, lengths = strides) {
   });
   return {obj, cycle:new Stride(new AnimationMixer(obj), clips, lengths, contacts)};
 }
+
+test("Stride changes travel, preserves cadence and cancels floor travel through stance", () => {
+  for (const name of ["Walk","Run","LimpLeft"]) for (const factor of [.85,1,1.15]) {
+    const {cycle} = character({Walk:[0,.163,.33,.5,.668,.838,1]});
+    cycle.select(name,0,false);
+    const clip = cycle.current;
+    near(cycle.pose(0,1,true,.25*clip.duration,factor),.25);
+    near(cycle.distance,.25*clip.length*(name==="LimpLeft" ? 1 : factor));
+    if (name==="LimpLeft") { near(strideOffset(clip,.2,factor,true),0); continue; }
+    for (const left of [true,false]) {
+      const n=(clip.marks.length-1)/2;
+      const start=(left?.5:0)/n, end=start+(name==="Walk"?.61:.36)/n;
+      near(strideOffset(clip,end,factor,left)-strideOffset(clip,start,factor,left),
+        -(end-start)*clip.length*(factor-1));
+      near(strideOffset(clip,0,factor,left),strideOffset(clip,1,factor,left));
+    }
+  }
+});
+
+test("Leg adjustment preserves boot angle, ankle height and paused pose", () => {
+  const root = new Object3D();
+  root.scale.setScalar(1.2);
+  let foot;
+  for (const side of ["_R","_L"]) {
+    let parent=root;
+    for (const [bone,y,z] of [["Thigh",.06,0],["Shin",-.025,.009],["Foot",-.025,-.01]]) {
+      const node=new Object3D();
+      node.name=bone+side;
+      node.position.set(0,y,z);
+      parent.add(node);
+      parent=node;
+    }
+    foot=parent;
+  }
+  const rig=strideRig(root);
+  root.updateMatrixWorld();
+  const rest=foot.matrixWorld.clone();
+  for(let i=0;i<3;i++){
+    rig.apply(-.003,.003);
+    root.updateMatrixWorld();
+    const moved=rest.clone();
+    moved.elements[14]+=.0036;
+    foot.matrixWorld.elements.forEach((v,j)=>near(v,moved.elements[j]));
+  }
+  rig.restore();
+  root.updateMatrixWorld();
+  assert.deepEqual(foot.matrixWorld,rest);
+});
 
 test("Boot contact survives gait and affected-leg changes", () => {
   near(transfer(.5,"Walk","LimpLeft"), .575);

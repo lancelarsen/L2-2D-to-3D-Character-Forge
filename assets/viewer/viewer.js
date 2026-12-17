@@ -7,7 +7,8 @@ let timer, messageTimer, pending = 0;
 let motion, runtime;
 const homePitch = 6;
 const gaitNames = {spin:"Spin", walk:"Walk", run:"Run", limp:"Limp", jump:"Jump"};
-const speed = $("#speed"), intensity = $("#intensity");
+const speed = $("#speed"), stride = $("#stride"), intensity = $("#intensity");
+const hasStride = () => state.view === "walk" || state.view === "run";
 const wind = $("#wind");
 const isSpin = () => state.view === "spin";
 const standardAngles = new Map([["front",0],["profile",90],["side",90],["back",180],["rear",180]]);
@@ -251,6 +252,7 @@ function urlState() {
   if (motion) {
     if (isSpin()) q.set("live","1");
     const fields = fixedView() ? ["speed"] : isSpin() ? ["pitch","speed"] : ["yaw","pitch","speed","phase"];
+    if (hasStride()) fields.push("stride");
     for (const key of fields) q.set(key, Number(motion[key].toFixed(4)));
     if (state.view === "jump") {
       q.set("height",motion.height);
@@ -481,7 +483,16 @@ function showRate() {
   $("#rate output").textContent = motion.speed+"×";
   speed.setAttribute("aria-valuetext", motion.speed+" times");
 }
-function jumpSetting(key,q) {
+function showStride() {
+  $("#strideRate").hidden = !hasStride();
+  if (!hasStride()) return;
+  stride.value = motion.stride;
+  stride.style.setProperty("--pct", 100*(motion.stride-stride.min)/(stride.max-stride.min)+"%");
+  const percent = Math.round(motion.stride*100)+"%";
+  $("#strideRate output").textContent = percent;
+  stride.setAttribute("aria-valuetext", percent);
+}
+function rangeSetting(key,q) {
   const input = $("#"+key);
   const raw = q?.get(key)?.trim();
   const value = raw && Number.isFinite(Number(raw)) ? raw : input.defaultValue;
@@ -645,8 +656,9 @@ function movement(gait, q, leg) {
       const value = q?.get("wind")?.trim();
       motion.wind = value && Number.isFinite(Number(value)) ? Math.round(Number(value)*10)/10 : 1;
     }
-    motion.height = jumpSetting("height",q);
-    motion.length = jumpSetting("length",q);
+    motion.stride = rangeSetting("stride",q);
+    motion.height = rangeSetting("height",q);
+    motion.length = rangeSetting("length",q);
     const levels = state.current.motion.limpLevels;
     if (Number.isInteger(levels?.count) && levels.count >= 2 && levels.count <= 9 &&
         Number.isInteger(levels.default) && levels.default >= 1 && levels.default <= levels.count) {
@@ -679,6 +691,7 @@ function movement(gait, q, leg) {
   if (fresh) loadModel(motion, state.current.motion);
   else if (motion.stage) motion.phase = motion.stage.select(clipName(), motion.phase, motion.playing);
   showRate();
+  showStride();
   if (motion.stage?.maxWind) showWind();
   showJump();
   showIntensity();
@@ -717,6 +730,13 @@ wind.oninput = () => {
   if (!motion?.stage?.maxWind) return;
   motion.wind = Number(wind.value);
   showWind();
+  requestDraw();
+  syncURL();
+};
+stride.oninput = () => {
+  if (!motion || !hasStride()) return;
+  motion.stride = Number(stride.value);
+  showStride();
   requestDraw();
   syncURL();
 };

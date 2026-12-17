@@ -14,6 +14,10 @@ npm test
 
 Commit the rebuilt `../motion.js` alongside any source changes. The bundle includes the [Three.js license](THREE-LICENSE.txt). The gallery exporter stages the bundle only for a catalog with motion and leaves the runtime directory out of the site.
 
+## Stride Length
+
+Walk and Run share a stride multiplier from 85% to 115%. Speed controls playback timing independently. The default 100% uses the original animation. Give each leg a Thigh, Shin and Foot chain with matching _R and _L suffixes. For multi-stride clips supply every alternating heel contact so the runtime can count strides. Verify ankle height and orientation, knee tracking, planted foot travel and garment clearance at both endpoints.
+
 ## Check Playback
 
 Each model can supply a self-contained GLB through `motion.src` and the distance in metres per full cycle through `motion.strides`. The four standard keys match the animation names `Walk`, `Run`, `LimpLeft`, and `LimpRight`. The studio camera fits a miniature about 0.15 metres tall, with its feet at ground level, +Y up, and +Z forward. Soft foot shadows follow the optional Foot_L, Foot_R, Toe_L, and Toe_R nodes.

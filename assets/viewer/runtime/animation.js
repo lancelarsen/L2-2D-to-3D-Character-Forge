@@ -61,7 +61,7 @@ export class Stride {
     return this.phase = phase;
   }
 
-  pose(phase, speed, playing, elapsed) {
+  pose(phase, speed, playing, elapsed, stride = 1) {
     const active = this.current;
     const advance = playing ? speed * elapsed / active.duration : 0;
     const frame = phase + advance;
@@ -81,7 +81,8 @@ export class Stride {
         // Account for toe-off timing during a transition. Keep the floor
         // continuous when looping, and reversible during manual scrubbing.
         const step = clip === active || !playing ? delta : t - phaseAt(start, clip.marks);
-        this.distance += weight * clip.length * step;
+        const scale = clip.name === "Walk" || clip.name === "Run" ? stride : 1;
+        this.distance += weight * clip.length * step * scale;
       }
     }
     this.mixer.update(0);

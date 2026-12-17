@@ -192,8 +192,17 @@ export function attachWind(root, track, actions) {
   const surfaces=meshes.map((mesh,i)=>splitMesh(mesh,track.bindings[i],track)).filter(Boolean);
   const cage=new Float32Array(track.stride), framesFor=clothFrames(track);
   for (const surface of surfaces) surface.attach(root);
-  const animate = (wind, sources=actions) => {
+  const animate = (wind, sources=actions, strideClearance=0) => {
     sampleWind(track,sources,wind,cage);
+    // The Warden's live cape replaces the skinned hem. Ease its lower
+    // rows back on a longer run, leaving the shoulder anchors unchanged.
+    if (strideClearance && root.getObjectByName("Hem")) {
+      for (let row=1; row<track.rows; row++) {
+        const t = row/(track.rows-1);
+        for (let col=0; col<track.cols; col++)
+          cage[3*(row*track.cols+col)+2] -= .006*strideClearance*t*t;
+      }
+    }
     const frames=framesFor(cage);
     for (const surface of surfaces) surface.update(frames);
   };
