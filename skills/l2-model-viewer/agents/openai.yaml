@@ -1,0 +1,4 @@
+interface:
+  display_name: "L2 Model Viewer"
+  short_description: "Guide and verify model viewer for 3D assets"
+  default_prompt: "Use $l2-model-viewer to prepare the verified model viewer and check the configured destination."

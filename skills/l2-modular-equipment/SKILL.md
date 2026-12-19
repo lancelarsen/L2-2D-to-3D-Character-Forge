@@ -1,0 +1,22 @@
+---
+name: l2-modular-equipment
+description: Build separate props, armor, shields, weapons, accessories and interchangeable loadouts with reliable mounts and unequipped states.
+---
+
+# Modular Equipment
+
+Define each slot, owner, mount frame, rest transform, allowed items and empty state. Record what stays visible when an item is removed. Separate the body, costume, fasteners, removable gear and optional effects. Complete hidden surfaces before allowing removal.
+
+## Fit the Mount
+
+Build each item in local coordinates. Inspect it face-on, edge-on and from behind. Center the design on the physical surface before rotating the item into its grip. Align blade direction, palm contact, finger wrap and wrist. Place a palm effect using the hand’s moving local frame. Test the effect with the hand open and empty.
+
+Seat paired gems in matching shallow settings, mirrored along the surface normal. Fit belts to waist contours. Hang articulated thigh plates from both top corners where appropriate. Use pivots and sliding overlaps to preserve strap lengths during motion. Keep metal, studs and trim rigid and verify material color under neutral light.
+
+## Exercise Every State
+
+Check each item, empty slots, full kit and saved presets on Spin and each supported motion. Switch equipment while moving and paused. Verify state survives camera changes and that hiding one item leaves unrelated garments intact. Check swinging props against feet, terrain and cloth. Return a slot map, compatible variants, attachment transforms and failing configurations.
+
+## Shared Tools
+
+For the full suite, locate `l2-multiview-to-3d` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/equipment.md`, `references/rigging.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.

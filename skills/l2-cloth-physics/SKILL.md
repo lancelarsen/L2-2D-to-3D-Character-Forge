@@ -1,0 +1,22 @@
+---
+name: l2-cloth-physics
+description: Fit and simulate cloth, capes, robes, belts, sashes or layered garments. Diagnose clipping, excessive flare, drift and stiff hems.
+---
+
+# Cloth Physics
+
+Record the rest drape with wind off. Trace the fastening points, free edges, lining, trim and layer order. Fit the inner clothing against the body before solving the outer layers. Give each independently moving panel its own constraints.
+
+## Drape and Movement
+
+Start a shoulder cape with the actual clasps and a center attachment if supported by its design. Leave the rest free. Fit a robe close through the waist and thighs with local clearance around the moving leg. Avoid an inflated circular collision volume. Let a belt panel hang centrally in still air. Separate left and right panels and account for the raised knee, trailing heel and adjacent plates.
+
+Use a coarse simulation mesh, joint lattice or baked tracks according to the target device. Keep stretching low. Gradually relax bending resistance near the hem for a soft trailing edge. Bind lining, embroidery and trim to the local folds. Keep rigid fasteners seated. Check the visible surface after interpolation, including the reverse side.
+
+## Review
+
+Compare still air, several wind speeds and direction changes. Scrub contact, toe-off, flight, landing, turns and transitions. Look for intermittent waist gaps, pin stretching, leg breakthrough, persistent sideways bias and inflated hems. Recheck the same frames after repairs. Measure frame cost with the expected character count and supply a fallback when needed. Report attachment locations, solver settings, collision pairs and unverified performance.
+
+## Shared Tools
+
+For the full suite, locate `l2-multiview-to-3d` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/cloth.md`, `references/motion.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.

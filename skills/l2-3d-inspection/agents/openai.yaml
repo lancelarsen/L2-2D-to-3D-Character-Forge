@@ -1,0 +1,4 @@
+interface:
+  display_name: "L2 3D Inspection"
+  short_description: "Guide and verify 3d inspection for 3D assets"
+  default_prompt: "Use $l2-3d-inspection to inspect the exported model, identify defects and verify repairs."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "L2 Character Rigging"
+  short_description: "Guide and verify character rigging for 3D assets"
+  default_prompt: "Use $l2-character-rigging to fit a skeleton and verify the exported joints under load."

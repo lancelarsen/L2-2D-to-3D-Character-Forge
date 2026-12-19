@@ -1,0 +1,4 @@
+interface:
+  display_name: "L2 Modular Equipment"
+  short_description: "Guide and verify modular equipment for 3D assets"
+  default_prompt: "Use $l2-modular-equipment to create interchangeable gear and verify equipped and empty states."

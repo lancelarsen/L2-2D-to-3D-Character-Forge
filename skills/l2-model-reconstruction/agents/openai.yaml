@@ -1,0 +1,4 @@
+interface:
+  display_name: "L2 Model Reconstruction"
+  short_description: "Guide and verify model reconstruction for 3D assets"
+  default_prompt: "Use $l2-model-reconstruction to reconstruct an editable model and compare the saved mesh with the references."

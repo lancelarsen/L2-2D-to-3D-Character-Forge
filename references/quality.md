@@ -52,6 +52,10 @@ Run `python scripts/symmetry.py samples.npz` for a quick check. The sweep also c
 - Check size, placement and orientation in local coordinates across the symmetry plane. Trace each fastener, socket and strap to both supporting surfaces. Check seating, contact and believable load paths. Review equipped and disarmed views where supported.
 - Review each available Walk, Run, left and right Limp and Jump sheet through contact, flight, landing and the loop seam. Inspect the sequence in motion. Run project intersection and stretch tests across frames. Check neighboring poses around each failure, especially elbows, belt, skirts and hems. Record any unavailable checks and why.
 
+## Check the Joint Under the Surface
+
+For moving assemblies use [Rigging and Joint Checks](rigging.md). Identify a few points on each rigid surface in the saved asset, including its edges. Inspect their movement relative to the intended parent. Diagnose errors in the neutral pose separately from drift during motion. View the character undressed, fully equipped and with one layer at a time restored. Capture the first visible failure before changing weights or shrinking adjacent parts.
+
 ## Correct and Retest
 
 Compare against the last accepted export from identical cameras. changes.json records grayscale RMSE per frame and zero-based [row, column] locations in 40-pixel tiles. Inspect every flag at native size. A mean drop above 22 gray levels or a loss of over 35% of strong local edge contrast suggests a shadow or erased ornament. These are prompts for review. An empty list cannot certify quality.

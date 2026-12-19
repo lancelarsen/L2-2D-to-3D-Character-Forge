@@ -1,0 +1,22 @@
+---
+name: l2-model-reconstruction
+description: Build or refine a static editable 3D model from multiple drawings or photos. Use for geometry, alignment, painting, UVs or mesh baking.
+---
+
+# Model Reconstruction
+
+Inventory the supplied views and preserve the originals. Record scale, axes, support plane, camera projections, crop bounds and uncertainty. Register reliable landmarks across views. Keep depth unresolved when the available rays cannot establish it.
+
+## Build in Parts
+
+Block out the silhouette and negative spaces. Keep the face, hands, feet, fitted layers, props and removable ornaments separately editable. Fit local forms before attaching them. Choose the better observed side for genuinely paired anatomy, reflect in a neutral local frame, then pose each side. Match both mounting positions, sizes, relief and engraved paths. Preserve handed objects, text and deliberate wear.
+
+Fit angled surfaces in their own planes. Rectify the art before applying it to the surface and rotate the finished part into its carrying pose. Check thickness, edges, fasteners and hidden backs. Seat settings directly on curved surfaces. Build complete soles and enough volume at each ankle to survive flexion.
+
+## Bake and Compare
+
+Use Godot and a separate saved mesh by default. Compare clay, surface IDs and painted views. Reject projected background, baked shadows, duplicate faces and seams. Keep approved engraving when removing dark patches. Compare silhouettes and landmarks per view at native resolution, including hands and obscured edges. Reopen the export and repeat the checks with identical cameras. Hand off the editable source, baked asset, part names, coordinate system, scale and measured differences.
+
+## Shared Tools
+
+For the full suite, locate `l2-multiview-to-3d` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/sculpt.md`, `references/tools.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.

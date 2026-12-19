@@ -1,0 +1,4 @@
+interface:
+  display_name: "L2 Character Animation"
+  short_description: "Guide and verify character animation for 3D assets"
+  default_prompt: "Use $l2-character-animation to animate the rig and measure contacts, timing and limb reach."

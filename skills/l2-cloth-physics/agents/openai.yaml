@@ -1,0 +1,4 @@
+interface:
+  display_name: "L2 Cloth Physics"
+  short_description: "Guide and verify cloth physics for 3D assets"
+  default_prompt: "Use $l2-cloth-physics to fit the garments and test their movement against the body and equipment."

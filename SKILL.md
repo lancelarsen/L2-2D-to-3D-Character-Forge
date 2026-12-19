@@ -1,9 +1,32 @@
 ---
 name: l2-multiview-to-3d
-description: Write a prompt for a square-on, three-view 2D turnaround or build and refine an editable 3D model from front, side and back artwork or multiple views of one subject. Use for requests like "make this 3D" with a multi-view image. Work in Godot with named parts and optional equipment swaps. Check physical symmetry, likeness, joins and silhouettes. Measure each snapshot, fix defects and deliver the verified comparison with 360° Spin. Maintain a shared model viewer on Codex Sites for configured projects.
+description: Coordinate a multi-view 2D-to-3D build or revision across design, reconstruction, rigging, animation, cloth, equipment, inspection and viewer delivery. Use for end-to-end work or requests spanning several stages.
 ---
 
 # Multi-View Images to 3D
+
+## Choose the Work
+
+Start from the latest approved asset. Identify the requested deliverable and read only the linked specialist instructions needed for it. Each link works in this checkout even if the specialist is not installed separately. Apply the instructions directly. Use separate agents only when authorized. Keep the existing engine and coordinate conventions unless a change is requested.
+
+| Stage | Skill | Use It To |
+|---|---|---|
+| [Character Design](skills/l2-character-design/SKILL.md) | `$l2-character-design` | Create or correct a 2D three-view turnaround, reusable art prompt or model brief for consistent 3D references. |
+| [Model Reconstruction](skills/l2-model-reconstruction/SKILL.md) | `$l2-model-reconstruction` | Build or refine a static editable 3D model from multiple drawings or photos. |
+| [Character Rigging](skills/l2-character-rigging/SKILL.md) | `$l2-character-rigging` | Fit or repair skeletons, skin weights, joints, foot pivots and rigid armor on an existing character. |
+| [Character Animation](skills/l2-character-animation/SKILL.md) | `$l2-character-animation` | Create, retime or repair character motion, including Walk, Run, Limp, Jump, stride controls, foot planting and gait transitions. |
+| [Cloth Physics](skills/l2-cloth-physics/SKILL.md) | `$l2-cloth-physics` | Fit and simulate cloth, capes, robes, belts, sashes or layered garments. |
+| [Modular Equipment](skills/l2-modular-equipment/SKILL.md) | `$l2-modular-equipment` | Build separate props, armor, shields, weapons, accessories and interchangeable loadouts with reliable mounts and unequipped states. |
+| [3D Inspection](skills/l2-3d-inspection/SKILL.md) | `$l2-3d-inspection` | Audit 3D assets and animated exports for reference mismatches, symmetry, clipping, surface loss, broken joints and regressions. |
+| [Model Viewer](skills/l2-model-viewer/SKILL.md) | `$l2-model-viewer` | Build or update a local 2D and 3D model viewer, camera and motion controls, review pages or a configured hosted gallery. |
+
+For a prompt, stop after design. For a static asset, start at reconstruction, inspect and deliver. For a gait repair on a supplied rig, inspect the failing frame first, then check rigging and animation. Only revisit cloth or equipment affected by the change. Skip unavailable or irrelevant stages and identify concrete blockers.
+
+Use the subject’s actual anatomy or mechanical structure. Apply the human examples to corresponding features only. Ask which deliverable is wanted only when that choice changes what you must build.
+
+## Carry Evidence Between Stages
+
+Keep one project record of the source art, scale, axes, handedness, pose, approved asymmetries, part IDs, mount frames, joint names, contacts, asset versions and output paths. Pass along unresolved issues and the camera, phase and settings that reproduce them. Rebuild dependent tracks and rerun the affected checks after each change. Preserve approved details and unrelated assets. Review-only work ends with findings. For a model delivery, continue through final inspection and the configured viewer workflow.
 
 For a new reference sheet, use the [Three-View Turnaround Prompt](references/turnaround.md). Keep the camera instructions fixed and fill in the model brief. If the user asks only for a prompt, return the assembled prompt and stop there. For existing artwork, check the actual viewing angles before taking measurements.
 

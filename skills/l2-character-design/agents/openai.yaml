@@ -1,0 +1,4 @@
+interface:
+  display_name: "L2 Character Design"
+  short_description: "Guide and verify character design for 3D assets"
+  default_prompt: "Use $l2-character-design to prepare a three-view reference sheet and check its alignment."

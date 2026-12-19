@@ -1,0 +1,33 @@
+# Rigging and Joint Checks
+
+## Separate Shape From Motion
+
+Name bones by function in the project adapter. Record the actor's local forward axis, up axis, unit scale, bind pose and rest orientation. Resolve handedness on the actor before comparing screen positions. Match left and right geometry after undoing the pose and reflecting one side. Inspect the toe box, heel, sole thickness, strap height and buckle center in foot space. Normalize the pivot locations as well as the visible geometry. A turned-out foot can require a different bind rotation.
+
+Preserve separate regions for the shin, sliding ankle guards, boot, sole and toe. Align the upper rim under the knee, seat the shaft inside the guard and give the guard room over leather. Keep metal ribs and engraving with the rigid plate. Keep toe influences off the cuff. Inspect the assembled bent pose before narrowing a leg to avoid a collision. Measure the minimum shaft width against the approved shape.
+
+## Check the Exported Skin
+
+Sample the engine or exported player after modifiers, inverse binds and skinning. Include the first pose as a known good baseline. Record unrounded coordinates. Transform the sample point by the inverse of the reference bone's current world matrix. With column vectors this is `inverse(parent_world) @ point_world`. Check nonuniform scale separately. A scaled reference frame can hide stretching.
+
+- Track each hip center in pelvis space, even if the thigh and shin lengths are constant.
+- Track the knee in thigh space and the ankle in shin space. Compare segment lengths and joint axes with the bind skeleton. Keep the knee cap centered through deep flexion.
+- Sample several noncollinear visible plate vertices in shin space, including points mistakenly weighted entirely to the foot. Exclude the sliding guard and concealed flexible return. Apply the same check to bracers, elbow cups and shoulder mounts.
+- Check soles in ground coordinates during contact. Include ground displacement when running in place. Inspect both ankles at push-off, landing and the frame between keys with greatest measured drift.
+
+## Run the Point Check
+
+Export one JSON object with a named array of XYZ samples for each point. Include at least two frames. Each channel must have the same frame count. Retain a mapping from zero-based frame numbers to clip, time, camera and control settings. This example uses meters.
+
+```json
+{
+  "right socket in pelvis": [[0.08,0,0],[0.08,-0.003,0]],
+  "plate tip in shin": [[0,0.1,0],[0,0.1,0]]
+}
+```
+
+Run `python scripts/rig_check.py samples.json --tolerance 0.001` from the suite root. Expect exit 1 and a 0.003 m error at frame 1 for the socket. Exit 0 means all sampled points stayed within tolerance, and 2 indicates invalid input. Choose a tolerance appropriate to the asset scale and export precision. Run separate batches when tolerances differ. The script measures changes from frame zero. Verify constant placement errors independently against the approved shape.
+
+## Correct and Recheck
+
+Fix the parent, pivot or influence region that caused the error. Check the opposite side, even when only one side was reported. Retest the saved asset, alternate equipment, all supported gaits and the longest reach. Verify visible intersections using deformed surfaces and inspect the result with the actual camera and materials. A clean rigid-point test alone cannot establish clearance.
