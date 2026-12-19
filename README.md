@@ -1,10 +1,65 @@
-# L2 Multi-View to 3D
+# L2 2D to 3D Forge
 
-Turn front, side and back artwork into an editable Godot model with [the Codex skill](SKILL.md). Explore the [live model viewer](https://l2-model-viewer.lancel2.chatgpt.site) or jump to a [detail view](https://l2-model-viewer.lancel2.chatgpt.site/#model=warden&view=ShieldFace).
+Turn 2D artwork into fully rigged, animated, game-ready characters and creatures.
+
+Start with a drawing or make a three-view sheet. The [Forge orchestrator](SKILL.md) coordinates eight Codex skills to build an editable model, fit a skeleton, animate it and check the exported result. The examples below use Godot and a browser viewer.
+
+[Create Your First 2D Image](#create-your-first-2d-image) · [Install in Codex](#install-in-codex) · [Choose a Skill](#choose-a-skill)
+
+## Watch the Characters Move
+
+| [Wizard](https://2d3d.ailabs.com/#model=wizard&view=spin) | [Warden](https://2d3d.ailabs.com/#model=warden&view=spin) |
+|:---:|:---:|
+| [![Wizard walking, running, limping and jumping with a staff and a glowing palm](media/wizard.webp)](https://2d3d.ailabs.com/#model=wizard&view=run) | [![Warden demonstrating four gaits and switching weapons and shields](media/warden.webp)](https://2d3d.ailabs.com/#model=warden&view=run) |
+| [Open the Wizard](https://2d3d.ailabs.com/#model=wizard&view=walk) · [15-Second MP4](https://github.com/lancelarsen/L2-2D-to-3D-Forge/raw/refs/heads/main/media/wizard.mp4) | [Open the Warden](https://2d3d.ailabs.com/#model=warden&view=walk) · [15-Second MP4](https://github.com/lancelarsen/L2-2D-to-3D-Forge/raw/refs/heads/main/media/warden.mp4) |
+
+Both clips show **Walk, Run, Limp and Jump**. Watch the Wizard’s robe clear his boots, then follow the light in his palm. The Warden trades a halberd and kite shield for a storm staff and round shield, tries a sun staff and finishes disarmed.
+
+Open either viewer to rotate the model, slow the motion or change the stride. Try [the Warden running at half speed](https://2d3d.ailabs.com/#model=warden&view=run&speed=0.5&stride=1.5) or [the Wizard jumping](https://2d3d.ailabs.com/#model=wizard&view=jump). Use **Prompt** beside the artwork to see the art instructions.
+
+## Create Your First 2D Image
+
+Start in an image generator such as ChatGPT Images. Attach any design or style references you have permission to use. Paste the camera instructions below, then add **one** subject brief. The camera instructions stay the same for every model.
+
+### Camera Instructions
+
+```text
+Create one landscape 2D reference sheet for 3D modeling. Show exactly three full-body views of the same subject in equal columns. Left to right, show a straight front view, a strict side profile facing right and a straight back view.
+
+Use level orthographic cameras at 0, 90 and 180 degrees. In front, face the camera squarely with no turn or tilt. Keep paired shoulders and hips equally distant from the camera. Rotate the camera around the same fixed pose. Match the scale, ground line and landmark heights across all views.
+
+Keep every extremity and accessory in frame with space between views. Match paired features in physical size and placement. Keep gear on the same anatomical side at its natural angle. Use a plain charcoal background, soft studio light and crisp detail. No text or extra panels.
+```
+
+### Character Brief
+
+```text
+Show an elderly wizard as a finely painted tabletop miniature. Give him a long silver beard, violet robes with gold stars and a crooked hat with a centered amethyst. Put a wooden staff in his right hand. Hold his empty left palm upward. Show the belt, spellbook, layered hem and brown boots. Keep both feet planted.
+```
+
+### Monster Brief
+
+```text
+Show a four-legged basalt drake as a finely painted tabletop miniature. Give it paired copper horns, a broad chest, folded wings and a long tapered tail. Leave a chip in the left horn only. Stand on all four feet. Keep the wings folded against the ribs and the tail low. Allow enough space for the complete side silhouette.
+```
+
+### Check the Result
+
+Compare your sheet with this [example from the Warden viewer](https://2d3d.ailabs.com/#model=warden&view=front).
+
+[![Warden reference sheet showing front, profile and back views](https://2d3d.ailabs.com/models/warden/art-0.png?v=cc955389e4c85a49)](https://2d3d.ailabs.com/#model=warden&view=front)
+
+Check the front view for an accidental three-quarter turn. Trace one distinctive feature across the row. The drake’s chipped horn should stay on its anatomical left. A shield can appear narrower from an angle without changing size. For a hard-to-read item, request a separate face-on study. Fix camera or pose drift before modeling.
+
+Save the full-resolution sheet and prompt. Attach the image in Codex after installation and use this request.
+
+> Use $l2-2d-to-3d-forge to build an editable model from this sheet. Check the three views, preserve the deliberate asymmetries and show me the rotating model before rigging.
+
+For a fill-in brief and a detailed warrior example, keep the [Reusable Three-View Template](references/turnaround.md) handy.
 
 ## Choose a Skill
 
-Use `$l2-multiview-to-3d` to coordinate a complete build. For focused work, call a specialist directly. The original skill includes all eight workflows and the shared tools.
+Use `$l2-2d-to-3d-forge` to coordinate a complete build. For focused work, call a specialist directly. The orchestrator includes all eight workflows and the shared tools.
 
 | Stage | Skill | Use It To |
 |---|---|---|
@@ -19,11 +74,11 @@ Use `$l2-multiview-to-3d` to coordinate a complete build. For focused work, call
 
 ## Install in Codex
 
-Clone this repository into the user skills directory, or use the Codex skill installer with this repository's URL. For a default installation, run the following in a shell that supports `$HOME`.
+Clone this repository into the user skills directory. The local folder name must match the orchestrator ID. For a default installation, run the following in a shell that supports `$HOME`.
 
 ```sh
-git clone https://github.com/lancelarsen/l2-multiview-to-3d.git "$HOME/.codex/skills/l2-multiview-to-3d"
-cd "$HOME/.codex/skills/l2-multiview-to-3d"
+git clone https://github.com/lancelarsen/L2-2D-to-3D-Forge.git "$HOME/.codex/skills/l2-2d-to-3d-forge"
+cd "$HOME/.codex/skills/l2-2d-to-3d-forge"
 python -m pip install -r requirements.txt
 python scripts/install_skills.py
 ```
@@ -33,6 +88,18 @@ If you use a custom `CODEX_HOME`, substitute it for `$HOME/.codex`. Use Python 3
 To use a single workflow without the suite, copy its directory from `skills/` into your skills directory. Each specialist includes its own procedure. The shared scripts, viewer runtime and detailed references come with the full checkout. Character meshes, private projects and hosting credentials are unnecessary for installation.
 
 Try `$l2-character-rigging Check my existing rig for hip separation at maximum stride` or `$l2-3d-inspection Review the exported boots and report problems without editing the mesh`.
+
+### Upgrade an Existing Installation
+
+If you installed the earlier Multi-View to 3D skill, keep any local changes. Rename the existing checkout folder to `l2-2d-to-3d-forge` in your skills directory. If you configured publishing, rename its matching preferences folder under `CODEX_HOME` as well. Preserve `sites.json` and pending reviews. If both folders already exist, reconcile them before you continue.
+
+Run these commands inside the renamed checkout, then restart Codex. The eight specialist names stay the same.
+
+```sh
+git remote set-url origin https://github.com/lancelarsen/L2-2D-to-3D-Forge.git
+git pull --ff-only
+python scripts/install_skills.py
+```
 
 ## Verify a Rig
 
@@ -44,7 +111,7 @@ Need the artwork first? Copy the [Three-View Turnaround Prompt](references/turna
 
 Attach a turnaround you can use and ask Codex to build a model.
 
-> Use $l2-multiview-to-3d to model this figure in Godot. Keep the mask as a separate editable part. Check its fit in profile and show me the finished model in Spin.
+> Use $l2-2d-to-3d-forge to model this figure in Godot. Keep the mask as a separate editable part. Check its fit in profile and show me the finished model in Spin.
 
 Codex fits reference cameras, builds the geometry and inspects the result from the supplied angles and between them. The [example study](assets/example-study.json) illustrates how to describe cameras and landmarks for your own sheet. The [fitting guide](references/tools.md) explains the local commands.
 

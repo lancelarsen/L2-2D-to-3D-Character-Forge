@@ -1,6 +1,6 @@
 # Three-View Turnaround Prompt
 
-Copy the fixed instructions and append one completed model brief. Use the subject's own left and right throughout. The example replaces the blank brief.
+For a first sheet, see [Create Your First 2D Image](../README.md#create-your-first-2d-image). Copy the fixed instructions and append one completed model brief. Use the subject's own left and right throughout. The example replaces the blank brief.
 
 ## Fixed Instructions
 

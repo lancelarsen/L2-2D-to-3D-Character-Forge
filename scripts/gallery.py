@@ -20,7 +20,7 @@ import fit
 import inspection
 
 TEMPLATE = Path(__file__).resolve().parent.parent / "assets" / "viewer"
-PREFERENCES = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex") / "l2-multiview-to-3d" / "sites.json"
+PREFERENCES = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex") / "l2-2d-to-3d-forge" / "sites.json"
 SCHEMA = "l2-model-viewer/1"
 GAITS = frozenset({"Walk", "Run", "LimpLeft", "LimpRight"})
 SHA256 = re.compile(r"[a-f0-9]{64}")

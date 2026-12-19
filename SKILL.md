@@ -1,9 +1,9 @@
 ---
-name: l2-multiview-to-3d
-description: Coordinate a multi-view 2D-to-3D build or revision across design, reconstruction, rigging, animation, cloth, equipment, inspection and viewer delivery. Use for end-to-end work or requests spanning several stages.
+name: l2-2d-to-3d-forge
+description: Coordinate a multi-view 2D-to-3D character or creature build or revision across design, reconstruction, rigging, animation, cloth, equipment, inspection and viewer delivery. Use for end-to-end work or requests spanning several stages.
 ---
 
-# Multi-View Images to 3D
+# L2 2D to 3D Forge
 
 ## Choose the Work
 
