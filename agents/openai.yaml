@@ -1,4 +1,4 @@
 interface:
-  display_name: "L2 2D to 3D Forge"
+  display_name: "L2 2D to 3D Character Forge"
   short_description: "Coordinate character design, 3D builds and verification"
-  default_prompt: "Use $l2-2d-to-3d-forge to build and verify an editable Godot model, deliver the local viewer, and update the project's configured gallery."
+  default_prompt: "Use $l2-2d-to-3d-character-forge to build and verify an editable Godot model, deliver the local viewer, and update the project's configured gallery."

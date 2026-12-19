@@ -1,9 +1,9 @@
 ---
-name: l2-2d-to-3d-forge
+name: l2-2d-to-3d-character-forge
 description: Coordinate a multi-view 2D-to-3D character or creature build or revision across design, reconstruction, rigging, animation, cloth, equipment, inspection and viewer delivery. Use for end-to-end work or requests spanning several stages.
 ---
 
-# L2 2D to 3D Forge
+# L2 2D to 3D Character Forge
 
 ## Choose the Work
 

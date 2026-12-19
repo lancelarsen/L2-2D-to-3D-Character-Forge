@@ -79,7 +79,7 @@ Run these PowerShell examples from the Godot project root. Set the executable pa
 
 ```powershell
 $homeDir = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { "$HOME/.codex" }
-$skill = "$homeDir/skills/l2-2d-to-3d-forge"
+$skill = "$homeDir/skills/l2-2d-to-3d-character-forge"
 $project = (Get-Location).Path
 $godot = (Get-Command godot).Source
 $study = "$project/art/study.json"

@@ -59,7 +59,7 @@ If this returns `null`, keep the viewer local unless the owner requested a Site.
 
 Use the installed Codex Sites skill for registration, source access and deployment. Create one static Site in its own empty folder with `dist` as the static directory. Keep the Site's audience private unless the owner requests sharing. For an existing Site, open its latest source first. Use a dedicated viewer checkout.
 
-For continuing updates, record the owner's choice outside version control in `$CODEX_HOME/l2-2d-to-3d-forge/sites.json` (default `~/.codex/l2-2d-to-3d-forge/sites.json`). Preserve settings for other projects. The key is the resolved absolute project directory. Use the actual Site ID and audience. This example uses placeholders.
+For continuing updates, record the owner's choice outside version control in `$CODEX_HOME/l2-2d-to-3d-character-forge/sites.json` (default `~/.codex/l2-2d-to-3d-character-forge/sites.json`). Preserve settings for other projects. The key is the resolved absolute project directory. Use the actual Site ID and audience. This example uses placeholders.
 
 ```json
 {

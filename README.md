@@ -1,8 +1,8 @@
-# L2 2D to 3D Forge
+# L2 2D to 3D Character Forge
 
 Turn 2D artwork into fully rigged, animated, game-ready characters and creatures.
 
-Start with a drawing or make a three-view sheet. The [Forge orchestrator](SKILL.md) coordinates eight Codex skills to build an editable model, fit a skeleton, animate it and check the exported result. The examples below use Godot and a browser viewer.
+Start with a drawing or make a three-view sheet. The [Character Forge orchestrator](SKILL.md) coordinates eight Codex skills to build an editable model, fit a skeleton, animate it and check the exported result. The examples below use Godot and a browser viewer.
 
 [Create Your First 2D Image](#create-your-first-2d-image) · [Install in Codex](#install-in-codex) · [Choose a Skill](#choose-a-skill)
 
@@ -11,7 +11,7 @@ Start with a drawing or make a three-view sheet. The [Forge orchestrator](SKILL.
 | [Wizard](https://2d3d.ailabs.com/#model=wizard&view=spin) | [Warden](https://2d3d.ailabs.com/#model=warden&view=spin) |
 |:---:|:---:|
 | [![Wizard walking, running, limping and jumping with a staff and a glowing palm](media/wizard.webp)](https://2d3d.ailabs.com/#model=wizard&view=run) | [![Warden demonstrating four gaits and switching weapons and shields](media/warden.webp)](https://2d3d.ailabs.com/#model=warden&view=run) |
-| [Open the Wizard](https://2d3d.ailabs.com/#model=wizard&view=walk) · [15-Second MP4](https://github.com/lancelarsen/L2-2D-to-3D-Forge/raw/refs/heads/main/media/wizard.mp4) | [Open the Warden](https://2d3d.ailabs.com/#model=warden&view=walk) · [15-Second MP4](https://github.com/lancelarsen/L2-2D-to-3D-Forge/raw/refs/heads/main/media/warden.mp4) |
+| [Open the Wizard](https://2d3d.ailabs.com/#model=wizard&view=walk) · [15-Second MP4](https://github.com/lancelarsen/L2-2D-to-3D-Character-Forge/raw/refs/heads/main/media/wizard.mp4) | [Open the Warden](https://2d3d.ailabs.com/#model=warden&view=walk) · [15-Second MP4](https://github.com/lancelarsen/L2-2D-to-3D-Character-Forge/raw/refs/heads/main/media/warden.mp4) |
 
 Both clips show **Walk, Run, Limp and Jump**. Watch the Wizard’s robe clear his boots, then follow the light in his palm. The Warden trades a halberd and kite shield for a storm staff and round shield, tries a sun staff and finishes disarmed.
 
@@ -53,13 +53,13 @@ Check the front view for an accidental three-quarter turn. Trace one distinctive
 
 Save the full-resolution sheet and prompt. Attach the image in Codex after installation and use this request.
 
-> Use $l2-2d-to-3d-forge to build an editable model from this sheet. Check the three views, preserve the deliberate asymmetries and show me the rotating model before rigging.
+> Use $l2-2d-to-3d-character-forge to build an editable model from this sheet. Check the three views, preserve the deliberate asymmetries and show me the rotating model before rigging.
 
 For a fill-in brief and a detailed warrior example, keep the [Reusable Three-View Template](references/turnaround.md) handy.
 
 ## Choose a Skill
 
-Use `$l2-2d-to-3d-forge` to coordinate a complete build. For focused work, call a specialist directly. The orchestrator includes all eight workflows and the shared tools.
+Use `$l2-2d-to-3d-character-forge` to coordinate a complete build. For focused work, call a specialist directly. The orchestrator includes all eight workflows and the shared tools.
 
 | Stage | Skill | Use It To |
 |---|---|---|
@@ -77,8 +77,8 @@ Use `$l2-2d-to-3d-forge` to coordinate a complete build. For focused work, call 
 Clone this repository into the user skills directory. The local folder name must match the orchestrator ID. For a default installation, run the following in a shell that supports `$HOME`.
 
 ```sh
-git clone https://github.com/lancelarsen/L2-2D-to-3D-Forge.git "$HOME/.codex/skills/l2-2d-to-3d-forge"
-cd "$HOME/.codex/skills/l2-2d-to-3d-forge"
+git clone https://github.com/lancelarsen/L2-2D-to-3D-Character-Forge.git "$HOME/.codex/skills/l2-2d-to-3d-character-forge"
+cd "$HOME/.codex/skills/l2-2d-to-3d-character-forge"
 python -m pip install -r requirements.txt
 python scripts/install_skills.py
 ```
@@ -91,12 +91,12 @@ Try `$l2-character-rigging Check my existing rig for hip separation at maximum s
 
 ### Upgrade an Existing Installation
 
-If you installed the earlier Multi-View to 3D skill, keep any local changes. Rename the existing checkout folder to `l2-2d-to-3d-forge` in your skills directory. If you configured publishing, rename its matching preferences folder under `CODEX_HOME` as well. Preserve `sites.json` and pending reviews. If both folders already exist, reconcile them before you continue.
+If you installed the earlier Forge or Multi-View to 3D skill, keep any local changes. Rename the existing checkout folder to `l2-2d-to-3d-character-forge` in your skills directory. If you configured publishing, rename its matching preferences folder under `CODEX_HOME` as well. Preserve `sites.json` and pending reviews. If both folders already exist, reconcile them before you continue.
 
 Run these commands inside the renamed checkout, then restart Codex. The eight specialist names stay the same.
 
 ```sh
-git remote set-url origin https://github.com/lancelarsen/L2-2D-to-3D-Forge.git
+git remote set-url origin https://github.com/lancelarsen/L2-2D-to-3D-Character-Forge.git
 git pull --ff-only
 python scripts/install_skills.py
 ```
@@ -111,7 +111,7 @@ Need the artwork first? Copy the [Three-View Turnaround Prompt](references/turna
 
 Attach a turnaround you can use and ask Codex to build a model.
 
-> Use $l2-2d-to-3d-forge to model this figure in Godot. Keep the mask as a separate editable part. Check its fit in profile and show me the finished model in Spin.
+> Use $l2-2d-to-3d-character-forge to model this figure in Godot. Keep the mask as a separate editable part. Check its fit in profile and show me the finished model in Spin.
 
 Codex fits reference cameras, builds the geometry and inspects the result from the supplied angles and between them. The [example study](assets/example-study.json) illustrates how to describe cameras and landmarks for your own sheet. The [fitting guide](references/tools.md) explains the local commands.
 
