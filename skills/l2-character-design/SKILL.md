@@ -22,11 +22,11 @@ Start with a fixed camera instruction and a separate subject brief. If the user 
 
 ## Camera Instructions
 
-Create one landscape sheet in three equal columns. Show one complete subject at the same scale and baseline in front, strict right-facing profile and rear views. Use level orthographic cameras at 0Â°, 90Â° and 180Â°. Square the head, shoulders, pelvis and feet to the front camera unless the design requires a twist. Keep the pose fixed while the camera rotates. Leave room for every extremity, prop and base. Use even light, crisp edges and a plain contrasting background.
+Create one landscape sheet in three equal columns. Show one complete subject at the same scale and baseline in front, strict right-facing profile and rear views. Use level orthographic cameras at 0°, 90° and 180°. Square the head, shoulders, pelvis and feet to the front camera unless the design requires a twist. Keep the pose fixed while the camera rotates. Leave room for every extremity, prop and base. Use even light, crisp edges and a plain contrasting background.
 
 ## Subject Brief
 
-Specify silhouette, proportions, palette, materials, pose, costume layers, handedness, equipment orientation and intentional asymmetries. Identify any style reference separately from the design reference. Use the subjectâ€™s own left and right. For angled objects request a separate face-on study when the pattern or silhouette is ambiguous.
+Specify silhouette, proportions, palette, materials, pose, costume layers, handedness, equipment orientation and intentional asymmetries. Identify any style reference separately from the design reference. Use the subject’s own left and right. For angled objects request a separate face-on study when the pattern or silhouette is ambiguous.
 
 ## Check the Sheet
 
@@ -34,4 +34,4 @@ Overlay horizontal guides at crown, shoulders, hips, knees and floor. Compare sp
 
 ## Shared Tools
 
-For the full suite, locate `l2-2d-to-3d-character-forge` beside this installed skill or two levels above this fileâ€™s directory in the source checkout. Read `references/turnaround.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the projectâ€™s own tools. State which measurements you could verify. Keep the task scoped to the requested work.
+For the full suite, locate `l2-2d-to-3d-character-forge` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/turnaround.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.
