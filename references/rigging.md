@@ -15,6 +15,14 @@ Sample the engine or exported player after modifiers, inverse binds and skinning
 - Sample several noncollinear visible plate vertices in shin space, including points mistakenly weighted entirely to the foot. Exclude the sliding guard and concealed flexible return. Apply the same check to bracers, elbow cups and shoulder mounts.
 - Check soles in ground coordinates during contact. Include ground displacement when running in place. Inspect both ankles at push-off, landing and the frame between keys with greatest measured drift.
 
+## Verify Fixed Lengths
+
+Record each rigid segment’s length from the approved bind skeleton before animation. Sample every adjacent pair on both sides in the same unscaled world units after the final runtime solve. Subtract the start joint position from the end joint position for each frame. Remove only fixed scene placement and unit conversion. Normalizing vectors or dividing by animated scale would conceal stretching.
+
+Run `python scripts/rig_check.py vectors.json --lengths bind.json --tolerance 0.000001`. For example, use `{"thigh_R":0.4}` in `bind.json` and `{"thigh_R":[[0,-0.4,0],[0,0,0.4],[0,0,0.41]]}` in `vectors.json`. Rotation passes. Frame 2 fails by 0.01 m. Use an independently measured precision tolerance in the same units as the bind lengths. Never use the foot-slide allowance as a length tolerance.
+
+Repeat the socket check below separately. A constant segment length can hide a disconnected hip. Test every supported stride setting when discrete, with dense sampling near contact and reach limits. Include blends, changes while moving, loop seams, takeoff and landing. Record the worst pair, side, phase and controls. Recheck source and shipped playback after repairs. Missing or failing checks block approval.
+
 ## Run the Point Check
 
 Export one JSON object with a named array of XYZ samples for each point. Include at least two frames. Each channel must have the same frame count. Retain a mapping from zero-based frame numbers to clip, time, camera and control settings. This example uses meters.

@@ -6,6 +6,8 @@ For layered costumes, read [Cloth in Motion](cloth.md). Preserve the same anchor
 
 ## Protect the Rig at Long Strides
 
+Require separate [fixed-length and socket checks](rigging.md#verify-fixed-lengths) on the evaluated rig. Any stretch or compression beyond numerical precision blocks release, even if the feet stay planted.
+
 Read [Rigging and Joint Checks](rigging.md) for the exported point test. Measure both socket offsets relative to the pelvis as well as segment lengths. When one target is too far away, solve both legs together. Compute both ankle targets first. Lower the body once by the amount the supporting legs require. During recovery let the free foot rise. Keep the pelvis, chest, gear and cloth coordinated. Recheck the lowest edge of any carried object against the floor. If a staff dips, adjust the supporting arm while preserving its grip and orientation.
 
 A stride control changes travel per cycle. A speed control changes the clock. For a longer run, split the requested gain between modest extra pose reach and longer flight. For example, if travel is 1.5 times the original and safe reach is 1.1 times, advance the contact phase at 1.5 / 1.1 times its original rate. End support at the original toe-off phase divided by that rate. Ease through flight to arrive at the next contact on time. Verify positive playback speed and no visible pause. Derive support windows from the actual clip. A walk with overlapping contacts needs its own solve.

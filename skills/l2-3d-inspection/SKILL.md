@@ -19,6 +19,12 @@ Check both sides through a full cycle, transitions, frame boundaries, intermedia
 
 Record asset version, view, phase, controls, expected behavior, observed error, tolerance and before/after evidence. Repeat affected and neighboring tests on the reopened export and target player. Flag every untested case. A clean sample set covers only the poses checked.
 
+## Keep Joint Distances Fixed
+
+Never stretch or shorten a rigid segment to reach a target. Lock each adjacent joint pair to its approved bind length on both sides throughout motion. Keep hip and shoulder sockets anchored to their parents. Disable stretch IK, animated bone scaling and independent socket translation. Allow joint rotation and shared body travel. The distance from hip to ankle can change as the knee bends, but hip to knee and knee to ankle must each stay fixed. Apply the same rule to arms, feet and other rigid chains.
+
+If a target exceeds reach, change timing, flight, joint angles or shared body position. Limit the requested reach if necessary. Check the evaluated pose after IK, blending and export across the entire stride range, including intermediate values and transitions. Block release on any length change beyond measured numerical precision or any detached socket. Report missing verification explicitly.
+
 ## Shared Tools
 
 For the full suite, locate `l2-multiview-to-3d` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/quality.md`, `references/inspection.md`, `references/rigging.md`, `references/tools.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.

@@ -5,6 +5,30 @@ from rig_check import measure
 
 
 class RigCheckTest(unittest.TestCase):
+    def test_rotations_preserve_bind_lengths(self):
+        data = {"thigh": [[3, 4, 0], [0, 0, -5]], "shin": [[0, 2, 0], [-2, 0, 0]]}
+        result = measure(data, .001, {"shin": 2, "thigh": 5})
+        self.assertTrue(result["passed"])
+        for name in data:
+            self.assertEqual(result["channels"][name]["worst_frame"], 0)
+
+    def test_elongation_and_compression_against_bind_length(self):
+        for length in (3, 1):
+            for frame in (0, 1):
+                with self.subTest(length=length, frame=frame):
+                    vectors = [[2, 0, 0], [2, 0, 0]]
+                    vectors[frame] = [length, 0, 0]
+                    result = measure({"shin": vectors}, .001, {"shin": 2})
+                    self.assertFalse(result["passed"])
+                    self.assertEqual(result["channels"]["shin"]["worst_frame"], frame)
+
+    def test_invalid_bind_lengths(self):
+        data = {"shin": [[2, 0, 0]] * 2}
+        for lengths in ({}, {"thigh": 2}, {"shin": 2, "thigh": 1},
+                        {"shin": 0}, {"shin": -1}, {"shin": np.nan}, {"shin": np.inf}):
+            with self.subTest(lengths=lengths), self.assertRaises(ValueError):
+                measure(data, .001, lengths)
+
     def test_thigh_socket_drifts_despite_constant_limb_lengths(self):
         socket = np.array([[0, 0, 0], [0, .001, 0], [.003, .004, 0]])
         knee = socket + [0, -1, 0]

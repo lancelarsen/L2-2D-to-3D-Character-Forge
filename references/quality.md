@@ -54,6 +54,8 @@ Run `python scripts/symmetry.py samples.npz` for a quick check. The sweep also c
 
 ## Check the Joint Under the Surface
 
+Require separate [fixed-length and socket checks](rigging.md#verify-fixed-lengths) on the evaluated rig. Any stretch or compression beyond numerical precision blocks release, even if the feet stay planted.
+
 For moving assemblies use [Rigging and Joint Checks](rigging.md). Identify a few points on each rigid surface in the saved asset, including its edges. Inspect their movement relative to the intended parent. Diagnose errors in the neutral pose separately from drift during motion. View the character undressed, fully equipped and with one layer at a time restored. Capture the first visible failure before changing weights or shrinking adjacent parts.
 
 ## Correct and Retest

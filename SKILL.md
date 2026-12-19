@@ -105,6 +105,8 @@ Deliver the editable sculpt, reference mapping, runtime model, required material
 
 ## Rig and Verify Character Motion
 
+Treat fixed joint distances as a release requirement for every rig and motion change. Never stretch or compress rigid segments or slide their sockets to achieve extra reach. Verify [bind lengths and socket attachments](references/rigging.md#verify-fixed-lengths) after all runtime modifiers, including at maximum stride. Withhold approval if either check fails or is missing.
+
 For animated characters, follow [Character Motion](references/motion.md). For garments, drapery or wind, map each attachment and free edge with [Cloth in Motion](references/cloth.md) before skinning. Verify the bare rig and any enhanced cloth playback separately. Preserve the approved rest pose and build a separate skinned copy. Inspect every angle through each gait, including the loop seam. [Measure the gaze and headwear](references/motion.md#check-the-walk-from-the-front) through each stride. [Inspect moving layers and joints](references/motion.md#inspect-moving-layers-and-joints) at every step. Measure both planted feet against the moving ground. Keep drift below 2% of each boot's length. Recheck the exported file in the target player before sharing it. Keep static models on the existing Spin workflow.
 
 ## Inspect Every Revision
