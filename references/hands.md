@@ -66,7 +66,7 @@ Inspect the saved mesh again at normal play distance and at the highest supporte
 
 ## Verify Hands and Feet Like Faces
 
-Apply the [same per-angle silhouette check](faces.md#check-every-matched-silhouette) to each side and pose. Every matched hand and foot view must exceed 90% IoU in both paint and clay. Treat a profile or casting pose at or below 90% as an open defect. Repair it, recapture all angles and verify the exact exports. Show all values and the weakest view. Keep independent feature, contact and movement checks.
+Apply the [same per-angle silhouette check](faces.md#check-every-matched-silhouette) to each side and pose. Every matched hand and foot view must exceed 95% IoU in both paint and clay. Treat a profile or casting pose at or below 95% as an open defect. Repair it, recapture all angles and verify the exact exports. Show all values and the weakest view. Keep independent feature, contact and movement checks.
 
 Give each visible hand and foot its own plan, measurements, pass history and visual decision. Use the subject's left and right. Keep the camera transforms, lighting per view, source crops, baseline and feature limits fixed. Pose the empty hand first and the intended grip or casting gesture separately. Record loaded and unloaded foot contacts. Expose each surface, then inspect it again with clothing, props and effects restored.
 

@@ -35,7 +35,11 @@ Before handoff or the first outfit, run `face_check.py --verify` with the saved 
 
 ## Verify Each Hand and Foot
 
-Require **more than 90% silhouette intersection over union (IoU)** in every matched view of each face, hand and foot. Run `face_check.py` in paint and clay on every delivered variant. Keep the mask, cameras and baseline fixed. Document unmatched rotations in `visual_only`. Exactly 90% fails. Keep revising and retesting until all angles, local checks and visual findings pass. Report the minimum and individual scores. See `references/faces.md` in the suite.
+Before modeling, compare opposing 2D views of each pose on a fixed, landmark-registered canvas. Use `scripts/reference_masks.py --opposing` in the suite and follow `references/quality.md`. Preserve originals, masks, scale, centerline and registration evidence. Resolve conflicts in the source art before fitting. Never shift individual parts to clear a failed score.
+
+Aim for 2% silhouette error on the full body and face, and 3% on hair, beard, each hand, each foot and every individual finger and toe. Require **under 3% for the face and under 5% for each other part**. Check every matched angle, side and pose separately in paint and clay. Equality fails. Never average away a failure. Measure individual digits with gaps intact. Inspect skin for mottling, seams and baked shadows from above, below and both sides. Resolve visual defects, likeness, digit separation and ground contact before clothing or rigging.
+
+Run `face_check.py` in paint and clay on every delivered variant. Keep the mask, cameras and baseline fixed. Document unmatched rotations in `visual_only`. Keep revising and retesting until all angles, local checks and visual findings pass. Report the minimum and individual scores. See `references/faces.md` in the suite.
 
 Apply the face accuracy checks to every visible hand and foot separately. Freeze the approved art, original export, matching pose, camera, light and tolerances. Capture seven close-ups per part in paint and clay. Include both edges of the hand and the intended gesture. Check both sides of the foot, the sole and ground contact. Hide equipment and effects, then restore them.
 
@@ -45,7 +49,7 @@ Use the suite’s `scripts/face_check.py` and `scripts/face_passes.py` with a de
 
 Build one relaxed hand from the wrist through the cupped palm, thumb mound, webs, staggered knuckles, individual bends, pads and nails. Review palm, back and edge in clay before mirroring the neutral anatomy. Pose each hand independently. Reject ball palms, tube fingers, missing thumb opposition and pointed skin tips. Check again without props, cuffs and glow.
 
-Isolate each finger and thumb. Measure both dimensions across the skin before, through and after each bend. Preserve pad volume and a continuous taper when fitting overlapping outlines. Recheck in motion on both saved hands. A pinched shaft blocks delivery even above 90% silhouette overlap. See the `sections` check in `references/hands.md`.
+Isolate each finger and thumb. Measure both dimensions across the skin before, through and after each bend. Preserve pad volume and a continuous taper when fitting overlapping outlines. Recheck in motion on both saved hands. A pinched shaft blocks delivery even above 95% silhouette overlap. See the `sections` check in `references/hands.md`.
 
 Map every textile. Give hanging panels depth, folds and enough geometry for independent movement across the hem and down the length. Fit lining and flexible trim to the same surface. Keep hard fittings separate.
 

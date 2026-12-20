@@ -81,7 +81,7 @@ Final verification reopens every report, checks its visual findings and compares
 
 ## Measure Every Snapshot
 
-For anatomical close-ups, use [the per-angle silhouette check](faces.md#check-every-matched-silhouette). Include every matched camera in `views` and document the others in `visual_only`. Each paint and clay silhouette must exceed 90% IoU. The checker saves the mask hash for external masks, both pixel counts, baseline and candidate ratios and the minimum across the candidate's matched views. A lower local tolerance cannot waive this check.
+For anatomical close-ups, use [the per-angle silhouette check](faces.md#check-every-matched-silhouette). Include every matched camera in `views` and document the others in `visual_only`. Each paint and clay silhouette must exceed 97% IoU for a face or 95% for a hand or foot. The checker saves the mask hash for external masks, both pixel counts, baseline and candidate ratios and the minimum across the candidate's matched views. A lower local tolerance cannot waive this check.
 
 Keep the previous capture, preview and final in three sibling folders under one revision. Set an explicit world-space Spin pivot so a geometry change cannot shift the rotation axis. Freeze the camera rig, artwork, output scale and measurement rules before evaluating either version. If a new view is needed, render it on the preserved older asset too.
 

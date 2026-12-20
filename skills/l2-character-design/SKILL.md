@@ -41,7 +41,11 @@ For a complete build, preserve or create the hero design. Then create four compa
 
 ## Require Separate Hand and Foot Sheets
 
-Supply an isolated silhouette for every planned face, hand and foot angle, including both edges and the signature gesture. Preserve scale, wrist or ankle landmarks, joint positions and visible gaps across turns of a pose. Separate contact shadows from anatomy. Check opposing views against each other before modeling. Resolve conflicts in the artwork so each matched 3D view can exceed 90% silhouette IoU in paint and clay.
+Supply an isolated silhouette for every planned face, hand and foot angle, including both edges and the signature gesture. Preserve scale, wrist or ankle landmarks, joint positions and visible gaps across turns of a pose. Separate contact shadows from anatomy. Check opposing views against each other before modeling.
+
+Before modeling, compare opposing 2D views of each pose on a fixed, landmark-registered canvas. Use `scripts/reference_masks.py --opposing` in the suite and follow `references/quality.md`. Preserve originals, masks, scale, centerline and registration evidence. Resolve conflicts in the source art before fitting. Never shift individual parts to clear a failed score.
+
+Aim for 2% silhouette error on the full body and face, and 3% on hair, beard, each hand, each foot and every individual finger and toe. Require **under 3% for the face and under 5% for each other part**. Check every matched angle, side and pose separately in paint and clay. Equality fails. Never average away a failure. Measure individual digits with gaps intact. Inspect skin for mottling, seams and baked shadows from above, below and both sides. Resolve visual defects, likeness, digit separation and ground contact before clothing or rigging.
 
 For every full build, create or reuse two separate, high-resolution 2D references before modeling. Save a dedicated hand sheet and a dedicated foot sheet with the neutral body study. A full-body crop, action pose, glove or boot study cannot replace either sheet. Adapt to the species and record any genuinely absent structures.
 

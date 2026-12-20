@@ -1,5 +1,13 @@
 # Release Inspection
 
+## Check Reference Consistency Before Modeling
+
+Register front and rear or opposite profiles from the same pose at one orthographic scale. Use independent landmarks and a shared floor. Inspect joint heights, tip order, handedness, occlusions and camera direction. Compare the same anatomical side across views. Mark inferred surfaces and unmatched poses. A missing reference cannot establish a pass.
+
+Run `python scripts/reference_masks.py foot front.png rear.png --opposing` with isolated black-background grayscale masks. The second mask is mirrored once. For opposing silhouettes the larger of the two model errors is at least half the reference disagreement, by the triangle inequality for Jaccard distance. A lower bound at or above the limit blocks the pair. A smaller bound still requires visual review. Resolve the drawing or camera conflict, preserve the prior record and rerun all checks. Keep unresolved parts in review.
+
+For an exported view omit `--opposing` and compare the reference mask to each rendered mask. Error equals 100 times the area outside the overlap divided by the union. Use `face_check.py` for the additional anatomical checks. Continue editing and reopening the export until every measurement and visual check passes or a specific reference or tooling blocker is documented.
+
 Run this pass on every revision, including a material-only edit. Keep reports private. Finish the existing [inspection](inspection.md) and reference measurements as well.
 
 ## Capture the Export
@@ -35,7 +43,7 @@ Identify each physical center plane before looking at apparent widths. Remove th
 
 Use a project adapter to export a NumPy archive from the saved mesh. Include scalar string `sha256` of the GLB and a string vector `parts` naming every checked region. For each name P supply these arrays.
 
-- `P_xyz` holds rows of corresponding surface points in the part's local coordinates, shaped rows × columns × 3. Local X is perpendicular to the mirror plane at zero. Pair the first and last columns inward, including the center column when present. Include edge and relief landmarks. Never recenter individual rows to hide drift.
+- `P_xyz` holds rows of corresponding surface points in the part's local coordinates, shaped rows Ã— columns Ã— 3. Local X is perpendicular to the mirror plane at zero. Pair the first and last columns inward, including the center column when present. Include edge and relief landmarks. Never recenter individual rows to hide drift.
 - `P_tol` is a scalar geometric tolerance in those units. Set it before testing from export precision and the smallest meaningful feature.
 - `P_labels` is a dense integer grid of final material or ornament classes in the same orientation. Sample equal physical positions on both halves. Exclude lighting. Inspect classification against the artwork so a blank mask cannot pass for missing detail. Test each layer separately where needed.
 
@@ -49,14 +57,16 @@ Run `python scripts/symmetry.py samples.npz` for a quick check. The sweep also c
 
 ## Review Every Sheet
 
-- Check the full turn at 15° intervals, four high and four low views at 35°, neutral lights and untextured clay. Compare the same angle across finishes. If a mark disappears in clay, check projected occluders, baked shadows, UV seams, color changes and missing trim. If it persists, check geometry, normals and intersections.
-- Review the 4× detail bands and each hand. Reframe missed areas and inspect suspect regions at 8× in the player. Match reference crops to each visible component. For a figure include headwear, eyes, shoulders, elbows, hands, chest, belt, cloth layers, knees, boots, weapons, shield and cape. Include backs, soles and hidden returns. Record missing reference angles as inferred.
+- Check the full turn at 15Â° intervals, four high and four low views at 35Â°, neutral lights and untextured clay. Compare the same angle across finishes. If a mark disappears in clay, check projected occluders, baked shadows, UV seams, color changes and missing trim. If it persists, check geometry, normals and intersections.
+- Review the 4Ã— detail bands and each hand. Reframe missed areas and inspect suspect regions at 8Ã— in the player. Match reference crops to each visible component. For a figure include headwear, eyes, shoulders, elbows, hands, chest, belt, cloth layers, knees, boots, weapons, shield and cape. Include backs, soles and hidden returns. Record missing reference angles as inferred.
 - Check size, placement and orientation in local coordinates across the symmetry plane. Trace each fastener, socket and strap to both supporting surfaces. Check seating, contact and believable load paths. Review equipped and disarmed views where supported.
 - Review each available Walk, Run, left and right Limp and Jump sheet through contact, flight, landing and the loop seam. Inspect the sequence in motion. Run project intersection and stretch tests across frames. Check neighboring poses around each failure, especially elbows, belt, skirts and hems. Record any unavailable checks and why.
 
 ## Check the Joint Under the Surface
 
-Require [more than 90% silhouette IoU](faces.md#check-every-matched-silhouette) in every matched angle for each face, hand and foot, in paint and clay. Continue correcting and retesting until each view and the separate local checks pass. Reopen each delivered variant before approving it.
+Aim for 2% silhouette error on the full body and face, and 3% on hair, beard, each hand, each foot and every individual finger and toe. Require **under 3% for the face and under 5% for each other part**. Check every matched angle, side and pose separately in paint and clay. Equality fails. Never average away a failure. Measure individual digits with gaps intact. Inspect skin for mottling, seams and baked shadows from above, below and both sides. Resolve visual defects, likeness, digit separation and ground contact before clothing or rigging.
+
+Continue correcting and retesting until each view and the separate local checks pass. Reopen each delivered variant before approving it.
 
 Verify the [hand exercise](hands.md#prove-articulation) independently of the grip held during a gait. Check [all textiles](cloth.md#measure-bending-and-hem-shape) on the evaluated export. Confirm which panels were measured and which were checked visually. Frozen free hems, rigid fingers on an articulated hand and missing evidence block approval. A reduced rig needs equivalent proof from its visible surface.
 

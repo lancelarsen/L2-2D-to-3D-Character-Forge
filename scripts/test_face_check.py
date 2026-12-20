@@ -270,6 +270,14 @@ class FaceTest(unittest.TestCase):
                     altered.putpixel((3, 8), self.im.getpixel((3, 8)))
                     altered.save(file)
                     self.assertEqual(self.report()["minimum_iou"], 73 / 80)
+                    self.assertTrue(self.report()["flags"])
+                    altered = self.im.copy()
+                    missing = 3 if kind == "face" else 4
+                    altered.paste((0, 0, 0, 0), (3, 8, 3 + missing, 9))
+                    altered.save(file)
+                    self.assertTrue(self.report()["flags"])
+                    altered.putpixel((3, 8), self.im.getpixel((3, 8)))
+                    altered.save(file)
                     self.assertFalse(self.report()["flags"])
                     self.im.save(file)
 

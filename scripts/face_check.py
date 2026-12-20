@@ -8,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
+from reference_masks import LIMITS, evaluate
 from fit import read, require, save, sha
 from inspection import (
     FACE_ANGLES, FACE_CHECKS, HAND_ANGLES, HAND_CHECKS,
@@ -261,7 +262,7 @@ def landmarks(view, coords, size, shape, flags, key):
     return distances
 
 
-def silhouette(view, source, captures, directory, flags, key):
+def silhouette(view, source, captures, directory, flags, key, kind):
     """Use one reference grid for both exports. Only integer counts decide the gate."""
     left, top, width, height = box(view.get("frame", [0, 0, source.shape[1], source.shape[0]]))
     w, h = round(width), round(height)
@@ -304,9 +305,9 @@ def silhouette(view, source, captures, directory, flags, key):
             intersection = int(np.count_nonzero(actual & expected))
             union = int(np.count_nonzero(actual | expected))
             scores[label] = dict(intersection=intersection, union=union, iou=intersection / union)
-            if label == "candidate" and 10 * intersection <= 9 * union:
+            if label == "candidate" and evaluate(kind, intersection, union)["status"] == "repair":
                 flags.append(f"{key}/{finish}: silhouette IoU {intersection / union:.4%} "
-                             f"({intersection}/{union}) must exceed 90%")
+                             f"({intersection}/{union}) must exceed {100 - LIMITS[kind][1]}%")
     return summary
 
 
@@ -362,7 +363,7 @@ def measure(plan, baseline, candidate):
             source = np.asarray(im.convert("RGBA"))
         row = features(view, source, images, result["flags"], key)
         row["silhouette"] = silhouette(view, source, {"paint": images, "clay": clay},
-                                       plan.parent, result["flags"], key)
+                                       plan.parent, result["flags"], key, kind)
         if view.get("landmarks"):
             coords = [read(p / "landmarks.json") for p in (baseline, candidate)]
             row["landmarks"] = landmarks(

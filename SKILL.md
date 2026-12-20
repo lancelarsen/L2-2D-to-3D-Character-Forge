@@ -26,7 +26,7 @@ Start from the latest approved asset. Identify the requested deliverable and rea
 
 For a prompt, stop after design. For a static asset, start at reconstruction, inspect and deliver. For a gait repair on a supplied rig, inspect the failing frame first, then check rigging and animation. Only revisit cloth or equipment affected by the change. Skip unavailable or irrelevant stages and identify concrete blockers.
 
-Use the subject’s actual anatomy or mechanical structure. Apply the human examples to corresponding features only. Ask which deliverable is wanted only when that choice changes what you must build.
+Use the subjectâ€™s actual anatomy or mechanical structure. Apply the human examples to corresponding features only. Ask which deliverable is wanted only when that choice changes what you must build.
 
 ## Choose the Right Reference
 
@@ -78,8 +78,8 @@ An angled view can make one shoulder gem look smaller. Build both stones and the
 
 Make the [registered comparison](references/tools.md#measure-every-snapshot) the default for every asset. Before editing, freeze the previous model in a separate `baseline` folder. For a new model, use the first working sculpt and label it as a preview. Keep identical cameras, source scale, poses, crop boundaries and sample rules for both versions. Reuse the original baseline through the entire repair cycle.
 
-- Show **Reference Artwork · Previous Model · Updated Model**. For every full view, detail and study crop give the measure, previous and current mean absolute error in source pixels, point count, percentage improvement or regression, and largest remaining miss. Describe the residual in plain language when sharing a snapshot. Include the 95th percentile and location in the comparison. Use the actual numbers from `measurements.json`.
-- Prefer a named silhouette scan for critical contours. Label internal edge estimates separately. Keep reference disagreement, model error and movement distinct. For angles without matching art, including Spin, report same-angle change only. If a baseline or usable evidence is missing, state that and show only supported measurements. Never invent a gain, reuse the example’s numbers, or treat improvement as overall accuracy.
+- Show **Reference Artwork Â· Previous Model Â· Updated Model**. For every full view, detail and study crop give the measure, previous and current mean absolute error in source pixels, point count, percentage improvement or regression, and largest remaining miss. Describe the residual in plain language when sharing a snapshot. Include the 95th percentile and location in the comparison. Use the actual numbers from `measurements.json`.
+- Prefer a named silhouette scan for critical contours. Label internal edge estimates separately. Keep reference disagreement, model error and movement distinct. For angles without matching art, including Spin, report same-angle change only. If a baseline or usable evidence is missing, state that and show only supported measurements. Never invent a gain, reuse the exampleâ€™s numbers, or treat improvement as overall accuracy.
 - Where parts overlap, [check which surface shows](references/tools.md#measure-visible-surfaces) from the revealing angles. Measure gaps along the join and protect a nearby feature that must stay visible. Include these checks even if the silhouette is stationary. Distinguish gaps in the render from errors against the drawing.
 - Investigate each regression, missed edge and outlier against the images. Correct the cause, repeat the same measurements and record the outcome. Keep adverse results visible. Passing numbers alone cannot approve a model.
 
@@ -95,7 +95,11 @@ Use [Hands from Reference to Motion](references/hands.md) for every hand. Build 
 
 [Check each finger in isolation](references/hands.md#check-each-finger-in-isolation). Measure thickness across the joints and between them in neutral and in action. Overlap can hide a collapsed finger even when every whole-hand silhouette passes. A pinch blocks delivery.
 
-[Require more than 90% silhouette IoU in every matched view](references/faces.md#check-every-matched-silhouette) of each face, hand and foot. Check paint and clay separately on each delivered model. Exactly 90% fails. Report the weakest angle and every individual score. Keep correcting and retesting until all angles and local checks pass. Document unmatched views as visual only.
+Before modeling, compare opposing 2D views of each pose on a fixed, landmark-registered canvas. Use `scripts/reference_masks.py --opposing` in the suite and follow `references/quality.md`. Preserve originals, masks, scale, centerline and registration evidence. Resolve conflicts in the source art before fitting. Never shift individual parts to clear a failed score.
+
+Aim for 2% silhouette error on the full body and face, and 3% on hair, beard, each hand, each foot and every individual finger and toe. Require **under 3% for the face and under 5% for each other part**. Check every matched angle, side and pose separately in paint and clay. Equality fails. Never average away a failure. Measure individual digits with gaps intact. Inspect skin for mottling, seams and baked shadows from above, below and both sides. Resolve visual defects, likeness, digit separation and ground contact before clothing or rigging.
+
+Use the [per-angle silhouette check](references/faces.md#check-every-matched-silhouette) on each delivered model. Report the weakest angle and every individual score. Keep correcting and retesting until all angles and local checks pass. Document unmatched views as visual only.
 
 [Verify each hand and foot independently](references/hands.md#verify-hands-and-feet-like-faces) to the same standard as the face. Require seven fixed views per part in paint and clay, local profile, landmark and color limits, visual findings, pass history and verification against the exact delivery file. Include the intended gesture and the loaded foot. Repeat after skinning, animation, outfit changes and optimization. Keep the asset in review if any required part lacks evidence or fails.
 
@@ -160,7 +164,7 @@ Run the mandatory [release inspection](references/quality.md) before delivery. U
 For every new model and revision, open the verified `viewer.html` on Spin with the full original artwork above it. Check the standard views, model details, zoom, pan and reset. Keep the [offline comparison](references/tools.md#deliver-the-interactive-comparison) in `review.html` for inspection. Share the current viewer first and link the local comparison separately. Summarize what you found, fixed and checked again, with any irreconcilable reference differences or hidden details you inferred.
 
 - Show every reference beside its matching render. Include Changes, the snapshot measurements, Paint, Clay, Wipe, registered detail close-ups and the model's mesh counts. Label extra inspection angles separately from supplied artwork.
-- Include **Spin** with a 0° to 360° slider. Render a full turn of the same painted geometry at a fixed scale and pivot. Keep the whole model visible, including equipment. Return to the exact starting image at 360°.
+- Include **Spin** with a 0Â° to 360Â° slider. Render a full turn of the same painted geometry at a fixed scale and pivot. Keep the whole model visible, including equipment. Return to the exact starting image at 360Â°.
 - Open the finished page offline. Check the comparisons, detail controls and rotation at desktop and narrow widths. Inspect the quarter turns and the angles between them. Correct capture or framing issues and regenerate the page after any model changes. Report any remaining gaps.
 
 Finish the [publishing steps](references/publishing.md#finish-each-model-turn) for an enabled Site after the final local review. Verify the deployed model link. If a check or deployment fails, preserve the last good viewer, report what remains local and give the specific blocker.
