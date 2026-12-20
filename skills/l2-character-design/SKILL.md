@@ -1,9 +1,28 @@
 ---
 name: l2-character-design
-description: Run visual character and creature design interviews with eight illustrated options per choice. Create or correct a 2D three-view turnaround, reusable art prompt or model brief for consistent 3D references.
+description: Generate complete 2D character reference sets, including anatomy close-ups, for new or existing designs. Run visual character and creature design interviews with eight illustrated options per choice. Create or correct a 2D three-view turnaround, reusable art prompt or model brief for consistent 3D references.
 ---
 
 # Character Design
+
+## Choose the Scope and Check Delivery
+
+When the user asks broadly for new 2D character images or references, generate the complete set even without a 3D request. For example, “make new images for our original wizard” uses the existing design and calls for all eight references below. Honor a narrower list, count, scene, edit, prompt or interview. If the user names several sheets, include every one.
+
+Before generating, track each applicable item separately. Start with the approved design and prioritize the four anatomy references.
+
+1. Hero design for identity.
+2. Neutral barefoot A-pose in minimal fitted opaque clothing, front, right profile and rear.
+3. Dedicated bare hand close-ups.
+4. Dedicated bare foot close-ups including soles.
+5. Dedicated face close-ups, front, profile, three-quarter and rear.
+6. Matching clothed A-pose for each outfit with layer details.
+7. Equipment and effects.
+8. Signature poses.
+
+Inspect existing art before counting it. Reuse an approved image only if it covers the required views and the user allows reuse. Generate a separate image for each missing sheet now. Check the results against the view requirements below and repair omissions. Continue through all applicable items without waiting for approval between sheets once the design is settled.
+
+Before replying, reconcile the list against actual files. Link each generated or reused sheet and explain any inapplicable item. If blocked, finish independent sheets and identify unresolved items and reasons. Never report a partial set as complete. For 2D work stop after review.
 
 ## Interview With Images
 

@@ -7,6 +7,8 @@ description: Coordinate a multi-view 2D-to-3D character or creature build or rev
 
 ## Choose the Work
 
+For broad requests for new 2D character images, follow [Character Design](skills/l2-character-design/SKILL.md#choose-the-scope-and-check-delivery) through the complete eight-part reference set, including minimal clothing, hands, feet and face. Respect narrower requests.
+
 For character or creature design interviews, start with [Character Design](skills/l2-character-design/SKILL.md). Automatically show eight numbered image variations for each open visual choice before asking one question in chat. Carry the selected design into the next round.
 
 Start from the latest approved asset. Identify the requested deliverable and read only the linked specialist instructions needed for it. Each link works in this checkout even if the specialist is not installed separately. Apply the instructions directly. Use separate agents only when authorized. Keep the existing engine and coordinate conventions unless a change is requested.
