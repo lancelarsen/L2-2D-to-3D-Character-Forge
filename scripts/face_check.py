@@ -398,6 +398,14 @@ def measure(plan, baseline, candidate):
     if kind != "face":
         result.update(kind=kind, subject=config["subject"])
     result["checks"] = CHECKS[kind]
+    if kind == "face" and config.get("stage") == "bare_head":
+        result["checks"] = dict(
+            FACE_CHECKS,
+            head_base="Compare the bare sculpt directly to all four 2D views in clay and paint. "
+                      "Reject identity drift even when the outline passes.",
+            attachments="Inspect the exposed scalp, ear roots, jaw, neck and nape. "
+                        "Check for caps, baked hair shadows and gaps before styling.",
+        )
     result["review_id"] = hashlib.sha256(
         json.dumps(result, sort_keys=True, allow_nan=False).encode()
     ).hexdigest()
@@ -465,6 +473,16 @@ def verify_release(study, face_names, directory, capture, limb_kinds=None):
         require(kind == limb_kinds.get(name, "face"), f"{name}: wrong review kind")
         if kind != "face":
             require(config.get("subject") == name, f"{name}: reused another limb's review")
+        if kind == "face" and study.get("static_review", {}).get("scope", "base") != "focused":
+            from bare_head import assess
+            require(isinstance(paths.get("bare_head"), str) and paths["bare_head"].strip(),
+                    f"{name}: supply bare_head history before styled review")
+            root = directory / paths["bare_head"]
+            require(root.joinpath("plan.json").resolve() != plan.resolve()
+                    and root.joinpath("delivery").resolve() != candidate.resolve(),
+                    f"{name}: capture the bare and styled heads separately")
+            require(config.get("stage") != "bare_head", "Supply the restored portrait separately")
+            assess(root, name, capture["asset_sha"], directory / "static-reviews")
         review_id = verify_saved(
             plan, baseline, candidate, candidate / (kind + "-notes.json"), capture["asset_sha"]
         )
@@ -488,6 +506,8 @@ def main():
                 sha(args.asset) if args.asset else None,
             )
             print("Verified", kind_of(read(args.plan)), "review", token)
+            if read(args.plan).get("stage") == "bare_head":
+                print("Single revision only. Run bare_head.py on the complete history before styling.")
         else:
             result = measure(args.plan, args.baseline, args.candidate)
             output = args.candidate / report_file(result)

@@ -5,6 +5,8 @@ description: Measure and repair character or creature proportions, surface anato
 
 # Character Anatomy
 
+For full builds and broad refits, generate or recover the matching hair-free 2D head study first. Compare the bare 3D head directly against all four drawn views. Follow Character Forge's `references/faces.md` and run `scripts/bare_head.py` after at least ten dedicated head revisions. Block hair fitting until the head passes both measurements and visual likeness. Recheck the export with hair hidden. Preserve narrower requests.
+
 Start with the approved reference and the actual saved model. For a review, explain and show what differs before suggesting a repair. Respect a review-only request. For a repair, save the original and lock every approved feature outside the requested region.
 
 ## Measure the Build

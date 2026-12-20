@@ -5,6 +5,8 @@ description: Generate complete 2D character reference sets, including anatomy cl
 
 # Character Design
 
+For a full reference set, generate the matching hair-free 2D head study as soon as the styled identity is approved. Show them side by side. Resolve differences in the face before handing off the artwork. Flag any missing study for the 3D artist. A full reconstruction requires ten separate head revisions against the unobstructed drawing before hair fitting.
+
 For a build reference, use `$l2-character-anatomy` to mark the crown, chin, shoulder line, pelvis, joints and ground or their species equivalents. Supply an unobstructed study for ambiguous landmarks. Keep intentional stylization explicit. Follow the Forge guide in `references/anatomy.md`.
 
 ## Choose the Scope and Check Delivery

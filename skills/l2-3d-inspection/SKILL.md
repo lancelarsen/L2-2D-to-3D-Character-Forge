@@ -5,6 +5,8 @@ description: Audit 3D assets and animated exports for reference mismatches, symm
 
 # 3D Inspection
 
+For full builds and broad refits, generate or recover the matching hair-free 2D head study first. Compare the bare 3D head directly against all four drawn views. Follow Character Forge's `references/faces.md` and run `scripts/bare_head.py` after at least ten dedicated head revisions. Block hair fitting until the head passes both measurements and visual likeness. Recheck the export with hair hidden. Preserve narrower requests.
+
 Run `$l2-character-anatomy` on the exact export. Recheck each proportion, paired surface landmark and bend independently in clay, paint and any supported motion. A symmetric silhouette can hide missing relief on both sides. Follow the Forge guide in `references/anatomy.md`.
 
 Freeze the approved reference, prior export, cameras, units and lighting. Respect review-only requests. Otherwise repair defects in their editable source and recapture the same evidence. Distinguish measured failures, visual judgments and hidden surfaces inferred from other views.

@@ -218,6 +218,9 @@ class FaceTest(unittest.TestCase):
             verify_release(study, {"Face"}, self.root, capture)
         paths = {"plan": "plan.json", "baseline": "a", "candidate": "b"}
         study["portrait_reviews"] = {"Face": paths}
+        with self.assertRaisesRegex(ValueError, "bare_head"):
+            verify_release(study, {"Face"}, self.root, capture)
+        study["static_review"] = {"scope": "focused", "reason": "Eye detail evaluation only"}
         verify_release(study, {"Face"}, self.root, capture)
         with self.assertRaisesRegex(ValueError, "differs"):
             verify_release(study, {"Face"}, self.root, {"asset_sha": "different"})

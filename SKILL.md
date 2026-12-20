@@ -5,6 +5,10 @@ description: Coordinate a multi-view 2D-to-3D character or creature build or rev
 
 # L2 2D to 3D Character Forge
 
+## Match the Bare Head First
+
+For a full build or broad refit with a visible face, start with the [bare head review](references/faces.md#verify-the-bare-head-before-hair). Generate or recover a matching hair-free 2D study using the approved portrait. Compare the unstyled 3D sculpt directly to that drawing through at least ten dedicated revisions. Keep going until every matched view and the visual identity review pass. Only then fit hair. A styled silhouette score cannot establish likeness. Keep focused requests scoped and label unfinished work diagnostic.
+
 ## Verify the Base Before Advancing
 
 For a full character reconstruction or broad refit, follow the Forge guide in `references/static-passes.md`. Keep baseline 000 and at least ten distinct, individually critiqued base revisions. Keep the approved underlayer. Defer outfits, props, rigging and motion until the base passes. After 010 run `scripts/static_reviews.py` against the review history and continue repairs until every required percentage and visual check passes. Verify the specialist reports on the same export. Missing evidence blocks approval. Show the base beside the art first. Label incomplete work as a diagnostic. Preserve narrower requests.

@@ -50,7 +50,8 @@ def assess(plan, baseline, passes):
     require(history, "Supply at least one correction pass")
     last = history[-1]
     if last["state"] == "verified":
-        action = "verify delivery"
+        action = ("run bare_head.py on the complete head history"
+                  if read(plan).get("stage") == "bare_head" else "verify delivery")
     elif last["diagnose"]:
         action = "check registration and change approach"
     elif last["state"] in ("review", "inspect"):

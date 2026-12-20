@@ -4,7 +4,9 @@ For character and creature work, follow the [anatomy checks](anatomy.md) for pro
 
 For a full reconstruction or broad refit, save the complete standing base as 000. Perform at least ten critical revisions, 001 through 010. Start a refit from the current export. A shorter requested study ends as a diagnostic. Keep narrow repairs and review-only work scoped to the request.
 
-## Critique the Base First
+For every visible face, [verify the hair-free head](faces.md#verify-the-bare-head-before-hair) before fitting hair. Keep those ten revisions separate from the complete base history.
+
+## Critique the Base
 
 Keep the approved minimal underlayer and empty hands. Work on the base alone. Defer outfit modeling, props, effects, rigging and motion, including parallel assignments, until the base passes. Keep a rejected earlier build as evidence. A failure in its construction method calls for a new baseline.
 

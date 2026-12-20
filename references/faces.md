@@ -30,8 +30,25 @@ Check the two sheets against the same landmarks. If a beard or mane hides the ja
 2. Work in clay with removable hair, ornaments and effects hidden. Block the cranium, temples, brow planes, cheek projection, jaw taper and chin. Compare the forehead-to-chin contour at both profiles. Rotate continuously through the intermediate angles.
 3. Seat each eye in its socket. Fit the wet edge of both lids to the globe, including the inner corner. Keep the iris, pupil and reflection on the same optical surface. Inspect from below, above and along the temple for protruding pupils, exposed gaps and buried lids. Match the direction and amount of visible iris in each eye.
 4. Trace the bridge, tip, nostril wings and underside. Shape the philtrum, lip bow, seam, corners, lower lip and chin crease in depth. Check the space between lips and nose in profile. Follow the corresponding structures on a snout, beak or mandible.
-5. Restore hair, brows, lashes, ears, horns, jewelry and headgear in stages. Check roots, thickness, occlusion and skin contact on each side. Look for a second painted eye, brow, lip or hairline under a modeled one. A projection from the side must fade before it paints a second mouth on the cheek.
+5. Keep anatomical ears, permanent features, brows and lashes in the identity comparison. [Verify the bare head](#verify-the-bare-head-before-hair) before fitting hair, jewelry or headgear in stages. Check roots, thickness, occlusion and skin contact on each side. Look for a second painted eye, brow, lip or hairline under a modeled one. A projection from the side must fade before it paints a second mouth on the cheek.
 6. Judge identity and expression at play size and portrait size. In neutral and production light, compare skin tone, roughness, visible eye light and mark placement. Turn the surface to distinguish pigment from a baked shadow, stretched detail or mirrored lighting. Mirror only the intended anatomy and motif. Preserve scars and asymmetric gestures.
+
+## Verify the Bare Head Before Hair
+
+For each visible head in a full build or broad refit, finish this review before styling. If the model already has hair, hide it and remove any scalp cap or painted hair shadow. If the 2D study is missing, generate it from the approved portrait using [Head Without Hair](#head-without-hair). Compare the shared features to the styled original. Resolve any drift in identity before freezing the study. A render of the model cannot serve as its own target.
+
+1. Show the hair-free drawing, clay render and painted render together at equal scale in front, true profile, three-quarter and rear views. Lock the cameras and scale. Match the entire skull, ear roots, face, jaw, throat, nape and shoulder transition. Inspect eyelids, gaze, mouth, cheek volume and expression at portrait size. Reject a different-looking face even when every outline passes.
+2. Use the face plan below with `"stage": "bare_head"` and `"subject": "Face"` (use the actual anatomy name). Save it as `heads/Face/plan.json`. Keep the seven face cameras and add `rear`. Register distinct source frames for `front`, one side's `_profile`, one `_three_quarter` and `rear`. Include regions, held-out landmarks and profile traces in each. Use the entire head silhouette. Explain only additional unmatched angles in `visual_only`.
+3. Save a hair-free baseline in `000` and at least ten sequential head revisions starting at `001`. These are separate from the ten full-body revisions. Reopen each saved asset. Compare every attempt to the fixed 2D study, the prior attempt and the best earlier result. Use the baseline to measure change. A small change from the previous model says nothing about resemblance to the drawing.
+4. Run the first command for each revision. Save `critique.json` beside its report with the report's `review_id` and specific text for `defect`, `cause`, `change`, `comparison`, `regression` and `next`. Keep rejected attempts. On the latest revision complete `face-notes.json`. For `head_base`, describe direct visual evidence from the unobstructed views. Leave any doubtful feature open.
+5. Run the second command before starting hair. Require at least 98% overlap in every registered paint and clay view, all local checks and affirmative visual findings. Keep correcting after ten. If a feature is obscured or differs visibly, resolve it before proceeding. Save the returned `bare_review_id`.
+
+```sh
+python scripts/face_check.py heads/Face/plan.json heads/Face/000 heads/Face/001
+python scripts/bare_head.py heads/Face
+```
+
+Fit removable hair to the verified head. Preserve the facial geometry and ear positions. If the underlying head changes, append a correction and reverify. Reopen the final asset with hair hidden, capture it in `heads/Face/delivery`, run the first command with that directory as candidate and include the verified `bare_review_id` in its new `face-notes.json`. Run `python scripts/bare_head.py heads/Face --asset model.glb` with the actual export path. Inspect the restored style separately against the styled portrait. The checker verifies saved evidence. The reviewer must confirm that hair is actually hidden, the views match the drawing and the character is recognizable.
 
 ## Check for Defects Hidden by Averages
 
@@ -62,7 +79,7 @@ The first command writes `candidate/face-report.json`. Read the counts, means, p
 
 ## Repair and Verify
 
-For the `head_base` finding, cite the matching bare and styled captures. Describe the ear roots and the jaw-to-neck transition in clay and paint. Include a rear view, the worst turn and anything still obscured.
+For the initial `head_base` finding, compare the bare captures directly to the hair-free 2D drawings. At styled delivery, cite both bare and styled captures. Describe the ear roots and the jaw-to-neck transition in clay and paint. Include a rear view, the worst turn and anything still obscured.
 
 Review all nine prompts in `checks`. Write `face-notes.json` with the report's `review_id` and a `checks` object keyed by every prompt ID. Each value needs a `decision` and a distinct, specific `observed` finding. Record evidence and a `resolution` for conflicts or inferred surfaces. Use `fix` for visible defects, `blocked` for missing evidence and `pass` only after visual inspection. For example, a structure finding can read `{"decision":"pass","observed":"Both clay profiles show the chin behind the lower lip. The tip falls within one reference pixel."}` when those measurements hold.
 
@@ -109,6 +126,7 @@ For the Godot review, put a `portrait_reviews` map in the study alongside `anato
 {
   "portrait_reviews": {
     "Face": {
+      "bare_head": "heads/Face",
       "plan": "../portrait.json",
       "baseline": "../portraits/baseline",
       "candidate": "../portraits/current"

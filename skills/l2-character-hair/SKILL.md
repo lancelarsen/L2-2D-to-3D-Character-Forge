@@ -5,6 +5,8 @@ description: Design, sculpt, compare or repair 3D character hair, curls, beards,
 
 # Character Hair
 
+For full builds and broad refits, generate or recover the matching hair-free 2D head study first. Compare the bare 3D head directly against all four drawn views. Follow Character Forge's `references/faces.md` and run `scripts/bare_head.py` after at least ten dedicated head revisions. Block hair fitting until the head passes both measurements and visual likeness. Recheck the export with hair hidden. Preserve narrower requests.
+
 Start with the actual saved model. For a comparison, find the requested earlier export, identify both versions and render matched close-ups. Reuse verified captures from those exports when available. Separate visible findings from suspected causes. Confirm the cause in the source or isolated geometry. Show the evidence and stop before editing either model. For a build or repair, save a baseline and keep the approved face, body, hairstyle and length.
 
 ## Establish the Hairline and Flow
