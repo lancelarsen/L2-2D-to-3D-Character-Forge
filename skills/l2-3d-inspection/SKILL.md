@@ -57,6 +57,10 @@ Review every garment in still air and through movement. Watch the front cloth be
 
 For full builds and refits, review the starting export and at least four actual revisions before motion unless the user sets a different scope. Keep going until each view and local feature passes. Revisit registration and method after two attempts without progress. Save one numbered front, profile and back sheet per pass using fixed cameras. Record the critique and carry each defect to the next pass. Measure gaps around joints, mesh crossings outside intentional joins and details hidden by neighboring parts separately. Compare isolated and assembled views, keep nearby controls and retest on the saved asset. Report regressions against the best earlier view.
 
+## Check Each Visible Hinge
+
+Run `scripts/joint_landmarks.py` using the inventory and sampling method in `references/rigging.md`. Test each visible kneecap against its own hinge even when both sides match. Verify surface position, flexion coverage and motion relative to both adjacent bones. Compare the worst frames in clay and paint with pivot and surface overlays. Inspect the opposite crease and check optimized triangles for folds. Include `--landmarks` in the release sweep. Record any missing evidence as a gap.
+
 ## Inspect Motion
 
 Check both sides through a full cycle, transitions, frame boundaries, intermediate control values and loop seams. Include the fastest and slowest settings. Inspect both the bare rig and dressed character. Measure socket drift in pelvis space, plate deformation in bone space, contact slide in ground space and actual intersections on the deformed mesh. Distinguish a designed hidden overlap from a visible crossing. Check waist occlusion, head follow, staff clearance, knee centers, ankle silhouettes, grips and cloth layering.

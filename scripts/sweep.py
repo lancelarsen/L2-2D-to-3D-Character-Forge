@@ -75,7 +75,13 @@ if __name__ == "__main__":
     evidence = parser.add_mutually_exclusive_group(required=True)
     evidence.add_argument("--symmetry", type=Path, help="Matched samples from this export")
     evidence.add_argument("--symmetry-gap", help="Explain missing evidence or a fully asymmetric design")
+    landmarks = parser.add_mutually_exclusive_group(required=True)
+    landmarks.add_argument("--landmarks", type=Path, help="Evaluated joint surface samples")
+    landmarks.add_argument("--landmark-gap", help="Explain missing samples (blocks approval)")
+    landmarks.add_argument("--no-hinges", help="Explain why this design has no relevant hinges")
     args = parser.parse_args()
+    if not args.landmarks and not (args.landmark_gap or args.no_hinges or "").strip():
+        parser.error("Explain missing or inapplicable hinge evidence")
     report(args.folder, args.previous)
     from symmetry import check
     manifest = json.loads((args.folder / "frames.json").read_text())
@@ -83,5 +89,17 @@ if __name__ == "__main__":
     result = (check(args.symmetry, hashes) if args.symmetry else
               {"passed": False, "gap": args.symmetry_gap})
     (args.folder / "symmetry.json").write_text(json.dumps(result, indent=2))
-    if not result["passed"]:
-        raise SystemExit("Symmetry unverified. Review symmetry.json before release.")
+    from joint_landmarks import check as check_landmarks
+    if args.landmarks:
+        try:
+            data = json.loads(args.landmarks.read_text(encoding="utf-8-sig"))
+            joints = check_landmarks(data, manifest["files"])
+        except (ValueError, OSError, OverflowError, FloatingPointError) as error:
+            joints = {"passed": False, "gap": str(error)}
+    elif args.no_hinges:
+        joints = {"applicable": False, "reason": args.no_hinges}
+    else:
+        joints = {"passed": False, "gap": args.landmark_gap}
+    (args.folder / "landmarks.json").write_text(json.dumps(joints, indent=2))
+    if not result["passed"] or joints.get("passed") is False:
+        raise SystemExit("Inspection incomplete. Review symmetry.json and landmarks.json.")

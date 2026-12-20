@@ -68,6 +68,8 @@ When a design has a natural center plane, assume corresponding parts on either s
 
 [Compare each pair of bind lengths](references/rigging.md#compare-paired-bind-lengths) before motion. Two limbs can each retain a different fixed length throughout a clip. Verify both bilateral agreement and frame-to-frame stability.
 
+[Track visible joint landmarks](references/rigging.md#track-visible-joint-landmarks) on the exported skin. Both knees can match each other while both kneecaps sit above the bending joints. Check each side against its own pivot in the bind pose and through motion. Include the report in the release sweep.
+
 Include paired anatomy and everything fitted to it. Check feet, toes, ankles, legs, hands and arms alongside boots, gloves, cuffs and guards. When the user approves one side, use it as the master. [Check each pair in its own joint frames](references/quality.md#check-paired-anatomy-and-gear) before judging an asymmetric pose.
 
 Apply the same rule inside each component. Mirror the relief, engraved strokes, border widths, material boundaries and repeating motifs around the physical centerline. Check the center rib itself. A mirrored overlay can hide an asymmetric base texture or uneven surface spacing. [Test the exported surface](references/quality.md#verify-surface-symmetry) independently of the screenshot and previous version. Both sides can clip in exactly the same way. Check the fit of each layer separately, including the lining under a narrowed shell.

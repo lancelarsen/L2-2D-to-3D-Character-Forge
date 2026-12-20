@@ -15,6 +15,12 @@ Keep the approved rest mesh and work on a skinned copy. Inspect units, rest tran
 
 Use the neutral construction pose, typically an empty-handed A-pose. Before skinning and again on export, compare every matching left and right joint-to-joint length in the same physical frame. Verify upper arms and forearms independently, then thighs, shins and other paired segments. A fixed but unequal pair can pass a motion test. Resolve unexplained differences before posing. Run `scripts/rig_check.py bind.json --pairs pairs.json --tolerance VALUE` from the suite root with declared left/right names and measured precision. Review unpaired entries and document real exceptions.
 
+## Align the Visible Bend
+
+Mark each visible hinge independently in the neutral body. For each knee, locate the patellar relief, rear crease, hip, pivot and ankle in front and profile. Set expected axial, lateral and depth offsets from the approved design. Preserve natural surface depth. Both sides can be wrong by the same amount.
+
+Track stable skin patches through extension and deep flexion with `scripts/joint_landmarks.py` as described in `references/rigging.md`. Check the weights if the cap follows one segment rigidly. If the pivot is sound, refit the contour, paint and articulation around it. Recheck the optimized mesh for pinching and inverted faces.
+
 ## Bind and Stress the Rig
 
 Use continuous weights for skin and cloth. Keep a rigid shell and its metal edging together. Weight flexible trim to its local cloth surface. Limit blending to concealed overlaps. A shin plate should follow the shin all the way down to the ankle guard. Let overlapping guards articulate over the boot. Test deep bends, toe-off, twist and both sides of the stride with removable layers hidden and shown.

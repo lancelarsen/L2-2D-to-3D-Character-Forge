@@ -19,6 +19,10 @@ Test both empty and equipped gestures through their transitions. Check thumb opp
 
 Review every loose panel through alternating knee lifts and a stop in still air. Require local bending and a free edge that changes shape. Check both sleeve drapes, front and rear panels, hems and trim. Watch each layer settle under gravity. Use fitted folds around a joint where the fabric is tight.
 
+## Verify the Visible Bend
+
+Track each kneecap and other visible hinge landmarks against their own pivots using `scripts/joint_landmarks.py` and `references/rigging.md`. Sample the evaluated skin after all solvers through support, swing, peak flexion, landing, transitions and the full control range. A sliding cap must move relative to both adjacent segments. Check the opposite crease and preserve the approved limb lengths. Repeat on the optimized playback asset.
+
 ## Verify Playback
 
 Keep playback rate independent of stride distance. Fit locked hips and fixed limb lengths before adjusting the floor. Measure each planted contact in ground space and aim for drift below 2% of foot length. Sample intermediate slider values, both limp sides, slow playback, pause, scrubbing, switching and the loop seam. Retest the exported player and report the worst phase, units and unresolved contacts.

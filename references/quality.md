@@ -37,13 +37,17 @@ For animated galleries use the staged dist directory with catalog.json. Install 
 
 ```sh
 node scripts/sweep.cjs /path/to/dist /work/before model-id
-python scripts/sweep.py /work/before/model-id --symmetry before.npz
+python scripts/sweep.py /work/before/model-id --symmetry before.npz --landmarks before.json
 # After the repair and export
 node scripts/sweep.cjs /path/to/revised/dist /work/after model-id
-python scripts/sweep.py /work/after/model-id --previous /work/before/model-id --symmetry after.npz
+python scripts/sweep.py /work/after/model-id --previous /work/before/model-id --symmetry after.npz --landmarks after.json
 ```
 
 Supply additional model IDs on the same capture command. Use a fresh output folder. The local renderer uses the viewer stage, a 640-pixel square canvas and the gallery's camera scale. For static assets and other runtimes, use their native capture tools with the same applicable views. Check the actual release player separately, including any prerendered Spin.
+
+Prepare [joint landmark samples](rigging.md#track-visible-joint-landmarks) for each revision. At sampling time add a top-level `files` map from viewer URL paths without query strings to SHA-256 digests of the actual files the adapter evaluated. Include the motion model and any separate tracks. The sweep compares this map with `frames.json` and writes `landmarks.json`. Reusing samples from a different model or jump track fails.
+
+Use `--landmark-gap "reason"` when samples are missing. This produces the visual sheets and blocks approval. For a design without applicable hinges, supply `--no-hinges "reason"` and review that exception. Check the declared inventory against the actual model. A passing report covers only the submitted patches, frames and controls.
 
 ## Check Paired Anatomy and Gear
 

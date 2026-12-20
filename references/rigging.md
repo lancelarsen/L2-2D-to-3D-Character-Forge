@@ -31,6 +31,44 @@ python -B scripts/rig_check.py bind.json --pairs pairs.json --tolerance 0.000001
 
 Choose an absolute tolerance from measured numerical precision in the same units. The report gives each difference and the shortfall as a percentage of the longer segment. Review every unchecked name against the inventory. Missing, repeated or mismatched required pairs block approval. Only singletons and documented exceptions should remain unchecked. A pass covers the declared pairs only. A short upper arm and a long forearm can produce the right total reach. Repair the neutral landmarks, refit the mesh and rerun both the symmetry and motion checks.
 
+## Track Visible Joint Landmarks
+
+Two identical knees can both bend below the visible kneecaps. Check each knee against its own hinge, even if symmetry and fixed lengths pass. Apply the same test to other visible hinges with a known surface landmark. Identify the actual joint in the species or design before assigning its limits. Keep an ankle, hock, elbow point and rigid armor plate distinct from a sliding kneecap.
+
+1. Freeze an inventory of sides and joints before sampling. From the approved construction views and a bare clay profile, mark the surface relief, opposite crease and the intended pivot. Record the expected offset and uncertainty along each axis in physical units. Allow the normal depth in front of the bone. Use multiple views to separate painted accents from volume. Record inferred depth explicitly.
+2. In the export adapter, mark a small stable patch on the visible feature using vertex IDs or barycentric coordinates. Track the same patch on the evaluated mesh after skinning, correctives and runtime IK. Use its centroid for `surface`. Reidentify the physical feature after a topology change. Deriving the patch from the nearest point to the pivot or from a helper bone can hide the defect.
+3. Capture the bind pose, straight support, loaded bend, passing foot, swing, deepest flexion, landings, both sides and intermediate frames. Sweep the actual controls and transitions. Use one world frame for all positions and directions. Overlay the hinge and surface independently in matched front, profile and oblique views. Inspect the back of the knee, calf clearance and the change in silhouette. Repeat on the optimized file, checking for skinny or inverted triangles at maximum flexion.
+4. If the hinge and limb proportions are correct, refit the relief, paint and nearby cross sections. Blend weights or use a corrective or a bend-following helper for the front of the joint. Spread compression across the rear crease. If the hinge itself is wrong, correct the neutral rig, rebind and verify lengths and foot contacts again. Keep all approved rigid lengths constant during motion.
+
+Save the samples as JSON. This small synthetic example checks a single hinge through a 90-degree bend. Replace its coordinates and limits with measurements for the current asset. Include every applicable side in both `required` and `joints`.
+
+```json
+{
+  "units": "mm",
+  "frames": ["Bind", "Flex"],
+  "required": ["hinge"],
+  "joints": {
+    "hinge": {
+      "proximal": [[0, 40, 0], [0, 40, 0]],
+      "pivot": [[0, 0, 0], [0, 0, 0]],
+      "distal": [[0, -40, 0], [0, 0, -40]],
+      "lateral": [[1, 0, 0], [1, 0, 0]],
+      "surface": [[0, 0, 10], [0, -7.071, 7.071]],
+      "target": [0, 0, 10],
+      "tolerance": [1, 1, 1],
+      "min_bend_degrees": 45,
+      "min_slide": 2
+    }
+  }
+}
+```
+
+Run `python scripts/joint_landmarks.py samples.json` from the suite root. For a knee, `proximal`, `pivot` and `distal` are hip, knee and ankle centers. Supply an evaluated side direction in `lateral` with consistent handedness. The axial direction bisects the two segment directions toward the hip. The tool projects the side direction perpendicular to that axis. Depth follows the cross product of side and axial directions. Choose the side sign so positive depth points forward. Use the same convention for both sides.
+
+Set `target` and `tolerance` in axial, lateral, depth order. Use a single expected offset or one per frame for a known sliding path. Choose these independently of the export under test. `min_bend_degrees` requires a range of flexion. `min_slide` checks how much the patch travels along each neighboring segment in its own frame. Set a positive minimum above sampling noise for an articulating cap. Use zero only for a documented fixed feature. These are model-specific limits.
+
+A failure identifies the side, worst frame on each axis, bend coverage and movement relative to each segment. Inspect the worst frames even on a pass. A partial inventory, missing evidence or a visible fold still blocks approval. For the [release sweep](quality.md#capture-the-export), also record the sampled source hashes.
+
 ## Verify Fixed Lengths
 
 Record each rigid segment’s length from the approved bind skeleton before animation. Sample every adjacent pair on both sides in the same unscaled world units after the final runtime solve. Subtract the start joint position from the end joint position for each frame. Remove only fixed scene placement and unit conversion. Normalizing vectors or dividing by animated scale would conceal stretching.

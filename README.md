@@ -131,6 +131,8 @@ python scripts/install_skills.py
 
 First [compare the neutral left and right segments](references/rigging.md#compare-paired-bind-lengths). Then [check the exported joints](references/rigging.md) with `python scripts/rig_check.py samples.json --tolerance 0.001`. Supply point tracks in their intended parent frames and use the same units for coordinates and tolerance. The linked guide includes a failing example and explains how to interpret it.
 
+[Check visible joint landmarks](references/rigging.md#track-visible-joint-landmarks) on the moving skin with `python scripts/joint_landmarks.py samples.json`. A kneecap can sit too high on both legs or move rigidly with the thigh even when every bone length passes. The [release sweep](references/quality.md#capture-the-export) checks the measurements against the captured model and motion files.
+
 ## Try It
 
 Need the artwork first? Copy the [Three-View Turnaround Prompt](references/turnaround.md) and fill in the model brief. The [armored warrior example](references/turnaround.md#armored-warrior-example) shows how to specify matching shoulder gems while keeping the shield on one arm.
