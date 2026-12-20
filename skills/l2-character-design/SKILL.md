@@ -41,6 +41,8 @@ For a complete build, preserve or create the hero design. Then create four compa
 
 ## Require Separate Hand and Foot Sheets
 
+Supply an isolated silhouette for every planned face, hand and foot angle, including both edges and the signature gesture. Preserve scale, wrist or ankle landmarks, joint positions and visible gaps across turns of a pose. Separate contact shadows from anatomy. Check opposing views against each other before modeling. Resolve conflicts in the artwork so each matched 3D view can exceed 90% silhouette IoU in paint and clay.
+
 For every full build, create or reuse two separate, high-resolution 2D references before modeling. Save a dedicated hand sheet and a dedicated foot sheet with the neutral body study. A full-body crop, action pose, glove or boot study cannot replace either sheet. Adapt to the species and record any genuinely absent structures.
 
 - **Hands.** Show the bare wrist through every fingertip at matching scale from palm, back and edge. Include the thumb web, knuckle arc, pads, nails and joint creases. Add each distinct grip or gesture with effects and props hidden and restored.

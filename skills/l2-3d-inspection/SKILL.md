@@ -33,6 +33,8 @@ Before handoff or the first outfit, run `face_check.py --verify` with the saved 
 
 ## Verify Each Hand and Foot
 
+Require **more than 90% silhouette intersection over union (IoU)** in every matched view of each face, hand and foot. Run `face_check.py` in paint and clay on every delivered variant. Keep the mask, cameras and baseline fixed. Document unmatched rotations in `visual_only`. Exactly 90% fails. Keep revising and retesting until all angles, local checks and visual findings pass. Report the minimum and individual scores. See `references/faces.md` in the suite.
+
 Apply the face accuracy checks to every visible hand and foot separately. Freeze the approved art, original export, matching pose, camera, light and tolerances. Capture seven close-ups per part in paint and clay. Include both edges of the hand and the intended gesture. Check both sides of the foot, the sole and ground contact. Hide equipment and effects, then restore them.
 
 Use the suite’s `scripts/face_check.py` and `scripts/face_passes.py` with a dedicated hand or foot plan per side. Measure local color, profile and independent landmarks in each matched view. Record the worst error and any regressions. Inspect unmatched views visually. Correct failures and retest. After two attempts without fewer issues, check registration and change methods. Verify the reports and observations against each delivered file with `--verify` and `--asset`. Missing evidence or an unresolved defect blocks approval before rigging, the first outfit and delivery. Repeat on the moving rig. Follow `references/hands.md` in the suite.

@@ -18,6 +18,8 @@ Use detail studies for small or obscured features such as horn roots, tails, hai
 
 ## Hand and Foot Sheets
 
+Plan artwork for all [seven camera roles](hands.md#verify-hands-and-feet-like-faces) per part. Keep the wrist and ankle pivots at marked positions, the joints in the same pose across rotations and the individual tips legible against an uncluttered background. Keep cast shadows separate. Compare the silhouettes of opposing orthographic drawings at the same scale before accepting the sheet. Resolve conflicts before the [per-angle accuracy checks](faces.md#check-every-matched-silhouette).
+
 Preserve native-resolution details for [the same accuracy review as faces](hands.md#verify-hands-and-feet-like-faces). Identify the subject’s side, held pose, scale and visible landmarks on each study.
 
 For every full build, create or reuse two separate, high-resolution 2D references before modeling. Save a dedicated hand sheet and a dedicated foot sheet with the neutral body study. A full-body crop, action pose, glove or boot study cannot replace either sheet. Adapt to the species and record any genuinely absent structures.

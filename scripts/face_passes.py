@@ -45,6 +45,7 @@ def assess(plan, baseline, passes):
         else:
             stale += 1
         history.append(dict(folder=str(folder), review_id=token, state=state,
+                            minimum_iou=result["minimum_iou"],
                             issues=problems, diagnose=stale >= 2))
     require(history, "Supply at least one correction pass")
     last = history[-1]

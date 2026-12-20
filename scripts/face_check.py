@@ -261,6 +261,55 @@ def landmarks(view, coords, size, shape, flags, key):
     return distances
 
 
+def silhouette(view, source, captures, directory, flags, key):
+    """Use one reference grid for both exports. Only integer counts decide the gate."""
+    left, top, width, height = box(view.get("frame", [0, 0, source.shape[1], source.shape[0]]))
+    w, h = round(width), round(height)
+    require(min(w, h) > 0, f"{key}: empty silhouette frame")
+    spec = view.get("silhouette", {})
+    require(isinstance(spec, dict) and not set(spec) - {"mask", "bounds", "reason"},
+            f"{key}: invalid silhouette settings. The threshold is fixed.")
+    summary = {}
+    if "mask" in spec:
+        path = directory / spec["mask"]
+        with Image.open(path) as mask:
+            require(mask.mode in ("1", "L") and mask.size == (w, h),
+                    f"{key}: use a grayscale silhouette mask at reference frame size")
+            ref = np.asarray(mask.convert("L")) >= 128
+        summary["mask_sha256"] = sha(path)
+    else:
+        require(0 <= left and 0 <= top and left + width <= source.shape[1]
+                and top + height <= source.shape[0],
+                f"{key}: supply a silhouette mask for a padded frame")
+        # Sample the registered portion of a transparent reference sheet.
+        alpha = Image.fromarray(source[:, :, 3])
+        ref = np.asarray(alpha.resize((w, h), Image.Resampling.BILINEAR,
+                                      box=(left, top, left + width, top + height))) >= 128
+    x, y, dx, dy = box(spec.get("bounds", [0, 0, w, h]))
+    require(all(type(v) is int for v in (x, y, dx, dy)) and 0 <= x < x + dx <= w
+            and 0 <= y < y + dy <= h, f"{key}: invalid silhouette bounds")
+    if "bounds" in spec:
+        require(isinstance(spec.get("reason"), str) and spec["reason"].strip(),
+                f"{key}: document where the reference ends")
+    window = np.s_[y:y + dy, x:x + dx]
+    expected = ref[window]
+    require(expected.any() and not expected.all(),
+            f"{key}: empty or opaque reference. Supply an isolated silhouette mask")
+    summary["reference_pixels"] = int(expected.sum())
+    for finish, images in captures.items():
+        scores = summary[finish] = {}
+        for label, image in zip(("baseline", "candidate"), images):
+            alpha = Image.fromarray(image[:, :, 3])
+            actual = np.asarray(alpha.resize((w, h), Image.Resampling.BILINEAR))[window] >= 128
+            intersection = int(np.count_nonzero(actual & expected))
+            union = int(np.count_nonzero(actual | expected))
+            scores[label] = dict(intersection=intersection, union=union, iou=intersection / union)
+            if label == "candidate" and 10 * intersection <= 9 * union:
+                flags.append(f"{key}/{finish}: silhouette IoU {intersection / union:.4%} "
+                             f"({intersection}/{union}) must exceed 90%")
+    return summary
+
+
 def measure(plan, baseline, candidate):
     config = read(plan)
     photos = config["cameras"]
@@ -274,6 +323,10 @@ def measure(plan, baseline, candidate):
             require(view.get("landmarks") and view.get("profiles"),
                     f"{key}: include held-out landmarks and silhouette profiles")
     require(views and set(views) <= set(photos), "Register at least one matching view")
+    unmatched = config.get("visual_only", {})
+    require(isinstance(unmatched, dict) and set(unmatched) == set(photos) - set(views)
+            and all(isinstance(s, str) and s.strip() for s in unmatched.values()),
+            "Register every matched camera and explain each unmatched angle in visual_only")
     require(len(set(photos.values())) == len(photos), "Camera file stems must differ")
     result = {"plan_sha256": sha(plan), "captures": {}, "views": {}, "flags": []}
     need_points = any(v.get("landmarks") for v in views.values())
@@ -283,7 +336,7 @@ def measure(plan, baseline, candidate):
         if need_points:
             files["landmarks"] = sha(folder / "landmarks.json")
     for key, stem in photos.items():
-        images = []
+        images, clay = [], []
         size = None
         for label, folder in (("baseline", baseline), ("candidate", candidate)):
             for suffix in (".png", "-clay.png"):
@@ -299,6 +352,8 @@ def measure(plan, baseline, candidate):
                     require((a[:, :, 3] >= 128).any(), f"{file}: blank capture")
                     if suffix == ".png":
                         images.append(a)
+                    else:
+                        clay.append(a)
         if key not in views:
             continue
         view = views[key]
@@ -306,6 +361,8 @@ def measure(plan, baseline, candidate):
         with Image.open(reference) as im:
             source = np.asarray(im.convert("RGBA"))
         row = features(view, source, images, result["flags"], key)
+        row["silhouette"] = silhouette(view, source, {"paint": images, "clay": clay},
+                                       plan.parent, result["flags"], key)
         if view.get("landmarks"):
             coords = [read(p / "landmarks.json") for p in (baseline, candidate)]
             row["landmarks"] = landmarks(
@@ -313,6 +370,11 @@ def measure(plan, baseline, candidate):
             )
         row["reference_sha256"] = sha(reference)
         result["views"][key] = row
+    result["visual_only"] = unmatched
+    result["minimum_iou"] = min(
+        row["silhouette"][finish]["candidate"]["iou"]
+        for row in result["views"].values() for finish in ("paint", "clay")
+    )
     if kind != "face":
         result.update(kind=kind, subject=config["subject"])
     result["checks"] = CHECKS[kind]
@@ -412,6 +474,10 @@ def main():
             save(output, result)
             print(output, result["review_id"])
             for view, row in result["views"].items():
+                for finish in ("paint", "clay"):
+                    scores = row["silhouette"][finish]
+                    print(view, finish, "IoU", f"{scores['baseline']['iou']:.4%}",
+                          "->", f"{scores['candidate']['iou']:.4%}")
                 for metric in ("regions", "profiles"):
                     for name, values in row[metric].items():
                         before, after = values["baseline"], values["candidate"]

@@ -9,6 +9,13 @@
     "left_profile": "l90",
     "right_profile": "r90"
   },
+  "visual_only": {
+    "left_turn": "Only the front and right profile have approved drawings.",
+    "right_turn": "No matching shallow turn in the portrait sheet.",
+    "left_three_quarter": "Left three-quarter drawing unavailable.",
+    "right_three_quarter": "Right three-quarter drawing unavailable.",
+    "left_profile": "Only the opposite profile is documented."
+  },
   "views": {
     "front": {
       "source": "portrait.png",

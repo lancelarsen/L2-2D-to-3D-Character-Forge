@@ -81,6 +81,8 @@ Final verification reopens every report, checks its visual findings and compares
 
 ## Measure Every Snapshot
 
+For anatomical close-ups, use [the per-angle silhouette check](faces.md#check-every-matched-silhouette). Include every matched camera in `views` and document the others in `visual_only`. Each paint and clay silhouette must exceed 90% IoU. The checker saves the mask hash for external masks, both pixel counts, baseline and candidate ratios and the minimum across the candidate's matched views. A lower local tolerance cannot waive this check.
+
 Keep the previous capture, preview and final in three sibling folders under one revision. Set an explicit world-space Spin pivot so a geometry change cannot shift the rotation axis. Freeze the camera rig, artwork, output scale and measurement rules before evaluating either version. If a new view is needed, render it on the preserved older asset too.
 
 - On a revision, capture the last saved model to `baseline` **before editing**. For a new model, add `--draft res://path/to/sculpt.gd` to the baseline command once the first working sculpt exists. The folder named `baseline` preserves all 180 angles even for that first draft. Use a new parent folder for each revision. Capture never overwrites this baseline.

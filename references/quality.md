@@ -56,6 +56,8 @@ Run `python scripts/symmetry.py samples.npz` for a quick check. The sweep also c
 
 ## Check the Joint Under the Surface
 
+Require [more than 90% silhouette IoU](faces.md#check-every-matched-silhouette) in every matched angle for each face, hand and foot, in paint and clay. Continue correcting and retesting until each view and the separate local checks pass. Reopen each delivered variant before approving it.
+
 Verify the [hand exercise](hands.md#prove-articulation) independently of the grip held during a gait. Check [all textiles](cloth.md#measure-bending-and-hem-shape) on the evaluated export. Confirm which panels were measured and which were checked visually. Frozen free hems, rigid fingers on an articulated hand and missing evidence block approval. A reduced rig needs equivalent proof from its visible surface.
 
 Require separate [fixed-length and socket checks](rigging.md#verify-fixed-lengths) on the evaluated rig. Any stretch or compression beyond numerical precision blocks release, even if the feet stay planted.

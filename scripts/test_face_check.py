@@ -59,6 +59,7 @@ class FaceTest(unittest.TestCase):
             "cameras": {k: k for k in FACE_ANGLES},
             "model": "figure.bin",
             "views": {"front": self.view},
+            "visual_only": {k: "Only the front drawing is available" for k in FACE_ANGLES[1:]},
         }
 
     def report(self):
@@ -144,6 +145,7 @@ class FaceTest(unittest.TestCase):
         self.assertEqual(patch["worst_xy"], [11, 3])
 
     def test_profile_light_is_independent_of_frontal_light(self):
+        del self.config["visual_only"]["right_profile"]
         self.config["views"]["right_profile"] = {
             "source": "art.png",
             "frame": self.view["frame"],
@@ -236,10 +238,68 @@ class FaceTest(unittest.TestCase):
         name = "Left " + kind.title()
         role = angles[0]
         self.config.update(kind=kind, subject=name, views={role: self.view},
+                           visual_only={k: "No corresponding drawing" for k in angles[1:]},
                            cameras={key: stem for key, stem in zip(angles, FACE_ANGLES)})
         for folder in (self.before, self.after):
             save(folder / "landmarks.json", {role: {"pupil": [4, 4]}})
         return name
+
+    def test_one_weak_angle_blocks_both_finishes_for_each_kind(self):
+        for kind in ("face", "hand", "foot"):
+            if kind != "face":
+                self.limb(kind)
+            other = list(self.config["cameras"])[1]
+            del self.config["visual_only"][other]
+            self.config["views"][other] = self.view
+            for folder in (self.before, self.after):
+                save(folder / "landmarks.json", {k: {"pupil": [4, 4]} for k in self.config["views"]})
+            for suffix, finish in (("", "paint"), ("-clay", "clay")):
+                with self.subTest(kind=kind, finish=finish):
+                    file = self.after / (FACE_ANGLES[1] + suffix + ".png")
+                    altered = self.im.copy()
+                    # Remove eight interior pixels from 80, leaving both profile edges in place.
+                    altered.paste((0, 0, 0, 0), (3, 8, 7, 10))
+                    altered.save(file)
+                    result = self.report()
+                    self.assertEqual(result["minimum_iou"], .9)
+                    self.assertEqual(len(result["flags"]), 1)
+                    self.assertIn(other + "/" + finish + ": silhouette", result["flags"][0])
+                    save(self.after / (kind + "-report.json"), result)
+                    self.assertEqual(assess(self.plan, self.before, [self.after])["passes"][0]["state"],
+                                     "repair")
+                    altered.putpixel((3, 8), self.im.getpixel((3, 8)))
+                    altered.save(file)
+                    self.assertEqual(self.report()["minimum_iou"], 73 / 80)
+                    self.assertFalse(self.report()["flags"])
+                    self.im.save(file)
+
+    def test_silhouette_outside_reference_counts_and_mask_is_bound(self):
+        path = self.root / "outline.png"
+        self.view["silhouette"] = {"mask": path.name}
+        mask = self.im.getchannel("A")
+        mask.save(path)
+        original = self.report()
+        grown = self.im.copy()
+        grown.paste((10, 10, 10, 255), (0, 0, 1, 10))
+        grown.save(self.after / "front.png")
+        self.assertEqual(self.report()["minimum_iou"], 80 / 90)
+        self.im.save(self.after / "front.png")
+        mask.putpixel((5, 8), 245)
+        mask.save(path)
+        self.assertNotEqual(original["review_id"], self.report()["review_id"])
+        for invalid in (Image.new("L", mask.size), Image.new("L", mask.size, 255), mask.crop((1, 1, 4, 4))):
+            invalid.save(path)
+            with self.assertRaisesRegex(ValueError, "silhouette"):
+                self.report()
+
+    def test_no_silent_exclusion_or_lower_limit(self):
+        self.view["silhouette"] = {"threshold": .6}
+        with self.assertRaisesRegex(ValueError, "threshold"):
+            self.report()
+        del self.view["silhouette"]
+        self.config["visual_only"].popitem()
+        with self.assertRaisesRegex(ValueError, "visual_only"):
+            self.report()
 
     def test_hand_and_foot_use_registered_error_limits_and_clay(self):
         for kind in ("hand", "foot"):
