@@ -1,6 +1,26 @@
 # Static Reviews Before Motion
 
-For a full reconstruction or a broad refit, use the current export as iteration 1. Make at least four revisions, inspecting each one before choosing the next changes. For a new model, use the first complete standing sculpt as iteration 1. Follow a requested pass count. Keep small repairs and review-only requests scoped to the brief.
+For a full reconstruction or broad refit, save the complete standing base as 000. Perform at least ten critical revisions, 001 through 010. Start a refit from the current export. A shorter requested study ends as a diagnostic. Keep narrow repairs and review-only work scoped to the request.
+
+## Critique the Base First
+
+Keep the approved minimal underlayer and empty hands. Work on the base alone. Defer outfit modeling, props, effects, rigging and motion, including parallel assignments, until the base passes. Keep a rejected earlier build as evidence. A failure in its construction method calls for a new baseline.
+
+1. Register the original views and opposing silhouettes. Freeze scale, pose, cameras, lighting, masks, local tolerances and any inferred surfaces. Resolve contradictions before fitting.
+2. Inspect the last saved export in clay and paint. Identify the most important visible defect, its likely cause and the repair. Change the editable model, reopen the new export and check it at the same angles. Record progress and regressions against the prior and best revisions. Choose the next repair from that evidence.
+3. Across the ten revisions cover overall proportions, torso depth, joints, facial likeness, ears and hair roots, hair volume, both hands and individual fingers, both feet and individual toes, contact and negative space, and skin and surface detail. Adapt coverage to the subject. Inspect shallow turns for flat features hidden by painted shading. Revisit weak areas as needed.
+4. Count a revision only after a distinct export and a fresh critique. Ten cameras, solver loops, renamed files, or ten edits followed by one review do not qualify. Preserve good geometry. After two stalled repairs, recheck registration and change the method.
+5. Use measurements throughout for diagnosis. After 010, run the [percentage checks](quality.md) on the selected export. Continue 011, 012 and onward until every view and part passes in both modes and visual inspection confirms likeness. Show each error beside its limit, including any missing result. Where conflicting evidence prevents further work, identify the conflict and keep the base in review.
+
+## Verify the Review History
+
+Run `python -B scripts/static_reviews.py ROOT` from the Forge checkout before starting any outfit or releasing a full reconstruction. This applies to standalone builds too. Exit 1 means more revisions or repairs. Exit 2 means incomplete or invalid evidence. Exit 0 means check the specialist reports and visual evidence before approval. The checker cannot judge a critique, establish that a mask came from a particular render, or detect an omitted angle in a custom inventory.
+
+- Save camera and landmark settings in `ROOT/registration.txt`. In `ROOT/plan.json` set `anatomy` to `humanoid` or `custom`, `hair` to a boolean and `checks` to a map from every comparable mask ID to its kind. For custom anatomy document the parts and absences in `anatomy_notes`. Freeze the inventory before baseline review.
+- Use `body-front`, `body-profile`, `body-back` and matching hair IDs when present. Include `face-front`, `face-profile` and all other comparable angles. Use IDs such as `hand-left-1-palm`, `foot-right-1-sole`, `finger-left-2-back` and `toe-right-5-above`. Use 1 for each hand and foot and 1 through 5 for digits, starting at the thumb or big toe. Kinds are body, face, hair, beard, hand, foot, finger and toe. Save registered grayscale masks in `ROOT/reference/ID.png`.
+- In each numbered folder save one `model.*` in its native export format, plus PNGs named sheet, details, wipe, ids, turn and each view-mode pair such as `front-clay.png` or `back-paint.png`. Preserve the full review evidence below. From 010 onward include `masks/ID-paint.png` and `masks/ID-clay.png` for every planned comparison.
+- Run `python -B scripts/static_reviews.py ROOT --fingerprint 010` with the current folder number. Save its JSON as that folder's `review.json`. Add written fields `defect`, `cause`, `change`, `comparison`, `regression` and `next`. For 000 describe the original construction and baseline. Include an `open` list of outstanding defects and a `visual` object with boolean findings for identity, anatomy, contacts, attachments, surface and reload. Keep the measured reports and observations supporting each finding. Never regenerate old fingerprints to hide a change.
+- In a camera study use `"static_review": {"scope":"base"}` and store ROOT at `static-reviews` inside the capture directory. Anatomy studies default to base. For a derivative use scope `derived` and supply `base_sha` for the verified base. For a genuinely limited repair use scope `focused` and record its `reason`. Never use a focused review to approve a new base. Keep review files private.
 
 ## Keep the Evidence Comparable
 
@@ -14,7 +34,7 @@ For a full reconstruction or a broad refit, use the current export as iteration 
 
 Before editing, set separate limits for each comparable view and each critical join. Choose values from the drawing scale, line width and an accepted neighboring feature. For a clean orthographic drawing, a starting whole-view budget might be a mean below 0.4% of the subject height and a 95th percentile below 1%. Document how the source supports the limits. Measure short transitions in source pixels with their own peak and direction limits. A single bad bend can occupy less than 1% of the outline.
 
-For a full build, continue beyond pass five while any required view, local measurement, contact or visual check fails. If two consecutive attempts stall, check registration, conflicting views and the construction method. Preserve the best verified geometry. Report any remaining blocker before proceeding to motion. For a focused repair, compare the frozen baseline and the new mesh, including unaffected controls.
+For a full build, continue beyond revision ten while any required view, local measurement, contact or visual check fails. If two consecutive attempts stall, check registration, conflicting views and the construction method. Preserve the best verified geometry. Report any remaining blocker before proceeding to motion. For a focused repair, compare the frozen baseline and the new mesh, including unaffected controls.
 
 ## Inspect Each Attachment
 

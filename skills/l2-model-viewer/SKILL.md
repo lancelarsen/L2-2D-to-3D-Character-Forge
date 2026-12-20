@@ -9,6 +9,10 @@ Inspect the host viewer and its project binding. Preserve the existing audience 
 
 Associate a reference with its pose and layer state. Keep construction, detail and action studies distinct. Preserve the current model's approved primary image when generating new 2D studies. Compare only like poses and equipment states. Rebind the primary artwork when its matching model is ready or when specifically requested.
 
+## Verify the Base Before Advancing
+
+For a full character reconstruction or broad refit, follow the Forge guide in `references/static-passes.md`. Keep baseline 000 and at least ten distinct, individually critiqued base revisions. Keep the approved underlayer. Defer outfits, props, rigging and motion until the base passes. After 010 run `scripts/static_reviews.py` against the review history and continue repairs until every required percentage and visual check passes. Verify the specialist reports on the same export. Missing evidence blocks approval. Show the base beside the art first. Label incomplete work as a diagnostic. Preserve narrower requests.
+
 ## Present the Current Model
 
 Place a selector above the original artwork and the current model beneath it. Link the art prompt beside the image when approved. Keep older versions on a separate review page. Start Spin automatically for a new visit and honor shared camera or playback state. Group common views above model-specific details. Provide left-drag orbit, right-drag pan, wheel zoom, reset, pause and accessible keyboard controls. Check narrow and desktop layouts.

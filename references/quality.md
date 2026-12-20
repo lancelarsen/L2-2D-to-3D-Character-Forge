@@ -1,5 +1,7 @@
 # Release Inspection
 
+For full reconstructions and broad refits, verify [ten critical base revisions](static-passes.md#verify-the-review-history) before release. Keep failed or missing checks in review. Report silhouette error as 100 times one minus IoU. An overlap score alone cannot establish likeness.
+
 ## Check Reference Consistency Before Modeling
 
 Register front and rear or opposite profiles from the same pose at one orthographic scale. Use independent landmarks and a shared floor. Inspect joint heights, tip order, handedness, occlusions and camera direction. Compare the same anatomical side across views. Mark inferred surfaces and unmatched poses. A missing reference cannot establish a pass.

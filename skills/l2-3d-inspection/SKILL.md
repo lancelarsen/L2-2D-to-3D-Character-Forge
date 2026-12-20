@@ -7,6 +7,10 @@ description: Audit 3D assets and animated exports for reference mismatches, symm
 
 Freeze the approved reference, prior export, cameras, units and lighting. Respect review-only requests. Otherwise repair defects in their editable source and recapture the same evidence. Distinguish measured failures, visual judgments and hidden surfaces inferred from other views.
 
+## Verify the Base Before Advancing
+
+For a full character reconstruction or broad refit, follow the Forge guide in `references/static-passes.md`. Keep baseline 000 and at least ten distinct, individually critiqued base revisions. Keep the approved underlayer. Defer outfits, props, rigging and motion until the base passes. After 010 run `scripts/static_reviews.py` against the review history and continue repairs until every required percentage and visual check passes. Verify the specialist reports on the same export. Missing evidence blocks approval. Show the base beside the art first. Label incomplete work as a diagnostic. Preserve narrower requests.
+
 ## Check the Neutral Model First
 
 Compare empty hands, separated arms and exposed joint landmarks against the construction sheet. Verify corresponding bind lengths per segment before testing motion. Treat equal total reach as insufficient. Check the unobstructed base, then the dressed figure, then the equipped signature pose against their matching references. Record exceptions and uncertain hidden depth. Do not score different gestures as the same view.

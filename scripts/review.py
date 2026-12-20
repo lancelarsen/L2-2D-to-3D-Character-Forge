@@ -15,6 +15,7 @@ import fit
 import gallery
 import inspection
 import scores
+import static_reviews
 
 
 def line_scan(region, mode, pixels, scale, threshold, mask=None):
@@ -197,6 +198,10 @@ def review(study_file, directory, verify=False, project=None, previous=None, loc
         title += " " + str(capture["project_version"])
     summary = {"title": title, "views": views,
                "capture": capture, "points": rig["points"], "scale": scale}
+    if study.get("anatomy") or "static_review" in study:
+        scope = study.get("static_review", {"scope": "base"})
+        fit.require(isinstance(scope, dict), "Expected static_review object")
+        summary["static_review"] = scope
     if baseline:
         summary.update(baseline=baseline.info, motion=motion)
     if not verify:
@@ -211,6 +216,7 @@ def review(study_file, directory, verify=False, project=None, previous=None, loc
         if capture.get("draft"):
             print("Preview inspection passed. Bake and inspect the saved asset separately.")
             return
+        static_reviews.release(directory, summary)
         dest = directory / "review.html"
     else:
         audit.prepare(content)

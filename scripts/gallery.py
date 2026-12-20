@@ -18,6 +18,7 @@ from PIL import Image
 
 import fit
 import inspection
+import static_reviews
 
 TEMPLATE = Path(__file__).resolve().parent.parent / "assets" / "viewer"
 PREFERENCES = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex") / "l2-2d-to-3d-character-forge" / "sites.json"
@@ -94,6 +95,7 @@ def verified(directory, project):
                 "Expected the current saved model")
     fit.require(fit.sha(directory / "rig.json") == capture["rig_sha"], "Camera study changed")
     inspection.check_resources(capture, project)
+    static_reviews.release(directory, data)
     fit.require(len(capture["spin"]["frames"]) == 180 and capture["spin"]["step"] == 2,
                 "Incomplete final turn")
     return data

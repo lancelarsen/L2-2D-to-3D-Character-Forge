@@ -5,6 +5,10 @@ description: Coordinate a multi-view 2D-to-3D character or creature build or rev
 
 # L2 2D to 3D Character Forge
 
+## Verify the Base Before Advancing
+
+For a full character reconstruction or broad refit, follow the Forge guide in `references/static-passes.md`. Keep baseline 000 and at least ten distinct, individually critiqued base revisions. Keep the approved underlayer. Defer outfits, props, rigging and motion until the base passes. After 010 run `scripts/static_reviews.py` against the review history and continue repairs until every required percentage and visual check passes. Verify the specialist reports on the same export. Missing evidence blocks approval. Show the base beside the art first. Label incomplete work as a diagnostic. Preserve narrower requests.
+
 ## Choose the Work
 
 For broad requests for new 2D character images, follow [Character Design](skills/l2-character-design/SKILL.md#choose-the-scope-and-check-delivery) through the complete eight-part reference set, including minimal clothing, hands, feet and face. Respect narrower requests.
@@ -119,7 +123,7 @@ Use [the sculpting method](references/sculpt.md) for construction and [the local
 
 ## Review the Standing Model Before Motion
 
-For full builds and broad refits, use [at least five static reviews](references/static-passes.md). Start with the first complete model. Carry each defect into the next revision. Continue until each view and critical feature passes its own predeclared limits and visual review. After two stalled attempts, revisit the registration and repair method. Save a front, profile and back sheet for every iteration with the same cameras. Test open seams, physical crossings and hidden details separately. Compare against the drawing and the best prior result in each view. Report remaining differences before adding motion. Respect narrower requests and explicit pass counts.
+For full builds and broad refits, use [at least ten critical revisions after the baseline](references/static-passes.md). Start with the first complete model. Carry each defect into the next revision. Continue until each view and critical feature passes its own predeclared limits and visual review. After two stalled attempts, revisit the registration and repair method. Save a front, profile and back sheet for every iteration with the same cameras. Test open seams, physical crossings and hidden details separately. Compare against the drawing and the best prior result in each view. Report remaining differences before adding motion. Respect narrower requests and explicit pass counts.
 
 Check [each attachment from the root through the first bend](references/static-passes.md#inspect-each-attachment). Include tails, wings, horns, ears, straps and other projecting parts. Freeze a close profile, a neighboring good section and two other angles. Measure local shape and direction separately from overall fit. An unresolved attachment blocks motion and delivery even if the whole silhouette passes.
 

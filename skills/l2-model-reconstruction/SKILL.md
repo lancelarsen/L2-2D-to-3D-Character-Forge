@@ -13,6 +13,10 @@ Use the neutral construction view for proportions and the approved hero for iden
 
 Fully model and verify the base body first, including surfaces hidden by clothing. Save it as a reusable asset. Fit the first outfit and each later outfit as separate removable layers on that same body. Hide each outfit and check all three views for holes, missing anatomy or leftover garment details. Match each corresponding limb segment in neutral 3D, then fit layers and props. Validate the neutral silhouette before reproducing the action. Record any depth inferred from posed art.
 
+## Verify the Base Before Advancing
+
+For a full character reconstruction or broad refit, follow the Forge guide in `references/static-passes.md`. Keep baseline 000 and at least ten distinct, individually critiqued base revisions. Keep the approved underlayer. Defer outfits, props, rigging and motion until the base passes. After 010 run `scripts/static_reviews.py` against the review history and continue repairs until every required percentage and visual check passes. Verify the specialist reports on the same export. Missing evidence blocks approval. Show the base beside the art first. Label incomplete work as a diagnostic. Preserve narrower requests.
+
 ## Build in Parts
 
 Block out the silhouette and negative spaces. Keep the face, hands, feet, fitted layers, props and removable ornaments separately editable. Fit local forms before attaching them. Choose the better observed side for genuinely paired anatomy, reflect in a neutral local frame, then pose each side. Match both mounting positions, sizes, relief and engraved paths. Preserve handed objects, text and deliberate wear.

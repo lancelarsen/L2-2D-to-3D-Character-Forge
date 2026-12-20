@@ -11,6 +11,10 @@ Define each slot, owner, mount frame, rest transform, allowed items and empty st
 
 Use an empty-handed construction reference for anatomy and a separate equipment study for scale, front, edge, reverse and grip. Build detachable gear independently. Keep magical effects separate from the mesh, including the glow, trail and light spill. Verify clean empty palms, then restore the equipped pose and check contact against the action art.
 
+## Verify the Base Before Advancing
+
+For a full character reconstruction or broad refit, follow the Forge guide in `references/static-passes.md`. Keep baseline 000 and at least ten distinct, individually critiqued base revisions. Keep the approved underlayer. Defer outfits, props, rigging and motion until the base passes. After 010 run `scripts/static_reviews.py` against the review history and continue repairs until every required percentage and visual check passes. Verify the specialist reports on the same export. Missing evidence blocks approval. Show the base beside the art first. Label incomplete work as a diagnostic. Preserve narrower requests.
+
 ## Fit the Mount
 
 Build each item in local coordinates. Inspect it face-on, edge-on and from behind. Center the design on the physical surface before rotating the item into its grip. Align blade direction, palm contact, finger wrap and wrist. Place a palm effect using the hand’s moving local frame. Test the effect with the hand open and empty.

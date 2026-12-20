@@ -11,6 +11,10 @@ Rig the complete body independently of armor, robes, boots and gear. Reuse its s
 
 Keep the approved rest mesh and work on a skinned copy. Inspect units, rest transforms, bind matrices and bone hierarchy. Locate paired joints in anatomical space before applying the pose. Fit hips inside the pelvis, knee axes through the leg, ankles at the malleoli and toe pivots under the ball of each foot. Mirror the complete neutral feet and boots, including thickness, soles, closure placement and pivots. Preserve outward toe rotation separately.
 
+## Verify the Base Before Advancing
+
+For a full character reconstruction or broad refit, follow the Forge guide in `references/static-passes.md`. Keep baseline 000 and at least ten distinct, individually critiqued base revisions. Keep the approved underlayer. Defer outfits, props, rigging and motion until the base passes. After 010 run `scripts/static_reviews.py` against the review history and continue repairs until every required percentage and visual check passes. Verify the specialist reports on the same export. Missing evidence blocks approval. Show the base beside the art first. Label incomplete work as a diagnostic. Preserve narrower requests.
+
 ## Check Paired Bind Lengths
 
 Use the neutral construction pose, typically an empty-handed A-pose. Before skinning and again on export, compare every matching left and right joint-to-joint length in the same physical frame. Verify upper arms and forearms independently, then thighs, shins and other paired segments. A fixed but unequal pair can pass a motion test. Resolve unexplained differences before posing. Run `scripts/rig_check.py bind.json --pairs pairs.json --tolerance VALUE` from the suite root with declared left/right names and measured precision. Review unpaired entries and document real exceptions.
