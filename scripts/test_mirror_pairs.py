@@ -83,6 +83,23 @@ class TestMirrors(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "exercise"):
             self.run_check()
 
+    def test_mirrored_center_faces_and_internal_edges(self):
+        # Both halves can agree yet create a duplicate face or four faces on one edge.
+        self.sample["calf_kind"] = "static"
+        v = self.sample["calf_vertices"]
+        v[:, [0, 2], 0] = 0
+        self.assertTrue(self.run_check()["passed"])  # one shared boundary edge
+        v[:, 2, 0] = [1, -1]
+        v[:, 3, 0] = 0
+        for center_face in (False, True):
+            with self.subTest(center_face=center_face):
+                if center_face:
+                    v[:, 2, 0] = 0
+                result = self.run_check()
+                self.assertFalse(result["passed"])
+                pair = result["mirrors"]["pairs"]["calf"]
+                self.assertIn("folded mirror seam", pair["failures"])
+
     def test_missing_vertex(self):
         self.sample["calf_faces"][1, :, :] = [0, 1, 2]
         with self.assertRaisesRegex(ValueError, "valid triangle"):

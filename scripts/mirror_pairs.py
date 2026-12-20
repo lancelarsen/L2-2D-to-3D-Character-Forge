@@ -22,6 +22,21 @@ def _faces(indices, count):
     return canonical[np.lexsort(canonical.T[::-1])]
 
 
+def _folded_seam(points, triangles):
+    """Mirroring a midplane face duplicates it. A shared seam edge needs one face per half."""
+    center = points[:, 0] == 0
+    if not center.any():
+        return False
+    touching = center[triangles].sum(axis=1)
+    if np.any(touching == 3):
+        return True
+    boundary = triangles[touching == 2]
+    if not len(boundary):
+        return False
+    edges = np.sort(boundary[center[boundary]].reshape(-1, 2), axis=1)
+    return len(np.unique(edges, axis=0)) != len(edges)
+
+
 def _peak(a, b):
     return float(np.linalg.norm(a.astype(float, copy=False) - b, axis=-1).max())
 
@@ -69,6 +84,8 @@ def measure_pair(data, name):
     }
     reverse = np.array_equal(_faces(faces[0], count), _faces(faces[1, :, ::-1], count))
     failures = [] if reverse else ["triangle correspondence or winding"]
+    if any(_folded_seam(p, f) for p, f in zip(pos, faces, strict=True)):
+        failures.append("folded mirror seam")
     pose_count = 0
     kind = str(data.get(name + "_kind", ""))
     if kind == "skinned":
