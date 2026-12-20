@@ -64,7 +64,7 @@ For a character, add a top-level `anatomy` object. Map each face to seven distin
 }
 ```
 
-The plan creates eight findings per face and five per hand. Legacy lists labeled `Face` also require seven distinct detail or study cameras. Upgrade shorter lists before verification. Run [the separate portrait measurements](faces.md#capture-and-measure) on the saved model. Legacy lists named `Left Hand` and `Right Hand` also receive them. Camera counts cannot tell which way the palm faces. Verify the actual images using [Face and Hand Checks](inspection.md#face-and-hand-checks). Omit anatomy for objects without these features. For motion, follow the [hand exercise](hands.md#prove-articulation) and [fabric test](cloth.md#measure-bending-and-hem-shape).
+The plan creates eight findings per face and five per hand. Legacy lists labeled `Face` also require seven distinct detail or study cameras. Upgrade shorter lists before verification. Run [the separate portrait measurements](faces.md#capture-and-measure) on the saved model. Legacy lists named `Left Hand` and `Right Hand` also receive them. Camera counts cannot tell which way the palm faces. Verify the actual images using [Face and Hand Checks](inspection.md#face-and-hand-checks). Declare `"anatomy": {}` for objects without these features. For faces, add [portrait review paths](faces.md#verify-the-delivered-face) before fitting the study. Final verification requires the saved model, registered portraits, matching reports and visual findings for every declared face. For motion, follow the [hand exercise](hands.md#prove-articulation) and [fabric test](cloth.md#measure-bending-and-hem-shape).
 
 ## Measure Every Snapshot
 

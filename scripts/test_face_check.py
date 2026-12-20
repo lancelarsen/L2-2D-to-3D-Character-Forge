@@ -4,8 +4,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from face_check import FACE_ANGLES, FACE_CHECKS, measure, verify
-from fit import save
+from face_check import FACE_ANGLES, FACE_CHECKS, measure, verify, verify_release
+from fit import save, sha
 from inspection import Inspection
 from PIL import Image
 
@@ -142,6 +142,42 @@ class FaceTest(unittest.TestCase):
         lost = self.report()
         self.assertIn("front/eye: insufficient shared coverage", lost["flags"])
         self.assertIsNone(lost["views"]["front"]["regions"]["eye"]["candidate"]["mean"])
+
+    def test_saved_asset_requires_current_portraits(self):
+        result = self.report()
+        save(self.after / "face-report.json", result)
+        notes = {
+            "review_id": result["review_id"],
+            "checks": {
+                k: {"decision": "pass", "observed": "Specific inspection evidence for " + k}
+                for k in FACE_CHECKS
+            },
+        }
+        save(self.after / "face-notes.json", notes)
+        study = {"anatomy": {"Face": {}}}
+        capture = {"asset_sha": sha(self.after / "figure.bin")}
+        with self.assertRaisesRegex(ValueError, "Declare anatomy"):
+            verify_release({}, set(), self.root, capture)
+        verify_release({"anatomy": {}}, set(), self.root, capture)
+        verify_release(study, {"Face"}, self.root, {"draft": True})
+        with self.assertRaisesRegex(ValueError, "portrait_reviews"):
+            verify_release(study, {"Face"}, self.root, capture)
+        paths = {"plan": "plan.json", "baseline": "a", "candidate": "b"}
+        study["portrait_reviews"] = {"Face": paths}
+        verify_release(study, {"Face"}, self.root, capture)
+        with self.assertRaisesRegex(ValueError, "differs"):
+            verify_release(study, {"Face"}, self.root, {"asset_sha": "different"})
+        with self.assertRaisesRegex(ValueError, "reused"):
+            verify_release(dict(study, portrait_reviews={"A": paths, "B": paths}),
+                           {"A", "B"}, self.root, capture)
+        notes["checks"]["eyes"]["decision"] = "fix"
+        save(self.after / "face-notes.json", notes)
+        with self.assertRaisesRegex(ValueError, "eyes"):
+            verify_release(study, {"Face"}, self.root, capture)
+        self.im.putpixel((4, 4), (10, 10, 10, 255))
+        self.im.save(self.after / "front.png")
+        with self.assertRaisesRegex(ValueError, "Stale report"):
+            verify_release(study, {"Face"}, self.root, capture)
 
     def test_cameras_and_coordinates(self):
         self.view["regions"]["eye"]["box"] = [0, 0, 1, 1]

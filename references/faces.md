@@ -58,6 +58,32 @@ Review all eight prompts in `checks`. Write `face-notes.json` with the report's 
 
 Correct each failed feature in the source, recapture the same views from the saved export and rerun the checks automatically. Preserve each failed report and the next correction. Test a nearby unaffected area and both sides for regressions. Repeat until visual and numeric checks pass or a specific missing reference or tool prevents progress. Never relax a limit to clear a revision. The verification command checks the current plan, model, art, captures and findings. A hash binds evidence but cannot prove the camera orientation or judge identity. Show a matched before-and-after sheet in paint and clay. Keep rigging on hold for an unresolved visible likeness defect.
 
+## Verify the Delivered Face
+
+Before calling a base ready for clothing, verify every visible face on the actual file. This step applies to static and animated work in every renderer. Keep the original model, artwork, camera settings, registrations and tolerances fixed. Never change thresholds to pass a candidate. Recapture both models if the test itself needs correction and preserve the earlier report.
+
+```sh
+python scripts/face_check.py portrait.json baseline candidate --verify candidate/face-notes.json --asset character.glb
+```
+
+Replace the example filename with the file the user will open. The command recomputes the report and compares the file's SHA-256 with the measured candidate. Record the review ID and show matching artwork, earlier and current head crops, including clay. Report each eye, brow, muzzle or nose, lip seam and chin separately. Inspect both shallow turns for painted duplicates and floating details. Check registration and iris coverage even when the full silhouette improves. A hash cannot establish visual likeness. If the review is missing or fails, label the output as a study and resolve it before clothing or rigging.
+
+For the Godot review, put a `portrait_reviews` map in the study alongside `anatomy`. Use exactly the same face names. Resolve paths from the final capture folder. Store each candidate's verified observations in its own `face-notes.json`.
+
+```json
+{
+  "portrait_reviews": {
+    "Face": {
+      "plan": "../portrait.json",
+      "baseline": "../portraits/baseline",
+      "candidate": "../portraits/current"
+    }
+  }
+}
+```
+
+The final review repeats each check against the saved asset before writing the viewer. A preview can still be inspected during construction. For another renderer, run the file verification command directly on the exported model.
+
 ## Preserve Likeness Through Motion
 
 Keep the approved neutral export. Compare a skinned copy at rest before adding expression. Check both eyes at focus, left, right, up and down. Exercise each supported blink through partial closure, contact, reopening and return to neutral. Test the jaw, lips and brows separately and together. Inspect between keys for iris drift, lid gaps, lip crossings, sliding marks, detached teeth, stretching and collisions with hair or headgear. Check fixed joint lengths and each attachment in head space. Reopen the delivered rig, repeat at motion extremes and compare the recovered neutral face to the approved portrait. Report unavailable controls as untested. A static pass establishes no motion result.

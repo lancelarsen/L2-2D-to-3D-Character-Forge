@@ -220,6 +220,7 @@ class Inspection:
         self.blockers = []
         self.thumbs = []
         self.areas = []
+        self.face_names = set()
         if not verify:
             self.root.mkdir(exist_ok=True)
 
@@ -314,6 +315,7 @@ class Inspection:
             face = ((mapped and "front" in entry and "palm" not in entry)
                     or bool(re.search(r"\bface\b", name.replace("_", " "), re.IGNORECASE)))
             if face:
+                self.face_names.add(name)
                 if mapped:
                     fit.require(all(role in entry for role in FACE_ANGLES) and
                                 len({entry[role].split("/")[1] for role in FACE_ANGLES}) == len(FACE_ANGLES),

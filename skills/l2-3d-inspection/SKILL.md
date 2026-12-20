@@ -19,6 +19,8 @@ Compare every comparable reference in paint and clay. Report per-view silhouette
 
 Require seven fixed close-ups in clay and paint per face. Check the front and both sides at shallow, three-quarter and profile angles. Inspect the uncovered head and restored assembly. Compare identity, depth, gaze, each lid and pupil, nose, lip seam, chin, skin, markings and attachment roots separately. Run `scripts/face_check.py` against matching artwork and verify the visual notes. Keep unmatched angles visual only. Repair local failures even if the silhouette passes. Withhold rigging until the saved portrait passes. Recheck likeness through supported motion.
 
+Before handoff or the first outfit, run `face_check.py --verify` with the saved notes and `--asset` pointing to the actual delivery file. Include the plan, baseline and candidate paths as positional arguments. This applies to standalone GLBs and custom viewers. Show the original, previous and revised portraits together. Check the shape in clay, compare local features in paint and disclose individual regressions. Keep the model in review if any face lacks current evidence or fails a check.
+
 ## Inspect Each Hand and Textile
 
 Make separate findings for each hand’s palm and wrist, thumb, fingers, tips and gesture. Require close-ups of the palm, back and edge in clay and paint. Hide props and glow. Repeat with them restored. Reject tubes, fused webs, missing opposition or floating contacts even if the landmark scores pass.

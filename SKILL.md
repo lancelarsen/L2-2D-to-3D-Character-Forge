@@ -30,6 +30,8 @@ Use the subject’s actual anatomy or mechanical structure. Apply the human exam
 
 For a full design, follow the [five-sheet reference set](references/reference-set.md). Keep the approved hero image for identity. Always create or reuse a separate three-view A-pose sheet in minimal, fitted, opaque clothing for each humanoid build. Keep hands empty and remove accessories and effects. Match the front, right profile and rear cameras, scale and pose on a separate sheet for each outfit. Keep separate studies for equipment, effects and signature poses.
 
+For tails, wings, horns and other projecting parts, include the fixed pose instructions in the [turnaround prompt](references/turnaround.md#fixed-instructions). [Check the root, bends and tip](references/turnaround.md#check-the-sheet-before-modeling) across views before using the sheet for geometry.
+
 Fully model and verify the base body first, including surfaces hidden by clothing. Save it as a reusable asset. Fit the first outfit and each later outfit as separate removable layers on that same body. Hide each outfit and check all three views for holes, missing anatomy or leftover garment details. Use extra studies for obscured anatomy. Keep the eight-choice interview for open design decisions only. Reuse settled choices.
 
 For a humanoid, default to a relaxed A-pose with arms about 35 degrees from downward vertical, fingers apart and flat parallel feet. Use a required T-pose or the creature's own neutral stance when appropriate. Verify the unposed figure before fitting the kit and recreating the action pose. For a 2D-only request, save and review the requested art and prompts, then stop.
@@ -80,6 +82,8 @@ Make the [registered comparison](references/tools.md#measure-every-snapshot) the
 ## Give the Face and Each Hand a Separate Review
 
 For every visible face, follow [Facial Likeness From Reference to Motion](references/faces.md). Use a dedicated face study. Approve the bare head in clay, then compare seven painted and clay angles with attachments restored. Run `scripts/face_check.py` for feature and profile measurements and verify the saved export with visual findings. Fix failures and repeat before rigging. A whole-body score cannot clear a face or hand defect.
+
+Before calling a character complete, fitting its first outfit or starting a rig, [verify each visible face on the delivered file](references/faces.md#verify-the-delivered-face). This applies to custom renderers and standalone GLBs too. Show matched portrait crops from the artwork, previous export and new export in paint and clay. Report the worst feature, regressions and anything the art cannot establish. Missing evidence or failed checks leave the model in review.
 
 Use [Hands from Reference to Motion](references/hands.md) for every hand. Build the empty hand in isolation and approve the wrist, cupped palm, thumb web, joint shapes and fingertip pads in clay before fitting gloves, gear or effects. Check the two sides separately in the intended gestures. For an articulated hand, exercise the individual bends and thumb opposition on the saved rig.
 

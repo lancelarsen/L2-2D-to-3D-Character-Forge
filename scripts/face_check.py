@@ -309,24 +309,65 @@ def verify(result, notes):
     require(not issues, "Face review incomplete. " + " | ".join(issues))
 
 
+def verify_saved(plan, baseline, candidate, notes, asset_sha=None):
+    """Replay the checks on disk and bind them to the model being delivered."""
+    result = measure(plan, baseline, candidate)
+    require(
+        read(candidate / "face-report.json") == result,
+        "Stale report. Rebuild the report and inspect the new evidence.",
+    )
+    if asset_sha is not None:
+        require(
+            result["captures"]["candidate"]["model"] == asset_sha,
+            "Portrait model differs from the delivered asset. Recapture the saved model.",
+        )
+    verify(result, read(notes))
+    return result["review_id"]
+
+
+def verify_release(study, face_names, directory, capture):
+    """Require one independently verified study per visible face on a final export."""
+    if capture.get("draft"):
+        return
+    require("anatomy" in study, "Declare anatomy in the study. Use {} for objects without faces or hands.")
+    links = study.get("portrait_reviews", {})
+    require(
+        isinstance(links, dict) and set(links) == face_names,
+        "Supply portrait_reviews for every face in anatomy. See references/faces.md.",
+    )
+    used = set()
+    for name, paths in links.items():
+        require(isinstance(paths, dict), f"{name}: supply plan, baseline and candidate paths")
+        plan, baseline, candidate = (
+            directory / paths[key] for key in ("plan", "baseline", "candidate")
+        )
+        require(capture.get("asset_sha"), "Missing final asset digest.")
+        review_id = verify_saved(
+            plan, baseline, candidate, candidate / "face-notes.json", capture["asset_sha"]
+        )
+        require(review_id not in used, f"{name}: reused another face's review")
+        used.add(review_id)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("plan", type=Path)
     parser.add_argument("baseline", type=Path)
     parser.add_argument("candidate", type=Path)
     parser.add_argument("--verify", type=Path, metavar="NOTES")
+    parser.add_argument("--asset", type=Path, help="Verify against the exact delivered model file")
     args = parser.parse_args()
     try:
-        result = measure(args.plan, args.baseline, args.candidate)
-        output = args.candidate / "face-report.json"
+        require(not args.asset or args.verify, "Use --asset with --verify")
         if args.verify:
-            require(
-                read(output) == result,
-                "Stale report. Rebuild the report and inspect the new evidence.",
+            token = verify_saved(
+                args.plan, args.baseline, args.candidate, args.verify,
+                sha(args.asset) if args.asset else None,
             )
-            verify(result, read(args.verify))
-            print("Verified face review", result["review_id"])
+            print("Verified face review", token)
         else:
+            result = measure(args.plan, args.baseline, args.candidate)
+            output = args.candidate / "face-report.json"
             save(output, result)
             print(output, result["review_id"])
             for view, row in result["views"].items():

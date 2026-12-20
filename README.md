@@ -30,6 +30,8 @@ Create one landscape 2D reference sheet for 3D modeling. Show exactly three full
 
 Use level orthographic cameras at 0, 90 and 180 degrees. In front, face the camera squarely with no turn or tilt. Keep paired shoulders and hips equally distant from the camera. Rotate the camera around the same fixed pose. Match the scale, ground line and landmark heights across all views.
 
+If the design includes a tail, wings, horns or other projecting parts, freeze each one from root to tip as the camera moves. Keep every bend, twist and attachment in the same place relative to the body. A tail curving toward the character's right appears on the viewer's left from the front and on the viewer's right from behind. Keep the same distance from the body centerline and the same height above the ground at each bend. Let the body hide parts naturally. Never swing a tail aside to make it visible.
+
 Keep every extremity and accessory in frame with space between views. Match paired features in physical size and placement. Keep gear on the same anatomical side at its natural angle. Use a plain charcoal background, soft studio light and crisp detail. No text or extra panels.
 ```
 
@@ -46,6 +48,8 @@ Show a four-legged basalt drake as a finely painted tabletop miniature. Give it 
 ```
 
 ### Check the Result
+
+Trace each projecting part from its root through every bend to the tip. Align the front and rear views on the body centerline and flip the rear view horizontally. Visible landmarks should overlap at the same scale. Check their heights and depth in profile. If a landmark is hidden, use a separate detail view. Correct any conflicting pose before modeling and keep the same pose on every outfit sheet.
 
 For every visible face, add a [portrait sheet](references/faces.md#establish-the-portrait). Match the eyes, profile, expression and markings before rigging. [Measure each feature](references/faces.md#capture-and-measure) and inspect seven angles in paint and clay. The [sample plan](assets/example-face.json) works with registered renders from any engine.
 

@@ -9,6 +9,7 @@ import zipfile
 import numpy as np
 from PIL import Image
 
+import face_check
 import fit
 import gallery
 import inspection
@@ -189,6 +190,7 @@ def review(study_file, directory, verify=False, project=None, previous=None, loc
     content = template.replace("/*STUDY_DATA*/", data).encode("utf-8")
     dest = directory / "inspection.html"
     if verify:
+        face_check.verify_release(study, audit.face_names, directory, capture)
         audit.verify(summary, content, project)
         if capture.get("draft"):
             print("Preview inspection passed. Bake and inspect the saved asset separately.")
