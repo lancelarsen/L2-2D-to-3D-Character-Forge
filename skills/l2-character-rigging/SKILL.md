@@ -29,6 +29,10 @@ Mark each visible hinge independently in the neutral body. For each knee, locate
 
 Track stable skin patches through extension and deep flexion with `scripts/joint_landmarks.py` as described in `references/rigging.md`. Check the weights if the cap follows one segment rigidly. If the pivot is sound, refit the contour, paint and articulation around it. Recheck the optimized mesh for pinching and inverted faces.
 
+## Bind Each Tail
+
+Use `references/tails.md` in Character Forge. Start at the broad pelvic attachment and follow the centerline through the taper. Use the dorsal surface to control roll so any ridge stays centered. Spread the bend over the root and adjacent body surface. Check all copies of shared vertices across UV and material boundaries with skinning and corrective shapes active. Sweep to both sides, extend and curl. Inspect the exported join for gaps, pinching, a dark ring or sliding scales at the clothing opening.
+
 ## Bind and Stress the Rig
 
 Use continuous weights for skin and cloth. Keep a rigid shell and its metal edging together. Weight flexible trim to its local cloth surface. Limit blending to concealed overlaps. A shin plate should follow the shin all the way down to the ankle guard. Let overlapping guards articulate over the boot. Test deep bends, toe-off, twist and both sides of the stride with removable layers hidden and shown.

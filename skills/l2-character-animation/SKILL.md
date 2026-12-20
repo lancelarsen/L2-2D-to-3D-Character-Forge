@@ -21,6 +21,12 @@ Test both empty and equipped gestures through their transitions. Check thumb opp
 
 Review every loose panel through alternating knee lifts and a stop in still air. Require local bending and a free edge that changes shape. Check both sleeve drapes, front and rear panels, hems and trim. Watch each layer settle under gravity. Use fitted folds around a joint where the fabric is tight.
 
+## Animate Each Tail
+
+Follow the Forge guide in `references/tails.md`. Anchor the root to the pelvis or corresponding body segment. In locomotion, swing the tail from side to side with the gait. Let the middle and then the tip follow the base with increasing delay. Tune the arc to the tail's mass and the movement. Check both limp directions, jump takeoff and landing, idle and gesture recovery where present.
+
+Measure the exported tail tip relative to the pelvis across a complete gait cycle. Record left and right extrema and the timing of reversals. Require travel to both sides unless the design calls for a constrained or asymmetric motion. Inspect the back, overhead and side views through the loop. Keep the widest section at the body, the taper smooth and any dorsal ridge centered. Check the join at close range in clay and paint, with and without outer layers. Repair visible seams, rolling spines, sliding scales and clipping before delivery.
+
 ## Verify the Visible Bend
 
 Track each kneecap and other visible hinge landmarks against their own pivots using `scripts/joint_landmarks.py` and `references/rigging.md`. Sample the evaluated skin after all solvers through support, swing, peak flexion, landing, transitions and the full control range. A sliding cap must move relative to both adjacent segments. Check the opposite crease and preserve the approved limb lengths. Repeat on the optimized playback asset.

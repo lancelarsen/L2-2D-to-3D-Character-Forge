@@ -46,7 +46,7 @@ For a complete build, preserve or create the hero design. Then create four compa
 
 ## Require a Separate Sheet for Each Tail
 
-Use the Character Forge guide `references/tails.md`. Paint one consistent pose from front, rear, right, left, above, below and three-quarter cameras. Lock the attachment, bends, taper, scales, individual spines and tip. Register the three opposing pairs and fix conflicts before modeling. Freeze paintings and masks for the strict above-95% test on every angle.
+Use the Character Forge guide `references/tails.md`. Paint one consistent pose from front, rear, right, left, above, below and three-quarter cameras. Show the widest section growing out of the body, a smooth taper and any dorsal ridge centered through every bend. Continue the skin pattern through the attachment. Include a close-up of the intact join and show how each garment fits around it. Preserve intentional anatomical exceptions. Lock the bends, individual spines and tip. Register the three opposing pairs and fix conflicts before modeling. Freeze paintings and masks for the strict above-95% test on every angle.
 
 ## Require Separate Hand and Foot Sheets
 

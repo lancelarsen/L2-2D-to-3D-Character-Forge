@@ -105,7 +105,9 @@ Make the [registered comparison](references/tools.md#measure-every-snapshot) the
 
 ## Verify Every Tail
 
-For each tail, create a [dedicated, consistent seven-view reference set](references/tails.md) before modeling. Freeze the root, pose, signed bends, scale and tip. Verify opposing pairs. Keep repairing and recapturing until **every matched angle exceeds 95% silhouette IoU** in paint and clay on each delivered model. Check the attachment, taper, spines, scales and motion separately. Include each tail in the static plan and detail reviews.
+For each tail, create a [dedicated, consistent seven-view reference set](references/tails.md) before modeling. Freeze the root, pose, signed bends, scale and tip. Verify opposing pairs. Keep repairing and recapturing until **every matched angle exceeds 95% silhouette IoU** in paint and clay on each delivered model. Include each tail in the static plan and detail reviews.
+
+Build the broadest section at the body, taper smoothly toward the tip and keep any dorsal ridge centered along the bends. [Blend the attachment](references/tails.md#blend-the-attachment) so the skin and its surface pattern flow through the join. [Verify the moving tail](references/tails.md#verify-the-moving-tail) from behind and above. Require side-to-side follow-through during locomotion. A visible seam, rolled ridge or one-sided swing still needs repair even when every outline passes. Preserve intentional exceptions in the approved anatomy.
 
 ## Give the Face and Each Hand a Separate Review
 

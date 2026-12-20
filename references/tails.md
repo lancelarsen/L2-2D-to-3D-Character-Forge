@@ -18,4 +18,18 @@ Declare the tail by name in the study's `anatomy` map and in `limb_reviews`. Use
 
 Reopen every delivered mesh. Compare its isolated tail against the fixed art in paint and clay. **Each angle, pose, finish and export must exceed 95% silhouette IoU**. The exact test is `100 * intersection > 95 * union`. Equality, missing angles and a passing average with a failing view all block approval. Record every score and the weakest view. Repair the geometry and repeat the entire comparison until every view passes. If evidence conflicts, document the conflict and repair the references before resuming. Keep an unresolved result open.
 
-Check the centerline, width and taper at the marked stations. Inspect scales, belly plates, spine roots and spacing from both sides. Look for folds, reversed faces, detached tips and abrupt shading. Inspect the attached mesh at rest, during casting, through bends, across motion loops and on landing. Check the opening, clothing, legs, ground, self-contact and return to rest. An outline score measures shape in projection. Any visible defect still needs repair.
+## Blend the Attachment
+
+Draw and build the thickest section where the tail grows out of the body. Taper smoothly toward the tip. Measure sections perpendicular to the local centerline at the attachment, just outside the garment, through each bend and near the tip. Check for a pinch followed by a bulge. Preserve features such as a club, fin or tuft when the approved design calls for them. Record the underlying shape separately from the ornament.
+
+Carry each dorsal ridge down the middle of the upper surface. Follow the local curve as it turns. Check the roots and tips of individual spines from behind, above and both sides. Preserve the distinction between the top, flanks and belly. A centered row should stay centered when the tail uncoils.
+
+Inspect the intact join in close-up with outer layers hidden and with each outfit fitted. Compare clay and paint under grazing light. Smooth the contour and the bend across several rows of vertices. Check coincident vertices on both sides of every material and UV boundary, including duplicate copies. Match their motion through skin weights and corrective shapes. Blend normals, tangents, color and roughness. Continue the direction, spacing and alignment of scales, fur or markings through the root. A closed mesh can still show a dark ring or a change in texture.
+
+## Verify the Moving Tail
+
+Anchor the base to the pelvis or corresponding body segment. Drive the swing from the gait and let changes travel outward. Keep the base steady relative to the body and let the tip reverse later. Adapt the arc and delay to the tail's length, weight and speed. Check the loaded and unloaded steps of a limp separately. Let a jump carry the tail through takeoff, flight, landing and recovery. Give idle and gestures appropriate settling motion.
+
+For each repeating gait, sample a complete cycle on the exported skin, including both strides and the loop boundary. Track the signed lateral position of the tip relative to the pelvis and the direction of travel. Record both extremes and the timing of turns at the base, middle and tip. Require the tip to travel to both sides. Whole-body drift, a rigid sweep and a tip moving entirely on one side can all look like sway in profile. Document intentional asymmetry or a constrained pose from the brief.
+
+Replay each delivered clip from behind, above and in profile. Pause at opposite swing extremes, the center crossing, maximum flexion and landing. Recheck the taper, centered ridge, embedded spine roots and the blended join in each export. Check clothing, legs, ground, self-contact and loop continuity. Keep matching close-ups at the reported camera and phase when repairing a defect. Repeat after optimization. A visible crease, gap, sliding pattern or detached spine blocks approval regardless of the silhouette score.
