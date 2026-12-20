@@ -5,6 +5,8 @@ description: Audit 3D assets and animated exports for reference mismatches, symm
 
 # 3D Inspection
 
+Run `$l2-character-anatomy` on the exact export. Recheck each proportion, paired surface landmark and bend independently in clay, paint and any supported motion. A symmetric silhouette can hide missing relief on both sides. Follow the Forge guide in `references/anatomy.md`.
+
 Freeze the approved reference, prior export, cameras, units and lighting. Respect review-only requests. Otherwise repair defects in their editable source and recapture the same evidence. Distinguish measured failures, visual judgments and hidden surfaces inferred from other views.
 
 ## Verify the Base Before Advancing

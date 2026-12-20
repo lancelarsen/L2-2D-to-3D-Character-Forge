@@ -5,6 +5,8 @@ description: Generate complete 2D character reference sets, including anatomy cl
 
 # Character Design
 
+For a build reference, use `$l2-character-anatomy` to mark the crown, chin, shoulder line, pelvis, joints and ground or their species equivalents. Supply an unobstructed study for ambiguous landmarks. Keep intentional stylization explicit. Follow the Forge guide in `references/anatomy.md`.
+
 ## Choose the Scope and Check Delivery
 
 When the user asks broadly for new 2D character images or references, generate the complete set even without a 3D request. For example, “make new images for our original wizard” uses the existing design and calls for all eight references below. Honor a narrower list, count, scene, edit, prompt or interview. If the user names several sheets, include every one.

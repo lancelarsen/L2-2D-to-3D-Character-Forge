@@ -5,6 +5,8 @@ description: Build or update a local 2D and 3D model viewer, camera and motion c
 
 # Model Viewer
 
+For character updates, repeat `$l2-character-anatomy` on the actual viewer export before publication. Compare matched stills and animated close-ups with the source, especially across reduction, lighting and material changes. Follow the Forge guide in `references/anatomy.md`.
+
 Inspect the host viewer and its project binding. Preserve the existing audience and unrelated models. Default to local delivery when no destination is configured. Keep editable sources, secrets and working captures out of public output. A browser can download any model it renders. Confirm authorization covers that asset and destination before publishing.
 
 Associate a reference with its pose and layer state. Keep construction, detail and action studies distinct. Preserve the current model's approved primary image when generating new 2D studies. Compare only like poses and equipment states. Rebind the primary artwork when its matching model is ready or when specifically requested.

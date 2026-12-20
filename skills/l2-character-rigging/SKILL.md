@@ -5,6 +5,8 @@ description: Fit or repair skeletons, skin weights, joints, foot pivots and rigi
 
 # Character Rigging
 
+Use `$l2-character-anatomy` before binding and again on the skinned export. Verify joint centers, fixed segment lengths and visible surface landmarks in neutral, bent and loaded poses. Follow the Forge guide in `references/anatomy.md`.
+
 Map the actual anatomy first. For digitigrade legs, extra limbs, wings or mechanical linkages, identify each pivot, load path, contact surface and permitted translation. Apply the human examples only where that structure exists. One tracked point can reveal displacement. To separate a rigid shift from bending, compare several noncollinear points and their pairwise distances.
 
 Rig the complete body independently of armor, robes, boots and gear. Reuse its skeleton, joint positions and bind pose across outfits. Attach garment-specific bones beneath the shared rig without changing the body’s bone lengths. Test the same poses on the body alone, dressed and after removal. Check that all body surfaces return and deform as before.

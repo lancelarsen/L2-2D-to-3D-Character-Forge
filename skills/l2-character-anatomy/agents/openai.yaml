@@ -1,0 +1,4 @@
+interface:
+  display_name: "L2 Character Anatomy"
+  short_description: "Check proportions, surface landmarks and joint placement"
+  default_prompt: "Use $l2-character-anatomy to compare this model with the artwork, identify proportion or surface errors and verify the exported shape."

@@ -1,5 +1,7 @@
 # AI Inspection Before Human Review
 
+For character and creature work, follow the [anatomy checks](anatomy.md) for proportions, local relief and joint placement. Keep the report with the other evidence for that export.
+
 Do this inside the conversion. The agent running the skill provides the visual judgment. The local tools prepare evidence, measure differences and enforce coverage. They never decide that the artwork matches. Do not delegate the checklist to the user or send artwork to another service.
 
 ## Compare Standing Revisions

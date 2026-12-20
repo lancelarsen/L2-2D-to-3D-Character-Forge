@@ -1,0 +1,32 @@
+---
+name: l2-character-anatomy
+description: Measure and repair character or creature proportions, surface anatomy and joint placement from reference art through animated export. Use for head size, neck length or definition, collarbones, torso or limb ratios, joint centers, symmetry and lost or distorted anatomical detail.
+---
+
+# Character Anatomy
+
+Start with the approved reference and the actual saved model. For a review, explain and show what differs before suggesting a repair. Respect a review-only request. For a repair, save the original and lock every approved feature outside the requested region.
+
+## Measure the Build
+
+1. Identify the species, age, build, stylization, rest pose and intended asymmetries. Use the subject's own proportions. Keep a deliberate large head, long limbs or extra joints. Label inferred or obscured landmarks and say what would resolve them.
+2. Match front, profile and back at one scale with the same floor, pose and camera. Correct rotation and perspective before comparing sides. Use undressed geometry or isolated parts to locate the skull crown, jaw, shoulder ends, pelvis and soles. Exclude hair, horns, clothing, footwear and pedestals from stature. Keep the visible silhouette as a separate measurement.
+3. Compare stature in head lengths, head width to shoulder span, chin to throat hollow in head lengths, neck width to jaw width, shoulder to pelvis, upper to lower limb segments and hand and foot lengths. Measure corresponding landmarks on both sides. For creatures choose the equivalent load-bearing chain and body axis. Compare profile depths and front widths separately. Mark incompatible views as unmeasured.
+4. Check the shape within the outline. In matched paint and neutral clay, light from both sides and inspect front, both three-quarters and profile. Trace paired landmarks from origin through the crest to the insertion. Sample depth across and along each feature. A symmetric blank area still fails if a reference feature disappears. Check the exported surface again after reduction.
+
+## Examine the Region in Question
+
+- **Head and neck.** Separate skull size from hair volume, jaw projection from neck length and shoulder slope from head position. On a humanoid trace the two bands from behind the ears toward the inner collarbones. Look for a central hollow, distinct clavicle ends, the outward sweep to each shoulder and a gradual transition at the nape. Match the strength of those forms to the design. Compare the under-chin shadow with and without direct shadows.
+- **Trunk and attachments.** Follow the rib cage, waist, pelvis and shoulder blades in profile. Inspect the roots of tails, wings and extra limbs with the outer layers hidden. Check volume and a continuous transition at the attachment.
+- **Limbs.** Put the elbow, wrist, knee, ankle and toe pivots inside the corresponding anatomy. Find the kneecap and back crease separately. Compare calf peaks, Achilles taper, heel placement, arches and the wrist to palm transition. Reflect corresponding sections in joint-local space at rest and under matching loads. Preserve handedness and the inside and outside of each foot.
+
+## Check Again as the Model Changes
+
+- **During construction** record landmark positions, ratio targets, uncertainty, acceptable ranges and the reference views before editing. Lock the approved face, hands and other identity features.
+- **Before rigging** inspect the neutral base in matched views and close-ups. Resolve failed dimensions, missing relief, abrupt joins and unplanned asymmetry before fitting outer layers.
+- **After rigging** compare bind and neutral export with the accepted base. Test extremes, contacts, passing poses and landings. Rotate joints with fixed segment lengths. Never lengthen a limb to reach a target. Adjust the reach, trajectory or timing. Check that each bend stays at its landmark and preserves volume.
+- **Before delivery** reopen the exact optimized asset. Repeat the same measurements, paint, clay and symmetry checks. For motion inspect each supported gait and control extremes, including both sides of asymmetric actions. Compare the two sides at equivalent loads, often half a cycle apart. Trace losses to the first stage where they occur and rerun affected checks after repairs.
+
+Keep measurements, review evidence and the exact asset digest together. Use the Forge guide in `references/anatomy.md` and run `python scripts/anatomy.py measurements.json --plan plan.json --asset model.glb` from the suite. A missing check, a critical local failure or a visual mismatch stays open even when the averages pass. Report the largest error, its location and any unverified view. Follow the suite's symmetry, face, hand, foot and rig checks as applicable.
+
+The suite is `l2-2d-to-3d-character-forge` beside the installed skill or two levels above this directory in the source checkout.

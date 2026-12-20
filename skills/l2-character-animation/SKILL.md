@@ -5,6 +5,8 @@ description: Create, retime or repair character motion, including Walk, Run, Lim
 
 # Character Animation
 
+Use `$l2-character-anatomy` on representative frames and control extremes. Check joint centers, fixed segment lengths and local volume against the neutral model. Compare the two sides at equivalent loads. Follow the Forge guide in `references/anatomy.md`.
+
 Start from a verified rig. Map the actual support sequence for the species or mechanism. Replace human heel strikes and alternating steps with its contact events. Identify forward, ground, scale, cycle duration, left and right contacts, toe release and total travel. Keep a clean copy of each approved clip. Adapt motion to body proportions, mass, carried equipment and personality.
 
 Check the neutral figure and matching left and right bind lengths before recreating gestures. Use the signature pose sheet for attitude and contact. Fit the hands to props or spell sockets without changing segment lengths. Preserve the neutral bind when applying a posed reference.

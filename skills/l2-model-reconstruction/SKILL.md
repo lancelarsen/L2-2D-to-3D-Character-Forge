@@ -5,6 +5,8 @@ description: Build or refine a static editable 3D model from multiple drawings o
 
 # Model Reconstruction
 
+Use `$l2-character-anatomy` to record the approved proportions and local surface landmarks during construction. Check them again on the neutral base before rigging. Compare side-lit clay and paint so a correct outline cannot hide missing relief. Follow the Forge guide in `references/anatomy.md`.
+
 For every full build, create or reuse two separate, high-resolution 2D references before modeling. Save a dedicated hand sheet and a dedicated foot sheet with the neutral body study. A full-body crop, action pose, glove or boot study cannot replace either sheet. Adapt to the species and record any genuinely absent structures. Verify digit count and side, wrist and ankle transitions, pads and ground contact. Resolve missing views before shaping these parts.
 
 Inventory the supplied views and preserve the originals. Record scale, axes, support plane, camera projections, crop bounds and uncertainty. Register reliable landmarks across views. Keep depth unresolved when the available rays cannot establish it.

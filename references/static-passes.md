@@ -1,5 +1,7 @@
 # Static Reviews Before Motion
 
+For character and creature work, follow the [anatomy checks](anatomy.md) for proportions, local relief and joint placement. Keep the report with the other evidence for that export.
+
 For a full reconstruction or broad refit, save the complete standing base as 000. Perform at least ten critical revisions, 001 through 010. Start a refit from the current export. A shorter requested study ends as a diagnostic. Keep narrow repairs and review-only work scoped to the request.
 
 ## Critique the Base First

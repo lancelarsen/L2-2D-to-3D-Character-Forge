@@ -1,5 +1,7 @@
 # Release Inspection
 
+For character and creature work, follow the [anatomy checks](anatomy.md) for proportions, local relief and joint placement. Keep the report with the other evidence for that export.
+
 For full reconstructions and broad refits, verify [ten critical base revisions](static-passes.md#verify-the-review-history) before release. Keep failed or missing checks in review. Report silhouette error as 100 times one minus IoU. An overlap score alone cannot establish likeness.
 
 ## Check Reference Consistency Before Modeling
