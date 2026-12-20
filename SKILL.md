@@ -26,13 +26,19 @@ For a prompt, stop after design. For a static asset, start at reconstruction, in
 
 Use the subject’s actual anatomy or mechanical structure. Apply the human examples to corresponding features only. Ask which deliverable is wanted only when that choice changes what you must build.
 
+## Choose the Right Reference
+
+For a full design, follow the [five-sheet reference set](references/reference-set.md). Keep the approved hero image for identity. Build an empty-handed neutral construction sheet, then separate clothing and armor, equipment and effects, and signature poses. Use extra studies for obscured anatomy. Keep the eight-choice interview for open design decisions only. Reuse settled choices.
+
+For a humanoid, default to a relaxed A-pose with arms about 35 degrees from downward vertical, fingers apart and flat parallel feet. Use a required T-pose or the creature's own neutral stance when appropriate. Verify the unposed figure before fitting the kit and recreating the action pose. For a 2D-only request, save and review the requested art and prompts, then stop.
+
 ## Carry Evidence Between Stages
 
 Keep one project record of the source art, scale, axes, handedness, pose, approved asymmetries, part IDs, mount frames, joint names, contacts, asset versions and output paths. Pass along unresolved issues and the camera, phase and settings that reproduce them. Rebuild dependent tracks and rerun the affected checks after each change. Preserve approved details and unrelated assets. Review-only work ends with findings. For a model delivery, continue through final inspection and the configured viewer workflow.
 
 For a new reference sheet, use the [Three-View Turnaround Prompt](references/turnaround.md). Keep the camera instructions fixed and fill in the model brief. If the user asks only for a prompt, return the assembled prompt and stop there. For existing artwork, check the actual viewing angles before taking measurements.
 
-Treat a short request with a turnaround as a request to build, inspect and correct the model before showing it to the user. You are the first visual reviewer. Complete the [AI inspection](references/inspection.md) yourself on both the preview and the saved result. Use a local editable Godot sculpt, reference paint and offline mesh bake by default. Keep one consistent subject and pose in all cameras. A character can have several independently replaceable parts.
+For 3D work, treat a short request with a turnaround as a request to build, inspect and correct the model before showing it to the user. You are the first visual reviewer. Complete the [AI inspection](references/inspection.md) yourself on both the preview and the saved result. Use a local editable Godot sculpt, reference paint and offline mesh bake by default. Keep one consistent subject and pose in all cameras. A character can have several independently replaceable parts.
 
 Follow the user's explicit target, format and scope. Work in the intended project when it is identifiable. Otherwise build a standalone Godot asset with its source and dependencies. Ask only for a blocking input, such as missing artwork or a design choice that changes the subject. Keep generation local. Publish only the artwork, current renders and optional [art prompts](references/publishing.md#link-the-art-prompts) approved for the destination. A downloadable animated model requires [explicit owner permission](references/publishing.md#approve-an-animated-model).
 
@@ -51,6 +57,8 @@ Read [Viewer Publishing](references/publishing.md) when creating a viewer or run
 ## Match Paired Parts in 3D
 
 When a design has a natural center plane, assume corresponding parts on either side are mirror counterparts unless the brief or clear evidence shows an intentional difference. Give them the same physical dimensions and mirror their attachment points in the unposed design. Preserve handedness, deliberate offsets, one-sided equipment and differences in pose.
+
+[Compare each pair of bind lengths](references/rigging.md#compare-paired-bind-lengths) before motion. Two limbs can each retain a different fixed length throughout a clip. Verify both bilateral agreement and frame-to-frame stability.
 
 Include paired anatomy and everything fitted to it. Check feet, toes, ankles, legs, hands and arms alongside boots, gloves, cuffs and guards. When the user approves one side, use it as the master. [Check each pair in its own joint frames](references/quality.md#check-paired-anatomy-and-gear) before judging an asymmetric pose.
 

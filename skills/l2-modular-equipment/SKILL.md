@@ -7,6 +7,8 @@ description: Build separate props, armor, shields, weapons, accessories and inte
 
 Define each slot, owner, mount frame, rest transform, allowed items and empty state. Record what stays visible when an item is removed. Separate the body, costume, fasteners, removable gear and optional effects. Complete hidden surfaces before allowing removal.
 
+Use an empty-handed construction reference for anatomy and a separate equipment study for scale, front, edge, reverse and grip. Build detachable gear independently. Keep magical effects separate from the mesh, including the glow, trail and light spill. Verify clean empty palms, then restore the equipped pose and check contact against the action art.
+
 ## Fit the Mount
 
 Build each item in local coordinates. Inspect it face-on, edge-on and from behind. Center the design on the physical surface before rotating the item into its grip. Align blade direction, palm contact, finger wrap and wrist. Place a palm effect using the hand’s moving local frame. Test the effect with the hand open and empty.
@@ -19,4 +21,4 @@ Check each item, empty slots, full kit and saved presets on Spin and each suppor
 
 ## Shared Tools
 
-For the full suite, locate `l2-2d-to-3d-character-forge` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/equipment.md`, `references/rigging.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.
+For the full suite, locate `l2-2d-to-3d-character-forge` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/reference-set.md`, `references/equipment.md`, `references/rigging.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.

@@ -7,6 +7,8 @@ description: Build or update a local 2D and 3D model viewer, camera and motion c
 
 Inspect the host viewer and its project binding. Preserve the existing audience and unrelated models. Default to local delivery when no destination is configured. Keep editable sources, secrets and working captures out of public output. A browser can download any model it renders. Confirm authorization covers that asset and destination before publishing.
 
+Associate a reference with its pose and layer state. Keep construction, detail and action studies distinct. Preserve the current model's approved primary image when generating new 2D studies. Compare only like poses and equipment states. Rebind the primary artwork when its matching model is ready or when specifically requested.
+
 ## Present the Current Model
 
 Place a selector above the original artwork and the current model beneath it. Link the art prompt beside the image when approved. Keep older versions on a separate review page. Start Spin automatically for a new visit and honor shared camera or playback state. Group common views above model-specific details. Provide left-drag orbit, right-drag pan, wheel zoom, reset, pause and accessible keyboard controls. Check narrow and desktop layouts.
@@ -25,4 +27,4 @@ If a target exceeds reach, change timing, flight, joint angles or shared body po
 
 ## Shared Tools
 
-For the full suite, locate `l2-2d-to-3d-character-forge` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/publishing.md`, `references/tools.md`, `references/quality.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.
+For the full suite, locate `l2-2d-to-3d-character-forge` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/reference-set.md`, `references/publishing.md`, `references/tools.md`, `references/quality.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.

@@ -19,6 +19,8 @@ Open either viewer to rotate the model, slow the motion or change the stride. Tr
 
 ## Create Your First 2D Image
 
+For a full build, start with a [five-sheet reference set](references/reference-set.md). Choose the hero image for identity. Use an empty-handed construction turnaround for proportions. Show clothing and armor, equipment and effects, and signature poses on separate sheets.
+
 Start in an image generator such as ChatGPT Images. Attach any design or style references you have permission to use. Paste the camera instructions below, then add **one** subject brief. The camera instructions stay the same for every model.
 
 ### Camera Instructions
@@ -34,7 +36,7 @@ Keep every extremity and accessory in frame with space between views. Match pair
 ### Character Brief
 
 ```text
-Show an elderly wizard as a finely painted tabletop miniature. Give him a long silver beard, violet robes with gold stars and a crooked hat with a centered amethyst. Put a wooden staff in his right hand. Hold his empty left palm upward. Show the belt, spellbook, layered hem and brown boots. Keep both feet planted.
+Show an elderly wizard as a finely painted tabletop miniature. Give him a long silver beard, violet robes with gold stars and a crooked hat with a centered amethyst. Use a relaxed A-pose with both arms about 35 degrees from downward vertical, soft elbows, straight wrists, empty hands and slightly spread fingers. Plant both feet flat and parallel at shoulder width. Keep the belt, cuffs and boots clear. Use a fitted inner tunic and trousers where the robes hide joints. Reserve the staff, spellbook, outer robe and palm light for separate studies.
 ```
 
 ### Monster Brief
@@ -45,7 +47,7 @@ Show a four-legged basalt drake as a finely painted tabletop miniature. Give it 
 
 ### Check the Result
 
-Compare your sheet with this [example from the Warden viewer](https://2d3d.ailabs.com/#model=warden&view=front).
+This earlier [equipped example from the Warden viewer](https://2d3d.ailabs.com/#model=warden&view=front) shows the finished pose. For new construction sheets leave the hands empty and the torso visible.
 
 [![Warden reference sheet showing front, profile and back views](https://2d3d.ailabs.com/models/warden/art-0.png?v=cc955389e4c85a49)](https://2d3d.ailabs.com/#model=warden&view=front)
 
@@ -107,7 +109,7 @@ python scripts/install_skills.py
 
 ## Verify a Rig
 
-[Check the exported joints](references/rigging.md) with `python scripts/rig_check.py samples.json --tolerance 0.001`. Supply point tracks in their intended parent frames and use the same units for coordinates and tolerance. The linked guide includes a failing example and explains how to interpret it.
+First [compare the neutral left and right segments](references/rigging.md#compare-paired-bind-lengths). Then [check the exported joints](references/rigging.md) with `python scripts/rig_check.py samples.json --tolerance 0.001`. Supply point tracks in their intended parent frames and use the same units for coordinates and tolerance. The linked guide includes a failing example and explains how to interpret it.
 
 ## Try It
 

@@ -1,0 +1,38 @@
+# Character Reference Set
+
+Use five complementary sheets for a full character design intended for modeling. Keep any approved art that already answers a question. When asked for one sheet or a prompt, deliver that scope. For a 2D request, stop after the artwork and its review.
+
+## What Each Sheet Establishes
+
+| Sheet | What to Show | What It Establishes |
+| --- | --- | --- |
+| 1. Character Design | One fully equipped hero image or the approved equivalent | Identity, proportions, expression, materials, silhouette and mood |
+| 2. Construction | [Neutral three-view turnaround](turnaround.md), empty hands, no held items or effects | Joint locations, usable proportions, hand and foot shape, clearances and centerline |
+| 3. Clothing and Armor | Fitted outfit, underlying layers, isolated pieces and visible mounting points | What sits above what, plate overlap, fasteners, fitted edges, lining and free cloth |
+| 4. Equipment and Effects | Each detachable item in useful local views, its grip or mount, and separate spell studies | Size, depth, handedness, orientation, contact points, sockets and removable effects |
+| 5. Signature Poses | The same character performing a few defining gestures, with the right kit for each | Attitude, limits of reach, contact, balance and the final composition |
+
+Use detail studies for small or obscured features such as faces, open hands, horn roots, tails, hair, hems or mechanisms. Preserve the approved design and label any inferred reverse or hidden construction. Skip irrelevant parts. A caster without a weapon may need a spell core, halo and hand-contact study. Do not add a weapon to fill the page.
+
+## Build the Neutral View First
+
+Once the design is selected, use a relaxed A-pose for a humanoid. Hold each upper arm **about 35 degrees away from the downward vertical**, with shoulders level, a slight natural elbow bend, wrists straight and empty open hands. Separate the fingers and thumb. Keep feet flat, parallel, about shoulder-width apart with weight balanced. Leave daylight at the waist and between the legs. Use a T-pose when required by the target rig or specifically requested. Adapt stance, support and paired limbs to the actual creature.
+
+Use a fitted base layer wherever long fabric, equipment or armor would hide the joints. Capture both a clothed view and an unobstructed view for obscured regions. Preserve attachment locations. Isolate long hair, capes and flowing panels in supporting views when needed. Widen the canvas or reduce the scale of **all** views together if the hands run out of space. Preserve each limb's actual dimensions. In true profile the arms can hide one another. Add a separate detail with the near arm omitted if torso depth is uncertain.
+
+## Reusable Prompts for Supporting Sheets
+
+Start each prompt with the same approved design and [model brief](turnaround.md#model-brief). Name the role of each attached reference. Keep the painting style, proportions, palette, markings and anatomical sides fixed. Use the three-view camera instructions only for the construction sheet and other actual turnarounds.
+
+- **Character design.** Show one full-length portrait of [subject] in [signature gesture] with [approved clothing and items]. Preserve the face, silhouette and complete extremities. Show where each item touches the body.
+- **Clothing and armor.** Show the dressed neutral subject beside matching studies of [layers]. Expose the concealed attachment, inner face, overlap order and cloth fall. Keep attachment and hem landmarks consistent.
+- **Equipment and effects.** Show [items] in isolation at consistent scale from the face, edge and back. Show the grip or mounting surface. Separate [effect] into its source and visual layers. Include an unobstructed view of the receiving hand or socket.
+- **Signature poses.** Keep the same anatomy and outfit. Show [actions] at full length with clear ground contact. Preserve handedness and natural reach. Change the pose and prop state only.
+- **Detail study.** Enlarge [feature] and show its attachment and reverse from useful angles under neutral light. Match its proportions and material boundaries to the full figure.
+
+## Verify Before Handoff
+
+1. Inspect every sheet. Compare crown, eye line, shoulders, elbows, wrists, belt, knees, ankles, soles and any extra appendages against the approved proportions. Report measurements in the same units or as fractions of total height. In front and back check corresponding neutral limb segments independently. Treat unequal projected lengths as a reason to investigate foreshortening or cropping.
+2. Check eligibility for comparison. A casting pose cannot provide a reliable neutral arm length. Match camera, pose, layer state and equipment for each scored view. Do not score an empty-handed neutral render against equipped action art. Document disagreements and unknowns.
+3. Record the chosen art, prompts, input roles, revision, intended view, layer state, intentional differences and remaining concerns. Preserve prior approved sources and their original consumer bindings. Repair a drifting view before using it for measurements.
+4. For subsequent 3D work, establish symmetry in neutral joint space and [compare individual bind lengths](rigging.md#compare-paired-bind-lengths). Fit removable pieces and effects separately. Validate the neutral figure with layers hidden and restored, then reproduce the equipped pose with the same rigid lengths. Run the [static reviews](static-passes.md) before new motion. The five sheets cover different subjects. The five reviews track successive versions of the same model.

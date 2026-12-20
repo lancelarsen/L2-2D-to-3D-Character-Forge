@@ -15,6 +15,18 @@ Sample the engine or exported player after modifiers, inverse binds and skinning
 - Sample several noncollinear visible plate vertices in shin space, including points mistakenly weighted entirely to the foot. Exclude the sliding guard and concealed flexible return. Apply the same check to bracers, elbow cups and shoulder mounts.
 - Check soles in ground coordinates during contact. Include ground displacement when running in place. Inspect both ankles at push-off, landing and the frame between keys with greatest measured drift.
 
+## Compare Paired Bind Lengths
+
+Before skinning, measure each adjacent joint distance on the neutral skeleton in one physical coordinate frame. Repeat on export after resolving parent transforms and unit scale. Compare matching upper arms and forearms separately, then thighs, shins, feet, toes, hands and other paired chains. Check socket position, orientation and reflected shape independently. Preserve documented anatomical differences. A pose, foreshortening or an item on one side cannot justify different bind lengths.
+
+For example, save `{"arm_L":0.30,"arm_R":0.30,"fore_L":0.25,"fore_R":0.25}` as `bind.json` and `{"upper arm":["arm_L","arm_R"],"forearm":["fore_L","fore_R"]}` as `pairs.json`. Map anatomical left first. Run from the suite root.
+
+```sh
+python -B scripts/rig_check.py bind.json --pairs pairs.json --tolerance 0.000001
+```
+
+Choose an absolute tolerance from measured numerical precision in the same units. The report gives each difference and the shortfall as a percentage of the longer segment. Review every unchecked name against the inventory. Missing, repeated or mismatched required pairs block approval. Only singletons and documented exceptions should remain unchecked. A pass covers the declared pairs only. A short upper arm and a long forearm can produce the right total reach. Repair the neutral landmarks, refit the mesh and rerun both the symmetry and motion checks.
+
 ## Verify Fixed Lengths
 
 Record each rigid segment’s length from the approved bind skeleton before animation. Sample every adjacent pair on both sides in the same unscaled world units after the final runtime solve. Subtract the start joint position from the end joint position for each frame. Remove only fixed scene placement and unit conversion. Normalizing vectors or dividing by animated scale would conceal stretching.

@@ -9,6 +9,10 @@ Map the actual anatomy first. For digitigrade legs, extra limbs, wings or mechan
 
 Keep the approved rest mesh and work on a skinned copy. Inspect units, rest transforms, bind matrices and bone hierarchy. Locate paired joints in anatomical space before applying the pose. Fit hips inside the pelvis, knee axes through the leg, ankles at the malleoli and toe pivots under the ball of each foot. Mirror the complete neutral feet and boots, including thickness, soles, closure placement and pivots. Preserve outward toe rotation separately.
 
+## Check Paired Bind Lengths
+
+Use the neutral construction pose, typically an empty-handed A-pose. Before skinning and again on export, compare every matching left and right joint-to-joint length in the same physical frame. Verify upper arms and forearms independently, then thighs, shins and other paired segments. A fixed but unequal pair can pass a motion test. Resolve unexplained differences before posing. Run `scripts/rig_check.py bind.json --pairs pairs.json --tolerance VALUE` from the suite root with declared left/right names and measured precision. Review unpaired entries and document real exceptions.
+
 ## Bind and Stress the Rig
 
 Use continuous weights for skin and cloth. Bind a rigid shell, raised trim and its fasteners as one part. Limit blending to concealed overlaps. A shin plate should follow the shin all the way down to the ankle guard. Let overlapping guards articulate over the boot. Test deep bends, toe-off, twist and both sides of the stride with removable layers hidden and shown.
@@ -27,4 +31,4 @@ If a target exceeds reach, change timing, flight, joint angles or shared body po
 
 ## Shared Tools
 
-For the full suite, locate `l2-2d-to-3d-character-forge` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/rigging.md`, `references/motion.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.
+For the full suite, locate `l2-2d-to-3d-character-forge` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/reference-set.md`, `references/rigging.md`, `references/motion.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.

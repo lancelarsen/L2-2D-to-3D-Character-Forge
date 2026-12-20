@@ -1,10 +1,42 @@
 import unittest
 
 import numpy as np
-from rig_check import measure
+from rig_check import check_pairs, measure
 
 
 class RigCheckTest(unittest.TestCase):
+    def test_stable_motion_can_conceal_a_bad_bind(self):
+        lengths = {"a": 3, "b": 4, "c": 5, "d": 4, "spine": 1}
+        samples = {k: [[0, n, 0], [n, 0, 0]] for k, n in lengths.items()}
+        self.assertTrue(measure(samples, 0, lengths)["passed"])
+        pairs = {"upper": ["a", "b"], "lower": ["c", "d"]}
+        result = check_pairs(lengths, pairs, 0)
+        self.assertFalse(result["passed"])
+        self.assertEqual(result["pairs"]["upper"]["difference"], 1)
+        self.assertEqual(result["pairs"]["upper"]["shortfall_percent"], 25)
+        self.assertEqual(result["unchecked"], ["spine"])
+        self.assertFalse(result["pairs"]["lower"]["passed"])
+
+    def test_bind_symmetry_control_and_threshold(self):
+        lengths = {"left": 100, "right": 101, "other": 99}
+        pairs = {"wing": ["left", "right"]}
+        self.assertTrue(check_pairs(lengths, pairs, 1)["passed"])
+        self.assertFalse(check_pairs(lengths, pairs, .999)["passed"])
+        self.assertTrue(check_pairs({"left": 5, "right": 5}, pairs, 0)["passed"])
+
+    def test_missing_or_ambiguous_pairs_fail(self):
+        for pairs in (None, {}, {"": ["a", "b"]}, {"p": "ab"}, {"p": ["a"]},
+                      {"p": ["a", "a"]}, {"p": ["a", "x"]}, {"p": ["a", None]},
+                      {"p": ["a", "b"], "q": ["b", "a"]}):
+            with self.subTest(pairs=pairs), self.assertRaises(ValueError):
+                check_pairs({"a": 2, "b": 2}, pairs, 0)
+        for length in (0, -1, np.inf, np.nan, True, "1"):
+            with self.subTest(length=length), self.assertRaises(ValueError):
+                check_pairs({"a": length, "b": 1}, {"p": ["a", "b"]}, 0)
+        for tolerance in (-1, np.inf, np.nan, True, None):
+            with self.subTest(tolerance=tolerance), self.assertRaises(ValueError):
+                check_pairs({"a": 1, "b": 1}, {"p": ["a", "b"]}, tolerance)
+
     def test_rotations_preserve_bind_lengths(self):
         data = {"thigh": [[3, 4, 0], [0, 0, -5]], "shin": [[0, 2, 0], [-2, 0, 0]]}
         result = measure(data, .001, {"shin": 2, "thigh": 5})

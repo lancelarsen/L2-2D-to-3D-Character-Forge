@@ -7,6 +7,8 @@ description: Build or refine a static editable 3D model from multiple drawings o
 
 Inventory the supplied views and preserve the originals. Record scale, axes, support plane, camera projections, crop bounds and uncertainty. Register reliable landmarks across views. Keep depth unresolved when the available rays cannot establish it.
 
+Use the neutral construction view for proportions and the approved hero for identity. Start with relaxed, empty hands. Inspect a fitted underlayer wherever the kit hides anatomy. Match each corresponding limb segment in neutral 3D, then fit layers and props. Validate the neutral silhouette before reproducing the action. Record any depth inferred from posed art.
+
 ## Build in Parts
 
 Block out the silhouette and negative spaces. Keep the face, hands, feet, fitted layers, props and removable ornaments separately editable. Fit local forms before attaching them. Choose the better observed side for genuinely paired anatomy, reflect in a neutral local frame, then pose each side. Match both mounting positions, sizes, relief and engraved paths. Preserve handed objects, text and deliberate wear.
@@ -23,4 +25,4 @@ Use Godot and a separate saved mesh by default. Compare clay, surface IDs and pa
 
 ## Shared Tools
 
-For the full suite, locate `l2-2d-to-3d-character-forge` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/sculpt.md`, `references/static-passes.md`, `references/tools.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.
+For the full suite, locate `l2-2d-to-3d-character-forge` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/reference-set.md`, `references/sculpt.md`, `references/static-passes.md`, `references/tools.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.

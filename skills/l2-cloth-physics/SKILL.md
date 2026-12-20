@@ -7,6 +7,8 @@ description: Fit and simulate cloth, capes, robes, belts, sashes or layered garm
 
 Record the rest drape with wind off. Trace the fastening points, free edges, lining, trim and layer order. Fit the inner clothing against the body before solving the outer layers. Give each independently moving panel its own constraints.
 
+Compare the fitted construction layer with the fully dressed view. Use separate garment studies to identify lining, folds, free edges and sewn or pinned attachments. Validate the still drape before posing. Never infer a wider body or different limb length from a flared garment.
+
 ## Drape and Movement
 
 Start a shoulder cape with the actual clasps and a center attachment if supported by its design. Leave the rest free. Fit a robe close through the waist and thighs with local clearance around the moving leg. Avoid an inflated circular collision volume. Let a belt panel hang centrally in still air. Separate left and right panels and account for the raised knee, trailing heel and adjacent plates.
@@ -19,4 +21,4 @@ Compare still air, several wind speeds and direction changes. Scrub contact, toe
 
 ## Shared Tools
 
-For the full suite, locate `l2-2d-to-3d-character-forge` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/cloth.md`, `references/motion.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.
+For the full suite, locate `l2-2d-to-3d-character-forge` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/reference-set.md`, `references/cloth.md`, `references/motion.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.

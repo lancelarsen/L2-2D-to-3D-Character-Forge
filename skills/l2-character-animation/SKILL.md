@@ -7,6 +7,8 @@ description: Create, retime or repair character motion, including Walk, Run, Lim
 
 Start from a verified rig. Map the actual support sequence for the species or mechanism. Replace human heel strikes and alternating steps with its contact events. Identify forward, ground, scale, cycle duration, left and right contacts, toe release and total travel. Keep a clean copy of each approved clip. Adapt motion to body proportions, mass, carried equipment and personality.
 
+Check the neutral figure and matching left and right bind lengths before recreating gestures. Use the signature pose sheet for attitude and contact. Fit the hands to props or spell sockets without changing segment lengths. Preserve the neutral bind when applying a posed reference.
+
 ## Author the Motion
 
 For Walk, roll heel to toe, transfer weight over the stance leg, rotate pelvis and shoulders in opposition and keep lateral sway modest. Let the head follow the chest with restrained lag and a stable gaze. For Run, check support, flight, bent-knee recovery, opposite arm timing and landing under the body. A longer stride can spend more time airborne. Keep stance speed matched to ground travel and ease back into the next contact without freezing.
@@ -25,4 +27,4 @@ If a target exceeds reach, change timing, flight, joint angles or shared body po
 
 ## Shared Tools
 
-For the full suite, locate `l2-2d-to-3d-character-forge` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/motion.md`, `references/rigging.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.
+For the full suite, locate `l2-2d-to-3d-character-forge` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/reference-set.md`, `references/motion.md`, `references/rigging.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.
