@@ -460,7 +460,7 @@ function setupActions(item) {
   const actions = item.motion?.actions, list = $("#actions");
   list.replaceChildren();
   list.hidden = !actions?.length;
-  $("#gaits").hidden = !list.hidden;
+  $("#gaits").hidden = !list.hidden && !item.motion.locomotion;
   for (const {id,label} of actions ?? []) {
     button(list,label,()=>movement(id)).dataset.gait = id;
   }
@@ -472,7 +472,10 @@ function setupActions(item) {
   } else link.removeAttribute("href");
 }
 function showActionControls() {
-  $("#actionControls").hidden = !motion || !actionFor();
+  const moving=state.current?.motion?.locomotion && !isSpin() && !fixedView() && !actionFor();
+  $("#actionControls").hidden = !motion || !(actionFor() || moving);
+  $("#match").hidden = $("#effects").hidden = !!moving;
+  $("#reverse").hidden = state.view==="jump";
   if ($("#actionControls").hidden) return;
   $("#reverse").setAttribute("aria-pressed",motion.reverse);
   $("#effects").textContent = motion.hideFX ? "Show Magic" : "Hide Magic";
@@ -495,7 +498,7 @@ $("#match").onclick = () => {
   showCycle();
 };
 function updateAction(key,value) {
-  if (!motion || !actionFor()) return;
+  if (!motion || $("#actionControls").hidden) return;
   motion[key] = value;
   showActionControls();
   requestDraw();
@@ -751,6 +754,8 @@ function movement(gait, q, leg) {
     motion.pitch = 0;
   } else if (gait === "spin") spinAngle(fresh ? bound(q?.get("angle"),0,360) : (450-motion.yaw)%360);
   else if (!fresh && (isSpin() || fixedView() || gait === "jump" || state.view === "jump")) motion.phase = 0;
+  const newGait = state.current.motion.locomotion && !action && !fixed && gait!=="spin";
+  const resetGaitCamera = newGait && !fresh && (actionFor() || isSpin() || fixedView());
   const leavingAction = !!actionFor() && !action;
   state.view = gait;
   if (action) {
@@ -758,6 +763,9 @@ function movement(gait, q, leg) {
     motion.yaw = bound(q?.get("yaw") ?? 90,-360,360);
     motion.pitch = bound(q?.get("pitch") ?? actionPitch,-88,88);
     motion.phase = bound(q?.get("phase") ?? action.pose,0,1);
+  } else if (resetGaitCamera) {
+    subject.fit(false);
+    motion.phase=0;
   } else if (leavingAction && isSpin()) motion.pitch = homePitch;
   if (state.current.motion.actions && !q) {
     sheet(state.gear?.outfit==="linen" ? 1 : action?.sheet ?? 0);
@@ -886,7 +894,7 @@ function choose(id, q) {
   $(".rail").hidden = !!v;
   markView();
   subject.fit(false);
-  if (!q?.has("sheet") && state.current.motion?.actions) sheet(0);
+  if (!q?.has("sheet") && state.current.motion?.actions) sheet(v?.sheet ?? 0);
   if(v) {
     subject.img.src=v.src;
     subject.img.alt=state.current.name+" · "+v.label;
@@ -950,7 +958,8 @@ function select(item,q=new URLSearchParams()) {
   setupActions(item);
   $("#movement").hidden = !item.motion?.src || captureOnly.has(item);
   $("#detailGroup h3").textContent = item.motion?.gear ? "Original Detail Captures" : "Model Details";
-  $('[data-gait="jump"]').hidden = !item.motion?.jump;
+  const canJump = item.motion?.jump || item.motion?.locomotion?.Jump;
+  $('[data-gait="jump"]').hidden = !canJump;
   picker.value=item.id;
   $("#name").textContent=item.name;
   $("#collection").textContent=item.collection;
@@ -964,6 +973,7 @@ function select(item,q=new URLSearchParams()) {
     const detail=order(v)===360;
     const b=button($(detail?"#special":"#standard"),"",()=>choose(v.id));
     b.dataset.view=v.id;
+    if (v.sheet!=null) b.dataset.sheet=v.sheet;
     if(detail){
       const thumb=new Image();
       thumb.alt=""; thumb.loading="lazy"; thumb.decoding="async"; thumb.fetchPriority="low";
@@ -984,8 +994,8 @@ function select(item,q=new URLSearchParams()) {
   const defaultSheet = state.gear?.outfit==="linen" ? 1 : gaitSheet ?? 0;
   sheet(Math.round(bound(q.get("sheet") ?? defaultSheet,0,item.art.length-1)));
   const gait = q.get("view");
-  const supported = item.motion?.actions?.length ? actionFor(gait) :
-    Object.hasOwn(gaitNames,gait) && (gait !== "jump" || item.motion?.jump);
+  const cycles = !item.motion?.actions?.length || item.motion.locomotion;
+  const supported = actionFor(gait) || (cycles && Object.hasOwn(gaitNames,gait) && (gait !== "jump" || canJump));
   if (gait !== "spin" && !$("#movement").hidden && supported) movement(gait,q);
   else choose(gait,q);
   artwork.restore(q); subject.restore(q);

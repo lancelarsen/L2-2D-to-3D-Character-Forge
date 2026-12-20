@@ -10,6 +10,30 @@ import { create, fitGear } from "./stage.js";
 import { jumpFrame } from "./jump.js";
 import { readWind, sampleWind } from "./wind.js";
 import { readBoneWind, attachBoneWind } from "./bone-wind.js";
+import { jumpPhase, remapStep } from "./travel.js";
+
+test("jump duration follows the selected height and replay starts from a stable endpoint", () => {
+  for (const height of [.1, .25, .3065625, .4, .6]) {
+    const air = Math.sqrt(8*height/9.81);
+    const apex = jumpPhase(0, .5+air/2, height);
+    assert.ok(Math.abs(apex-.5)<1e-12);
+    assert.equal(jumpPhase(apex, .5+air/2, height), 1);
+    assert.equal(jumpPhase(1, 0, height), 1);
+    assert.equal(jumpPhase(1, .016, height), 1);
+    assert.equal(jumpPhase(.25, 0, height), .25);
+  }
+});
+
+test("changing limp side and severity keeps the pose on the same step", () => {
+  const a={stride:.7, contact:.65}, b={stride:1, contact:.44};
+  assert.equal(remapStep(a,b,0), 0);
+  assert.equal(remapStep(a,b,a.contact), b.contact);
+  for (const p of [.1,.45,.65,.75,.95,1]) {
+    const t=remapStep(a,b,p);
+    assert.ok(Math.abs(remapStep(b,a,t)-p)<1e-12);
+    assert.equal(remapStep(a,undefined,p),p);
+  }
+});
 
 test("equipment keeps shared fittings, the base and the original surface counts", () => {
   const gear = {slots:[

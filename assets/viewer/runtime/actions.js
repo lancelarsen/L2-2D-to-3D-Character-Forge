@@ -1,5 +1,5 @@
-// Stationary clips keep the artist's own skeleton, phase, FX and cloth tracks.
-// They do not have a stride length, root travel or support-contact retiming.
+// Play gestures and optional in-place locomotion on a shared character rig.
+import { jumpPhase, remapStep, travelStage } from "./travel.js";
 import {
   AdditiveBlending, AnimationMixer, CanvasTexture, DirectionalLight, HemisphereLight,
   Mesh, MeshBasicMaterial, OrthographicCamera, PlaneGeometry, PointLight, Sprite,
@@ -172,8 +172,16 @@ function studio(scene, rig) {
     scene.add(light);
     return light;
   });
-  return (time, visible, outfitOnly) => {
-    for (const o of shadows) o.visible = !outfitOnly;
+  const feet = ["R","L"].map(k => rig.getObjectByName(k+"_Toes"));
+  return (time, visible, outfitOnly, traveling) => {
+    shadows.forEach((o,i) => {
+      o.visible = !outfitOnly && (i>0 || !traveling);
+      const toe = feet[i-1];
+      if (!toe) return;
+      toe.getWorldPosition(o.position);
+      o.material.opacity = .88*Math.exp(-11*Math.max(0,o.position.y-.047));
+      o.position.y=.001;
+    });
     for (const o of effects) o.visible = visible && !outfitOnly && o.scale.x > .001;
     glints.forEach((g,i) => g.material.opacity = .52+.23*Math.sin(4*time+2*i));
     for (const light of lights) {
@@ -184,16 +192,21 @@ function studio(scene, rig) {
   };
 }
 
-export function actionStage(canvas, scene, renderer, gltf, calm, equip, stats, dispose) {
+export function actionStage(canvas, scene, renderer, gltf, calm, equip, stats, dispose, tracks, studioFloor) {
   const rig = gltf.scene, mixer = new AnimationMixer(rig);
   const camera = new OrthographicCamera(-1,1,1,-1,.01,24);
   const centre = new Vector3(), lights = studio(scene,rig);
   const nodes = rig.getObjectByName("Hips")?.children.filter(n=>n.name.startsWith("Weave_")) ?? [];
   const cloth = nodes.length && nodes.length%40===0 ? breeze(nodes,calm) : null;
+  const travel=tracks && travelStage(scene,rig,tracks,studioFloor,nodes);
   let current, action, w, h;
   return {
     stats, dispose, hasCalm:!!calm,
     select(name,phase) {
+      if (travel) {
+        travel.restore();
+        phase=remapStep(tracks[current?.name],tracks[name],phase);
+      }
       cloth?.restore();
       mixer.stopAllAction();
       cloth?.reset();
@@ -211,22 +224,32 @@ export function actionStage(canvas, scene, renderer, gltf, calm, equip, stats, d
       if (width !== w || height !== h) renderer.setSize(w=width,h=height,false);
       equip(view.gear);
       let phase = view.phase;
+      const moving=tracks?.[current?.name], jumping=current?.name==="Jump";
+      travel?.restore();
+      let step=0;
       if (current) {
         const delta = view.playing ? dt*view.speed : 0;
-        phase = advance(phase,delta,current.duration,1,view.reverse);
+        step=(view.reverse ? -1 : 1)*delta/current.duration;
+        phase = jumping ? jumpPhase(phase,delta,view.height) :
+          advance(phase,delta,current.duration,1,view.reverse);
         cloth?.restore();
         action.time = Math.min(phase*current.duration,current.duration-1e-7);
         mixer.update(0);
         cloth?.apply(current,action.time,delta,view.breeze);
       }
-      lights(current ? action.time : 0,!!current && !view.hideFX,view.gear?.outfit==="only");
+      travel?.draw(current?.name,view,phase,step);
+      lights(current ? action.time : 0,!!current && !moving && !view.hideFX,view.gear?.outfit==="only",moving);
       const a = view.yaw*Math.PI/180, b = view.pitch*Math.PI/180;
       const aspect = w/h;
-      const y = Math.max(current ? 1.22 : 1.14,(current ? .99 : .68)/aspect)/view.zoom;
+      const span=jumping ? view.length*.5 : 0;
+      const elevation=jumping ? view.height : 0;
+      const vertical=moving ? 1.145+elevation*.47+(span+.24)*Math.abs(Math.sin(b)) : current ? 1.22 : 1.14;
+      const horizontal=moving ? 1.14+span : current ? .99 : .68;
+      const y = Math.max(vertical,horizontal/aspect)/view.zoom;
       const x = y*aspect;
       camera.left = x*(-1-2*view.x); camera.right = x*(1-2*view.x);
       camera.top = y*(1+2*view.y); camera.bottom = y*(-1+2*view.y);
-      centre.set(0,current ? .931 : 1.013,0);
+      centre.set(0,moving ? .966+elevation*.47 : current ? .931 : 1.013,moving ? -.205 : 0);
       camera.position.set(-Math.cos(a)*Math.cos(b),Math.sin(b),Math.sin(a)*Math.cos(b)).multiplyScalar(5).add(centre);
       camera.lookAt(centre);
       camera.updateProjectionMatrix();

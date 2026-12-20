@@ -253,3 +253,24 @@ output{color:var(--gold);min-width:40px;text-align:right;font-weight:650;font-va
 @media(max-width:355px){#artPrompt svg,#art .caption:has(#artPrompt:not([hidden])) .badge{display:none}}
 @media(max-width:370px){nav{gap:8px}.tools button.reset{width:35px}.wrap{width:calc(100% - 16px)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Characters with both travel and signature gestures use the same movement group. */
+#gaits:not([hidden]) + #actions:not([hidden]){margin-top:8px}
+#actionControls:has(#reverse[hidden]) #airControl{grid-column:1/-1}
+@media(min-width:686px){
+ #art:has(.sheet:nth-child(5)) .viewport{left:134px;right:62px}
+ #art:has(.sheet:nth-child(5)) #pages{flex-flow:row wrap;gap:4px;width:120px}
+ #art:has(.sheet:nth-child(5)) #pages button{flex:1 0 48%;padding:5px 3px}
+}
+@media(min-width:1171px){
+ #art:has(.sheet:nth-child(5)) .viewport{left:172px;right:172px}
+ #art:has(.sheet:nth-child(5)) .caption>span:nth-child(2){display:none}
+ #art:has(.sheet:nth-child(5)) #pages{width:145px}
+}
+@media(max-width:685px){
+ #pages:has(.sheet:nth-child(5)){width:calc(100% - 12px);gap:3px;justify-content:center}
+ #pages:has(.sheet:nth-child(5)) button{font-size:clamp(.72rem,3.3vw,.8rem);padding:7px clamp(2px,1.04vw,5px)}
+}
+@media(min-width:686px) and (max-width:870px){
+ #movement:has(#actions:not([hidden])) #motionControls{grid-row:2/4}
+}

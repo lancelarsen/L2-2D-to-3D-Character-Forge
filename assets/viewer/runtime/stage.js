@@ -354,7 +354,7 @@ export async function create(canvas, motion, signal) {
       }
       renderer = new WebGLRenderer({canvas, context:gl, alpha:true, antialias:true});
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
-      return actionStage(canvas, scene, renderer, gltf, calm, equip, stats, dispose);
+      return actionStage(canvas, scene, renderer, gltf, calm, equip, stats, dispose, motion.locomotion, studioFloor);
     }
     const mixer = new AnimationMixer(gltf.scene);
     const cycle = new Stride(mixer, gltf.animations, motion.strides, motion.contacts);
