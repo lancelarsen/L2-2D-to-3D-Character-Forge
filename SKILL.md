@@ -139,6 +139,8 @@ Record view-specific findings in `inspection/notes.json`. Fix visible errors in 
 
 ## Bake and Verify the Saved Model
 
+Run `python scripts/mesh_integrity.py model.glb` from the suite on every saved export. Require a watertight mesh, zero open edges, zero degenerate triangles and consistent face winding for every solid. Check the close-up in paint and clay with covering parts hidden and restored. A closed mesh can still have a spike. Fit each visible contour only to the part that creates it. See `references/quality.md` in the suite.
+
 After the geometry and swaps pass, bake the changed model at final quality. Reuse the project's settings. Choose density and texture resolution according to the smallest real features, close-up distance and runtime budget. Keep a detailed editable master if a lighter runtime copy is needed.
 
 Reopen the saved resource in the target engine. Repeat the full AI inspection on fresh final captures, outfit changes and relevant motion checks. Confirm scale, axes, pivot, shading, UVs, texture resolution, normals, part tags and attachment behavior survived export. Inspect both detail and normal viewing distances. When delivering a build, [check the exported asset](references/tools.md#verify-the-delivered-model) against the reviewed resource. Report desktop and device evidence separately.

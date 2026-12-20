@@ -15,6 +15,8 @@ For a character with interchangeable clothes, reload the saved body without any 
 
 ## Inspect the Surface
 
+Run `python scripts/mesh_integrity.py model.glb` from the suite on every saved export. Require a watertight mesh, zero open edges, zero degenerate triangles and consistent face winding for every solid. Check the close-up in paint and clay with covering parts hidden and restored. A closed mesh can still have a spike. Fit each visible contour only to the part that creates it. See `references/quality.md` in the suite.
+
 Compare every comparable reference in paint and clay. Report per-view silhouette and landmark errors and identify the worst region. Inspect a full rotation, intermediate angles, underside and close-ups. Compare local mirrored shapes in neutral pose, including boots, soles, buckles, armor decoration, engraving, insets and attachment positions. Mask intentional asymmetry explicitly. Inspect normals, seams, UVs, material IDs, flicker, dark projection artifacts and lost detail.
 
 ## Inspect Every Attachment

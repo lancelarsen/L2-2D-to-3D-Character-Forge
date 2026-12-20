@@ -10,6 +10,23 @@ For an exported view omit `--opposing` and compare the reference mask to each re
 
 Run this pass on every revision, including a material-only edit. Keep reports private. Finish the existing [inspection](inspection.md) and reference measurements as well.
 
+## Check Mesh Integrity and Hidden Surfaces
+
+Run `python scripts/mesh_integrity.py model.glb > integrity.json` with NumPy and trimesh installed. Save the file hash and results for each exported mesh. Any failed solid blocks approval. Report these four checks separately.
+
+- Watertight mesh. Every edge belongs to exactly two triangles.
+- Zero open edges. Record boundary and nonmanifold edge counts separately.
+- Zero degenerate triangles. Test for zero area, including repeated vertices. Inspect near-zero triangles at the working scale.
+- Consistent face winding. Adjacent triangles traverse a shared edge in opposite directions. Check outward normals separately.
+
+Check the original indices before any welding or repair. Inspect split seams and intentional open sheets separately. Record their intended boundaries, keep raw failures visible and never certify an open sheet as watertight. Check intersections and disconnected components separately.
+
+### Diagnose a Suspected Gap
+
+Reproduce the reported camera on the exact export. Compare paint, clay and the isolated surface from both rear obliques, profile, above and below. If a mark disappears in clay, inspect projected shadows, color seams and material sampling. If a ridge persists in clay, compare cross-sections and vertex displacement against the last clean surface. A smooth silhouette or passing topology report alone cannot establish the correct shape.
+
+Assign each silhouette sample to the visible part with a depth or part mask before moving vertices. Keep covered anatomy anchored to its verified shape. Hair can define the profile beyond the back, just as a beard can hide the chest. Never pull the underlying torso out to meet either outline. Fit the covering mesh independently. Reopen the export, hide and restore each layer, compare the same sections and retest neighboring surfaces and all four checks.
+
 ## Capture the Export
 
 The sweep saves painted and clay hand close-ups at the sides and in front of the chest. Check that every digit is in frame. Add dedicated [palm, back and edge views](hands.md#review-each-hand-on-export) for each hand. The preset crops can miss a raised hand or a long reach.

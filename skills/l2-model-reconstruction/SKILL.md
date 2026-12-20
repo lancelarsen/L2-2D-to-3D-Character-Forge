@@ -59,6 +59,8 @@ For a full build or broad refit, freeze the first complete standing model. Unles
 
 ## Bake and Compare
 
+Run `python scripts/mesh_integrity.py model.glb` from the suite on every saved export. Require a watertight mesh, zero open edges, zero degenerate triangles and consistent face winding for every solid. Check the close-up in paint and clay with covering parts hidden and restored. A closed mesh can still have a spike. Fit each visible contour only to the part that creates it. See `references/quality.md` in the suite.
+
 Use Godot and a separate saved mesh by default. Compare clay, surface IDs and painted views. Reject projected background, baked shadows, duplicate faces and seams. Keep approved engraving when removing dark patches. Compare silhouettes and landmarks per view at native resolution, including hands and obscured edges. Reopen the export and repeat the checks with identical cameras. Hand off the editable source, baked asset, part names, coordinate system, scale and measured differences.
 
 ## Shared Tools
