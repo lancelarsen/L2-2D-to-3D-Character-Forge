@@ -83,6 +83,8 @@ Save the body on its own before fitting the first outfit. [Remove and restore ea
 
 A full build gets [at least ten critical revisions after the baseline](references/static-passes.md), starting with the first complete model. [Check each attachment](references/static-passes.md#inspect-each-attachment) through the first bend. Continue until the full views, local contours and physical fit pass. Each revision gets a front, profile and back sheet, a critique and a targeted repair. Compare any two passes to see which one best matches each view. The [layer visibility check](scripts/layer_check.py) measures how much of a detail disappears behind a neighboring part.
 
+Finish with a [symmetry check on the exported and delivered models](references/quality.md#recheck-symmetry-before-delivery). Compare paired parts at rest and under matching loads, including the full surface, shading and joint weights.
+
 ## Choose a Skill
 
 Use `$l2-2d-to-3d-character-forge` to coordinate a complete build. For focused work, call a specialist directly. The orchestrator includes all nine workflows and the shared tools.

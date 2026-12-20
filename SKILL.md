@@ -179,3 +179,7 @@ For every new model and revision, open the verified `viewer.html` on Spin with t
 - Open the finished page offline. Check the comparisons, detail controls and rotation at desktop and narrow widths. Inspect the quarter turns and the angles between them. Correct capture or framing issues and regenerate the page after any model changes. Report any remaining gaps.
 
 Finish the [publishing steps](references/publishing.md#finish-each-model-turn) for an enabled Site after the final local review. Verify the deployed model link. If a check or deployment fails, preserve the last good viewer, report what remains local and give the specific blocker.
+
+## Recheck Symmetry Last
+
+Before sign-off, [verify every required pair twice](references/quality.md#recheck-symmetry-before-delivery). Reopen the finished export after optimization, then repeat on the actual delivered asset. Compare the complete mirrored surfaces, paint, normals and skin weights at rest and under matching loads. Review both sides in motion. Preserve documented asymmetry. Any change invalidates the affected checks. Missing evidence or an unexplained difference blocks approval.

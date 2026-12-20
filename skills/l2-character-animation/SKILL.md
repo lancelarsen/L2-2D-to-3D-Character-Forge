@@ -33,6 +33,10 @@ Never stretch or shorten a rigid segment to reach a target. Lock each adjacent j
 
 If a target exceeds reach, change timing, flight, joint angles or shared body position. Limit the requested reach if necessary. Check the evaluated pose after IK, blending and export across the entire stride range, including intermediate values and transitions. Block release on any length change beyond measured numerical precision or any detached socket. Report missing verification explicitly.
 
+## Recheck Symmetry Last
+
+Compare each side at matching points in the gait, including the stride limits. Check loaded, bent and extended poses on the saved and delivered rig. Review an intentional limp with equivalent test poses and preserve the different timing of each side. Follow the final symmetry checks in `references/quality.md`. Resolve mismatches and missing coverage before sign-off.
+
 ## Shared Tools
 
 For the full suite, locate `l2-2d-to-3d-character-forge` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/reference-set.md`, `references/hands.md`, `references/cloth.md`, `references/motion.md`, `references/rigging.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.

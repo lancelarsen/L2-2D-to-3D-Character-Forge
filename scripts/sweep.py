@@ -86,8 +86,11 @@ if __name__ == "__main__":
     from symmetry import check
     manifest = json.loads((args.folder / "frames.json").read_text())
     hashes = [sha for key, sha in manifest["files"].items() if key.lower().endswith(".glb")]
-    result = (check(args.symmetry, hashes) if args.symmetry else
-              {"passed": False, "gap": args.symmetry_gap})
+    try:
+        result = (check(args.symmetry, hashes, final=True) if args.symmetry else
+                  {"passed": False, "gap": args.symmetry_gap})
+    except (OSError, KeyError, ValueError) as error:
+        result = {"passed": False, "gap": str(error)}
     (args.folder / "symmetry.json").write_text(json.dumps(result, indent=2))
     from joint_landmarks import check as check_landmarks
     if args.landmarks:

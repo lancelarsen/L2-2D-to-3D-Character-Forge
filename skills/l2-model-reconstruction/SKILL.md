@@ -71,6 +71,10 @@ Run `python scripts/mesh_integrity.py model.glb` from the suite on every saved e
 
 Use Godot and a separate saved mesh by default. Compare clay, surface IDs and painted views. Reject projected background, baked shadows, duplicate faces and seams. Keep approved engraving when removing dark patches. Compare silhouettes and landmarks per view at native resolution, including hands and obscured edges. Reopen the export and repeat the checks with identical cameras. Hand off the editable source, baked asset, part names, coordinate system, scale and measured differences.
 
+## Recheck Symmetry Last
+
+Keep the approved side as the source for each exact pair. Simplify it once, then mirror the full mesh and its surface details. Check the entire contour around each join after export and again on the delivered asset. Follow the final symmetry checks in `references/quality.md`. Resolve mismatches and missing coverage before sign-off.
+
 ## Shared Tools
 
 For the full suite, locate `l2-2d-to-3d-character-forge` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/reference-set.md`, `references/faces.md`, `references/hands.md`, `references/cloth.md`, `references/sculpt.md`, `references/static-passes.md`, `references/tools.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.
