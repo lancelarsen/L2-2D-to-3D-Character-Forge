@@ -1,6 +1,6 @@
 ---
 name: l2-2d-to-3d-character-forge
-description: Coordinate a multi-view 2D-to-3D character or creature build or revision across design, reconstruction, rigging, animation, cloth, equipment, inspection and viewer delivery. Use for end-to-end work or requests spanning several stages.
+description: Coordinate a multi-view 2D-to-3D character or creature build or revision across design, reconstruction, hair, rigging, animation, cloth, equipment, inspection and viewer delivery. Use for end-to-end work or requests spanning several stages.
 ---
 
 # L2 2D to 3D Character Forge
@@ -21,12 +21,15 @@ Start from the latest approved asset. Identify the requested deliverable and rea
 |---|---|---|
 | [Character Design](skills/l2-character-design/SKILL.md) | `$l2-character-design` | Create or correct a 2D three-view turnaround, reusable art prompt or model brief for consistent 3D references. |
 | [Model Reconstruction](skills/l2-model-reconstruction/SKILL.md) | `$l2-model-reconstruction` | Build or refine a static editable 3D model from multiple drawings or photos. |
+| [Character Hair](skills/l2-character-hair/SKILL.md) | `$l2-character-hair` | Sculpt or compare hair, beards and manes, including attachment, flow, layering and tips in clay and paint. |
 | [Character Rigging](skills/l2-character-rigging/SKILL.md) | `$l2-character-rigging` | Fit or repair skeletons, skin weights, joints, foot pivots and rigid armor on an existing character. |
 | [Character Animation](skills/l2-character-animation/SKILL.md) | `$l2-character-animation` | Create, retime or repair character motion, including Walk, Run, Limp, Jump, stride controls, foot planting and gait transitions. |
 | [Cloth Physics](skills/l2-cloth-physics/SKILL.md) | `$l2-cloth-physics` | Fit and simulate cloth, capes, robes, belts, sashes or layered garments. |
 | [Modular Equipment](skills/l2-modular-equipment/SKILL.md) | `$l2-modular-equipment` | Build separate props, armor, shields, weapons, accessories and interchangeable loadouts with reliable mounts and unequipped states. |
 | [3D Inspection](skills/l2-3d-inspection/SKILL.md) | `$l2-3d-inspection` | Audit 3D assets and animated exports for reference mismatches, symmetry, clipping, surface loss, broken joints and regressions. |
 | [Model Viewer](skills/l2-model-viewer/SKILL.md) | `$l2-model-viewer` | Build or update a local 2D and 3D model viewer, camera and motion controls, review pages or a configured hosted gallery. |
+
+For visible hair, beards or manes, use [Character Hair](skills/l2-character-hair/SKILL.md) during reference review, reconstruction and inspection. Follow the same locks from root to tip in clay and paint before fitting clothing or headwear.
 
 For a prompt, stop after design. For a static asset, start at reconstruction, inspect and deliver. For a gait repair on a supplied rig, inspect the failing frame first, then check rigging and animation. Only revisit cloth or equipment affected by the change. Skip unavailable or irrelevant stages and identify concrete blockers.
 

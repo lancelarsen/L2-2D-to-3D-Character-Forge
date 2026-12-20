@@ -60,6 +60,8 @@ Count the digits and claws on each side in every unobstructed view. Check thumb 
 
 For each visible face in a full build, save a dedicated portrait study. Show one level square front, true profile, 45° three-quarter and rear at a common scale. Keep age, expression, gaze relative to the head and side-specific markings fixed. Show attachment roots and an unobstructed version when necessary. Reuse approved studies, label missing angles and separate temporary hair changes from the intended design.
 
+Use the reference step in `$l2-character-hair` for hairstyles, beards and manes. Show the part, direction, overlaps, silhouette gaps and ends consistently across the portrait views. When a hat obscures the crown, show it uncovered as well.
+
 ## Create the Turnaround
 
 Start with a fixed camera instruction and a separate subject brief. If the user wants only a prompt, deliver the two blocks and stop. If they want art, generate the sheet with the available image tool and review the result before modeling.

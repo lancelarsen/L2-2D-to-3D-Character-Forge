@@ -37,6 +37,10 @@ Use feature limits and visual identity to decide when to stop. Keep the baseline
 
 Before handoff or the first outfit, run `face_check.py --verify` with the saved notes and `--asset` pointing to the actual delivery file. Include the plan, baseline and candidate paths as positional arguments. This applies to standalone GLBs and custom viewers. Show the original, previous and revised portraits together. Check the shape in clay, compare local features in paint and disclose individual regressions. Keep the model in review if any face lacks current evidence or fails a check.
 
+## Sculpt Hair and Beards
+
+Use `$l2-character-hair` for hair, manes and facial hair. Preserve the underlying head and back. Build primary locks in clay and check the overlap, taper and depth through a turn before painting finer strands. See `references/tools.md` for the swept lock example.
+
 ## Verify Each Hand and Foot
 
 Before modeling, compare opposing 2D views of each pose on a fixed, landmark-registered canvas. Use `scripts/reference_masks.py --opposing` in the suite and follow `references/quality.md`. Preserve originals, masks, scale, centerline and registration evidence. Resolve conflicts in the source art before fitting. Never shift individual parts to clear a failed score.

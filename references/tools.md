@@ -91,6 +91,30 @@ Keep the previous capture, preview and final in three sibling folders under one 
 - Set `"metric": "detail"` on an internal region such as a face or emblem. The tool also falls back to detail edges when there is too little silhouette. These are distances between local contrast peaks at source scale. Lighting, paint and texture can move the peaks. Check named landmarks, visibility and clay before changing geometry.
 - A separate study in a different pose cannot serve as an aligned reference. Scores use the corresponding registered main camera crop. Extra cameras and Spin use displacement of earlier edges in view or frame pixels. Spin uses up to 192 earlier edge points at each matching angle, converted using the fixed pivot and orthographic scale. Missing angles stay unscored. None of these displacements proves accuracy.
 
+## Build a Hair Lock
+
+Use [Character Hair](../skills/l2-character-hair/SKILL.md) to plan the layers. For solid sculpted locks, run this example from the suite root with NumPy and trimesh installed. It makes one curved lock in arbitrary local units. Replace the guide with the subject's own measurements.
+
+```python
+from scripts.hair_lock import sweep_lock
+
+guide = [
+    (0.00,  0.00, 0.00, 0.07),
+    (0.10, -0.38, 0.06, 0.16),
+    (-0.08, -0.82, 0.10, 0.14),
+    (0.11, -1.20, 0.06, 0.10),
+    (0.07, -1.43, 0.13, 0.06),
+    (-0.10, -1.53, 0.15, 0.025),
+    (-0.18, -1.46, 0.15, 0.006),
+]
+mesh = sweep_lock(guide, front=(0, 0, 1), depth=0.62, twist=0.5, phase=0.8)
+mesh.export("curl.glb", include_normals=True)
+```
+
+Each point gives local X, Y, Z and positive half-width. Start inside the supporting form. Aim `front` away from the scalp, clear of the first tangent. The depth ratio flattens the section. Twist rotates the section along the curve in radians. The ridge amplitude and phase vary the shallow grooves. Use `ridge=0` for a smooth section. End with a small positive width so the cap has area.
+
+Keep the guides in the editable source. Vary the bends, crossings and end heights of adjacent guides. Add a finer path only where it separates from its parent. Inspect each tight turn for overlap, reduce the width or ease the curve as needed and check the assembled roots. Run `python scripts/mesh_integrity.py curl.glb` on the saved example and repeat on the final assembly.
+
 ## Measure an Attachment
 
 A good whole-body mean can conceal a sharp bend. For each visible join with matching art, put two scans in the profile camera's `details`. Keep the first on the root and first bend, the second on an adjacent section of the same edge that should stay unchanged. These example rectangles use `[x, y, width, height]` in the source crop. Choose limits from the actual scale and uncertainty before changing the mesh.

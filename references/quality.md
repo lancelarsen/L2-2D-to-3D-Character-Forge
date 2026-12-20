@@ -29,6 +29,10 @@ Reproduce the reported camera on the exact export. Compare paint, clay and the i
 
 Assign each silhouette sample to the visible part with a depth or part mask before moving vertices. Keep covered anatomy anchored to its verified shape. Hair can define the profile beyond the back, just as a beard can hide the chest. Never pull the underlying torso out to meet either outline. Fit the covering mesh independently. Reopen the export, hide and restore each layer, compare the same sections and retest neighboring surfaces and all four checks.
 
+### Check Hair and Beard Shape
+
+Follow [Character Hair](../skills/l2-character-hair/SKILL.md#compare-the-saved-result) for each visible hairstyle, mane and beard. A whole-head crop can include the skull, face and neck. Use separate masks for hair and beard. Inspect the internal shapes in clay even when both outlines pass. Record a missing curl, exposed root, abrupt seam or fused group of tips as a visual failure.
+
 ## Capture the Export
 
 The sweep saves painted and clay hand close-ups at the sides and in front of the chest. Check that every digit is in frame. Add dedicated [palm, back and edge views](hands.md#review-each-hand-on-export) for each hand. The preset crops can miss a raised hand or a long reach.
