@@ -66,6 +66,20 @@ class FaceTest(unittest.TestCase):
         save(self.plan, self.config)
         return measure(self.plan, self.before, self.after)
 
+    def test_styled_portrait_alone_cannot_clear_head_review(self):
+        report = self.report()
+        self.assertIn("head_base", report["checks"])
+        notes = {"review_id": report["review_id"], "checks": {
+            k: {"decision": "pass", "observed": "Portrait observation about " + k}
+            for k in report["checks"] if k != "head_base"
+        }}
+        with self.assertRaisesRegex(ValueError, "Inspection IDs changed"):
+            verify(report, notes)
+        notes["checks"]["head_base"] = {
+            "decision": "fix", "observed": "The exposed nape shows a circular seam below the ear."}
+        with self.assertRaisesRegex(ValueError, "head_base"):
+            verify(report, notes)
+
     def test_thresholds_require_visual_review_and_a_fixed_baseline(self):
         report = self.report()
         save(self.after / "face-report.json", report)

@@ -11,7 +11,7 @@ For a full character reconstruction or broad refit, follow the Forge guide in `r
 
 ## Choose the Work
 
-For broad requests for new 2D character images, follow [Character Design](skills/l2-character-design/SKILL.md#choose-the-scope-and-check-delivery) through the complete eight-part reference set, including minimal clothing, hands, feet and face. Respect narrower requests.
+For broad requests for new 2D character images, follow [Character Design](skills/l2-character-design/SKILL.md#choose-the-scope-and-check-delivery) through the complete nine-part reference set. Show the styled portrait and a [matching study without hair](references/faces.md#head-without-hair) alongside the construction, hand and foot studies. Respect narrower requests.
 
 For character or creature design interviews, start with [Character Design](skills/l2-character-design/SKILL.md). Automatically show eight numbered image variations for each open visual choice before asking one question in chat. Carry the selected design into the next round.
 
@@ -46,7 +46,7 @@ For every full build, create or reuse two separate, high-resolution 2D reference
 
 For tails, wings, horns and other projecting parts, include the fixed pose instructions in the [turnaround prompt](references/turnaround.md#fixed-instructions). [Check the root, bends and tip](references/turnaround.md#check-the-sheet-before-modeling) across views before using the sheet for geometry.
 
-Fully model and verify the base body first, including surfaces hidden by clothing. Save it as a reusable asset with no armor, robes, boots or props. Keep the approved face, hair, hands, feet and other anatomy when changing class or clothing. [Fit and remove each outfit](references/equipment.md#start-with-one-body) on that same body and verify that the original three views return. Use extra studies for obscured anatomy. Keep the eight-choice interview for open design decisions only. Reuse settled choices.
+Fully model and verify the base body first, including surfaces hidden by clothing. Save it as a reusable asset with no armor, robes, boots or props. Keep the approved face, hair, hands, feet and other anatomy when changing class or clothing. [Fit and remove each outfit](references/equipment.md#start-with-one-body) on that same body and verify that the original three views return. Check the bare head, ears and neck before fitting hair. Save each hairstyle separately, then remove and refit it on the same head before delivery. Keep the eight-choice interview for open design decisions only. Reuse settled choices.
 
 For a humanoid, default to a relaxed A-pose with arms about 35 degrees from downward vertical, fingers apart and flat parallel feet. Use a required T-pose or the creature's own neutral stance when appropriate. Verify the unposed figure before fitting the kit and recreating the action pose. For a 2D-only request, save and review the requested art and prompts, then stop.
 

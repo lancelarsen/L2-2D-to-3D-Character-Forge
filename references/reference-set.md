@@ -1,6 +1,6 @@
 # Character Reference Set
 
-Use the five core sheets plus the required anatomy studies for a full character design intended for modeling. Keep any approved art that already answers a question. When asked for one sheet or a prompt, deliver that scope. For a 2D request, stop after the artwork and its review.
+Use five core sheets plus four detail studies (hands, feet, styled head and head without hair) for a full character design intended for modeling. Keep any approved art that already answers a question. When asked for one sheet or a prompt, deliver that scope. For a 2D request, stop after the artwork and its review.
 
 ## What Each Sheet Establishes
 
@@ -12,7 +12,7 @@ Use the five core sheets plus the required anatomy studies for a full character 
 | 4. Equipment and Effects | Each detachable item in useful local views, its grip or mount, and separate spell studies | Size, depth, handedness, orientation, contact points, sockets and removable effects |
 | 5. Signature Poses | The same character performing a few defining gestures, with the right kit for each | Attitude, limits of reach, contact, balance and the final composition |
 
-For each visible face add a [dedicated portrait study](faces.md#establish-the-portrait) at one scale in square front, profile, three-quarter and rear views. Use the approved face for identity even if other sheets temporarily expose the ears or neck.
+For each visible head, show [styled and hair-free studies](faces.md#head-without-hair) with matched framing in square front, profile, three-quarter and rear views. Compare ear placement, jaw and neck with the hair removed. Keep the approved portrait as the identity reference when fitting another hairstyle.
 
 Use detail studies for small or obscured features such as horn roots, tails, hair, hems or mechanisms. Preserve the approved design and label any inferred reverse or hidden construction. Skip irrelevant parts. A caster without a weapon may need a spell core, halo and hand-contact study. Do not add a weapon to fill the page.
 
@@ -42,6 +42,7 @@ Always create or reuse a separate three-view A-pose sheet in minimal, fitted, op
 
 Start each prompt with the same approved design and [model brief](turnaround.md#model-brief). Name the role of each attached reference. Keep the painting style, proportions, palette, markings and anatomical sides fixed. Use the three-view camera instructions only for the construction sheet and other actual turnarounds.
 
+- **Head studies.** Use the [portrait prompt and hair-free companion](faces.md#establish-the-portrait). Attach the approved portrait for the second sheet.
 - **Character design.** Show one full-length portrait of [subject] in [signature gesture] with [approved clothing and items]. Preserve the face, silhouette and complete extremities. Show where each item touches the body.
 - **Clothing and armor.** Show the dressed neutral subject beside matching studies of [layers]. Expose the concealed attachment, inner face, overlap order and cloth fall. Keep attachment and hem landmarks consistent. Show the front panel between the legs, both sides of the lower border and each sleeve laid out separately where present. Distinguish fitted wraps, soft cloth, flexible embroidery and rigid fittings.
 - **Equipment and effects.** Show [items] in isolation at consistent scale from the face, edge and back. Show the grip or mounting surface. Separate [effect] into its source and visual layers. Include an unobstructed view of the receiving hand or socket.
@@ -55,4 +56,4 @@ Start each prompt with the same approved design and [model brief](turnaround.md#
 1. Inspect every sheet. Compare crown, eye line, shoulders, elbows, wrists, belt, knees, ankles, soles and any extra appendages against the approved proportions. Report measurements in the same units or as fractions of total height. In front and back check corresponding neutral limb segments independently. Treat unequal projected lengths as a reason to investigate foreshortening or cropping.
 2. Check eligibility for comparison. A casting pose cannot provide a reliable neutral arm length. Match camera, pose, layer state and equipment for each scored view. Do not score an empty-handed neutral render against equipped action art. Document disagreements and unknowns.
 3. Record the chosen art, prompts, input roles, revision, intended view, layer state, intentional differences and remaining concerns. Preserve prior approved sources and their original consumer bindings. Repair a drifting view before using it for measurements.
-4. For subsequent 3D work, establish symmetry in neutral joint space and [compare individual bind lengths](rigging.md#compare-paired-bind-lengths). Fit removable pieces and effects separately. Validate the neutral figure with layers hidden and restored, then reproduce the equipped pose with the same rigid lengths. Run the [static reviews](static-passes.md) before new motion. The five sheets cover different subjects. The ten or more reviews follow the baseline and track changes to one model.
+4. For subsequent 3D work, establish symmetry in neutral joint space and [compare individual bind lengths](rigging.md#compare-paired-bind-lengths). Fit removable pieces and effects separately. Validate the neutral figure with layers hidden and restored, then reproduce the equipped pose with the same rigid lengths. Run the [static reviews](static-passes.md) before new motion. Each sheet answers a different design question. The ten or more reviews follow the baseline and track changes to one model.

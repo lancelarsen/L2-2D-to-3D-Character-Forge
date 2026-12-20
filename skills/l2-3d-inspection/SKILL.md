@@ -33,6 +33,8 @@ Compare reference, previous and current profiles at the same scale. Turn to the 
 
 ## Inspect Each Face
 
+Require a separate `head_base` finding on the saved asset. Show the hair-free head beside its 2D study, then restore the style in the same cameras. Check the full crown, ear roots, jaw corners, throat and nape in front, profile, three-quarter and rear. Use clay for form, unlit color for painted seams and grazing light for mismatched finishes. Repeat at motion extremes when rigged. Reopen the export and confirm the hair can come off without revealing a gap or changing the face.
+
 Require seven fixed close-ups in clay and paint per face. Check the front and both sides at shallow, three-quarter and profile angles. Inspect the uncovered head and restored assembly. Compare identity, depth, gaze, each lid and pupil, nose, lip seam, chin, skin, markings and attachment roots separately. Run `scripts/face_check.py` against matching artwork and verify the visual notes. Keep unmatched angles visual only. Repair local failures even if the silhouette passes. Withhold rigging until the saved portrait passes. Recheck likeness through supported motion.
 
 Use feature limits and visual identity to decide when to stop. Keep the baseline and tolerances fixed across attempts. Run `scripts/face_passes.py` with the plan, baseline and successive pass folders. After two attempts without fewer failures, check registration and change methods. Preserve the best verified version. Neither a fixed number of passes nor a plateau clears an outstanding issue.

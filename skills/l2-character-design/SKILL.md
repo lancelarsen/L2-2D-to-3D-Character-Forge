@@ -9,18 +9,19 @@ For a build reference, use `$l2-character-anatomy` to mark the crown, chin, shou
 
 ## Choose the Scope and Check Delivery
 
-When the user asks broadly for new 2D character images or references, generate the complete set even without a 3D request. For example, “make new images for our original wizard” uses the existing design and calls for all eight references below. Honor a narrower list, count, scene, edit, prompt or interview. If the user names several sheets, include every one.
+When the user asks broadly for new 2D character images or references, generate the complete set even without a 3D request. For example, “make new images for our original wizard” uses the existing design and calls for all nine references below. Honor a narrower list, count, scene, edit, prompt or interview. If the user names several sheets, include every one.
 
-Before generating, track each applicable item separately. Start with the approved design and prioritize the four anatomy references.
+Before generating, track each applicable item separately. Start with the approved design and prioritize the five anatomy references.
 
 1. Hero design for identity.
 2. Neutral barefoot A-pose in minimal fitted opaque clothing, front, right profile and rear. For adult male humanoids, default to a bare torso and bare feet in all three construction views. Use only the Dragonborn's opaque, natural oatmeal linen braies with a mid-thigh cut, folded waistband, short front drawstring and stitched hems. Add a fitted tail opening only for characters with tails.
 3. Dedicated bare hand close-ups.
 4. Dedicated bare foot close-ups including soles.
-5. Dedicated face close-ups, front, profile, three-quarter and rear.
-6. Matching clothed A-pose for each outfit with layer details.
-7. Equipment and effects.
-8. Signature poses.
+5. Styled portrait in front, profile, three-quarter and rear views.
+6. The same head without hair, with ears, jaw, nape and neck visible in matching views.
+7. Matching clothed A-pose for each outfit with layer details.
+8. Equipment and effects.
+9. Signature poses.
 
 Inspect existing art before counting it. Reuse an approved image only if it covers the required views and the user allows reuse. Generate a separate image for each missing sheet now. Check the results against the view requirements below and repair omissions. Continue through all applicable items without waiting for approval between sheets once the design is settled.
 
@@ -64,7 +65,9 @@ Count the digits and claws on each side in every unobstructed view. Check thumb 
 
 ## Preserve Facial Identity
 
-For each visible face in a full build, save a dedicated portrait study. Show one level square front, true profile, 45° three-quarter and rear at a common scale. Keep age, expression, gaze relative to the head and side-specific markings fixed. Show attachment roots and an unobstructed version when necessary. Reuse approved studies, label missing angles and separate temporary hair changes from the intended design.
+For every visible head in a full reference set, generate and show two sheets together. Start with the approved portrait. Use it as the identity reference for the second sheet without hair. Keep the level square front, true profile, 45° three-quarter and rear in the same order and at the same scale. Lock the eye line, expression, skin color, markings and permanent appendages. Reveal the whole scalp, ear roots, jaw corners, underside of the chin, nape, neck and shoulder line. Remove the hair completely, including hairpieces, and move obstructing accessories out of frame. A tied style still covers the scalp.
+
+Compare the two sheets before delivery. Check the ears against the eyes and jaw, the skull against the hair volume, and the neck against the shoulders. Correct any drift in identity. Label inferred surfaces. For a naturally hairless subject, one unobstructed study can serve both roles. Respect a request for a single picture.
 
 Use the reference step in `$l2-character-hair` for hairstyles, beards and manes. Show the part, direction, overlaps, silhouette gaps and ends consistently across the portrait views. When a hat obscures the crown, show it uncovered as well.
 

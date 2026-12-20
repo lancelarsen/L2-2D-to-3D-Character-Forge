@@ -61,7 +61,7 @@ Trace each projecting part from its root through every bend to the tip. Align th
 
 [Hands and feet](references/hands.md#verify-hands-and-feet-like-faces) use the same accuracy checks as faces. Each side needs its own seven paint and clay views, measured local limits, correction history and visual review of the delivered file.
 
-For every visible face, add a [portrait sheet](references/faces.md#establish-the-portrait). Match the eyes, profile, expression and markings before rigging. [Measure each feature](references/faces.md#capture-and-measure) and inspect seven angles in paint and clay. The [sample plan](assets/example-face.json) works with registered renders from any engine.
+For every visible face, show [two matching head studies](references/faces.md#head-without-hair). Keep the approved hairstyle in one and remove it in the other so you can see where the ears and neck join the head. Fit each hairstyle to that same finished head. Match the eyes, profile, expression and markings before rigging. [Measure each feature](references/faces.md#capture-and-measure) and inspect seven angles in paint and clay. The [sample plan](assets/example-face.json) works with registered renders from any engine.
 
 For a humanoid, save [close-ups of the empty hands](references/hands.md) before adding props or effects. The grip or spell gets its own study. Trace [each piece of cloth](references/cloth.md) from its fastening to its edge. Keep the front panel between the legs and both sleeves visible. The rig checks later test finger bends and fabric folds independently.
 

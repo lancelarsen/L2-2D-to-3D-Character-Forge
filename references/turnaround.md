@@ -4,6 +4,8 @@ For a first sheet, see [Create Your First 2D Image](../README.md#create-your-fir
 
 Always create or reuse a separate three-view A-pose sheet in minimal, fitted, opaque clothing for each humanoid build. Start with this base for neutral construction in the [character reference set](reference-set.md). Attach the approved base when making each outfit sheet. Keep the cameras, scale and pose fixed. Save held items and signature gestures for a separate study.
 
+For a full reference set, also show the [head with and without hair](faces.md#head-without-hair). Keep those close-ups separate from the three full-length views.
+
 ## Fixed Instructions
 
 ```text

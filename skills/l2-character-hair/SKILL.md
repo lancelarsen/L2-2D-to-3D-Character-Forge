@@ -9,6 +9,8 @@ Start with the actual saved model. For a comparison, find the requested earlier 
 
 ## Establish the Hairline and Flow
 
+Use matched styled and hair-free head sheets. Keep the anatomical scalp on the body. Group every style’s cap, roots, locks, cards and accessories separately on the same head rig. Save the skull shape, ear and horn landmarks, hairline and attachment frame once. Fit each style to that frame. Remove, swap and restore the available styles, checking that no cap or shadow remains and that the face, ear roots, nape and skin weights stay unchanged.
+
 - Identify the style and the reference that controls it. Separate the way the earlier model was sculpted from the current design. A hat can hide an entire crown. Mark that area as unknown on the older model.
 - Register the head once using the eyes, ears and jaw. Keep the same scale, pose, cameras and lighting through the review. Compare front, both profiles, rear and three-quarter views. Add the crown, nape and underside when obscured. For 2D-only work show the part, fall, overlaps and tips in the portrait study and stop there.
 - Trace the part, hairline, temple sweeps, volume behind the ears, nape, sideburns and silhouette breaks. For each major lock mark its root, first bend, widest section, crossings and end. Record which lock passes in front. Resolve inconsistent drawings before fitting. Preserve the source's texture, curl pattern and asymmetry.

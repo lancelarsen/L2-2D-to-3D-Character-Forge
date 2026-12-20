@@ -35,6 +35,8 @@ Lock the hip sockets in pelvis space. Solve fixed-length limbs with a stable kne
 
 ## Protect the Face
 
+Hide the hairstyle and inspect head turns, nods and tilts from both sides and behind. Let the neck carry the turn gradually while the jaw retains its shape. Across a material split, match paired boundary positions, normals and joint weights. Check the reduced export for opening seams, a pivot ring, stretching or a pinched throat. Restore each fitted style and repeat.
+
 Start with a verified neutral portrait. Compare it with the skinned rest pose in the same seven cameras. Keep each globe seated through gaze changes. Sample supported blinks, brow poses, jaw opening and expressions independently, together and between keys. Check lid closure, iris alignment, lips, teeth, hair, markings and attachments at extremes and after returning to neutral. Repeat on the exported rig. Distinguish static likeness from tested motion.
 
 ## Verify Each Hand and Foot

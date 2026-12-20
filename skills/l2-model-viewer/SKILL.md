@@ -17,6 +17,8 @@ For a full character reconstruction or broad refit, follow the Forge guide in `r
 
 ## Present the Current Model
 
+When publishing the reference set, show the hair-free head study beside the other artwork choices. Pair it with a matching model detail or a hairstyle visibility control. Keep the approved hairstyle on by default. Verify the shared link restores the requested study and view.
+
 Place a selector above the original artwork and the current model beneath it. Link the art prompt beside the image when approved. Keep older versions on a separate review page. Start Spin automatically for a new visit and honor shared camera or playback state. Group common views above model-specific details. Provide left-drag orbit, right-drag pan, wheel zoom, reset, pause and accessible keyboard controls. Check narrow and desktop layouts.
 
 Show controls only for supported features. Use a steady side view for locomotion with a moving floor. Keep playback rate independent of stride length. Preserve equipment, effect and cloth settings during camera changes. Verify pause, seek, loop, gait switching, link restoration and loading failures. Check fallback playback without live physics.

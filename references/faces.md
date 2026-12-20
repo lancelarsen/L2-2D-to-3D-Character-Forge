@@ -4,7 +4,7 @@ Review each visible face independently. A whole-body score can hide a misplaced 
 
 ## Establish the Portrait
 
-Collect a dedicated face sheet for a full build. Reuse approved details at native resolution. Keep the head square to the camera for the front. Include a true profile, three-quarter view and rear at the same scale. Add the opposite side for asymmetrical or obscured features. Keep hair, ears and attachments in frame, then expose covered anatomy in a separate study. Record which drawing controls identity, proportions, hair, expression and equipment. A temporary tied hairstyle can reveal the neck without replacing the approved loose hair.
+Show both the styled portrait and a matching head study without hair for every full build. Reuse approved details at native resolution. Keep the head square to the camera for the front. Include a true profile, three-quarter view and rear at the same scale. Add the opposite side for asymmetrical or obscured features. Keep hair, ears and attachments in frame, then expose covered anatomy in a separate study. Record which drawing controls identity, proportions, hair, expression and equipment.
 
 **Reusable Prompt**
 
@@ -15,6 +15,14 @@ Collect a dedicated face sheet for a full build. Reuse approved details at nativ
 > Match [approved identity and age]. Preserve [features, texture, expression, eye and pupil structure, hair or fur, ears or other appendages, markings and intentional side differences]. Keep [attachments]. Supply a separate unobstructed study of [hidden contacts]. Identify left and right from the subject's perspective.
 
 Use the available matched views on an existing model. Mark a missing angle as inferred. An invented reverse or a new render cannot stand in for an approved drawing. Keep visual-only angles out of the reference averages.
+
+## Head Without Hair
+
+Attach the approved portrait and use this companion prompt. Show the two sheets together before fitting a hairstyle.
+
+> Draw the same [subject] with all scalp hair and hairpieces removed. Match the first sheet’s lighting, framing, scale and panel order. Show a level square front, true profile, 45° three-quarter and straight rear at the same eye height. Keep the face, age, expression, skin tone, markings, brows, lashes, ear shape and permanent features such as horns or fins. Remove headwear, earrings and high collars. Show the entire skull, both ear roots, jaw corners, underside of the chin, nape, neck and shoulder line. Keep the skin continuous across those joins. Leave the scalp clear of hair, stubble, caps and painted hair shadows. Use a plain background.
+
+Check the two sheets against the same landmarks. If a beard or mane hides the jaw or neck, expose that area on the construction sheet as well. Preserve the approved design on the styled sheet. Add the other profile or a low angle if a root is still hidden. Record inferred details and keep them out of measured reference errors. For naturally hairless anatomy, reuse one unobstructed sheet for both roles. Apply the same check to each visible head on a creature.
 
 ## Sculpt the Bare Head
 
@@ -54,7 +62,9 @@ The first command writes `candidate/face-report.json`. Read the counts, means, p
 
 ## Repair and Verify
 
-Review all eight prompts in `checks`. Write `face-notes.json` with the report's `review_id` and a `checks` object keyed by every prompt ID. Each value needs a `decision` and a distinct, specific `observed` finding. Record evidence and a `resolution` for conflicts or inferred surfaces. Use `fix` for visible defects, `blocked` for missing evidence and `pass` only after visual inspection. For example, a structure finding can read `{"decision":"pass","observed":"Both clay profiles show the chin behind the lower lip. The tip falls within one reference pixel."}` when those measurements hold.
+For the `head_base` finding, cite the matching bare and styled captures. Describe the ear roots and the jaw-to-neck transition in clay and paint. Include a rear view, the worst turn and anything still obscured.
+
+Review all nine prompts in `checks`. Write `face-notes.json` with the report's `review_id` and a `checks` object keyed by every prompt ID. Each value needs a `decision` and a distinct, specific `observed` finding. Record evidence and a `resolution` for conflicts or inferred surfaces. Use `fix` for visible defects, `blocked` for missing evidence and `pass` only after visual inspection. For example, a structure finding can read `{"decision":"pass","observed":"Both clay profiles show the chin behind the lower lip. The tip falls within one reference pixel."}` when those measurements hold.
 
 Correct each failed feature in the source, recapture the same views from the saved export and rerun the checks automatically. Preserve each failed report and the next correction. Test a nearby unaffected area and both sides for regressions. Repeat until visual and numeric checks pass or a specific missing reference or tool prevents progress. Never relax a limit to clear a revision. The verification command checks the current plan, model, art, captures and findings. A hash binds evidence but cannot prove the camera orientation or judge identity. Show a matched before-and-after sheet in paint and clay. Keep rigging on hold for an unresolved visible likeness defect.
 

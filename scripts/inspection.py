@@ -198,7 +198,8 @@ FACE_CHECKS = {
     "nose": "Inspect bridge, tip, underside and nostril rims, or the corresponding snout or beak.",
     "mouth": "Trace the lip seam, corners, volume and chin transition. Look for doubled marks while turning.",
     "finish": "Follow pigment, markings and seams in neutral light. Check symmetry and preserve deliberate differences.",
-    "attachments": "Inspect hairline, ears and attachments hidden and restored. Check roots, gaps and coverage.",
+    "head_base": "Show the head without hair against its study. Check the scalp, ear roots, jaw, neck and nape in clay and paint. Restore the style and compare the same views.",
+    "attachments": "Inspect the hairline and attachments hidden and restored. Check roots, gaps and coverage.",
     "evidence": "Recheck the saved asset. Cite feature errors, missing coverage, fixes and the nearest good control.",
 }
 
