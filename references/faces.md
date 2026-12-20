@@ -24,6 +24,20 @@ Attach the approved styled 2D portrait as the identity source and generate a sep
 
 Show both drawings side by side. Compare the eye line, nose, visible mouth, ears, permanent attachments and neck at the same scale. Correct the construction drawing if shared features drift. For a jaw hidden by a beard, label the new design as inferred, check that it agrees across the four views and record which drawing now governs it. Add the opposite profile or a low angle if a root is still hidden. Keep unsupported details out of measured errors. Repeat for every visible head.
 
+## Check the Head Drawings Against Each Other
+
+Before sculpting, check whether one rigid head could produce the supplied views. Start with the approved art. Record the scale, pose, camera direction, origin and tracing uncertainty. Align to stable anatomy such as the crown and eye line. Keep the same neck cutoff and include the complete ears, horns and other permanent features. For level orthographic front and rear views, trace separate grayscale masks at one scale and run the following command from the Forge folder.
+
+```sh
+python scripts/head_consistency.py front.png rear.png --offset 0 0 --uncertainty 1
+```
+
+The tool mirrors the rear mask, then applies the measured pixel offset to the right and down. It keeps the full extents of both masks. Choose the uncertainty from the precision of the outlines before reading the result. The example allows one pixel on either side of each trace. Supply grayscale masks with white foreground and black background. Use the same command on a second pair of isolated outlines to locate a conflict in an appendage.
+
+The two opposite projections should share a silhouette. At least one view must miss by half the Jaccard distance between their masks or more. The conservative bound counts only pixels that still disagree after allowing for uncertain edges, divided by twice the largest possible union. Exit 1 means the bound exceeds the 2% target. Exit 0 leaves the likeness review open. Exit 2 indicates invalid input. This test assumes equal scale, pose and orthographic cameras. For perspective, changed expression or uncertain yaw, report the limitation and compare common landmarks instead.
+
+When views conflict, check registration and tracing first. Show where the drawings disagree and identify which view controls each disputed feature. Preserve the approved original. For an exact match, resolve the construction drawing with the user before approving the model. Continue independent repairs and label the disputed fit provisional. Keep the same mesh and fixed cameras throughout. Never turn a horn separately for a particular camera, hide an ear, warp the reference or average away a failed view.
+
 ## Sculpt the Bare Head
 
 1. Lock the head frame, eye line, midline, jaw hinge and neck. Register a few well-separated landmarks in every usable view. Keep a different set for validation. Record scale, camera and landmark uncertainty once. Never realign the candidate to its own features.
@@ -32,6 +46,10 @@ Show both drawings side by side. Compare the eye line, nose, visible mouth, ears
 4. Trace the bridge, tip, nostril wings and underside. Shape the philtrum, lip bow, seam, corners, lower lip and chin crease in depth. Check the space between lips and nose in profile. Follow the corresponding structures on a snout, beak or mandible.
 5. Keep anatomical ears, permanent features, brows and lashes in the identity comparison. [Verify the bare head](#verify-the-bare-head-before-hair) before fitting hair, jewelry or headgear in stages. Check roots, thickness, occlusion and skin contact on each side. Look for a second painted eye, brow, lip or hairline under a modeled one. A projection from the side must fade before it paints a second mouth on the cheek.
 6. Judge identity and expression at play size and portrait size. In neutral and production light, compare skin tone, roughness, visible eye light and mark placement. Turn the surface to distinguish pigment from a baked shadow, stretched detail or mirrored lighting. Mirror only the intended anatomy and motif. Preserve scars and asymmetric gestures.
+
+### Inspect the Jaw and Nape in Motion
+
+With the hair hidden, rotate from below the chin to behind each ear. Check the jaw, throat and nape in clay and paint at portrait size and at normal viewing distance. A line visible only in paint can survive a perfect vertex weld. Compare normals and material response across the boundary, then sample the texture on both sides. Inspect overlapping UV triangles, collapsed poles that cover unrelated texels, chart padding and smaller mip levels. Verify the saved mesh again after correcting the cause.
 
 ## Verify the Bare Head Before Hair
 

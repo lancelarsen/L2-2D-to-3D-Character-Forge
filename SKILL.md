@@ -7,6 +7,8 @@ description: Coordinate a multi-view 2D-to-3D character or creature build or rev
 
 ## Match the Bare Head First
 
+**The approved hair-free 2D study sets the identity.** When a user flags a head mismatch, make likeness the first priority. Put the artwork beside the uncovered sculpt at the same scale, [check that the drawings agree](references/faces.md#check-the-head-drawings-against-each-other) and isolate the head review from the body. Even a perfect outline score leaves the eyes, expression and facial planes to verify.
+
 For a full build, broad refit or face reconstruction, [match the bare head first](references/faces.md#verify-the-bare-head-before-hair). Use the approved styled portrait to generate or recover a **separate 2D study without hair or beard**. Do this for older characters too. Resolve any identity drift between the drawings before sculpting.
 
 Compare the uncovered 3D head to the hair-free drawing through at least ten dedicated revisions. Require **at least 98% silhouette overlap on each of the four drawn views in both paint and clay**, all local checks and a visual likeness review. Then fit hair and facial hair and compare the result with the styled portrait. A prior render can only show what changed. Keep focused checks scoped and label them diagnostic.

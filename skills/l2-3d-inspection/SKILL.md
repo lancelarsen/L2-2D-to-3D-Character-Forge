@@ -5,6 +5,8 @@ description: Audit 3D assets and animated exports for reference mismatches, symm
 
 # 3D Inspection
 
+Start a reported head mismatch with the approved uncovered artwork beside the uncovered model. For fixed opposing orthographic views, run the Forge check in `scripts/head_consistency.py` before fitting. Follow “Check the Head Drawings Against Each Other” in `references/faces.md`. Keep conflicting views visible and report each angle separately.
+
 For full builds, broad refits and face reconstructions, generate or recover a separate 2D head study without hair or beard. Confirm the face agrees with the approved styled portrait. Check the bare model directly against the four hair-free drawings. Follow Character Forge’s `references/faces.md` and run `scripts/bare_head.py` after at least ten dedicated head revisions. Require at least 98% silhouette overlap per matched angle in paint and clay, local feature checks and visual likeness before styling. Recheck the export with hair hidden and restored. Keep narrower diagnostics scoped.
 
 Run `$l2-character-anatomy` on the exact export. Recheck each proportion, paired surface landmark and bend independently in clay, paint and any supported motion. A symmetric silhouette can hide missing relief on both sides. Follow the Forge guide in `references/anatomy.md`.
