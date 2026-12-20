@@ -76,6 +76,44 @@ Keep the previous capture, preview and final in three sibling folders under one 
 - Set `"metric": "detail"` on an internal region such as a face or emblem. The tool also falls back to detail edges when there is too little silhouette. These are distances between local contrast peaks at source scale. Lighting, paint and texture can move the peaks. Check named landmarks, visibility and clay before changing geometry.
 - A separate study in a different pose cannot serve as an aligned reference. Scores use the corresponding registered main camera crop. Extra cameras and Spin use displacement of earlier edges in view or frame pixels. Spin uses up to 192 earlier edge points at each matching angle, converted using the fixed pivot and orthographic scale. Missing angles stay unscored. None of these displacements proves accuracy.
 
+## Measure an Attachment
+
+A good whole-body mean can conceal a sharp bend. For each visible join with matching art, put two scans in the profile camera's `details`. Keep the first on the root and first bend, the second on an adjacent section of the same edge that should stay unchanged. These example rectangles use `[x, y, width, height]` in the source crop. Choose limits from the actual scale and uncertainty before changing the mesh.
+
+```json
+[
+  {"name": "Root", "box": [135, 365, 180, 150], "sample_box": [180, 405, 60, 75],
+   "inspect": "Follow the profile from the opening through the first bend.",
+   "edge": "left",
+   "transition": {"mean_px": 2, "p95_px": 4, "peak_px": 5, "span_px": 12, "angle_deg": 16}},
+  {"name": "Shaft", "box": [150, 465, 110, 100], "sample_box": [180, 480, 60, 60],
+   "inspect": "Confirm the lower curve stays in place.",
+   "edge": "left",
+   "transition": {"mean_px": 2, "p95_px": 4, "peak_px": 5, "span_px": 12, "angle_deg": 16}}
+]
+```
+
+Add a `Seat` detail to the camera facing the mounting surface and another to an oblique camera. Link the four detail IDs at the top level of the study. Use one entry per join. Each camera needs its own framing and each projection needs its own root scan.
+
+```json
+{
+  "attachments": {
+    "Tail": {
+      "profile": "detail/Side/Root",
+      "control": "detail/Side/Shaft",
+      "seat": "detail/Rear/Seat",
+      "oblique": "detail/Turn/Seat"
+    }
+  }
+}
+```
+
+[Review](../scripts/review.py) scans one edge position per source row for left or right, or per column for top or bottom. Use a clear margin on both sides of the edge. Every scan needs at least `2 * span_px + 1` samples. Missing or clipped hits fail even when both images miss the same row. For a looping shape, isolate a single visible edge in each scan. Inspect the surface IDs so a neighboring object cannot supply the contour.
+
+The [attachment check](../scripts/attachments.py) compares absolute gaps and the direction of each line joining samples `span_px` apart. This measures departure from the reference curve, including intended angles. All four errors must stay strictly below their limits. Inspect the worst row or column and the worst angle. The reported indices start at zero inside the sample box. Use a span long enough to average edge noise and short enough to resolve the first bend.
+
+Inspect the linked paint and clay crops and record separate curve and fit observations. Confirm contact and clearance on the actual mesh. An outline alone cannot establish either. Follow [the attachment review](static-passes.md#inspect-each-attachment) for occluded parts and independent controls. Custom renderers can call `attachments.measure(reference, candidate, depth, limits)` with one-dimensional arrays of first-hit positions, scan depth and the same transition settings. Use source pixels throughout.
+
 ## Measure Visible Surfaces
 
 For each risky overlap, choose a view that exposes the defect. Add `surface_checks` inside that view before freezing the baseline. Compare the first visible triangles at identical pixel centers across versions. Pair each seam with a nearby feature that should remain visible. Use the [inspection procedure](inspection.md#check-a-reported-defect) for validation and reporting.

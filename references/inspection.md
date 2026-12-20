@@ -4,7 +4,9 @@ Do this inside the conversion. The agent running the skill provides the visual j
 
 ## Compare Standing Revisions
 
-Use the [five static reviews](static-passes.md) on a full build or broad refit. Keep a dated or numbered baseline and all intervening views. Separate open seams, mesh crossings and ordinary occlusion. Check the same areas with and without their neighbors and keep both the failing sample and a nearby control. Compare the final export to the best earlier view and identify any lost detail.
+Use [at least five static reviews](static-passes.md) on a full build or broad refit. Keep a dated or numbered baseline and all intervening views. Separate open seams, mesh crossings and ordinary occlusion. Check the same areas with and without their neighbors and keep both the failing sample and a nearby control. Compare the final export to the best earlier view and identify any lost detail.
+
+Inventory projecting parts in the assembly review. [Inspect every attachment](static-passes.md#inspect-each-attachment) from the mounting surface through the first bend. For each measurable transition, add the [profile, control and two other angles](tools.md#measure-an-attachment). Complete both `attachment/<id>/curve` and `attachment/<id>/fit` from the reopened model. Require a visible match and physical clearance as well as passing local measurements.
 
 ## Prepare the Evidence
 

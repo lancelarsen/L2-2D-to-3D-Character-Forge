@@ -79,7 +79,7 @@ For a fill-in brief and a detailed warrior example, keep the [Reusable Three-Vie
 
 Save the body on its own before fitting the first outfit. [Remove and restore each outfit](references/equipment.md#start-with-one-body) in the saved model. Compare the result with the original body from the front, side and back. A robe can hide a missing leg until someone changes clothes.
 
-The [five static reviews](references/static-passes.md) start with the first complete model. Each revision gets a front, profile and back sheet, a critique and a targeted repair. Compare any two passes to see which one best matches each view. The [layer visibility check](scripts/layer_check.py) measures how much of a detail disappears behind a neighboring part.
+A full build gets [at least five static reviews](references/static-passes.md), starting with the first complete model. [Check each attachment](references/static-passes.md#inspect-each-attachment) through the first bend. Continue until the full views, local contours and physical fit pass. Each revision gets a front, profile and back sheet, a critique and a targeted repair. Compare any two passes to see which one best matches each view. The [layer visibility check](scripts/layer_check.py) measures how much of a detail disappears behind a neighboring part.
 
 ## Choose a Skill
 

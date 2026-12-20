@@ -105,7 +105,9 @@ Use [the sculpting method](references/sculpt.md) for construction and [the local
 
 ## Review the Standing Model Before Motion
 
-For full builds and broad refits, use [five static reviews](references/static-passes.md). Freeze the current model as iteration 1. Inspect, critique and revise it four times, carrying each finding into the next pass. Save a front, profile and back sheet for every iteration with the same cameras. Test open seams, physical crossings and hidden details separately. Compare against the drawing and the best prior result in each view. Report remaining differences before adding motion. Respect narrower requests and explicit pass counts.
+For full builds and broad refits, use [at least five static reviews](references/static-passes.md). Start with the first complete model. Carry each defect into the next revision. Continue until each view and critical feature passes its own predeclared limits and visual review. After two stalled attempts, revisit the registration and repair method. Save a front, profile and back sheet for every iteration with the same cameras. Test open seams, physical crossings and hidden details separately. Compare against the drawing and the best prior result in each view. Report remaining differences before adding motion. Respect narrower requests and explicit pass counts.
+
+Check [each attachment from the root through the first bend](references/static-passes.md#inspect-each-attachment). Include tails, wings, horns, ears, straps and other projecting parts. Freeze a close profile, a neighboring good section and two other angles. Measure local shape and direction separately from overall fit. An unresolved attachment blocks motion and delivery even if the whole silhouette passes.
 
 ## Catch Errors Before the Final Bake
 

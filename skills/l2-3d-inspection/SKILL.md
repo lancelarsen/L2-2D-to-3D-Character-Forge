@@ -17,6 +17,12 @@ For a character with interchangeable clothes, reload the saved body without any 
 
 Compare every comparable reference in paint and clay. Report per-view silhouette and landmark errors and identify the worst region. Inspect a full rotation, intermediate angles, underside and close-ups. Compare local mirrored shapes in neutral pose, including boots, soles, buckles, armor decoration, engraving, insets and attachment positions. Mask intentional asymmetry explicitly. Inspect normals, seams, UVs, material IDs, flicker, dark projection artifacts and lost detail.
 
+## Inspect Every Attachment
+
+Inventory the roots of tails, wings, horns, ears, straps and other projections before editing. Include the first bend and an adjacent section that already looks right. In the suite, declare each measurable join under `attachments` using `references/tools.md`. Use registered edge scans for mean, P95, peak error and direction. Reject clipping, missing samples or any failed local limit even when the whole view passes. For hidden joins, use isolated geometry and document the limits of the evidence.
+
+Compare reference, previous and current profiles at the same scale. Turn to the mounting surface and an intermediate angle. Inspect cross-sections, taper and both edges in clay. Verify contact at the intended seat and clearance elsewhere, with nearby layers hidden and restored. Record curve and fit findings separately. Recheck the saved model and keep the failing example and control.
+
 ## Inspect Each Face
 
 Require seven fixed close-ups in clay and paint per face. Check the front and both sides at shallow, three-quarter and profile angles. Inspect the uncovered head and restored assembly. Compare identity, depth, gaze, each lid and pupil, nose, lip seam, chin, skin, markings and attachment roots separately. Run `scripts/face_check.py` against matching artwork and verify the visual notes. Keep unmatched angles visual only. Repair local failures even if the silhouette passes. Withhold rigging until the saved portrait passes. Recheck likeness through supported motion.
@@ -33,7 +39,7 @@ Review every garment in still air and through movement. Watch the front cloth be
 
 ## Compare Static Revisions
 
-For full builds and refits, review the starting export and four actual revisions before motion unless the user sets a different scope. Save one numbered front, profile and back sheet per pass using fixed cameras. Record the critique and carry each defect to the next pass. Measure gaps around joints, mesh crossings outside intentional joins and details hidden by neighboring parts separately. Compare isolated and assembled views, keep nearby controls and retest on the saved asset. Report regressions against the best earlier view.
+For full builds and refits, review the starting export and at least four actual revisions before motion unless the user sets a different scope. Keep going until each view and local feature passes. Revisit registration and method after two attempts without progress. Save one numbered front, profile and back sheet per pass using fixed cameras. Record the critique and carry each defect to the next pass. Measure gaps around joints, mesh crossings outside intentional joins and details hidden by neighboring parts separately. Compare isolated and assembled views, keep nearby controls and retest on the saved asset. Report regressions against the best earlier view.
 
 ## Inspect Motion
 

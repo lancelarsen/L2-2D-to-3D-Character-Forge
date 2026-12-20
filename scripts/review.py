@@ -9,6 +9,7 @@ import zipfile
 import numpy as np
 from PIL import Image
 
+import attachments
 import face_check
 import fit
 import gallery
@@ -57,6 +58,9 @@ def compare(detail, source, render, scale, mask=None, prior=None):
     extra = int((np.isfinite(b) & ~np.isfinite(a)).sum())
     result = {"paired": int(both.sum()), "missing": missing, "extra": extra,
               "empty": int((~np.isfinite(a) & ~np.isfinite(b)).sum())}
+    if "transition" in detail:
+        depth = region[3] if edge in ("top", "bottom") else region[2]
+        result["transition"] = attachments.measure(a, b, depth, detail["transition"])
     if not both.any():
         return dict(result, status="No Comparable Edge")
     diff = b[both] - a[both]
@@ -70,6 +74,11 @@ def compare(detail, source, render, scale, mask=None, prior=None):
     if (missing or extra or (limit is not None and gaps.max() > limit) or
             (mean_limit is not None and gaps.mean() > mean_limit)):
         status = "Review"
+    if "transition" in result:
+        if not result["transition"]["passed"]:
+            status = "Review"
+        elif status == "Unrated":
+            status = "Within Tolerance"
     return dict(result, status=status, mean_px=float(gaps.mean()), p95_px=float(np.percentile(gaps, 95)),
                 max_px=float(gaps.max()), worst_sample=int((x if vertical else y)+largest),
                 worst_delta_px=float(b[largest]-a[largest]))
@@ -160,6 +169,12 @@ def review(study_file, directory, verify=False, project=None, previous=None, loc
         for spec in view.get("details", []):
             detail = dict(spec)
             fit.box(spec["box"], cam["size"])
+            if "transition" in spec:
+                fit.require("edge" in spec, f"{name}: a transition needs a registered edge")
+                x, y, width, height = spec["box"]
+                u, v, a, b = fit.box(spec.get("sample_box", spec["box"]), cam["size"])
+                fit.require(x <= u and y <= v and u+a <= x+width and v+b <= y+height,
+                            f"{name}: show the entire transition scan inside its detail crop")
             if "edge" in spec:
                 fit.require(source is not None, f"{name} has no source for edge analysis")
                 detail["measurement"] = compare(detail, source, render, scale, mask, prior)
@@ -176,6 +191,7 @@ def review(study_file, directory, verify=False, project=None, previous=None, loc
     motion = include_spin(directory, capture, media, audit, baseline)
     audit.spin(capture["spin"], motion)
     audit.anatomy(study.get("anatomy", {}))
+    audit.attachments(study.get("attachments", {}))
     title = study.get("title", "Model Review")
     if capture.get("project_version") and study.get("show_project_version"):
         title += " " + str(capture["project_version"])

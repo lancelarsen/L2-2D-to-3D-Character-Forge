@@ -19,6 +19,12 @@ Block out the silhouette and negative spaces. Keep the face, hands, feet, fitted
 
 Fit angled surfaces in their own planes. Rectify the art before applying it to the surface and rotate the finished part into its carrying pose. Check thickness, edges, fasteners and hidden backs. Seat settings directly on curved surfaces. Build complete soles and enough volume at each ankle to survive flexion.
 
+## Shape the Attachment
+
+For every projection, mark the seat on the parent surface, the direction it leaves, its first bend and a point on the next stable section. Check the profile, mounting view and a turn between them. Fit the visible edge and body-facing edge separately. Preserve the intended width and taper as the part clears the surrounding layers. Check the cross-sections in isolation. A round tube forced around a seam can add an unintended elbow. A flattened root can hide a pinch.
+
+Keep the accepted seat, free length and tip fixed for a local repair. Inspect contact with the parent and clearance to each layer, including binding and stitching. Reopen the saved mesh, repeat the local edge and direction tests and inspect the assembled turn in clay and paint. Use the attachment checks in `references/static-passes.md` and `references/tools.md`.
+
 ## Match Each Face
 
 Register the face separately from the figure. In bare clay, shape the skull, eye sockets, lids, cheeks, nose, lips, jaw and chin using front and profile landmarks. Keep pupils on the eyes. Restore hair, markings, horns and ornaments one layer at a time. Compare front and both shallow turns, three-quarter views and profiles in paint and clay. Run `scripts/face_check.py` with the approved portrait, then fix, recapture and verify each feature on the saved mesh before rigging. Preserve the actual species, expression and intentional asymmetry.
@@ -35,7 +41,7 @@ Map every textile. Give hanging panels depth, folds and enough geometry for inde
 
 ## Revise Before Motion
 
-For a full build or broad refit, freeze the first complete standing model. Unless the brief says otherwise, critique and revise it four times. Review likeness and gesture, fitted armor or other rigid layers, cloth and finishes, then how the parts fit together. Carry each finding into the next edit. Render the same front, profile and back cameras after each revision. Retain each sheet, the critique and the closest earlier matches. Model the hidden returns, linings and attachment points when the drawing shows only one side.
+For a full build or broad refit, freeze the first complete standing model. Unless the brief says otherwise, critique and revise it at least four times. Continue while any required view, attachment or fit check fails. After two stalled attempts, recheck the reference and change methods. Review likeness and gesture, fitted armor or other rigid layers, cloth and finishes, then how the parts fit together. Carry each finding into the next edit. Render the same front, profile and back cameras after each revision. Retain each sheet, the critique and the closest earlier matches. Model the hidden returns, linings and attachment points when the drawing shows only one side.
 
 ## Bake and Compare
 

@@ -270,7 +270,7 @@ class Inspection:
         for detail in item["details"]:
             key = f"detail/{name}/{detail['name']}"
             measurement = detail.get("measurement", {})
-            if (("limit_px" in detail or "mean_limit_px" in detail)
+            if (("limit_px" in detail or "mean_limit_px" in detail or "transition" in detail)
                     and measurement.get("status") != "Within Tolerance"):
                 self.blockers.append(key + ": required edge tolerance or sample coverage failed")
             self.sheet(key, panel(art, model, geometry, overlay, scale, detail["box"]),
@@ -293,6 +293,44 @@ class Inspection:
                 frames.append((label, canvas))
             self.sheet(f"study/{name}/{study['name']}", grid(frames, 3), study=study,
                        score=region.get("score"))
+
+    def attachments(self, regions):
+        """Connect registered root and control scans to independent fit evidence."""
+        fit.require(isinstance(regions, dict), "Map each attachment to its four detail IDs")
+        roles = ("profile", "control", "seat", "oblique")
+        assigned = set()
+        for name, refs in regions.items():
+            fit.ident(name)
+            fit.require(isinstance(refs, dict) and set(refs) == set(roles),
+                        f"{name}: supply profile, control, seat and oblique detail IDs")
+            ids = [refs[role] for role in roles]
+            fit.require(all(isinstance(k, str) and k.startswith("detail/") and k in self.cases
+                            for k in ids) and len(set(ids)) == 4,
+                        f"{name}: supply four different existing detail crops")
+            profile, control, seat, turn = (k.split("/")[1] for k in ids)
+            fit.require(profile == control and len({profile, seat, turn}) == 3,
+                        f"{name}: use one profile with a control and two other cameras")
+            scans = [self.cases[k]["detail"] for k in ids[:2]]
+            fit.require(all("transition" in d.get("measurement", {}) for d in scans)
+                        and scans[0]["edge"] == scans[1]["edge"],
+                        f"{name}: measure both transitions on the same edge")
+            axis = 1 if scans[0]["edge"] in ("left", "right") else 0
+            boxes = [s.get("sample_box", s["box"]) for s in scans]
+            first, second = sorted(boxes, key=lambda box: box[axis])
+            fit.require(first[axis] + first[axis+2] <= second[axis],
+                        f"{name}: keep the control outside the root scan")
+            fit.require(ids[0] not in assigned, f"{name}: supply a separate profile for each root")
+            assigned.update(ids[:2])
+            evidence = {k: self.cases[k]["image"] for k in ids}
+            for test, prompt in (
+                ("curve", "Compare departure, first bend, thickness and adjacent contour in paint and clay."),
+                ("fit", "Check the seat, actual contact, clearance and crossings with layers hidden and restored."),
+            ):
+                self.cases[f"attachment/{name}/{test}"] = dict(evidence=evidence, views=refs, inspect=prompt)
+
+        for key, case in self.cases.items():
+            if "transition" in case.get("detail", {}):
+                fit.require(key in assigned, f"{key}: include this scan in the attachment review")
 
     def anatomy(self, regions):
         """Require an independent cross-view decision for every declared face or hand."""
@@ -378,7 +416,7 @@ class Inspection:
             self.sheet(f"spin/{angles[0]:03}-{angles[-1]:03}",
                        grid(list(zip(labels, frames)), 4),
                        degrees=angles, inspect_at_full_size=warnings)
-        self.cases["assembly"] = {"inspect": "Cross-view consistency, hidden joins, prior fixes and regressions"}
+        self.cases["assembly"] = {"inspect": "Check prior fixes, hidden joins and cross-view consistency. Identify any projecting part missing from the attachment checks."}
         self.cases["controls"] = {"inspect": "Offline desktop and narrow comparisons, Wipe, details and Spin endpoints"}
 
     def plan(self, content):
@@ -458,7 +496,7 @@ def findings(cases, checks):
         if len(description) < 24 or description in seen:
             issues.append(f"{key}: record a unique visual observation")
         seen.add(description)
-        if key in ("controls", "assembly") and decision != "pass":
+        if (key in ("controls", "assembly") or key.startswith("attachment/")) and decision != "pass":
             issues.append(f"{key}: checks incomplete")
         # An anomalous sample or intentional crop needs an explicit explanation.
         score = case.get("score", case.get("detail", {}).get("score"))

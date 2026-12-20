@@ -1,6 +1,6 @@
-# Five Static Reviews Before Motion
+# Static Reviews Before Motion
 
-For a full reconstruction or a broad refit, use the current export as iteration 1. Make four revisions, inspecting each one before choosing the next changes. For a new model, use the first complete standing sculpt as iteration 1. Follow a requested pass count. Keep small repairs and review-only requests scoped to the brief.
+For a full reconstruction or a broad refit, use the current export as iteration 1. Make at least four revisions, inspecting each one before choosing the next changes. For a new model, use the first complete standing sculpt as iteration 1. Follow a requested pass count. Keep small repairs and review-only requests scoped to the brief.
 
 ## Keep the Evidence Comparable
 
@@ -9,6 +9,20 @@ For a full reconstruction or a broad refit, use the current export as iteration 
 - After each pass, save separate full-resolution front, profile and back renders plus a numbered three-view sheet. Preserve the prior files. Include clay, paint, surface IDs, close-ups, a wipe against the art and a turn between the three cameras. Review at both full-figure and detail scale.
 - Before the next edit, record what changed, what improved, what regressed, the specific evidence and the next repair. Compare each view to the art, the previous pass and its best earlier result. Report shape, landmark and color errors separately. Increased cloth depth can improve shading and worsen the outline. Keep and explain those differences.
 - End with the saved asset reloaded in its target renderer. Repeat the same views and local tests. Include every pass in the review and name the remaining discrepancies. Keep existing animation available for regression checks. Defer new motion work while the standing fit is unresolved.
+
+## Decide When to Stop
+
+Before editing, set separate limits for each comparable view and each critical join. Choose values from the drawing scale, line width and an accepted neighboring feature. For a clean orthographic drawing, a starting whole-view budget might be a mean below 0.4% of the subject height and a 95th percentile below 1%. Document how the source supports the limits. Measure short transitions in source pixels with their own peak and direction limits. A single bad bend can occupy less than 1% of the outline.
+
+For a full build, continue beyond pass five while any required view, local measurement, contact or visual check fails. If two consecutive attempts stall, check registration, conflicting views and the construction method. Preserve the best verified geometry. Report any remaining blocker before proceeding to motion. For a focused repair, compare the frozen baseline and the new mesh, including unaffected controls.
+
+## Inspect Each Attachment
+
+1. Trace each projecting part from its seat through the first bend. Include anatomical roots, equipment mounts and textile joins. Mark the departure direction, width, depth, taper, next stable section and tip. Record deliberate angles and where the drawing hides the join.
+2. Freeze a true profile at the original registration. Select a crop covering the seat and first bend, plus a separate control along the same edge. Set [local edge and direction limits](tools.md#measure-an-attachment) before touching the shape. Check the previous model first. For a reported defect, demonstrate that the test detects it while the control passes.
+3. Inspect the mounting surface and an intermediate turn in paint and clay. Isolate the part to check for a pinched cross-section, abrupt bulge or kink on the hidden side. Restore neighboring layers one at a time. Confirm continuous contact in the intended region. Test the remaining surface against the parent, garment, binding, seams and nearby fittings as applicable.
+4. For a local correction, preserve sound landmarks and the free end. Fit both edges independently where the join is compressed. Ease the section back to its natural shape. Follow any deliberate bend in the artwork. A straight line can be just as wrong as an extra bend.
+5. Reopen the delivery file. Show the drawing, previous profile and correction together at identical scale. Repeat the scans and physical checks. Keep separate findings for shape and fit. If the join is hidden or has no comparable drawing, identify the inference and inspect real cross-sections and contact in multiple views. Leave unsupported measurements unscored.
 
 ## Where to Look on Each Pass
 
