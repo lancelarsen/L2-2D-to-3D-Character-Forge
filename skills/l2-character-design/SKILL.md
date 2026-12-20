@@ -12,7 +12,7 @@ When the user asks broadly for new 2D character images or references, generate t
 Before generating, track each applicable item separately. Start with the approved design and prioritize the four anatomy references.
 
 1. Hero design for identity.
-2. Neutral barefoot A-pose in minimal fitted opaque clothing, front, right profile and rear.
+2. Neutral barefoot A-pose in minimal fitted opaque clothing, front, right profile and rear. For adult male humanoids, default to a bare torso and bare feet in all three construction views. Use only the Dragonborn's opaque, natural oatmeal linen braies with a mid-thigh cut, folded waistband, short front drawstring and stitched hems. Add a fitted tail opening only for characters with tails.
 3. Dedicated bare hand close-ups.
 4. Dedicated bare foot close-ups including soles.
 5. Dedicated face close-ups, front, profile, three-quarter and rear.
