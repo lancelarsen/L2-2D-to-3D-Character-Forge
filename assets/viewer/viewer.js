@@ -7,6 +7,9 @@ let timer, messageTimer, pending = 0;
 let motion, runtime;
 const homePitch = 6;
 const gaitNames = {spin:"Spin", walk:"Walk", run:"Run", limp:"Limp", jump:"Jump"};
+const actionFor = (id=state.view) => state.current?.motion?.actions?.find(a=>a.id===id);
+const clipLabel = id => actionFor(id)?.label ?? gaitNames[id];
+const actionPitch = 11.5;
 const speed = $("#speed"), stride = $("#stride"), intensity = $("#intensity");
 const hasStride = () => state.view === "walk" || state.view === "run";
 const wind = $("#wind");
@@ -91,7 +94,7 @@ function createPanel(root, prefix) {
   function fit(sync = true) {
     z = 1; x = y = 0; panMode = false;
     if (moving()) {
-      if (canOrbit()) { motion.yaw = 0; motion.pitch = homePitch; }
+      if (canOrbit()) { motion.yaw = actionFor() ? 90 : 0; motion.pitch = actionFor() ? actionPitch : homePitch; }
       if (sync && isSpin()) spinAngle(0);
     }
     update(sync);
@@ -257,6 +260,12 @@ function urlState() {
     if (state.view === "jump") {
       q.set("height",motion.height);
       q.set("length",motion.length);
+    }
+    if (state.current.motion.actions) {
+      if (motion.reverse) q.set("reverse","1");
+      if (motion.hideFX) q.set("magic","0");
+      if (motion.breeze !== "clip") q.set("air",motion.breeze);
+      if (!state.page && (actionFor() || state.gear?.outfit==="linen")) q.set("sheet","0");
     }
     if (motion.wind != null) q.set("wind",motion.wind);
     if (state.view === "limp") {
@@ -427,8 +436,10 @@ function showGear() {
 function applyGear(selected) {
   if (wearing(selected)) return;
   state.gear = selected;
+  if (state.current.motion.actions) sheet(selected.outfit==="linen" ? 1 : actionFor()?.sheet ?? 0);
   if (motion) {
     motion.gear = selected;
+    showActionControls();
     requestDraw();
     syncURL();
     showGear();
@@ -445,7 +456,56 @@ function spinAngle(angle) {
   motion.phase = angle / 360;
   motion.yaw = 90 - angle;
 }
+function setupActions(item) {
+  const actions = item.motion?.actions, list = $("#actions");
+  list.replaceChildren();
+  list.hidden = !actions?.length;
+  $("#gaits").hidden = !list.hidden;
+  for (const {id,label} of actions ?? []) {
+    button(list,label,()=>movement(id)).dataset.gait = id;
+  }
+  const link = $("#download");
+  link.hidden = !actions?.length || !item.motion?.src;
+  if (!link.hidden) {
+    link.href = item.motion.src;
+    link.download = item.id + ".glb";
+  } else link.removeAttribute("href");
+}
+function showActionControls() {
+  $("#actionControls").hidden = !motion || !actionFor();
+  if ($("#actionControls").hidden) return;
+  $("#reverse").setAttribute("aria-pressed",motion.reverse);
+  $("#effects").textContent = motion.hideFX ? "Show Magic" : "Hide Magic";
+  $("#effects").disabled = state.gear?.outfit==="only";
+  $("#air").disabled = state.gear?.outfit==="linen";
+  $("#air").value = motion.breeze;
+  $('#air option[value="still"]').disabled = !motion.stage?.hasCalm;
+}
+$("#match").onclick = () => {
+  const action = actionFor();
+  if (!action || !motion) return;
+  subject.fit(false);
+  if (state.gear && !wearing(kit(false))) applyGear(kit(false));
+  motion.phase = action.pose ?? 0;
+  motion.breeze = "clip";
+  motion.hideFX = false;
+  if (action.sheet != null) sheet(action.sheet);
+  setPlaying(false);
+  showActionControls();
+  showCycle();
+};
+function updateAction(key,value) {
+  if (!motion || !actionFor()) return;
+  motion[key] = value;
+  showActionControls();
+  requestDraw();
+  syncURL();
+}
+$("#reverse").onclick = () => updateAction("reverse",!motion?.reverse);
+$("#effects").onclick = () => updateAction("hideFX",!motion?.hideFX);
+$("#air").onchange = e => updateAction("breeze",e.target.value);
 function setTransport(active) {
+  showActionControls();
   const cycle = active && !isSpin() && !fixedView();
   $(".rail").hidden = fixedView();
   range.max = cycle ? "1000" : "360";
@@ -585,6 +645,7 @@ function fallback(error) {
   message(reason);
 }
 function clipName() {
+  if (actionFor()) return actionFor().clip;
   if (fixedView()) return "Spin";
   if (state.view !== "limp") return gaitNames[state.view];
   const name = motion.leg === "left" ? "LimpLeft" : "LimpRight";
@@ -599,6 +660,12 @@ async function loadModel(session, data) {
     const stage = await api.create(canvas, data, abort.signal);
     if (motion !== session) { stage.dispose(); return; }
     session.stage = stage;
+    if (!stage.hasCalm && session.breeze==="still") {
+      session.breeze = "clip";
+      message("Still air couldn’t load. Using the original cloth movement.");
+      syncURL();
+    }
+    showActionControls();
     if (stage.maxWind) {
       session.wind = bound(session.wind,0,stage.maxWind);
       showWind();
@@ -629,13 +696,14 @@ function setPlaying(playing) {
   if (playing && state.view === "jump" && motion.phase >= 1) motion.phase = 0;
   motion.playing = playing && !fixedView();
   motion.time = 0;
-  if (!fixedView()) icon($("#playback"),playing ? "pause" : "play", (playing ? "Pause " : "Play ") + gaitNames[state.view]);
+  if (!fixedView()) icon($("#playback"),playing ? "pause" : "play", (playing ? "Pause " : "Play ") + clipLabel(state.view));
   requestDraw();
   syncURL();
 }
 function movement(gait, q, leg) {
   if (!state.current.motion?.src || captureOnly.has(state.current)) return;
   const fresh = !motion;
+  const action = actionFor(gait);
   const angle = standardAngles.get(gait.toLowerCase());
   const fixed = angle !== undefined;
   if (fresh) {
@@ -652,6 +720,12 @@ function movement(gait, q, leg) {
       speed:Math.round(bound(q?.get("speed") ?? 1,.5,1.5)*20)/20,
       leg:q?.get("leg")==="right" ? "right" : "left"
     };
+    if (state.current.motion.actions) {
+      motion.reverse = q?.get("reverse")==="1";
+      motion.hideFX = q?.get("magic")==="0";
+      const air = q?.get("air");
+      motion.breeze = ["left","right","still"].includes(air) ? air : "clip";
+    }
     if (state.current.motion.wind) {
       const value = q?.get("wind")?.trim();
       motion.wind = value && Number.isFinite(Number(value)) ? Math.round(Number(value)*10)/10 : 1;
@@ -677,12 +751,22 @@ function movement(gait, q, leg) {
     motion.pitch = 0;
   } else if (gait === "spin") spinAngle(fresh ? bound(q?.get("angle"),0,360) : (450-motion.yaw)%360);
   else if (!fresh && (isSpin() || fixedView() || gait === "jump" || state.view === "jump")) motion.phase = 0;
+  const leavingAction = !!actionFor() && !action;
   state.view = gait;
+  if (action) {
+    subject.fit(false);
+    motion.yaw = bound(q?.get("yaw") ?? 90,-360,360);
+    motion.pitch = bound(q?.get("pitch") ?? actionPitch,-88,88);
+    motion.phase = bound(q?.get("phase") ?? action.pose,0,1);
+  } else if (leavingAction && isSpin()) motion.pitch = homePitch;
+  if (state.current.motion.actions && !q) {
+    sheet(state.gear?.outfit==="linen" ? 1 : action?.sheet ?? 0);
+  }
   setTransport(true);
   subject.update(false);
   if (leg) motion.leg = leg;
   $("#viewTitle").textContent = fixed ? state.current.views.find(v=>v.id===gait).label :
-    isSpin() ? "Live Spin" : gaitNames[gait] + (gait === "limp" ? " · " + (motion.leg==="right"?"Right":"Left") : "");
+    isSpin() ? "Live Spin" : clipLabel(gait) + (gait === "limp" ? " · " + (motion.leg==="right"?"Right":"Left") : "");
   $("#leg").hidden = gait !== "limp";
   for (const b of document.querySelectorAll("[data-leg]")) b.setAttribute("aria-pressed",b.dataset.leg === motion.leg);
   markView();
@@ -802,6 +886,7 @@ function choose(id, q) {
   $(".rail").hidden = !!v;
   markView();
   subject.fit(false);
+  if (!q?.has("sheet") && state.current.motion?.actions) sheet(0);
   if(v) {
     subject.img.src=v.src;
     subject.img.alt=state.current.name+" · "+v.label;
@@ -862,6 +947,7 @@ function select(item,q=new URLSearchParams()) {
   exitMotion();
   clearFrames(); state.current=item;
   setupGear(q);
+  setupActions(item);
   $("#movement").hidden = !item.motion?.src || captureOnly.has(item);
   $("#detailGroup h3").textContent = item.motion?.gear ? "Original Detail Captures" : "Model Details";
   $('[data-gait="jump"]').hidden = !item.motion?.jump;
@@ -890,10 +976,17 @@ function select(item,q=new URLSearchParams()) {
   $("#detailGroup").hidden=!$("#special").childElementCount;
   $("#pages").replaceChildren();
   $("#pages").hidden=item.art.length===1;
-  if (item.art.length>1) item.art.forEach((url,i)=>button($("#pages"),String(i+1),()=>{sheet(i);syncURL();}));
-  sheet(Math.round(bound(q.get("sheet"),0,item.art.length-1)));
+  if (item.art.length>1) item.art.forEach((url,i)=>{
+    const b = button($("#pages"),item.artLabels?.[i] ?? String(i+1),()=>{sheet(i);syncURL();});
+    if (item.artLabels) b.classList.add("sheet");
+  });
+  const gaitSheet = actionFor(q.get("view"))?.sheet;
+  const defaultSheet = state.gear?.outfit==="linen" ? 1 : gaitSheet ?? 0;
+  sheet(Math.round(bound(q.get("sheet") ?? defaultSheet,0,item.art.length-1)));
   const gait = q.get("view");
-  if (gait !== "spin" && !$("#movement").hidden && Object.hasOwn(gaitNames,gait) && (gait !== "jump" || item.motion.jump)) movement(gait,q);
+  const supported = item.motion?.actions?.length ? actionFor(gait) :
+    Object.hasOwn(gaitNames,gait) && (gait !== "jump" || item.motion?.jump);
+  if (gait !== "spin" && !$("#movement").hidden && supported) movement(gait,q);
   else choose(gait,q);
   artwork.restore(q); subject.restore(q);
   syncURL();

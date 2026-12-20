@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { advance, decodeCalm } from "./actions.js";
 import { test } from "node:test";
 import { readFileSync } from "node:fs";
 import { Script } from "node:vm";
@@ -366,4 +367,25 @@ test("The same licensed classic script can be embedded in the offline gallery", 
   assert.ok(text.includes(readFileSync("THREE-LICENSE.txt", "utf8").trim()));
   const result = new Script(text + "\nModelMotion").runInNewContext({TextDecoder,TextEncoder});
   assert.equal(typeof result.create,"function");
+});
+
+test("stationary clips loop in either direction and hold on pause", () => {
+  assert.equal(advance(.875,.5,2,1,false),.125);
+  assert.equal(advance(.125,.5,2,1,true),.875);
+  assert.equal(advance(.25,.5,2,1.5,false),.625);
+  assert.equal(advance(1,0,2,1,true),1);
+});
+
+test("still air requires the matching GLB, clips and panel count", () => {
+  const data = new ArrayBuffer(36+6*5), digest = new Uint8Array(32).fill(14);
+  new Uint8Array(data).set([67,65,76,49,...digest]);
+  const clips = [{name:"Idle",duration:1/24},{name:"Cast",duration:2/24}];
+  new Int16Array(data,36)[6] = -127;
+  const map = decodeCalm(data,digest,clips,1);
+  assert.equal(map.get("Idle").length,6);
+  assert.equal(map.get("Cast")[0],-127);
+  assert.throws(()=>decodeCalm(data,new Uint8Array(32),clips,1));
+  assert.throws(()=>decodeCalm(data,digest,clips,2));
+  assert.throws(()=>decodeCalm(data,digest,clips.slice(1),1));
+  assert.throws(()=>decodeCalm(data.slice(0,-1),digest,clips,1));
 });

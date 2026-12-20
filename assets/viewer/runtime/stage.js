@@ -13,6 +13,7 @@ import { poseFactor } from "./animation.js";
 import { strideRig, strideOffset } from "./stride-length.js";
 import { Stride } from "./animation.js";
 import { attachWind, readWind, windReach } from "./wind.js";
+import { actionStage, decodeCalm } from "./actions.js";
 
 // Distances are metres. Character up is +Y, forward +Z and right -X.
 const centre = new Vector3(0, .074, 0);
@@ -307,6 +308,7 @@ export async function create(canvas, motion, signal) {
   try {
     const jumpFile = motion.jump && download(motion.jump, signal).catch(() => null);
     const windFile = motion.wind && download(motion.wind, signal).catch(() => null);
+    const calmFile = motion.calm && download(motion.calm, signal).catch(() => null);
     const drapeFile = motion.wind && motion.drape && download(motion.drape, signal).catch(() => null);
     const bytes = await download(motion.src, signal);
     signal.throwIfAborted();
@@ -319,8 +321,6 @@ export async function create(canvas, motion, signal) {
     const gltf = await new GLTFLoader(manager).parseAsync(bytes, "");
     scene.add(gltf.scene);
     signal.throwIfAborted();
-    const mixer = new AnimationMixer(gltf.scene);
-    const cycle = new Stride(mixer, gltf.animations, motion.strides, motion.contacts);
     // Fit other characters to this studio without changing their authored
     // stride-to-height ratio. The rig and belt share one scale factor.
     gltf.scene.updateMatrixWorld(true);
@@ -340,6 +340,24 @@ export async function create(canvas, motion, signal) {
     // Frame the original kit once. A taller optional hat or staff must
     // not shrink the original character or recenter a paused close-up.
     equip();
+    if (motion.actions?.length) {
+      let calm;
+      if (calmFile) {
+        try {
+          const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+          const count = gltf.scene.getObjectByName("Hips").children.filter(n=>n.name.startsWith("Weave_")).length;
+          calm = decodeCalm(await calmFile, digest, gltf.animations, count);
+        } catch (error) {
+          if (!signal.aborted) console.warn("Still air unavailable",error);
+        }
+        signal.throwIfAborted();
+      }
+      renderer = new WebGLRenderer({canvas, context:gl, alpha:true, antialias:true});
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
+      return actionStage(canvas, scene, renderer, gltf, calm, equip, stats, dispose);
+    }
+    const mixer = new AnimationMixer(gltf.scene);
+    const cycle = new Stride(mixer, gltf.animations, motion.strides, motion.contacts);
     const box = new Box3();
     if (motion.gear) {
       for (const mesh of meshes) if (mesh.visible) box.expandByObject(mesh);
