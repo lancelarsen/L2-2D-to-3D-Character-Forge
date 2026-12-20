@@ -16,6 +16,10 @@ For each visible face add a [dedicated portrait study](faces.md#establish-the-po
 
 Use detail studies for small or obscured features such as horn roots, tails, hair, hems or mechanisms. Preserve the approved design and label any inferred reverse or hidden construction. Skip irrelevant parts. A caster without a weapon may need a spell core, halo and hand-contact study. Do not add a weapon to fill the page.
 
+## Tail Sheets
+
+Require [a separate seven-view sheet per tail](tails.md). Rotate the camera around one pose. Check opposite silhouettes before modeling, including the attachment and the direction of the curl. Keep every angle above 95% silhouette IoU on the finished model.
+
 ## Hand and Foot Sheets
 
 Plan artwork for all [seven camera roles](hands.md#verify-hands-and-feet-like-faces) per part. Keep the wrist and ankle pivots at marked positions, the joints in the same pose across rotations and the individual tips legible against an uncluttered background. Keep cast shadows separate. Compare the silhouettes of opposing orthographic drawings at the same scale before accepting the sheet. Resolve conflicts before the [per-angle accuracy checks](faces.md#check-every-matched-silhouette).

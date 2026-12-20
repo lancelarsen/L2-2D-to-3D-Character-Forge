@@ -22,6 +22,10 @@ Run `python -B scripts/static_reviews.py ROOT` from the Forge checkout before st
 - Run `python -B scripts/static_reviews.py ROOT --fingerprint 010` with the current folder number. Save its JSON as that folder's `review.json`. Add written fields `defect`, `cause`, `change`, `comparison`, `regression` and `next`. For 000 describe the original construction and baseline. Include an `open` list of outstanding defects and a `visual` object with boolean findings for identity, anatomy, contacts, attachments, surface and reload. Keep the measured reports and observations supporting each finding. Never regenerate old fingerprints to hide a change.
 - In a camera study use `"static_review": {"scope":"base"}` and store ROOT at `static-reviews` inside the capture directory. Anatomy studies default to base. For a derivative use scope `derived` and supply `base_sha` for the verified base. For a genuinely limited repair use scope `focused` and record its `reason`. Never use a focused review to approve a new base. Keep review files private.
 
+## Include Every Tail
+
+Declare the number of tails in `tails` in the static plan. For each [tail](tails.md), supply checks of kind `tail` named `tail-1-front`, `tail-1-rear`, `tail-1-right`, `tail-1-left`, `tail-1-above`, `tail-1-below` and `tail-1-three-quarter`. Start at 1 and repeat for each tail. Include every additional matched view. Each must exceed 95% silhouette IoU.
+
 ## Keep the Evidence Comparable
 
 - Freeze the artwork, model revision, support plane, pose, orthographic cameras, crop, lighting and color transform. Use one scale and the same landmarks throughout. Fit front, true profile and back to the source once. Capture all three model views even if a drawing is missing. Mark any unpaired view as unmeasured.

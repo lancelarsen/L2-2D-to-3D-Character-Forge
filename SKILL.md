@@ -92,6 +92,10 @@ Make the [registered comparison](references/tools.md#measure-every-snapshot) the
 - Where parts overlap, [check which surface shows](references/tools.md#measure-visible-surfaces) from the revealing angles. Measure gaps along the join and protect a nearby feature that must stay visible. Include these checks even if the silhouette is stationary. Distinguish gaps in the render from errors against the drawing.
 - Investigate each regression, missed edge and outlier against the images. Correct the cause, repeat the same measurements and record the outcome. Keep adverse results visible. Passing numbers alone cannot approve a model.
 
+## Verify Every Tail
+
+For each tail, create a [dedicated, consistent seven-view reference set](references/tails.md) before modeling. Freeze the root, pose, signed bends, scale and tip. Verify opposing pairs. Keep repairing and recapturing until **every matched angle exceeds 95% silhouette IoU** in paint and clay on each delivered model. Check the attachment, taper, spines, scales and motion separately. Include each tail in the static plan and detail reviews.
+
 ## Give the Face and Each Hand a Separate Review
 
 For every visible face, follow [Facial Likeness From Reference to Motion](references/faces.md). Use a dedicated face study. Approve the bare head in clay, then compare seven painted and clay angles with attachments restored. Run `scripts/face_check.py` for feature and profile measurements and verify the saved export with visual findings. Fix failures and repeat before rigging. A whole-body score cannot clear a face or hand defect.

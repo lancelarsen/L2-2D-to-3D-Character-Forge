@@ -5,7 +5,11 @@ from PIL import Image, ImageOps
 
 # Percent error target and exclusive ceiling.
 LIMITS = {"body": (2, 5), "face": (2, 3),
-          **{name: (3, 5) for name in ("hair", "beard", "hand", "foot", "finger", "toe")}}
+          **{name: (3, 5) for name in ("hair", "beard", "hand", "foot", "finger", "toe", "tail")}}
+
+
+TAIL_ANGLES = ("front", "rear", "right", "left", "above", "below", "three_quarter")
+TAIL_PAIRS = (("front", "rear"), ("right", "left"), ("above", "below"))
 
 
 def evaluate(kind, intersection, union, opposing=False):

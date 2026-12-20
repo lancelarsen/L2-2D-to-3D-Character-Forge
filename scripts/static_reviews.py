@@ -6,7 +6,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from reference_masks import LIMITS, compare
+from reference_masks import LIMITS, TAIL_ANGLES, TAIL_PAIRS, compare
 
 MINIMUM = 10
 VIEWS = ("front", "profile", "back")
@@ -54,6 +54,21 @@ def plan(root):
     if data["hair"]:
         for view in VIEWS:
             require(checks.get("hair-" + view) == "hair", f"Missing hair-{view}")
+    # Existing tailless plans can omit tails. A partial or undeclared tail is never sufficient.
+    tails = data.get("tails", 0)
+    require(type(tails) is int and tails >= 0, "Specify a nonnegative tail count")
+    required = {f"tail-{i}-{role.replace('_', '-')}" for i in range(1, tails + 1) for role in TAIL_ANGLES}
+    require(all(checks.get(k) == "tail" for k in required), "Supply seven masks per tail")
+    for name, kind in checks.items():
+        if kind == "tail" or name.startswith("tail-"):
+            require(kind == "tail" and any(name.startswith(f"tail-{i}-") for i in range(1, tails + 1)),
+                    f"Check the declared tail count and mask kind for {name}")
+    for i in range(1, tails + 1):
+        for left, right in TAIL_PAIRS:
+            with Image.open(root / "reference" / f"tail-{i}-{left}.png") as a, \
+                 Image.open(root / "reference" / f"tail-{i}-{right}.png") as b:
+                require(compare("tail", a, b, opposing=True)["status"] != "conflict",
+                        f"Tail {i}: opposing {left}/{right} references conflict")
     hashes = [digest(source), digest(root / "registration.txt")]
     hashes.extend(digest(root / "reference" / (key + ".png")) for key in sorted(checks))
     return checks, hashlib.sha256("".join(hashes).encode()).hexdigest()

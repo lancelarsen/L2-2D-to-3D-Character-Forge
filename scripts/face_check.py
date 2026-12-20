@@ -1,4 +1,4 @@
-"""Compare registered face, hand or foot detail from any renderer. Visual decisions stay with the reviewer."""
+"""Compare registered face, hand, foot or tail detail from any renderer. Visual decisions stay with the reviewer."""
 
 import argparse
 import hashlib
@@ -8,21 +8,22 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
-from reference_masks import LIMITS, evaluate
+from reference_masks import LIMITS, TAIL_ANGLES, TAIL_PAIRS, evaluate
 from fit import read, require, save, sha
 from inspection import (
     FACE_ANGLES, FACE_CHECKS, HAND_ANGLES, HAND_CHECKS,
-    FOOT_ANGLES, FOOT_CHECKS, DETAIL_CHECKS, findings,
+    FOOT_ANGLES, FOOT_CHECKS, TAIL_CHECKS, DETAIL_CHECKS, findings,
 )
 
-ANGLES = {"face": FACE_ANGLES, "hand": HAND_ANGLES, "foot": FOOT_ANGLES}
+ANGLES = {"face": FACE_ANGLES, "hand": HAND_ANGLES, "foot": FOOT_ANGLES, "tail": TAIL_ANGLES}
 CHECKS = {"face": FACE_CHECKS, "hand": {**HAND_CHECKS, **DETAIL_CHECKS},
-          "foot": {**FOOT_CHECKS, **DETAIL_CHECKS}}
+          "foot": {**FOOT_CHECKS, **DETAIL_CHECKS},
+          "tail": {**TAIL_CHECKS, **DETAIL_CHECKS}}
 
 
 def kind_of(plan):
     kind = plan.get("kind", "face")
-    require(kind in ANGLES, "Use face, hand or foot for kind")
+    require(kind in ANGLES, "Use face, hand, foot or tail for kind")
     return kind
 
 
@@ -262,7 +263,7 @@ def landmarks(view, coords, size, shape, flags, key):
     return distances
 
 
-def silhouette(view, source, captures, directory, flags, key, kind):
+def silhouette(view, source, captures, directory, flags, key, kind, tail_masks=None):
     """Use one reference grid for both exports. Only integer counts decide the gate."""
     left, top, width, height = box(view.get("frame", [0, 0, source.shape[1], source.shape[0]]))
     w, h = round(width), round(height)
@@ -296,6 +297,8 @@ def silhouette(view, source, captures, directory, flags, key, kind):
     expected = ref[window]
     require(expected.any() and not expected.all(),
             f"{key}: empty or opaque reference. Supply an isolated silhouette mask")
+    if tail_masks is not None:
+        tail_masks[key] = expected.copy()
     summary["reference_pixels"] = int(expected.sum())
     for finish, images in captures.items():
         scores = summary[finish] = {}
@@ -319,10 +322,15 @@ def measure(plan, baseline, candidate):
     require(set(ANGLES[kind]) <= set(photos), f"Include all seven {kind} angles")
     if kind != "face":
         require(isinstance(config.get("subject"), str) and config["subject"].strip(),
-                "Name the individual hand or foot in subject")
+                "Name the individual hand, foot or tail in subject")
         for key, view in views.items():
             require(view.get("landmarks") and view.get("profiles"),
                     f"{key}: include held-out landmarks and silhouette profiles")
+    if kind == "tail":
+        require(set(views) == set(photos), "Register every tail angle, including all seven required views")
+        for key, view in views.items():
+            require("bounds" not in view.get("silhouette", {}),
+                    f"{key}: include the complete isolated tail, from root through tip")
     require(views and set(views) <= set(photos), "Register at least one matching view")
     unmatched = config.get("visual_only", {})
     require(isinstance(unmatched, dict) and set(unmatched) == set(photos) - set(views)
@@ -336,6 +344,7 @@ def measure(plan, baseline, candidate):
         files["model"] = sha(folder / config["model"])
         if need_points:
             files["landmarks"] = sha(folder / "landmarks.json")
+    tail_masks = {} if kind == "tail" else None
     for key, stem in photos.items():
         images, clay = [], []
         size = None
@@ -363,7 +372,7 @@ def measure(plan, baseline, candidate):
             source = np.asarray(im.convert("RGBA"))
         row = features(view, source, images, result["flags"], key)
         row["silhouette"] = silhouette(view, source, {"paint": images, "clay": clay},
-                                       plan.parent, result["flags"], key, kind)
+                                       plan.parent, result["flags"], key, kind, tail_masks)
         if view.get("landmarks"):
             coords = [read(p / "landmarks.json") for p in (baseline, candidate)]
             row["landmarks"] = landmarks(
@@ -371,6 +380,16 @@ def measure(plan, baseline, candidate):
             )
         row["reference_sha256"] = sha(reference)
         result["views"][key] = row
+    if kind == "tail":
+        result["opposing"] = {}
+        for first, second in TAIL_PAIRS:
+            a, b = (tail_masks[k] for k in (first, second))
+            require(a.shape == b.shape, f"Register {first} and {second} at one scale on equal frames")
+            b = np.fliplr(b)
+            score = evaluate(kind, int((a & b).sum()), int((a | b).sum()), opposing=True)
+            result["opposing"][first + "/" + second] = score
+            if score["status"] == "conflict":
+                result["flags"].append(f"{first}/{second}: opposing tail references conflict")
     result["visual_only"] = unmatched
     result["minimum_iou"] = min(
         row["silhouette"][finish]["candidate"]["iou"]
@@ -420,10 +439,10 @@ def verify_saved(plan, baseline, candidate, notes, asset_sha=None):
 
 
 def verify_release(study, face_names, directory, capture, limb_kinds=None):
-    """Require one independent verified study per declared face, hand or foot."""
+    """Require one independent verified study per declared face, hand, foot or tail."""
     if capture.get("draft"):
         return
-    require("anatomy" in study, "Declare anatomy in the study. Use {} for objects without faces, hands or feet.")
+    require("anatomy" in study, "Declare anatomy in the study. Use {} for objects without faces, hands, feet or tails.")
     links = study.get("portrait_reviews", {})
     require(
         isinstance(links, dict) and set(links) == face_names,
@@ -432,7 +451,7 @@ def verify_release(study, face_names, directory, capture, limb_kinds=None):
     limb_kinds = limb_kinds or {}
     limbs = study.get("limb_reviews", {})
     require(isinstance(limbs, dict) and set(limbs) == set(limb_kinds),
-            "Supply limb_reviews for every hand and foot in anatomy. See references/hands.md.")
+            "Supply limb_reviews for each hand, foot and tail in anatomy.")
     require(not face_names.intersection(limb_kinds), "Use a distinct name for each anatomical part")
     used = set()
     for name, paths in {**links, **limbs}.items():

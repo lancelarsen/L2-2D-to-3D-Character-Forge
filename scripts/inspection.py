@@ -10,6 +10,7 @@ from io import BytesIO
 from pathlib import Path
 
 import fit
+from reference_masks import TAIL_ANGLES
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
@@ -214,6 +215,12 @@ HAND_CHECKS = {
 
 HAND_ANGLES = ("palm", "back", "edge", "outer_edge", "palm_turn", "back_turn", "gesture")
 FOOT_ANGLES = ("front", "rear", "outer", "inner", "above", "sole", "three_quarter")
+TAIL_CHECKS = {
+    "root": "Check the attachment, emergence angle, skin continuity and clearance at the opening.",
+    "curve": "Trace the centerline and width at each bend from root to tip against the fixed pose.",
+    "tip": "Compare taper, tip direction, spines, negative spaces and the reverse side.",
+    "clearance": "Check the tail alone and attached, including clothing, legs, ground and self-contact.",
+}
 FOOT_CHECKS = {
     "ankle": "Follow the ankle through the heel. Check both transitions and any projecting bone or spur.",
     "structure": "Compare the arch, instep, heel volume and load-bearing surface from both sides and below.",
@@ -351,7 +358,7 @@ class Inspection:
                 fit.require(key in assigned, f"{key}: include this scan in the attachment review")
 
     def anatomy(self, regions):
-        """Require an independent cross-view decision for every declared face, hand or foot."""
+        """Require an independent cross-view decision for every declared face, hand, foot or tail."""
         fit.require(isinstance(regions, dict), "anatomy must map each feature to its inspection IDs")
         for name, entry in regions.items():
             # Camera roles identify faces and hands independently of the subject's language.
@@ -373,9 +380,11 @@ class Inspection:
                         re.search(r"\bfoot\b|^(left|right)foot$", label, re.IGNORECASE))
             hand = bool((mapped and "palm" in entry) or
                         re.search(r"\bhand\b|^(left|right)hand$", label, re.IGNORECASE))
-            face = bool((mapped and "front" in entry and not (hand or foot)) or
+            tail = bool((mapped and "below" in entry) or
+                        re.search(r"\btail(?:s|[0-9]+)?\b|^(left|right)tail$", label, re.IGNORECASE))
+            face = bool((mapped and "front" in entry and not (hand or foot or tail)) or
                         re.search(r"\bface\b", label, re.IGNORECASE))
-            fit.require(sum((foot, hand, face)) <= 1, f"{name}: split mixed anatomy roles into separate entries")
+            fit.require(sum((foot, hand, face, tail)) <= 1, f"{name}: split mixed anatomy roles into separate entries")
             if face:
                 self.face_names.add(name)
                 if mapped:
@@ -389,6 +398,17 @@ class Inspection:
                     self.blockers.append(f"{name}: supply seven distinct portrait close-ups in paint and clay")
                 for part, prompt in FACE_CHECKS.items():
                     self.cases[f"face/{name}/{part}"] = {"evidence": evidence, "inspect": prompt}
+                continue
+            if tail:
+                fit.require(mapped and all(role in entry for role in TAIL_ANGLES) and
+                            len({entry[role].split("/")[1] for role in TAIL_ANGLES}) == len(TAIL_ANGLES),
+                            f"{name}: assign all seven tail roles to separate cameras")
+                self.limb_kinds[name] = "tail"
+                self.cases[f"anatomy/{name}"]["views"] = entry
+                if not all(entry[role].startswith(("study/", "detail/")) for role in TAIL_ANGLES):
+                    self.blockers.append(f"{name}: supply seven tail close-ups in paint and clay")
+                for part, prompt in TAIL_CHECKS.items():
+                    self.cases[f"tail/{name}/{part}"] = {"evidence": evidence, "inspect": prompt}
                 continue
             if foot:
                 self.limb_kinds[name] = "foot"

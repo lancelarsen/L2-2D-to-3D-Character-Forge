@@ -41,6 +41,10 @@ Before handoff or the first outfit, run `face_check.py --verify` with the saved 
 
 Use `$l2-character-hair` to compare the saved versions. Trace major locks through both profiles, rear turns, crown and undercuts in clay and paint. Check roots, crossings, gaps and tips. Report hair and beard separately. A passing head outline cannot clear a lost curl or a visible seam.
 
+## Verify Each Tail
+
+Follow Character Forge `references/tails.md`. Require a separate consistent seven-view sheet before sculpting each tail. Use registered paint and clay captures for all seven and every additional matched angle. Keep correcting the mesh and rechecking every export until each view exceeds 95% silhouette IoU. Inspect the root, bends, taper, spines, scale detail and clearance in motion separately.
+
 ## Verify Each Hand and Foot
 
 Before modeling, compare opposing 2D views of each pose on a fixed, landmark-registered canvas. Use `scripts/reference_masks.py --opposing` in the suite and follow `references/quality.md`. Preserve originals, masks, scale, centerline and registration evidence. Resolve conflicts in the source art before fitting. Never shift individual parts to clear a failed score.

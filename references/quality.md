@@ -125,6 +125,10 @@ Keep a private record for each part with reference, frame IDs, observation, seve
 
 When a user spots a missed defect, reproduce it on the previous export. Add a general check and a passing control when the cause can recur. Keep project-specific coordinates and fixtures outside this shared skill.
 
+## Verify Each Tail
+
+Follow the [tail review](tails.md) for every tail. Compare the full visible tail on every matched angle, finish and export. Each must exceed 95% silhouette IoU. Repeat after any geometry, attachment or pose change.
+
 ## Verify Each Hand and Foot
 
 Use the [same measurement and visual review as the face](hands.md#verify-hands-and-feet-like-faces) before rigging and on each delivered model. Include the neutral and posed views, the previously failing region and the nearest good control. Reject an incomplete, stale or failed report for either side. Preserve the previous verified export.

@@ -39,6 +39,10 @@ Honor explicit requests for a different count or format. Once the design is sett
 
 For a complete build, preserve or create the hero design. Then create four companion sheets covering neutral construction, clothing and armor, equipment and effects, and signature poses. Use separate close-ups for faces, hands, appendages and occluded surfaces. Reuse approved sources. For a single sheet or prompt, stay within the requested scope.
 
+## Require a Separate Sheet for Each Tail
+
+Use the Character Forge guide `references/tails.md`. Paint one consistent pose from front, rear, right, left, above, below and three-quarter cameras. Lock the attachment, bends, taper, scales, individual spines and tip. Register the three opposing pairs and fix conflicts before modeling. Freeze paintings and masks for the strict above-95% test on every angle.
+
 ## Require Separate Hand and Foot Sheets
 
 Supply an isolated silhouette for every planned face, hand and foot angle, including both edges and the signature gesture. Preserve scale, wrist or ankle landmarks, joint positions and visible gaps across turns of a pose. Separate contact shadows from anatomy. Check opposing views against each other before modeling.
