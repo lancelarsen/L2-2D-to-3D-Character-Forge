@@ -25,6 +25,13 @@ Use the available matched views on an existing model. Mark a missing angle as in
 5. Restore hair, brows, lashes, ears, horns, jewelry and headgear in stages. Check roots, thickness, occlusion and skin contact on each side. Look for a second painted eye, brow, lip or hairline under a modeled one. A projection from the side must fade before it paints a second mouth on the cheek.
 6. Judge identity and expression at play size and portrait size. In neutral and production light, compare skin tone, roughness, visible eye light and mark placement. Turn the surface to distinguish pigment from a baked shadow, stretched detail or mirrored lighting. Mirror only the intended anatomy and motif. Preserve scars and asymmetric gestures.
 
+## Check for Defects Hidden by Averages
+
+- Pick a small, evenly colored control patch near each complicated blend. Keep it clear of deliberate marks and silhouette edges. Inspect its worst pixel in the exported paint and set a local `max_peak` from the drawing and nearby valid skin, fur or plating. A single dark speck can disappear in the mean. If it vanishes in clay, inspect vertex colors, UV seams and any mask that excluded painted details. Where a filter has no valid color samples, fill from nearby valid material before blending.
+- Check the visible area of a luminous iris in the front and each matched profile as well as the center. With the front held fixed, an overly wide profile iris can mean the socket follows the slope of the temple. Check the cornea and lid angle together before changing brightness.
+- Inspect the isolated head for pinholes in tight ear folds and at the ends of surface rings. Verify boundary edges and winding on parts intended to be closed. For a mirrored attachment, compare the whole cross section and the mounting contacts on both sides.
+- When a new defect appears, add a local check alongside the frozen limits. Run it against the failed export and a clean control before relying on it. Preserve the original checks.
+
 ## Capture and Measure
 
 Freeze a baseline export, camera height, registration, framing, resolution, masks, lighting, gaze and limits. Use seven distinct close-ups in **both paint and clay**. Capture the front and each side at a shallow turn (about 25°), three-quarter (45°) and profile (90°). Label the subject's visible side. Add the rear, underside, angle sweeps and covered or uncovered controls as needed. Compare the same poses and equipment. Inspect every view at native resolution. Include a play-distance check.

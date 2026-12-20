@@ -89,6 +89,35 @@ class FaceTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Evidence changed"):
             verify(self.report(), notes)
 
+    def test_single_speck_in_an_even_patch(self):
+        self.view["regions"]["patch"] = {
+            "box": [5, 2, 8, 3],
+            "max_mean": 3,
+            "max_increase": 3,
+            "max_peak": 20,
+        }
+        self.assertFalse(self.report()["flags"])
+        self.im.putpixel((8, 1), (0, 0, 0, 255))
+        self.im.save(self.after / "front.png")
+        report = self.report()
+        self.assertEqual(report["flags"], ["front/patch: peak exceeds limit"])
+        patch = report["views"]["front"]["regions"]["patch"]["candidate"]
+        self.assertLess(patch["mean"], 3)
+        self.assertEqual(patch["worst_xy"], [11, 3])
+
+    def test_profile_light_is_independent_of_frontal_light(self):
+        self.config["views"]["right_profile"] = {
+            "source": "art.png",
+            "frame": self.view["frame"],
+            "regions": self.view["regions"],
+        }
+        self.im.putpixel((5, 4), (201, 99, 48, 255))
+        self.im.save(self.after / "right_profile.png")
+        self.assertIn("right_profile/eye: light area changed", self.report()["flags"])
+        self.assertEqual(
+            self.report()["views"]["front"]["regions"]["eye"]["light"]["candidate"], 1
+        )
+
     def test_shifted_profile_and_landmark(self):
         moved = Image.new("RGBA", self.im.size)
         moved.paste(self.im, (1, 0))
