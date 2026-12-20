@@ -15,6 +15,10 @@ For Walk, roll heel to toe, transfer weight over the stance leg, rotate pelvis a
 
 For Limp, specify the affected side and severity. Shorten its loaded phase and adapt trunk support without swapping the equipment. For Jump, separate height from travel, anticipate, extend, land and recover. Check the feet, cloth, staff tip and hand effects at takeoff and impact.
 
+Test both empty and equipped gestures through their transitions. Check thumb opposition, finger bends, soft pad contact and wrist continuity without glow. Keep an intentional grip steady. Validate the rig’s articulation with a separate flex exercise.
+
+Review every loose panel through alternating knee lifts and a stop in still air. Require local bending and a free edge that changes shape. Check both sleeve drapes, front and rear panels, hems and trim. Watch each layer settle under gravity. Use fitted folds around a joint where the fabric is tight.
+
 ## Verify Playback
 
 Keep playback rate independent of stride distance. Fit locked hips and fixed limb lengths before adjusting the floor. Measure each planted contact in ground space and aim for drift below 2% of foot length. Sample intermediate slider values, both limp sides, slow playback, pause, scrubbing, switching and the loop seam. Retest the exported player and report the worst phase, units and unresolved contacts.
@@ -27,4 +31,4 @@ If a target exceeds reach, change timing, flight, joint angles or shared body po
 
 ## Shared Tools
 
-For the full suite, locate `l2-2d-to-3d-character-forge` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/reference-set.md`, `references/motion.md`, `references/rigging.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.
+For the full suite, locate `l2-2d-to-3d-character-forge` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/reference-set.md`, `references/hands.md`, `references/cloth.md`, `references/motion.md`, `references/rigging.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.

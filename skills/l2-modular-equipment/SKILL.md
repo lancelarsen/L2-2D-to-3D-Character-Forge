@@ -13,7 +13,9 @@ Use an empty-handed construction reference for anatomy and a separate equipment 
 
 Build each item in local coordinates. Inspect it face-on, edge-on and from behind. Center the design on the physical surface before rotating the item into its grip. Align blade direction, palm contact, finger wrap and wrist. Place a palm effect using the hand’s moving local frame. Test the effect with the hand open and empty.
 
-Seat paired gems in matching shallow settings, mirrored along the surface normal. Fit belts to waist contours. Hang articulated thigh plates from both top corners where appropriate. Use pivots and sliding overlaps to preserve strap lengths during motion. Keep metal, studs and trim rigid and verify material color under neutral light.
+Seat paired gems in matching shallow settings, mirrored along the surface normal. Fit belts to waist contours. Hang articulated thigh plates from both top corners where appropriate. Use pivots and sliding overlaps to preserve strap lengths during motion. Keep metal plates and studs rigid. Bind sewn trim to the fabric. Verify material color under neutral light.
+
+Check the thumb web, pad contacts and bends of each digit with the item hidden, then restored. Review the inside of the grip and the empty palm from both sides. A hovering effect needs a visible gap, while a handle needs physical contact. Keep the wrist and cuff clear. Let any loose ribbon, tassel or sash flex at its attachment and along its free length.
 
 ## Exercise Every State
 
@@ -21,4 +23,4 @@ Check each item, empty slots, full kit and saved presets on Spin and each suppor
 
 ## Shared Tools
 
-For the full suite, locate `l2-2d-to-3d-character-forge` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/reference-set.md`, `references/equipment.md`, `references/rigging.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.
+For the full suite, locate `l2-2d-to-3d-character-forge` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/reference-set.md`, `references/hands.md`, `references/cloth.md`, `references/equipment.md`, `references/rigging.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.

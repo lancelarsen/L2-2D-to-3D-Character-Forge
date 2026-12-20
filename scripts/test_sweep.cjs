@@ -19,3 +19,28 @@ test("single stride fallback and missing walk",()=>{
   assert.equal(closeups(undefined,{}).length,0);
   assert.throws(()=>closeups({Walk:[0,.4,.4,1]}));
 });
+
+test("still-air front hem tracks each step independently of the profile",()=>{
+  const frames=plan({strides:{Walk:1,Run:1},contacts:{Walk:[0,.4,1],Run:[0,.3,.5,.8,1]}});
+  for(const [name,count] of [["Walk",8],["Run",16]]){
+    const hem=frames.filter(f=>f.group==="hem"+name);
+    assert.equal(hem.length,count);
+    assert.ok(hem.every(f=>f.name===name && f.wind===0 && f.yaw===90 && f.zoom>1));
+    assert.ok(frames.filter(f=>f.group===name).every(f=>f.wind===1));
+  }
+  assert.throws(()=>plan({strides:{Run:1},contacts:{Run:[0,1]}}));
+});
+
+test("centered gestures have opposing clay and painted crops",()=>{
+  for(const gear of [undefined,{disarmed:["staff"]}]){
+    const frames=plan({strides:{},gear});
+    const clay=frames.filter(f=>f.group==="handClay");
+    assert.equal(clay.length,8);
+    assert.deepEqual(new Set(clay.map(f=>f.pitch)),new Set([-18,0,18]));
+    for(const f of clay){
+      assert.deepEqual(f.gear,gear?{staff:"none"}:null);
+      assert.ok(frames.some(g=>g.group==="hands" && !g.gear &&
+        ["yaw","pitch","zoom","x","y"].every(k=>g[k]===f[k])));
+    }
+  }
+});

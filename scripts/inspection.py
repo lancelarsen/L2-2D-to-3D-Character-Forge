@@ -4,14 +4,14 @@ The agent must inspect the images. Computed diagnostics never fill in a verdict.
 """
 import hashlib
 import mmap
+import re
 import zipfile
 from io import BytesIO
 from pathlib import Path
 
+import fit
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
-
-import fit
 
 
 def outline(source, settings):
@@ -41,7 +41,7 @@ def boundaries(art, model):
                        ("top", art.T, model.T), ("bottom", art.T[:, ::-1], model.T[:, ::-1])):
         vis_a, vis_b = a.any(axis=1), b.any(axis=1)
         pairs = np.flatnonzero(vis_a & vis_b)
-        row = dict(paired=len(pairs), missing=int((vis_a & ~vis_b).sum()), extra=int((~vis_a & vis_b).sum()))
+        row = {"paired": len(pairs), "missing": int((vis_a & ~vis_b).sum()), "extra": int((~vis_a & vis_b).sum())}
         if len(pairs):
             ds = (b.argmax(axis=1) - a.argmax(axis=1))[pairs]
             gaps = np.abs(ds)
@@ -187,6 +187,15 @@ def check_bake(directory, capture, project):
                 "Saved part geometry or study differs from the preview. Recheck the sculpt and bake.")
 
 
+HAND_CHECKS = {
+    "palm": "Trace the wrist and cuff into the palm. Compare the arch, heel, pads and thickness in clay.",
+    "thumb": "Trace the thumb root, web, bends and pad. Verify side and opposition from both faces.",
+    "digits": "Trace each separate digit from the knuckle arc through the bends. Inspect webs and gaps.",
+    "tips": "Check the edge view for pad volume, taper, nail beds, fingertip shape and ring seating.",
+    "gesture": "Check the empty gesture, wrist line and contacts with props or effects hidden, then restored.",
+}
+
+
 class Inspection:
     def __init__(self, directory, verify):
         self.directory = directory
@@ -272,7 +281,10 @@ class Inspection:
     def anatomy(self, regions):
         """Require an independent cross-view decision for every declared face or hand."""
         fit.require(isinstance(regions, dict), "anatomy must map each feature to its inspection IDs")
-        for name, refs in regions.items():
+        for name, entry in regions.items():
+            # A role map explicitly identifies a hand in any language. Keep existing list studies usable.
+            mapped = isinstance(entry, dict)
+            refs = list(entry.values()) if mapped else entry
             fit.require(name.strip() and isinstance(refs, list) and
                         all(isinstance(k, str) and k in self.cases and 'image' in self.cases[k] for k in refs),
                         f"{name}: use existing view, detail or study IDs")
@@ -280,8 +292,24 @@ class Inspection:
                         any(k.startswith(('study/', 'detail/')) for k in refs),
                         f"{name}: supply two camera angles and a close-up or study")
             evidence = {k: self.cases[k]['image'] for k in refs}
-            self.cases[f"anatomy/{name}"] = dict(evidence=evidence,
-                inspect="Reinspect the linked close-ups, pose, contact and expression across angles at native size.")
+            self.cases[f"anatomy/{name}"] = {
+                "evidence": evidence,
+                "inspect": "Reinspect linked close-ups, pose, contact and expression across angles at native size.",
+            }
+            if mapped:
+                roles = ("palm", "back", "edge")
+                fit.require(all(role in entry for role in roles) and
+                            len({entry[role].split("/")[1] for role in roles}) == 3,
+                            f"{name}: assign palm, back and edge to separate cameras")
+                self.cases[f"anatomy/{name}"]["views"] = entry
+            if mapped or re.search(r"\bhand\b|^(left|right)hand$", name.replace("_", " "), re.IGNORECASE):
+                angles = {k.split("/")[1] for k in refs}
+                closeups = {k.split("/")[1] for k in refs if k.startswith(("study/", "detail/"))}
+                if len(angles) < 3 or len(closeups) < 2:
+                    self.blockers.append(
+                        f"{name}: include palm, back and edge cameras with details or studies from two angles")
+                for part, prompt in HAND_CHECKS.items():
+                    self.cases[f"hand/{name}/{part}"] = {"evidence": evidence, "inspect": prompt}
 
     def frame(self, index, pixels):
         alpha = pixels[:, :, 3]

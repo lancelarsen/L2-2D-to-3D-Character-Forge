@@ -9,6 +9,12 @@ Record the rest drape with wind off. Trace the fastening points, free edges, lin
 
 Compare the fitted construction layer with the fully dressed view. Use separate garment studies to identify lining, folds, free edges and sewn or pinned attachments. Validate the still drape before posing. Never infer a wider body or different limb length from a flared garment.
 
+## Account for Every Textile
+
+List every piece from the inner layers out. Fitted cloth folds at bends. Free panels respond to local contact, gravity and inertia. Include front and back tabs, both sleeves, split skirts, ribbons, linings and embroidery. Keep genuine hardware rigid. A well-simulated cape cannot establish how a hanging sash moves.
+
+For the panel between the legs, constrain the sewn edge and let each knee lift its own part of the surface. Give both corners and the center independent motion connected by fabric tension. Reject identical weights across every row or a whole hem fixed to one bone. Let the braid follow the folds.
+
 ## Drape and Movement
 
 Start a shoulder cape with the actual clasps and a center attachment if supported by its design. Leave the rest free. Fit a robe close through the waist and thighs with local clearance around the moving leg. Avoid an inflated circular collision volume. Let a belt panel hang centrally in still air. Separate left and right panels and account for the raised knee, trailing heel and adjacent plates.
@@ -16,6 +22,8 @@ Start a shoulder cape with the actual clasps and a center attachment if supporte
 Use a coarse simulation mesh, joint lattice or baked tracks according to the target device. Keep stretching low. Gradually relax bending resistance near the hem for a soft trailing edge. Bind lining, embroidery and trim to the local folds. Keep rigid fasteners seated. Check the visible surface after interpolation, including the reverse side.
 
 ## Review
+
+Use `scripts/deformation.py cloth` to check each loose piece in the saved animation. Sample at least three rows of three surface points from attachment to hem. Compare changes down the panel and across the hem after removing rigid motion. Test a simple swing and a locked border as failing controls. In still air, watch knee lift, release and settling independently of the wind effect.
 
 Compare still air, several wind speeds and direction changes. Scrub contact, toe-off, flight, landing, turns and transitions. Look for intermittent waist gaps, pin stretching, leg breakthrough, persistent sideways bias and inflated hems. Recheck the same frames after repairs. Measure frame cost with the expected character count and supply a fallback when needed. Report attachment locations, solver settings, collision pairs and unverified performance.
 

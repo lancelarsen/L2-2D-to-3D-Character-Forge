@@ -6,6 +6,10 @@ Name bones by function in the project adapter. Record the actor's local forward 
 
 Preserve separate regions for the shin, sliding ankle guards, boot, sole and toe. Align the upper rim under the knee, seat the shaft inside the guard and give the guard room over leather. Keep metal ribs and engraving with the rigid plate. Keep toe influences off the cuff. Inspect the assembled bent pose before narrowing a leg to avoid a collision. Measure the minimum shaft width against the approved shape.
 
+## Test the Hands and Fabric
+
+Run the [hand exercise](hands.md#prove-articulation) on both sides. A perfectly rigid cast can hold every bone length and still fail to bend. Verify the webbing, pad contacts and crease shapes on the evaluated skin. For each loose garment, test [lengthwise bending and hem shape](cloth.md#measure-bending-and-hem-shape) before extending the motion library.
+
 ## Check the Exported Skin
 
 Sample the engine or exported player after modifiers, inverse binds and skinning. Include the first pose as a known good baseline. Record unrounded coordinates. Transform the sample point by the inverse of the reference bone's current world matrix. With column vectors this is `inverse(parent_world) @ point_world`. Check nonuniform scale separately. A scaled reference frame can hide stretching.

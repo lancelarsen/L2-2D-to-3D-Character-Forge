@@ -43,4 +43,6 @@ For a separate equipment and pose study, show the embroidered red cloak from beh
 
 ## Check the Sheet Before Modeling
 
+For full builds, check the empty hands against the [hand study](reference-set.md#reusable-prompts-for-supporting-sheets). Verify thumb side, wrist attachment, individual finger outlines and room for a grip. Trace each cloth layer to its support. Request a separate view for any hidden panel or obscured hand.
+
 Check the centerline, shoulder depth and visible side surfaces for a slight turn in Front. Compare landmark heights across the row. Follow one distinctive item from Front to Back to catch a hand swap. Compare paired details with equal exposure and angle. If a new sheet drifts, correct the affected view while holding the design and scale fixed. For an existing off-axis sheet, register the actual camera and [check paired parts in 3D](sculpt.md#check-paired-parts).

@@ -15,9 +15,15 @@ Use the neutral construction pose, typically an empty-handed A-pose. Before skin
 
 ## Bind and Stress the Rig
 
-Use continuous weights for skin and cloth. Bind a rigid shell, raised trim and its fasteners as one part. Limit blending to concealed overlaps. A shin plate should follow the shin all the way down to the ankle guard. Let overlapping guards articulate over the boot. Test deep bends, toe-off, twist and both sides of the stride with removable layers hidden and shown.
+Use continuous weights for skin and cloth. Keep a rigid shell and its metal edging together. Weight flexible trim to its local cloth surface. Limit blending to concealed overlaps. A shin plate should follow the shin all the way down to the ankle guard. Let overlapping guards articulate over the boot. Test deep bends, toe-off, twist and both sides of the stride with removable layers hidden and shown.
 
 Lock the hip sockets in pelvis space. Solve fixed-length limbs with a stable knee direction. When a target is out of reach, adjust the shared body position or contact timing. Check that a single thigh never slides out of its socket. Preserve head follow-through, grip transforms and equipment pivots.
+
+## Exercise the Hands and Loose Panels
+
+For an articulated humanoid, place three bending segments per finger. Give the thumb a mobile opposing base and two bends. Test spread, curl, thumb-to-finger contact, grip and release. Inspect the skin in clay. A digit pivoting in one rigid piece fails. Prevent neighboring fingers from pulling one another. Check hand length, independent bends and the palm web on each side.
+
+Give loose fabric independent motion across and down each panel. Check the lining and border for rigid weights. Run `scripts/deformation.py` on the evaluated finger exercise and the free fabric before approving the rig.
 
 ## Verify the Export
 
@@ -31,4 +37,4 @@ If a target exceeds reach, change timing, flight, joint angles or shared body po
 
 ## Shared Tools
 
-For the full suite, locate `l2-2d-to-3d-character-forge` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/reference-set.md`, `references/rigging.md`, `references/motion.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.
+For the full suite, locate `l2-2d-to-3d-character-forge` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/reference-set.md`, `references/hands.md`, `references/cloth.md`, `references/rigging.md`, `references/motion.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.

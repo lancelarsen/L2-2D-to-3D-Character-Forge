@@ -34,10 +34,12 @@ For construction, use a relaxed A-pose with upper arms about 35 degrees from dow
 
 Specify silhouette, proportions, palette, materials, pose, costume layers, handedness, equipment orientation and intentional asymmetries. Identify any style reference separately from the design reference. Use the subject’s own left and right. For angled objects request a separate face-on study when the pattern or silhouette is ambiguous.
 
+For a full humanoid build, save an empty-hand study of the palm, back and edge at matching scale. Show wrist thickness, the thumb web, finger joints, pads and nails. Show each distinct gesture with the effect or item hidden and restored. Trace each textile, including front tabs and sleeves, from its support to its free edge. Preserve the material and the cut.
+
 ## Check the Sheet
 
 Check corresponding upper arms and forearms separately, then hands, legs and feet. Use the signature pose only for gesture and placement. Overlay horizontal guides at crown, shoulders, hips, knees and floor. Compare spacing about the front midline, count fingers and fasteners, and trace each prop through the rotation. Flag foreshortening and inconsistent landmarks. Correct the sheet or label uncertain measurements before reconstruction. Save the exact prompt and inputs. Label later approximations as reconstructions.
 
 ## Shared Tools
 
-For the full suite, locate `l2-2d-to-3d-character-forge` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/reference-set.md`, `references/turnaround.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.
+For the full suite, locate `l2-2d-to-3d-character-forge` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/reference-set.md`, `references/hands.md`, `references/cloth.md`, `references/turnaround.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.

@@ -35,7 +35,28 @@ The example below shows two 512 by 1024 panels in a horizontal sheet. A feature 
 - Give each point its clearly visible observations, a justified `tolerance_px` and optional relative `weights` keyed by view ID. Omit hidden observations. An optional `model_xyz` projects a known model anchor into the same cameras. Its errors appear separately in the JSON. Update those coordinates when the model changes.
 - Attach each additional detail drawing to the appropriate camera using its `studies` list. Each entry takes a unique `name`, a `source`, an `inspect` instruction and optional `source_box` and `view_box` rectangles. The first crops the separate drawing. The second crops that camera's view in unscaled pixels. Omit a box for the whole image. Each study gets its own artwork, paint and clay sheet. Different poses are compared visually without stretching either image to match. Use a dedicated camera if a feature is hidden, as in a close-up of the palm or knuckles.
 
-For a character, add a top-level `anatomy` object. Give each visible face and each hand its own name and list the exact inspection IDs from at least two cameras, including a close-up or a separate study. Add an opposing camera when needed. For example, a character might use `"Left Hand": ["detail/Front/Casting Hand", "view/Palm", "view/Knuckles", "study/Knuckles/Hand and Cuff"]`. See [Face and Hand Checks](inspection.md#face-and-hand-checks). Omit anatomy for objects without these features.
+For a character, add a top-level `anatomy` object. List each face separately with at least two camera angles and a detail or study. For each hand, map `palm`, `back` and `edge` to inspection IDs from three distinct cameras. Include a detail or study from at least two cameras. Add further IDs for contacts or alternate angles. Replace the sample IDs with actual views from your study.
+
+```json
+{
+  "anatomy": {
+    "Face": ["detail/Front/Portrait", "view/Profile"],
+    "Left Hand": {
+      "palm": "detail/LeftPalm/Pads",
+      "back": "study/LeftBack/Nails",
+      "edge": "view/LeftEdge"
+    },
+    "Right Hand": {
+      "palm": "detail/RightPalm/Web",
+      "back": "detail/RightBack/Knuckles",
+      "edge": "view/RightEdge",
+      "contact": "detail/Front/Grip"
+    }
+  }
+}
+```
+
+The plan creates five additional findings per hand. Legacy lists named `Left Hand` and `Right Hand` also receive them. Camera counts cannot tell which way the palm faces. Verify the actual images using [Face and Hand Checks](inspection.md#face-and-hand-checks). Omit anatomy for objects without these features. For motion, follow the [hand exercise](hands.md#prove-articulation) and [fabric test](cloth.md#measure-bending-and-hem-shape).
 
 ## Measure Every Snapshot
 

@@ -4,7 +4,9 @@ Run this pass on every revision, including a material-only edit. Keep reports pr
 
 ## Capture the Export
 
-The Walk sweep captures the waist, boots and drape four times per step. Provide normalized footfall times in `motion.contacts.Walk` from 0 through 1 for uneven or repeated strides. The fallback assumes two equal steps. Check framing on each rig. Recapture both versions with the same sweep script before comparing images.
+The sweep saves painted and clay hand close-ups at the sides and in front of the chest. Check that every digit is in frame. Add dedicated [palm, back and edge views](hands.md#review-each-hand-on-export) for each hand. The preset crops can miss a raised hand or a long reach.
+
+Walk and Run include still-air front hem close-ups four times per step. Walk also captures the waist, boots and side drape. Supply normalized footfall times in `motion.contacts.Walk` and `motion.contacts.Run` from 0 through 1 for uneven or repeated strides. The fallback assumes two equal steps. Check framing on each rig. Recapture both versions with the same sweep script before comparing images.
 
 For animated galleries use the staged dist directory with catalog.json. Install the runtime dependencies with `npm ci` in assets/viewer/runtime. Install Playwright separately and set PLAYWRIGHT_PATH to its absolute module directory if needed. Install Chromium with Playwright or set CHROME_CHANNEL to chrome. Use Python with Pillow and NumPy.
 
@@ -53,6 +55,8 @@ Run `python scripts/symmetry.py samples.npz` for a quick check. The sweep also c
 - Review each available Walk, Run, left and right Limp and Jump sheet through contact, flight, landing and the loop seam. Inspect the sequence in motion. Run project intersection and stretch tests across frames. Check neighboring poses around each failure, especially elbows, belt, skirts and hems. Record any unavailable checks and why.
 
 ## Check the Joint Under the Surface
+
+Verify the [hand exercise](hands.md#prove-articulation) independently of the grip held during a gait. Check [all textiles](cloth.md#measure-bending-and-hem-shape) on the evaluated export. Confirm which panels were measured and which were checked visually. Frozen free hems, rigid fingers on an articulated hand and missing evidence block approval. A reduced rig needs equivalent proof from its visible surface.
 
 Require separate [fixed-length and socket checks](rigging.md#verify-fixed-lengths) on the evaluated rig. Any stretch or compression beyond numerical precision blocks release, even if the feet stay planted.
 

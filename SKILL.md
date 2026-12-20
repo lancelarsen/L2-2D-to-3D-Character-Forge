@@ -77,6 +77,8 @@ Make the [registered comparison](references/tools.md#measure-every-snapshot) the
 
 ## Give the Face and Each Hand a Separate Review
 
+Use [Hands from Reference to Motion](references/hands.md) for every hand. Build the empty hand in isolation and approve the wrist, cupped palm, thumb web, joint shapes and fingertip pads in clay before fitting gloves, gear or effects. Check the two sides separately in the intended gestures. For an articulated hand, exercise the individual bends and thumb opposition on the saved rig.
+
 On characters, make the [face and hands](references/inspection.md#face-and-hand-checks) the first detail pass after blocking the pose and the last detail pass before delivery. Include an `anatomy` entry for the face and for each visible hand in the study. Inspect native-resolution close-ups, opposing angles and a turn through each profile. Match the likeness, expression and gaze, the anatomy and gesture of individual fingers, and the contact with every held item. Look under headwear at both temples. Trace the roots into the inner rim and check the eyes, brows and ears. Fix the surface and pose before painting wrinkles, hair and nails. Keep face, left hand and right hand findings separate. Do this in the preview and again on the saved asset.
 
 ## Fit Once and Sculpt in Parts
@@ -121,7 +123,9 @@ Deliver the editable sculpt, reference mapping, runtime model, required material
 
 Treat fixed joint distances as a release requirement for every rig and motion change. Never stretch or compress rigid segments or slide their sockets to achieve extra reach. Verify [bind lengths and socket attachments](references/rigging.md#verify-fixed-lengths) after all runtime modifiers, including at maximum stride. Withhold approval if either check fails or is missing.
 
-For animated characters, follow [Character Motion](references/motion.md). For garments, drapery or wind, map each attachment and free edge with [Cloth in Motion](references/cloth.md) before skinning. Verify the bare rig and any enhanced cloth playback separately. Preserve the approved rest pose and build a separate skinned copy. Inspect every angle through each gait, including the loop seam. [Measure the gaze and headwear](references/motion.md#check-the-walk-from-the-front) through each stride. [Inspect moving layers and joints](references/motion.md#inspect-moving-layers-and-joints) at every step. Measure both planted feet against the moving ground. Keep drift below 2% of each boot's length. Recheck the exported file in the target player before sharing it. Keep static models on the existing Spin workflow.
+Before skinning, [inventory every textile](references/cloth.md#find-what-holds-each-piece). Fitted cloth flexes with its wearer. Each loose panel needs its own gravity, contact, lag and recovery checks, including the fabric between the legs. [Measure both the lengthwise bend and the free hem](references/cloth.md#measure-bending-and-hem-shape). Reject rigid rows, locked borders and decorations that slide over the folds.
+
+For animated characters, follow [Character Motion](references/motion.md). Verify the bare rig and any enhanced cloth playback separately. Preserve the approved rest pose and build a separate skinned copy. Inspect every angle through each gait, including the loop seam. [Measure the gaze and headwear](references/motion.md#check-the-walk-from-the-front) through each stride. [Inspect moving layers and joints](references/motion.md#inspect-moving-layers-and-joints) at every step. Measure both planted feet against the moving ground. Keep drift below 2% of each boot's length. Recheck the exported file in the target player before sharing it. Keep static models on the existing Spin workflow.
 
 ## Inspect Every Revision
 

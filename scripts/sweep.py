@@ -37,8 +37,8 @@ def compare(before, after):
     old, new = tiles(edges(a)), tiles(edges(b))
     lost = (old > 6) & (new < old*.65)
     dark = tiles(a-b) > 22
-    return dict(rmse=float(np.mean((a-b)**2)**.5),
-                detail_loss=np.argwhere(lost).tolist(), darker=np.argwhere(dark).tolist())
+    return {"rmse": float(np.mean((a-b)**2)**.5),
+            "detail_loss": np.argwhere(lost).tolist(), "darker": np.argwhere(dark).tolist()}
 
 
 def report(folder, previous=None):
@@ -51,7 +51,7 @@ def report(folder, previous=None):
     results = {}
     for group in dict.fromkeys(f["group"] for f in frames):
         items = [f for f in frames if f["group"] == group]
-        size = 320 if group in ("detail", "hands", "waist", "boots", "drape") else 192
+        size = 320 if group in ("detail", "hands", "handClay", "waist", "boots", "drape", "hemWalk", "hemRun") else 192
         sheet = Image.new("RGB", (4*size, ((len(items)+3)//4)*(size+20)), "#16151a")
         draw = ImageDraw.Draw(sheet)
         for i, f in enumerate(items):
@@ -81,7 +81,7 @@ if __name__ == "__main__":
     manifest = json.loads((args.folder / "frames.json").read_text())
     hashes = [sha for key, sha in manifest["files"].items() if key.lower().endswith(".glb")]
     result = (check(args.symmetry, hashes) if args.symmetry else
-              dict(passed=False, gap=args.symmetry_gap))
+              {"passed": False, "gap": args.symmetry_gap})
     (args.folder / "symmetry.json").write_text(json.dumps(result, indent=2))
     if not result["passed"]:
         raise SystemExit("Symmetry unverified. Review symmetry.json before release.")

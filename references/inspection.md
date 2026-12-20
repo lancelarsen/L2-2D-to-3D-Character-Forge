@@ -14,6 +14,8 @@ Use the [five static reviews](static-passes.md) on a full build or broad refit. 
 
 ## Face and Hand Checks
 
+For each hand, complete [Hands from Reference to Motion](hands.md) in the neutral and task poses. Review each `hand/` entry in the inspection plan. Count, shape and articulation are separate decisions. Inspect the empty form in clay before evaluating the grip or light effects. A hidden palm, cropped finger or missing reverse angle needs another camera.
+
 For each visible face or hand, use [the study format](tools.md#prepare-the-study) to link its best fixed-camera crop to one or more other angles. Inspect every linked image at native resolution in Paint and Clay. Use Wipe on the registered views, then rotate through the intervening angles. Look again at normal play distance. Record a separate finding under each `anatomy/` ID. Include the specific evidence from both sides, any corrections and their verification.
 
 - **Face.** Match the expression before refining small features. Compare eye line, pupil direction, catchlights, lid openings, brow angles, cheekbones, nose bridge and tip, nostrils, lip corners, chin and ear height. Look from both three-quarter directions and below the brow for floating lids, buried eyes and missing depth. Follow the hairline, moustache and overlapping locks into the collar. Check beard clearance against jewelry and clothing in motion. Preserve the subject's age and asymmetry.

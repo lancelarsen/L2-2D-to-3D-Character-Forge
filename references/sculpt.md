@@ -50,9 +50,9 @@ Build the preview from the same geometry used by the final bake. Test difficult 
 | --- | --- |
 | Hat and hair | Compare the peak, bend and tip. Look up along the brim from both sides. Check the inner edge for sawtooth cuts, blunt ends and bare triangles between locks. |
 | Boots and lining | Check the material between straps. End the hidden leg inside the boot, turn the lining beneath the trim and check both layers as the knee turns. |
-| Hands | Look down the palm with fingers pointing away. Measure the signed thumb offset and count separate fingers past the thumb. |
+| Hands | [Sculpt the neutral hand](hands.md#sculpt-one-neutral-hand-first). Look down the palm, measure signed thumb offset, inspect knuckle spacing and web depth and check pads and nails in profile. |
 | Held item | Sample around and along the grip. Verify visible pads and the inner opening against every supported handle. |
-| Clothing and book | Check both directions for intersecting triangle edges before merging. Sample depth across the knee and each hem after merging. Inspect oblique views. |
+| Clothing and book | Check both directions for intersecting triangle edges before merging. Sample depth across the knee and each hem after merging. [Map free cloth](cloth.md#find-what-holds-each-piece) and inspect oblique views. |
 | Layer boundaries | Verify one owner per triangle, item contacts, hidden surfaces, and restoration after removal. |
 
 Apply checks to the new subject's dimensions. Log where samples were taken and by how much they met or missed the limit. Use a known bad case when available to check that a regression is detectable. For unchanged parts, compare actual positions and indices by local part ID, including appearance channels when relevant. Vertex counts alone can stay constant while the shape changes.

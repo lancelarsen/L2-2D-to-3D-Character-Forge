@@ -17,6 +17,8 @@ Show controls only for supported features. Use a steady side view for locomotion
 
 ## Release
 
+Check the saved viewer at high zoom. Inspect both hands with effects and equipment hidden where supported, then restore them. In Walk and Run, turn off wind and watch the front panel during alternating knee lifts. Verify the other loose pieces, lining and trim also flex. Confirm the fallback preserves visible folds and a complete grip.
+
 Reopen the actual local viewer and compare it with the verified export. Check the rig, garment and jump tracks belong to the same revision. Reject stale bindings. For an authorized deployment, verify the target, stage only approved files, publish and reopen the live model link. Confirm asset hashes and interaction on the hosted version before clearing the pending update. Report the local path and deployment status separately.
 
 ## Keep Joint Distances Fixed
@@ -27,4 +29,4 @@ If a target exceeds reach, change timing, flight, joint angles or shared body po
 
 ## Shared Tools
 
-For the full suite, locate `l2-2d-to-3d-character-forge` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/reference-set.md`, `references/publishing.md`, `references/tools.md`, `references/quality.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.
+For the full suite, locate `l2-2d-to-3d-character-forge` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/reference-set.md`, `references/publishing.md`, `references/hands.md`, `references/cloth.md`, `references/tools.md`, `references/quality.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.

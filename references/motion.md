@@ -53,6 +53,8 @@ Compare peak-to-peak spans as fractions of pelvis travel across differently size
 
 ## Inspect Moving Layers and Joints
 
+Follow the [textile inventory](cloth.md#find-what-holds-each-piece) through the whole clip. Verify each loose surface in still air first and compare [two directions of bending](cloth.md#measure-bending-and-hem-shape). Review both [hand gestures](hands.md#pose-for-the-task) with equipment and effects hidden and restored. Keep a steady grip where the action calls for one.
+
 Watch a complete loop from the front and both sides. Compare the same foot and phase before and after each change. Check every step in a multi-stride clip. A good average can hide a single bad frame.
 
 1. **Waist and attachments.** Track the visible surface of each band, buckle and clasp in a camera aligned with the pelvis. Sample points visible in the approved pose. Compare their depth with the moving garment and report the largest fraction hidden per part and the frame where it happens. Exclude intentional overlaps and allow for depth precision. Collision tests alone can miss a seam that swallows a detail. Bind the tucked edge to the belt frame and blend back to the torso above it.
