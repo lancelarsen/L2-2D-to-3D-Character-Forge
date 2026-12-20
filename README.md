@@ -19,7 +19,7 @@ Open either viewer to rotate the model, slow the motion or change the stride. Tr
 
 ## Create Your First 2D Image
 
-For a full build, start with a [five-sheet reference set](references/reference-set.md). Choose the hero image for identity. Use an empty-handed construction turnaround for proportions. Show clothing and armor, equipment and effects, and signature poses on separate sheets.
+For a full build, start with a [five-sheet reference set](references/reference-set.md). Choose the hero image for identity. Make the first construction sheet with empty hands, bare feet and simple fitted undergarments. For creatures, show the natural body without removable equipment. Show clothing and armor, equipment and effects, and signature poses on separate sheets.
 
 Start in an image generator such as ChatGPT Images. Attach any design or style references you have permission to use. Paste the camera instructions below, then add **one** subject brief. The camera instructions stay the same for every model.
 
@@ -38,7 +38,13 @@ Keep every extremity and accessory in frame with space between views. Match pair
 ### Character Brief
 
 ```text
-Show an elderly wizard as a finely painted tabletop miniature. Give him a long silver beard, violet robes with gold stars and a crooked hat with a centered amethyst. Use a relaxed A-pose with both arms about 35 degrees from downward vertical, soft elbows, straight wrists, empty hands and slightly spread fingers. Plant both feet flat and parallel at shoulder width. Keep the belt, cuffs and boots clear. Use a fitted inner tunic and trousers where the robes hide joints. Reserve the staff, spellbook, outer robe and palm light for separate studies.
+Show an elderly wizard as a finely painted tabletop miniature. Keep his long silver beard. Show him barefoot in plain, opaque linen undershorts with no outer clothing or accessories. Use a relaxed A-pose with both arms about 35 degrees from downward vertical, soft elbows, straight wrists, empty hands and slightly spread fingers. Plant both feet flat and parallel at shoulder width. Leave his shoulders, waist, knees and ankles visible.
+```
+
+For the wizard’s outfit sheet, attach the finished base sheet and use the same camera instructions.
+
+```text
+Dress this same wizard in violet robes with gold stars, a belt, flat boots and a crooked hat with a centered amethyst. Match the face, beard, stance and limb proportions of the base sheet. Keep his hands empty. Save the staff, spellbook and palm light for a separate study.
 ```
 
 ### Monster Brief
@@ -63,11 +69,13 @@ Check the front view for an accidental three-quarter turn. Trace one distinctive
 
 Save the full-resolution sheet and prompt. Attach the image in Codex after installation and use this request.
 
-> Use $l2-2d-to-3d-character-forge to build an editable model from this sheet. Check the three views, preserve the deliberate asymmetries and show me the rotating model before rigging.
+> Use $l2-2d-to-3d-character-forge to build and save the complete editable body first. Fit each outfit as removable layers on that same body. Check the three views, preserve the deliberate asymmetries and show me the rotating model before rigging.
 
 For a fill-in brief and a detailed warrior example, keep the [Reusable Three-View Template](references/turnaround.md) handy.
 
 ## Check the Model Before Animation
+
+Save the body on its own before fitting the first outfit. [Remove and restore each outfit](references/equipment.md#start-with-one-body) in the saved model. Compare the result with the original body from the front, side and back. A robe can hide a missing leg until someone changes clothes.
 
 The [five static reviews](references/static-passes.md) start with the first complete model. Each revision gets a front, profile and back sheet, a critique and a targeted repair. Compare any two passes to see which one best matches each view. The [layer visibility check](scripts/layer_check.py) measures how much of a detail disappears behind a neighboring part.
 

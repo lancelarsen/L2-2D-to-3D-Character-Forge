@@ -11,6 +11,8 @@ Freeze the approved reference, prior export, cameras, units and lighting. Respec
 
 Compare empty hands, separated arms and exposed joint landmarks against the construction sheet. Verify corresponding bind lengths per segment before testing motion. Treat equal total reach as insufficient. Check the unobstructed base, then the dressed figure, then the equipped signature pose against their matching references. Record exceptions and uncertain hidden depth. Do not score different gestures as the same view.
 
+For a character with interchangeable clothes, reload the saved body without any outfit. Compare the original body with the result after fitting, changing and removing the clothing in the same front, profile and back cameras. Check the face, hair, hands, feet and any appendages, plus every newly exposed surface. Flag missing geometry, stale visibility masks and clothing shadows baked into skin. Repeat in a matched pose when rigged.
+
 ## Inspect the Surface
 
 Compare every comparable reference in paint and clay. Report per-view silhouette and landmark errors and identify the worst region. Inspect a full rotation, intermediate angles, underside and close-ups. Compare local mirrored shapes in neutral pose, including boots, soles, buckles, armor decoration, engraving, insets and attachment positions. Mask intentional asymmetry explicitly. Inspect normals, seams, UVs, material IDs, flicker, dark projection artifacts and lost detail.

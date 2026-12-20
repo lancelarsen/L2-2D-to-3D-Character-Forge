@@ -32,7 +32,7 @@ For a full design, follow the [five-sheet reference set](references/reference-se
 
 For tails, wings, horns and other projecting parts, include the fixed pose instructions in the [turnaround prompt](references/turnaround.md#fixed-instructions). [Check the root, bends and tip](references/turnaround.md#check-the-sheet-before-modeling) across views before using the sheet for geometry.
 
-Fully model and verify the base body first, including surfaces hidden by clothing. Save it as a reusable asset. Fit the first outfit and each later outfit as separate removable layers on that same body. Hide each outfit and check all three views for holes, missing anatomy or leftover garment details. Use extra studies for obscured anatomy. Keep the eight-choice interview for open design decisions only. Reuse settled choices.
+Fully model and verify the base body first, including surfaces hidden by clothing. Save it as a reusable asset with no armor, robes, boots or props. Keep the approved face, hair, hands, feet and other anatomy when changing class or clothing. [Fit and remove each outfit](references/equipment.md#start-with-one-body) on that same body and verify that the original three views return. Use extra studies for obscured anatomy. Keep the eight-choice interview for open design decisions only. Reuse settled choices.
 
 For a humanoid, default to a relaxed A-pose with arms about 35 degrees from downward vertical, fingers apart and flat parallel feet. Use a required T-pose or the creature's own neutral stance when appropriate. Verify the unposed figure before fitting the kit and recreating the action pose. For a 2D-only request, save and review the requested art and prompts, then stop.
 

@@ -2,11 +2,19 @@
 
 Plan for changes when the subject wears an outfit or carries equipment. Preserve the exact default look. Build swappable pieces present in the artwork and support the host's existing alternatives. A new wardrobe, inventory UI or change to the number of items the game allows is a separate design decision.
 
+## Start With One Body
+
+Build or reuse a complete, independently loadable character before fitting the first outfit. For humanoids, use simple opaque undergarments, bare feet and empty hands. For creatures, keep their natural covering and anatomy. Save the editable body, its materials and matching front, profile and rear renders. The base must load without any outfit files.
+
+Fit every outfit to that same body. Preserve the face, hair, hands, feet, tail and other approved features. A hood can temporarily hide hair. Removing it must restore the original hair. Keep garment-specific shadows, embroidery, fasteners and effects on their own layers. If only dressed art exists, mark inferred areas and check the uncovered form before dressing it.
+
+Reload the saved model. Compare the base alone, the first outfit, each available replacement and the restored base in the same pose and cameras. Check that no skin, toes or other anatomy vanished, no clothing marks remain and all hidden surfaces return. If there is only one outfit, verify that removing and reapplying it works. Repeat with motion when the model is rigged.
+
 ## Decide What Comes Off
 
 Make a small table in the model source or its study. Identify each slot, the default piece, the mount, the surfaces it covers, any other slots it replaces, and what becomes visible when removed. Distinguish adding a ring from replacing a garment. Decide which trim, sleeves, straps, buckles, hair and pockets travel with each piece. Protect the skin, lining or base garment that must stay.
 
-For a standalone character with no established scheme, keep the body or base garment, outfit layers and attachments as named editable components under one root. Use stable IDs. Keep each removable item replaceable without resculpting the body. Give every legal state a complete visible surface. Infer a conservative underlayer where art is silent and label it. Model the inside of exposed cuffs, collars, capes and open hems. Avoid adding invisible anatomy behind permanently covered regions.
+For a standalone character with no established scheme, keep the body or base garment, outfit layers and attachments as named editable components under one root. Use stable IDs. Keep each removable item replaceable without resculpting the body. Give every legal state a complete visible surface. Infer a conservative underlayer where art is silent and label it. Model the inside of exposed cuffs, collars, capes and open hems. Preserve every covered body surface in the editable master. A runtime visibility mask can temporarily hide covered areas. Recompute it from the layers still equipped after each swap.
 
 For a fitted garment, define its seam loop and clearance against the underlying form. Keep lining, thickness and trim with the layer. Hide covered patches as needed to avoid flicker and poking through. Check what is revealed at the shoulder, waist, neck, cuff and boot when removing it. Keep permanent details off the piece that disappears.
 

@@ -7,6 +7,8 @@ description: Fit or repair skeletons, skin weights, joints, foot pivots and rigi
 
 Map the actual anatomy first. For digitigrade legs, extra limbs, wings or mechanical linkages, identify each pivot, load path, contact surface and permitted translation. Apply the human examples only where that structure exists. One tracked point can reveal displacement. To separate a rigid shift from bending, compare several noncollinear points and their pairwise distances.
 
+Rig the complete body independently of armor, robes, boots and gear. Reuse its skeleton, joint positions and bind pose across outfits. Attach garment-specific bones beneath the shared rig without changing the body’s bone lengths. Test the same poses on the body alone, dressed and after removal. Check that all body surfaces return and deform as before.
+
 Keep the approved rest mesh and work on a skinned copy. Inspect units, rest transforms, bind matrices and bone hierarchy. Locate paired joints in anatomical space before applying the pose. Fit hips inside the pelvis, knee axes through the leg, ankles at the malleoli and toe pivots under the ball of each foot. Mirror the complete neutral feet and boots, including thickness, soles, closure placement and pivots. Preserve outward toe rotation separately.
 
 ## Check Paired Bind Lengths

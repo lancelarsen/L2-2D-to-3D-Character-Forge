@@ -1,6 +1,8 @@
 # Three-View Turnaround Prompt
 
-For a first sheet, see [Create Your First 2D Image](../README.md#create-your-first-2d-image). Copy the fixed instructions and append one completed model brief. Use the subject's own left and right throughout. The example replaces the blank brief. Use this sheet for neutral construction in the [five-sheet reference set](reference-set.md). Keep the signature gesture and held items for a separate study.
+For a first sheet, see [Create Your First 2D Image](../README.md#create-your-first-2d-image). Copy the fixed instructions and append one model brief per image. Use the subject's own left and right throughout.
+
+Always create or reuse a separate three-view A-pose sheet in minimal, fitted, opaque clothing for each humanoid build. Start with this base for neutral construction in the [five-sheet reference set](reference-set.md). Attach the approved base when making each outfit sheet. Keep the cameras, scale and pose fixed. Save held items and signature gestures for a separate study.
 
 ## Fixed Instructions
 
@@ -15,7 +17,7 @@ Middle column, Profile, 90 degrees. Show the subject's right side in exact profi
 
 Right column, Back, 180 degrees. Show the back square to the camera, with the same stance. The subject's right side appears on the viewer's left in Front and on the viewer's right in Back.
 
-For a humanoid construction view use a relaxed A-pose. Both upper arms extend about 35 degrees away from the downward vertical. Keep the shoulders level, elbows slightly soft, wrists straight, fingers slightly spread and thumbs free. Both hands are empty. No held items, spells or dangling accessories. Feet flat, parallel and shoulder-width apart. Leave visible gaps between the arms and waist in front and back. Keep both upper arms the same length and both forearms the same length. Leave space around every fingertip. Always create or reuse a separate three-view A-pose sheet in minimal, fitted, opaque clothing for each humanoid build. Choose undergarments that fit the setting and leave joint landmarks visible. Keep hands empty and remove accessories and effects. Match the front, right profile and rear cameras, scale and pose on a separate sheet for each outfit. For a creature, use the natural equivalent. Use a T-pose if the target rig requires one.
+For a humanoid construction view use a relaxed A-pose. Both upper arms extend about 35 degrees away from the downward vertical. Keep the shoulders level, elbows slightly soft, wrists straight, fingers slightly spread and thumbs free. Both hands are empty. No held items, spells or dangling accessories. Feet flat, parallel and shoulder-width apart. Leave visible gaps between the arms and waist in front and back. Keep both upper arms the same length and both forearms the same length. Leave space around every fingertip. For the base sheet, show the subject barefoot in simple opaque undergarments suited to the setting. Leave joint landmarks visible. For an outfit sheet, dress that same subject in the specified layers. For a creature, use the natural equivalent. Use a T-pose if the target rig requires one.
 
 If the design includes a tail, wings, horns or other projecting parts, freeze each one from root to tip as the camera moves. Keep every bend, twist and attachment in the same place relative to the body. A tail curving toward the character's right appears on the viewer's left from the front and on the viewer's right from behind. Keep the same distance from the body centerline and the same height above the ground at each bend. Let the body hide parts naturally. Never swing a tail aside to make it visible.
 
@@ -37,8 +39,14 @@ Preserve [intentional asymmetries]. Show [front landmarks], [side depth and over
 ## Armored Warrior Example
 
 ```text
-Depict a tall armored warrior in the style of a finely painted fantasy tabletop miniature. Use dark blue steel, warm gold edging, polished red stones and deep red cloth. Give the closed helmet a narrow cyan eye slit and a swept red plume.
-Stand upright with feet shoulder-width apart on a thin round slate base. Keep both shoulders level.
+Depict a tall adult warrior in the style of a finely painted fantasy tabletop miniature. Show the complete figure in simple, opaque linen undershorts, barefoot and empty-handed. Leave the head, hands, waist, knees and ankles unobstructed. Keep the stance square and the arms in the relaxed A-pose.
+```
+
+For a second sheet, attach that base and use the same cameras. Apply the outfit to the approved figure.
+
+```text
+Dress the same warrior in dark blue steel plate with warm gold edging, polished red stones and deep red cloth. Give the closed helmet a narrow cyan eye slit and a swept red plume. Preserve the underlying proportions, pose and camera scale.
+Keep the same ground plane, stance and level shoulders. Allow clearance for boot soles and headgear.
 Place one round red gem in a gold bezel on the front of each layered shoulder plate. Give both gems the same diameter and dome height, with identical bezel widths and mirrored spacing from the collar. Make each gem about one quarter of its shoulder plate's width.
 Use the neutral A-pose with two empty hands. Show the chest engraving, matching forearm guards and gaps around the waist. Set aside the cloak and removable equipment. Keep the cloak fasteners visible.
 ```

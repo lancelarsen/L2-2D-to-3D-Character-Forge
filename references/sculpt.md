@@ -27,6 +27,8 @@ If the measurements agree and one gem still looks smaller, inspect its tilt, ove
 
 ## Build the Editable Master
 
+Save and inspect the [complete body](equipment.md#start-with-one-body) before fitting any garment. Build feet inside the boots, a torso under the breastplate and legs under the robe. Use the body’s own materials under removable pieces. Keep each outfit in a separate assembly that references the same body.
+
 - Implement the sculpt as deterministic, named functions. Use a table of landmarks and cross sections, then derive joints, parts, seams and attachments from them. Store each part's local frame, vertex and index ranges or stable node ID so a fix can be isolated. Use one seed for any procedural variation.
 - At matching heights, trace the left and right edges from the front and the near and far depths from the profile. Recover a center and independent radii for each section. Add directional control points for asymmetry and top-view constraints. Fit intermediate sections to folds, bends and taper. Keep ring order and starting angle consistent. Join corresponding samples with indexed triangles and check outward normals and winding.
 - Sweep variable sections along hair locks, curved rims, raised piping and handles. Transport the cross-section orientation along the curve to prevent twists. Give fabric an inner face and real thickness where it turns back. Fit the underlying form first, then fitted layers, then loose outer layers. Derive trim from the same fold path.

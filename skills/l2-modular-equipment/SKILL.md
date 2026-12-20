@@ -5,6 +5,8 @@ description: Build separate props, armor, shields, weapons, accessories and inte
 
 # Modular Equipment
 
+Build or reuse one complete body before fitting any outfit. Save it independently with simple undergarments or the creature’s natural covering. Keep all anatomy and skin beneath armor, robes, gloves and boots. Fit every outfit to the same proportions and, when rigged, the same skeleton. Use reversible visibility masks for covered surfaces.
+
 Define each slot, owner, mount frame, rest transform, allowed items and empty state. Record what stays visible when an item is removed. Separate the body, costume, fasteners, removable gear and optional effects. Complete hidden surfaces before allowing removal.
 
 Use an empty-handed construction reference for anatomy and a separate equipment study for scale, front, edge, reverse and grip. Build detachable gear independently. Keep magical effects separate from the mesh, including the glow, trail and light spill. Verify clean empty palms, then restore the equipped pose and check contact against the action art.
@@ -19,7 +21,7 @@ Check the thumb web, pad contacts and bends of each digit with the item hidden, 
 
 ## Exercise Every State
 
-Check each item, empty slots, full kit and saved presets on Spin and each supported motion. Switch equipment while moving and paused. Verify state survives camera changes and that hiding one item leaves unrelated garments intact. Check swinging props against feet, terrain and cloth. Return a slot map, compatible variants, attachment transforms and failing configurations.
+Load the saved body alone. Equip an outfit, change to each available alternative and remove all outfit layers. Compare the restored body with its original front, profile and rear views. Look for holes, missing hair or limbs, stray trim and baked clothing shadows. Check each item, empty slots, full kit and saved presets on Spin and each supported motion. Switch equipment while moving and paused. Verify state survives camera changes and that hiding one item leaves unrelated garments intact. Check swinging props against feet, terrain and cloth. Return a slot map, compatible variants, attachment transforms and failing configurations.
 
 ## Shared Tools
 
