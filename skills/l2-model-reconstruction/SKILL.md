@@ -7,7 +7,9 @@ description: Build or refine a static editable 3D model from multiple drawings o
 
 Inventory the supplied views and preserve the originals. Record scale, axes, support plane, camera projections, crop bounds and uncertainty. Register reliable landmarks across views. Keep depth unresolved when the available rays cannot establish it.
 
-Use the neutral construction view for proportions and the approved hero for identity. Start with relaxed, empty hands. Inspect a fitted underlayer wherever the kit hides anatomy. Match each corresponding limb segment in neutral 3D, then fit layers and props. Validate the neutral silhouette before reproducing the action. Record any depth inferred from posed art.
+Use the neutral construction view for proportions and the approved hero for identity. Start with relaxed, empty hands. Always create or reuse a separate three-view A-pose sheet in minimal, fitted, opaque clothing for each humanoid build. Keep hands empty and remove accessories and effects. Match the front, right profile and rear cameras, scale and pose on a separate sheet for each outfit.
+
+Fully model and verify the base body first, including surfaces hidden by clothing. Save it as a reusable asset. Fit the first outfit and each later outfit as separate removable layers on that same body. Hide each outfit and check all three views for holes, missing anatomy or leftover garment details. Match each corresponding limb segment in neutral 3D, then fit layers and props. Validate the neutral silhouette before reproducing the action. Record any depth inferred from posed art.
 
 ## Build in Parts
 

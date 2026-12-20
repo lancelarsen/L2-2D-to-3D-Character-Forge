@@ -28,7 +28,9 @@ Use the subject’s actual anatomy or mechanical structure. Apply the human exam
 
 ## Choose the Right Reference
 
-For a full design, follow the [five-sheet reference set](references/reference-set.md). Keep the approved hero image for identity. Build an empty-handed neutral construction sheet, then separate clothing and armor, equipment and effects, and signature poses. Use extra studies for obscured anatomy. Keep the eight-choice interview for open design decisions only. Reuse settled choices.
+For a full design, follow the [five-sheet reference set](references/reference-set.md). Keep the approved hero image for identity. Always create or reuse a separate three-view A-pose sheet in minimal, fitted, opaque clothing for each humanoid build. Keep hands empty and remove accessories and effects. Match the front, right profile and rear cameras, scale and pose on a separate sheet for each outfit. Keep separate studies for equipment, effects and signature poses.
+
+Fully model and verify the base body first, including surfaces hidden by clothing. Save it as a reusable asset. Fit the first outfit and each later outfit as separate removable layers on that same body. Hide each outfit and check all three views for holes, missing anatomy or leftover garment details. Use extra studies for obscured anatomy. Keep the eight-choice interview for open design decisions only. Reuse settled choices.
 
 For a humanoid, default to a relaxed A-pose with arms about 35 degrees from downward vertical, fingers apart and flat parallel feet. Use a required T-pose or the creature's own neutral stance when appropriate. Verify the unposed figure before fitting the kit and recreating the action pose. For a 2D-only request, save and review the requested art and prompts, then stop.
 
