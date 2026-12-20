@@ -58,6 +58,21 @@ Review all eight prompts in `checks`. Write `face-notes.json` with the report's 
 
 Correct each failed feature in the source, recapture the same views from the saved export and rerun the checks automatically. Preserve each failed report and the next correction. Test a nearby unaffected area and both sides for regressions. Repeat until visual and numeric checks pass or a specific missing reference or tool prevents progress. Never relax a limit to clear a revision. The verification command checks the current plan, model, art, captures and findings. A hash binds evidence but cannot prove the camera orientation or judge identity. Show a matched before-and-after sheet in paint and clay. Keep rigging on hold for an unresolved visible likeness defect.
 
+## Decide When to Stop
+
+Use feature limits for each character. The number of attempts provides no evidence of likeness. Freeze the baseline and acceptance limits before the first correction. Use reference resolution and the smallest meaningful discrepancy to set them. Keep each eye, lid, brow, muzzle or nose, mouth, chin and identifying mark separate. Include positional limits for visible landmarks, contour and coverage checks, and local color limits. Never average away one failed feature or claim a single percentage of likeness.
+
+1. Start with the most consequential visible defect. Save a distinct export, the change made and the matching captures in each pass folder. Recheck every registered feature from every supported angle against the original baseline. Inspect neighboring areas and both sides for regressions. Keep rejected attempts.
+2. Repair each failing feature. When all numerical limits pass, inspect the actual painted and clay portraits for expression, structure and identity. Record the visual findings in that pass folder. A visible defect still needs correction. A missing observation still needs review.
+3. Compare successive attempts with the command below. After two consecutive corrections without fewer open failures, check registration, occlusion, lighting and conflicting drawings. Change the method or obtain the missing view. A plateau cannot waive a failure. If genuinely blocked, document the unresolved feature and keep the last verified model.
+4. Stop once every required view clears its limits, visual findings are resolved and the delivered file verifies. If further refinement is requested, preserve the approved model and compare the alternatives directly. Choose the strongest visually verified result and disclose remaining differences. A newer file can be worse.
+
+Run the comparison in chronological order after creating each report with `face_check.py`. Include rejected attempts. The tool remeasures the saved files and rejects stale reports or identical evidence. It lists verified candidates and returns a nonzero status while the latest attempt needs work. It cannot judge visual identity or approve a delivery. Finish with [Verify the Delivered Face](#verify-the-delivered-face) on the selected export.
+
+```sh
+python scripts/face_passes.py portrait.json baseline pass1 pass2 candidate
+```
+
 ## Verify the Delivered Face
 
 Before calling a base ready for clothing, verify every visible face on the actual file. This step applies to static and animated work in every renderer. Keep the original model, artwork, camera settings, registrations and tolerances fixed. Never change thresholds to pass a candidate. Recapture both models if the test itself needs correction and preserve the earlier report.

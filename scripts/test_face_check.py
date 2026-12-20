@@ -1,10 +1,12 @@
 """Synthetic matched and deliberately defective face reviews, without private assets."""
 
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
 
 from face_check import FACE_ANGLES, FACE_CHECKS, measure, verify, verify_release
+from face_passes import assess
 from fit import save, sha
 from inspection import Inspection
 from PIL import Image
@@ -62,6 +64,42 @@ class FaceTest(unittest.TestCase):
     def report(self):
         save(self.plan, self.config)
         return measure(self.plan, self.before, self.after)
+
+    def test_thresholds_require_visual_review_and_a_fixed_baseline(self):
+        report = self.report()
+        save(self.after / "face-report.json", report)
+        summary = assess(self.plan, self.before, [self.after])
+        self.assertEqual(summary["action"], "inspect paint and clay")
+        self.assertFalse(summary["verified"])
+        checks = {k: {"decision": "pass", "observed": "Portrait observation about " + k}
+                  for k in FACE_CHECKS}
+        notes = {"review_id": report["review_id"], "checks": checks}
+        save(self.after / "face-notes.json", notes)
+        self.assertEqual(assess(self.plan, self.before, [self.after])["action"], "verify delivery")
+        checks["eyes"]["decision"] = "fix"
+        save(self.after / "face-notes.json", notes)
+        self.assertFalse(assess(self.plan, self.before, [self.after])["verified"])
+        with self.assertRaisesRegex(ValueError, "duplicate pass"):
+            assess(self.plan, self.before, [self.after, self.after])
+        (self.before / "figure.bin").write_bytes(b"changed")
+        with self.assertRaisesRegex(ValueError, "stale report"):
+            assess(self.plan, self.before, [self.after])
+
+    def test_plateau_does_not_waive_missing_iris(self):
+        attempts = []
+        self.im.putpixel((4, 4), (80, 40, 20, 255))
+        for i in range(3):
+            folder = self.root / str(i)
+            shutil.copytree(self.after, folder)
+            (folder / "figure.bin").write_bytes(bytes([i]))
+            self.im.save(folder / "front.png")
+            save(self.plan, self.config)
+            save(folder / "face-report.json", measure(self.plan, self.before, folder))
+            attempts.append(folder)
+        summary = assess(self.plan, self.before, attempts)
+        self.assertEqual(summary["action"], "check registration and change approach")
+        self.assertFalse(summary["verified"])
+        self.assertTrue(all(item["state"] == "repair" for item in summary["passes"]))
 
     def test_registration_and_visual_receipt(self):
         result = self.report()
