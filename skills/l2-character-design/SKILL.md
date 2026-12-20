@@ -5,7 +5,7 @@ description: Generate complete 2D character reference sets, including anatomy cl
 
 # Character Design
 
-For a full reference set, generate the matching hair-free 2D head study as soon as the styled identity is approved. Show them side by side. Resolve differences in the face before handing off the artwork. Flag any missing study for the 3D artist. A full reconstruction requires ten separate head revisions against the unobstructed drawing before hair fitting.
+For a full reference set, generate the **separate hair-free 2D head sheet** as soon as the styled portrait is approved. Attach that portrait as the identity reference. If an older set lacks the construction sheet, fill the gap before handing it to the 3D artist. Use Character Forge’s `references/faces.md` for the prompt. Respect a request for one picture or prompt.
 
 For a build reference, use `$l2-character-anatomy` to mark the crown, chin, shoulder line, pelvis, joints and ground or their species equivalents. Supply an unobstructed study for ambiguous landmarks. Keep intentional stylization explicit. Follow the Forge guide in `references/anatomy.md`.
 
@@ -20,7 +20,7 @@ Before generating, track each applicable item separately. Start with the approve
 3. Dedicated bare hand close-ups.
 4. Dedicated bare foot close-ups including soles.
 5. Styled portrait in front, profile, three-quarter and rear views.
-6. The same head without hair, with ears, jaw, nape and neck visible in matching views.
+6. A matching hair-free, clean-shaven head study showing the scalp, ear roots, lips, chin, jaw, nape and neck.
 7. Matching clothed A-pose for each outfit with layer details.
 8. Equipment and effects.
 9. Signature poses.
@@ -54,7 +54,7 @@ Supply an isolated silhouette for every planned face, hand and foot angle, inclu
 
 Before modeling, compare opposing 2D views of each pose on a fixed, landmark-registered canvas. Use `scripts/reference_masks.py --opposing` in the suite and follow `references/quality.md`. Preserve originals, masks, scale, centerline and registration evidence. Resolve conflicts in the source art before fitting. Never shift individual parts to clear a failed score.
 
-Aim for 2% silhouette error on the full body and face, and 3% on hair, beard, each hand, each foot and every individual finger and toe. Require **under 3% for the face and under 5% for each other part**. Check every matched angle, side and pose separately in paint and clay. Equality fails. Never average away a failure. Measure individual digits with gaps intact. Inspect skin for mottling, seams and baked shadows from above, below and both sides. Resolve visual defects, likeness, digit separation and ground contact before clothing or rigging.
+Require **at most 2% silhouette error for the bare head, under 3% for the styled face and under 5% for each other part**. Aim for 2% on the body and styled face, and 3% on hair, beard, each hand, each foot and every individual finger and toe. Check every matched angle, side and pose separately in paint and clay. Never average away a failure. Measure individual digits with gaps intact. Inspect skin for mottling, seams and baked shadows from above, below and both sides. Resolve visual defects, likeness, digit separation and ground contact before clothing or rigging.
 
 For every full build, create or reuse two separate, high-resolution 2D references before modeling. Save a dedicated hand sheet and a dedicated foot sheet with the neutral body study. A full-body crop, action pose, glove or boot study cannot replace either sheet. Adapt to the species and record any genuinely absent structures.
 
@@ -67,9 +67,9 @@ Count the digits and claws on each side in every unobstructed view. Check thumb 
 
 ## Preserve Facial Identity
 
-For every visible head in a full reference set, generate and show two sheets together. Start with the approved portrait. Use it as the identity reference for the second sheet without hair. Keep the level square front, true profile, 45° three-quarter and rear in the same order and at the same scale. Lock the eye line, expression, skin color, markings and permanent appendages. Reveal the whole scalp, ear roots, jaw corners, underside of the chin, nape, neck and shoulder line. Remove the hair completely, including hairpieces, and move obstructing accessories out of frame. A tied style still covers the scalp.
+For every visible head in a full reference set, generate and show two sheets together. Start with the approved portrait. Use it as the identity reference for the second sheet without hair. Keep the level square front, true profile, 45° three-quarter and rear in the same order and at the same scale. Lock the eye line, expression, skin color, markings and permanent appendages. Reveal the whole scalp, ear roots, jaw corners, underside of the chin, nape, neck and shoulder line. Preserve brows and lashes. Remove the beard, moustache, stubble, sideburns, mane, scalp hair, caps, painted hair shadows and obstructing accessories. An updo still hides the skull.
 
-Compare the two sheets before delivery. Check the ears against the eyes and jaw, the skull against the hair volume, and the neck against the shoulders. Correct any drift in identity. Label inferred surfaces. For a naturally hairless subject, one unobstructed study can serve both roles. Respect a request for a single picture.
+Show both sheets together. Compare visible eye and nose positions, the ear roots against the jaw, the skull against the hair volume, and the neck against the shoulders. Correct any drift in the construction sheet and label inferred surfaces. The bare drawing controls the first 3D face match. The styled portrait controls the later hair and beard fit. For a naturally hairless subject, one unobstructed study can serve both roles.
 
 Use the reference step in `$l2-character-hair` for hairstyles, beards and manes. Show the part, direction, overlaps, silhouette gaps and ends consistently across the portrait views. When a hat obscures the crown, show it uncovered as well.
 

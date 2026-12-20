@@ -6,10 +6,22 @@ from pathlib import Path
 
 from PIL import Image
 
-from face_check import kind_of, measure, verify
+from face_check import box, kind_of, measure, meets_head_target, verify
 from fit import read, require, sha
-from reference_masks import LIMITS
 from static_reviews import MINIMUM, NOTES
+
+
+ROLES = {"front": {"front"}, "rear": {"rear"},
+         "profile": {"left_profile", "right_profile"},
+         "three-quarter": {"left_three_quarter", "right_three_quarter"}}
+
+
+def check_features(views):
+    for key, view in views.items():
+        require(view.get("landmarks") and view.get("profiles") and view.get("regions"),
+                f"{key}: register held-out landmarks, profiles and local regions")
+        require("bounds" not in view.get("silhouette", {}),
+                f"{key}: include the complete head and neck")
 
 
 def matched_views(config):
@@ -17,21 +29,39 @@ def matched_views(config):
     require(kind_of(config) == "face" and config.get("stage") == "bare_head",
             "Use a dedicated bare_head face plan")
     require(config.get("subject", "").strip(), "Name the head in subject")
-    for role, names in {"front": {"front"}, "rear": {"rear"},
-                        "profile": {"left_profile", "right_profile"},
-                        "three-quarter": {"left_three_quarter", "right_three_quarter"}}.items():
+    for role, names in ROLES.items():
         require(names.intersection(views), f"Missing registered hair-free {role} reference")
-    for key, view in views.items():
-        require(view.get("landmarks") and view.get("profiles") and view.get("regions"),
-                f"{key}: register held-out landmarks, profiles and local regions")
-        require("bounds" not in view.get("silhouette", {}),
-                f"{key}: include the complete bare head and neck")
+    check_features(views)
     return views
 
 
-def pixels(path):
+def pixels(path, frame=None):
     with Image.open(path) as im:
-        return hashlib.sha256(im.convert("RGBA").tobytes()).digest()
+        if frame is not None:
+            x, y, w, h = box(frame)
+            # Compare the visible portion of padded frames without allocating the padding.
+            crop = (max(0, x), max(0, y), min(im.width, x + w), min(im.height, y + h))
+            require(crop[2] > crop[0] and crop[3] > crop[1], f"{path}: frame outside source")
+            im = im.crop(crop)
+        # Premultiply to ignore invisible RGB in transparent pixels.
+        return im.size, hashlib.sha256(im.convert("RGBA").convert("RGBa").tobytes()).digest()
+
+
+def artwork(plan, views):
+    return {key: pixels(plan.parent / spec["source"], spec.get("frame"))
+            for key, spec in views.items()}
+
+
+def captures(config, keys, folder, art):
+    """Reject repeated angles, copied artwork and reuse of a paint pass as clay."""
+    batches = []
+    for suffix in (".png", "-clay.png"):
+        batch = tuple(pixels(folder / (config["cameras"][key] + suffix)) for key in keys)
+        require(len(set(batch)) == len(keys), f"{folder}: duplicate capture angles ({suffix})")
+        require(art.isdisjoint(batch), f"{folder}: artwork and renders must be independent")
+        batches.append(batch)
+    require(set(batches[0]).isdisjoint(batches[1]), f"{folder}: capture paint and clay separately")
+    return batches
 
 
 def check_result(folder, report, views):
@@ -42,7 +72,7 @@ def check_result(folder, report, views):
     for key in views:
         for finish in ("paint", "clay"):
             score = report["views"][key]["silhouette"][finish]["candidate"]
-            require(100 * (score["union"] - score["intersection"]) <= LIMITS["face"][0] * score["union"],
+            require(meets_head_target(score),
                     f"{folder}: {key} {finish} misses the face target")
     return report["review_id"]
 
@@ -56,9 +86,7 @@ def assess(root, subject=None, asset_sha=None, body_history=None):
                      key=lambda p: int(p.name))
     require(len(folders) > MINIMUM, f"Need 000 plus {MINIMUM} separate bare-head revisions")
     models, renders, critiques = set(), set(), set()
-
-    def clay_set(folder):
-        return tuple(pixels(folder / (config["cameras"][key] + "-clay.png")) for key in views)
+    art = set(artwork(plan, views).values())
 
     for index, folder in enumerate(folders):
         require(folder.name == f"{index:03}", f"Expected head revision {index:03}")
@@ -67,8 +95,7 @@ def assess(root, subject=None, asset_sha=None, body_history=None):
         digest = sha(model)
         require(digest not in models, f"{folder}: reused model")
         models.add(digest)
-        clay = clay_set(folder)
-        require(len(set(clay)) == len(views), f"{folder}: duplicate clay angles")
+        _, clay = captures(config, views, folder, art)
         require(clay not in renders, f"{folder}: no change to registered clay")
         renders.add(clay)
         if not index:
@@ -83,16 +110,14 @@ def assess(root, subject=None, asset_sha=None, body_history=None):
         require(critique not in critiques, f"{folder}: repeated critique")
         critiques.add(critique)
     # A single sheet is fine, but each view needs its own source frame.
-    frames = {(result["views"][key]["reference_sha256"], tuple(view.get("frame", [])))
-              for key, view in views.items()}
-    require(len(frames) == len(views), "Repeated hair-free reference frame")
+    require(len(art) == len(views), "Repeated hair-free reference frame")
     if body_history is not None:
         for body in body_history.glob("[0-9][0-9][0-9]/model.*"):
             require(sha(body) not in models, f"{body}: cannot count a body revision as a head revision")
     token = check_result(folder, result, views)
     if asset_sha is not None:
         delivery = root / "delivery"
-        require(len(set(clay_set(delivery))) == len(views), "Duplicate delivery clay angles")
+        captures(config, views, delivery, art)
         saved = measure(plan, baseline, delivery)
         require(saved["captures"]["candidate"]["model"] == asset_sha,
                 "Recapture the delivered asset with hair hidden")
@@ -102,6 +127,50 @@ def assess(root, subject=None, asset_sha=None, body_history=None):
                 "Compare the delivered head to the current verified bare revision")
     return dict(subject=config["subject"], revisions=len(critiques), bare_review_id=token,
                 minimum_iou=result["minimum_iou"])
+
+
+def verify_pair(root, subject, asset_sha, plan, candidate, body_history=None):
+    """Require the verified construction study before accepting the restored portrait."""
+    bare = read(root / "plan.json")
+    styled = read(plan)
+    name = styled.get("subject")
+    require(isinstance(name, str) and name.strip() and (subject is None or name == subject),
+            "Name the same face in subject on both plans")
+    delivery = root / "delivery"
+    if bare.get("naturally_hairless") is True:
+        require(plan.resolve() == (root / "plan.json").resolve() and
+                candidate.resolve() == delivery.resolve(),
+                "Use the single unobstructed study and delivery for a naturally hairless subject")
+        return assess(root, name, asset_sha, body_history)
+    require(styled.get("stage") != "bare_head" and candidate.resolve() != delivery.resolve(),
+            "Supply a separate restored portrait")
+    views = styled["views"]
+    for role, names in ROLES.items():
+        require(names.intersection(views, bare["views"]), f"Missing matching styled {role} view")
+    check_features(views)
+    result = assess(root, name, asset_sha, body_history)
+    require(styled.get("bare_review_id") == result["bare_review_id"],
+            "Bind the styled plan to the current bare_review_id before fitting hair")
+    base_art = artwork(root / "plan.json", bare["views"])
+    styled_art = artwork(plan, views)
+    shared = sorted(set(views).intersection(bare["views"]))
+    same = {k for k in shared if base_art[k] == styled_art[k]}
+    reasons = styled.get("unchanged_style_views", {})
+    require(isinstance(reasons, dict) and set(reasons) == same and len(same) < len(shared)
+            and all(isinstance(s, str) and s.strip() for s in reasons.values()),
+            "Supply distinct matched 2D artwork. Explain unaffected angles in unchanged_style_views")
+    base_frames, styled_frames = set(base_art.values()), set(styled_art.values())
+    require(len(styled_frames) == len(views) and len(base_frames & styled_frames) == len(same),
+            "Do not reuse reference frames across angles")
+    art = base_frames | styled_frames
+    hidden = captures(bare, shared, delivery, art)
+    shown = captures(styled, shared, candidate, art)
+    hidden_frames = set(hidden[0] + hidden[1])
+    for batch in shown:
+        for key, frame in zip(shared, batch):
+            require(key in same or frame not in hidden_frames,
+                    f"{key}: recapture the restored style separately in both paint and clay")
+    return result
 
 
 if __name__ == "__main__":

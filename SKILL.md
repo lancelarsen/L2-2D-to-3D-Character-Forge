@@ -7,7 +7,9 @@ description: Coordinate a multi-view 2D-to-3D character or creature build or rev
 
 ## Match the Bare Head First
 
-For a full build or broad refit with a visible face, start with the [bare head review](references/faces.md#verify-the-bare-head-before-hair). Generate or recover a matching hair-free 2D study using the approved portrait. Compare the unstyled 3D sculpt directly to that drawing through at least ten dedicated revisions. Keep going until every matched view and the visual identity review pass. Only then fit hair. A styled silhouette score cannot establish likeness. Keep focused requests scoped and label unfinished work diagnostic.
+For a full build, broad refit or face reconstruction, [match the bare head first](references/faces.md#verify-the-bare-head-before-hair). Use the approved styled portrait to generate or recover a **separate 2D study without hair or beard**. Do this for older characters too. Resolve any identity drift between the drawings before sculpting.
+
+Compare the uncovered 3D head to the hair-free drawing through at least ten dedicated revisions. Require **at least 98% silhouette overlap on each of the four drawn views in both paint and clay**, all local checks and a visual likeness review. Then fit hair and facial hair and compare the result with the styled portrait. A prior render can only show what changed. Keep focused checks scoped and label them diagnostic.
 
 ## Verify the Base Before Advancing
 
@@ -105,7 +107,7 @@ For each tail, create a [dedicated, consistent seven-view reference set](referen
 
 ## Give the Face and Each Hand a Separate Review
 
-For every visible face, follow [Facial Likeness From Reference to Motion](references/faces.md). Use a dedicated face study. Approve the bare head in clay, then compare seven painted and clay angles with attachments restored. Run `scripts/face_check.py` for feature and profile measurements and verify the saved export with visual findings. Fix failures and repeat before rigging. A whole-body score cannot clear a face or hand defect.
+For every visible face, follow [Facial Likeness From Reference to Motion](references/faces.md). Capture the seven face angles plus rear in paint and clay. Run `scripts/bare_head.py` before styling and record the returned `bare_review_id` in the styled plan. Reopen the saved export and verify both states with `scripts/face_check.py` using `--verify`, `--asset` and `--bare-head`. Resolve every failure before the first outfit or rig.
 
 [Refine each face until it passes](references/faces.md#decide-when-to-stop). Set local accuracy limits from the artwork before sculpting. Repeat targeted corrections until all views clear the limits and visual review confirms identity. If two attempts fail to reduce the outstanding issues, check registration and change the approach. Keep the strongest verified revision. A pass count cannot establish accuracy.
 
@@ -117,7 +119,7 @@ Use [Hands from Reference to Motion](references/hands.md) for every hand. Build 
 
 Before modeling, compare opposing 2D views of each pose on a fixed, landmark-registered canvas. Use `scripts/reference_masks.py --opposing` in the suite and follow `references/quality.md`. Preserve originals, masks, scale, centerline and registration evidence. Resolve conflicts in the source art before fitting. Never shift individual parts to clear a failed score.
 
-Aim for 2% silhouette error on the full body and face, and 3% on hair, beard, each hand, each foot and every individual finger and toe. Require **under 3% for the face and under 5% for each other part**. Check every matched angle, side and pose separately in paint and clay. Equality fails. Never average away a failure. Measure individual digits with gaps intact. Inspect skin for mottling, seams and baked shadows from above, below and both sides. Resolve visual defects, likeness, digit separation and ground contact before clothing or rigging.
+Require **at most 2% silhouette error for the bare head, under 3% for the styled face and under 5% for each other part**. Aim for 2% on the body and styled face, and 3% on hair, beard, each hand, each foot and every individual finger and toe. Check every matched angle, side and pose separately in paint and clay. Never average away a failure. Measure individual digits with gaps intact. Inspect skin for mottling, seams and baked shadows from above, below and both sides. Resolve visual defects, likeness, digit separation and ground contact before clothing or rigging.
 
 Use the [per-angle silhouette check](references/faces.md#check-every-matched-silhouette) on each delivered model. Report the weakest angle and every individual score. Keep correcting and retesting until all angles and local checks pass. Document unmatched views as visual only.
 

@@ -14,15 +14,15 @@ Show both the styled portrait and a matching head study without hair for every f
 
 > Match [approved identity and age]. Preserve [features, texture, expression, eye and pupil structure, hair or fur, ears or other appendages, markings and intentional side differences]. Keep [attachments]. Supply a separate unobstructed study of [hidden contacts]. Identify left and right from the subject's perspective.
 
-Use the available matched views on an existing model. Mark a missing angle as inferred. An invented reverse or a new render cannot stand in for an approved drawing. Keep visual-only angles out of the reference averages.
+For a focused inspection, use the available matched views and mark missing angles as inferred. Keep visual-only angles out of reference averages. A full head approval requires the four drawn views below, including for an existing model.
 
 ## Head Without Hair
 
-Attach the approved portrait and use this companion prompt. Show the two sheets together before fitting a hairstyle.
+Attach the approved styled 2D portrait as the identity source and generate a separate 2D construction sheet with this prompt. Recover the approved pair if it already exists. For older characters with only a styled portrait, complete this step before resuming a face sculpt.
 
-> Draw the same [subject] with all scalp hair and hairpieces removed. Match the first sheet’s lighting, framing, scale and panel order. Show a level square front, true profile, 45° three-quarter and straight rear at the same eye height. Keep the face, age, expression, skin tone, markings, brows, lashes, ear shape and permanent features such as horns or fins. Remove headwear, earrings and high collars. Show the entire skull, both ear roots, jaw corners, underside of the chin, nape, neck and shoulder line. Keep the skin continuous across those joins. Leave the scalp clear of hair, stubble, caps and painted hair shadows. Use a plain background.
+> Draw the same [subject] without scalp or facial hair. Remove the beard, moustache, sideburns, stubble, mane, hairpieces, caps, hairline shadows, headwear, earrings and high collars. Preserve the brows, lashes, age, expression, gaze, skin tone, markings, ears and permanent features such as horns or fins. Match the first sheet’s lighting, scale and panel order. Show a level square front, true profile, 45° three-quarter and straight rear. Keep the entire skull and shoulder line in frame. Reveal the lips, chin, jaw corners, both ear roots, throat and nape where visible. Show continuous skin down the neck to the shoulders against a plain background.
 
-Check the two sheets against the same landmarks. If a beard or mane hides the jaw or neck, expose that area on the construction sheet as well. Preserve the approved design on the styled sheet. Add the other profile or a low angle if a root is still hidden. Record inferred details and keep them out of measured reference errors. For naturally hairless anatomy, reuse one unobstructed sheet for both roles. Apply the same check to each visible head on a creature.
+Show both drawings side by side. Compare the eye line, nose, visible mouth, ears, permanent attachments and neck at the same scale. Correct the construction drawing if shared features drift. For a jaw hidden by a beard, label the new design as inferred, check that it agrees across the four views and record which drawing now governs it. Add the opposite profile or a low angle if a root is still hidden. Keep unsupported details out of measured errors. Repeat for every visible head.
 
 ## Sculpt the Bare Head
 
@@ -35,7 +35,7 @@ Check the two sheets against the same landmarks. If a beard or mane hides the ja
 
 ## Verify the Bare Head Before Hair
 
-For each visible head in a full build or broad refit, finish this review before styling. If the model already has hair, hide it and remove any scalp cap or painted hair shadow. If the 2D study is missing, generate it from the approved portrait using [Head Without Hair](#head-without-hair). Compare the shared features to the styled original. Resolve any drift in identity before freezing the study. A render of the model cannot serve as its own target.
+For a full build, broad refit or face reconstruction, finish this review before fitting hair or a beard. On an existing model hide the entire style, including its cap, facial hair and painted shadows. If the drawing is missing, [generate it first](#head-without-hair). A hair toggle, an older model or its render can reveal a regression. None supplies the independent 2D target.
 
 1. Show the hair-free drawing, clay render and painted render together at equal scale in front, true profile, three-quarter and rear views. Lock the cameras and scale. Match the entire skull, ear roots, face, jaw, throat, nape and shoulder transition. Inspect eyelids, gaze, mouth, cheek volume and expression at portrait size. Reject a different-looking face even when every outline passes.
 2. Use the face plan below with `"stage": "bare_head"` and `"subject": "Face"` (use the actual anatomy name). Save it as `heads/Face/plan.json`. Keep the seven face cameras and add `rear`. Register distinct source frames for `front`, one side's `_profile`, one `_three_quarter` and `rear`. Include regions, held-out landmarks and profile traces in each. Use the entire head silhouette. Explain only additional unmatched angles in `visual_only`.
@@ -48,7 +48,15 @@ python scripts/face_check.py heads/Face/plan.json heads/Face/000 heads/Face/001
 python scripts/bare_head.py heads/Face
 ```
 
-Fit removable hair to the verified head. Preserve the facial geometry and ear positions. If the underlying head changes, append a correction and reverify. Reopen the final asset with hair hidden, capture it in `heads/Face/delivery`, run the first command with that directory as candidate and include the verified `bare_review_id` in its new `face-notes.json`. Run `python scripts/bare_head.py heads/Face --asset model.glb` with the actual export path. Inspect the restored style separately against the styled portrait. The checker verifies saved evidence. The reviewer must confirm that hair is actually hidden, the views match the drawing and the character is recognizable.
+Fit removable hair and facial hair only after this review succeeds. If the underlying head changes, append the correction and repeat the review. A new hairstyle may reuse a verified, unchanged head.
+
+1. Create the styled plan with the same `subject`, `"stage": "styled"` and the returned `bare_review_id`. Register the matching styled artwork, masks, visible features and contours from the same four directions. Retain the original signed camera roles. Keep the construction plan unchanged.
+2. Reopen the final export. With hair and beard hidden, capture it in `heads/Face/delivery`. Repeat the first command with that directory as candidate. Review the new captures and add the approved `bare_review_id` to their `face-notes.json`. Run `python scripts/bare_head.py heads/Face --asset model.glb` with the actual export.
+3. Restore the style on that export. Capture paint and clay again and [verify the delivered face](#verify-the-delivered-face). Check the roots, uncovered eye and lip positions, skull volume and ear contacts. Where the style is invisible in a direction, such as the rear of a bald character with a short beard, reuse that drawing only for the unaffected angle and record the reason in the styled plan, for example `"unchanged_style_views": {"rear": "The beard is hidden behind the neck"}`. At least one matched angle must show the style change in both paint and clay.
+
+For a naturally hairless character with no facial hair or other covering, use one unobstructed study. Set `"naturally_hairless": true` in the bare plan before starting. Keep the same ten revisions and export review. For final verification use the bare plan, `000` and `delivery` as the three positional arguments. No duplicate styled sheet is needed.
+
+The checker compares saved evidence. Confirm visually that the construction study depicts the same character, the captures show the intended layers, and the export still resembles the drawing.
 
 ## Check for Defects Hidden by Averages
 
@@ -59,11 +67,11 @@ Fit removable hair to the verified head. Preserve the facial geometry and ear po
 
 ## Capture and Measure
 
-Freeze a baseline export, camera height, registration, framing, resolution, masks, lighting, gaze and limits. Use seven distinct close-ups in **both paint and clay**. Capture the front and each side at a shallow turn (about 25°), three-quarter (45°) and profile (90°). Label the subject's visible side. Add the rear, underside, angle sweeps and covered or uncovered controls as needed. Compare the same poses and equipment. Inspect every view at native resolution. Include a play-distance check.
+Freeze a baseline export, camera height, registration, framing, resolution, masks, lighting, gaze and limits. Capture the front and each side at a shallow turn (about 25°), three-quarter (45°) and profile (90°). Add the rear for both the bare and styled plans. These eight cameras each need paint and clay. Label the subject's visible side. Add underside views and sweeps as needed. Inspect every view at native resolution and check the result at play distance.
 
 For the standard inspection, supply the [anatomy camera roles](tools.md#prepare-the-study) and complete every `face/` entry. For the close-up measurements run `scripts/face_check.py` on registered captures. The checker accepts any renderer that supplies RGBA PNGs. Use the suite's NumPy and Pillow requirements.
 
-1. Copy [example-face.json](../assets/example-face.json) outside the skill. Set `model` to a path in each export folder. Each `cameras` value is a relative stem for `<stem>.png` and `<stem>-clay.png`. Extra camera pairs can cover attachments. Save the same filenames in each folder.
+1. Copy [example-face.json](../assets/example-face.json) outside the skill. Set `model` to a path in each export folder. Each `cameras` value is a relative stem for `<stem>.png` and `<stem>-clay.png`. Extra camera pairs can cover attachments. Save the same filenames in each folder. The example uses one 1024 × 256 transparent strip in front, right profile, right three-quarter and rear order. Replace the sample coordinates, features and limits with measurements from the actual art. For the styled copy, replace the source and the stage and add the verified ID.
 2. In `views`, include only the cameras with matching artwork. Resolve `source` from the plan's folder. All boxes use `[x, y, width, height]` from the sheet's top left. The optional `frame` places the full capture on the reference sheet in pixels, including fractional margins. It defaults to the whole sheet. Use the same registration for both exports.
 3. Bound each visible feature with an integer `box` and optional `polygon` of absolute pixel pairs. Exclude openings and background. Score each eye and brow separately, nose, lips, chin, markings and other defining regions. Include a wider control. Record features that cannot be separated. The example illustrates the format, not universal limits.
 4. Set each region's `max_mean` and `max_increase` in mean absolute RGB levels (0–255). Set limits from drawing uncertainty and the smallest visible defect, before revising. Optional `max_peak` guards local outliers. Shared coverage defaults to 100% and `max_lost` to zero. Document any lower `min_coverage` fraction or allowed loss along an edge. The report separates common locations, all visible samples, additions and losses. A blank region cannot pass. Optional `light` counts pixels at or above all three channel minima and limits the count difference from the drawing. Check their locations visually.
@@ -87,11 +95,11 @@ Correct each failed feature in the source, recapture the same views from the sav
 
 ## Check Every Matched Silhouette
 
-For every face, hand, foot and [tail](tails.md), **each matched camera must exceed 97% silhouette IoU for faces or 95% for hands, feet and tails** in both paint and clay. Compare each side, pose and delivered variant separately. Count foreground pixels shared with the reference and divide by the number present in either image. Compare integer counts before rounding. Equality fails. Report every result, the weakest angle and any regressions. This percentage measures projected shape. Judge the features, surface, identity and movement separately.
+Require **at least 98% silhouette IoU for the bare head**, including the hair-off delivery, **over 97% for the styled face** and **over 95% for each hand, foot and [tail](tails.md)**. Apply the limits independently to every matched angle, side, pose and delivered variant in paint and clay. Divide the foreground pixels shared with the drawing by those present in either image. Use the integer counts before rounding. Exactly 98% passes the bare head check. Exactly 97% for the styled face or 95% for a limb fails. Report every result, the weakest angle and any regressions. Judge features, surface, identity and movement separately.
 
 1. Register every available matching angle in `views`. Record each remaining camera and its specific reason in the plan's `visual_only` map. Inspect those rotations, mark them unscored and request missing art for an angle that needs a numerical claim. Never omit a difficult match or count an inferred angle as passing.
 2. Isolate the complete outline, including horns, claws and gaps between digits. Use transparent art or add `"silhouette": {"mask": "masks/profile.png"}` to the matched view. Use a white foreground on black in a grayscale PNG at the rounded frame width and height, relative to the plan. Supply a mask for opaque or padded art. Check the mask over the drawing for missed tips, shadows or painted seams mistaken for holes. Foreground starts at alpha or gray level 128.
-3. If the sheet cuts off the adjoining limb, record fixed frame-relative `bounds` as an integer rectangle and a `reason` inside `silhouette`. The same rectangle applies to reference, baseline and all candidates. Keep the full visible subject and surrounding negative space. Never crop away a discrepancy.
+3. If the sheet cuts off the adjoining limb, record fixed frame-relative `bounds` as an integer rectangle and a `reason` inside `silhouette`. The same rectangle applies to reference, baseline and all candidates. Keep the full visible subject and surrounding negative space. Never crop away a discrepancy. The two head plans require the entire head and neck without `bounds`.
 4. Freeze the masks, poses, camera registration and baseline before correcting the mesh. A proven registration error requires a documented new series. Preserve the old measurements, derive the correction from the source landmarks and recapture the original export with the revised registration. Never fit a camera or mask to a candidate.
 5. Run `face_check.py` and `face_passes.py` again on the actual exported geometry. A failing view blocks approval even if every other view is perfect. Keep revising the surface or rig and retest all angles until they clear the threshold and every local and visual check passes.
 
@@ -115,10 +123,12 @@ python scripts/face_passes.py portrait.json baseline pass1 pass2 candidate
 Before calling a base ready for clothing, verify every visible face on the actual file. This step applies to static and animated work in every renderer. Keep the original model, artwork, camera settings, registrations and tolerances fixed. Never change thresholds to pass a candidate. Recapture both models if the test itself needs correction and preserve the earlier report.
 
 ```sh
-python scripts/face_check.py portrait.json baseline candidate --verify candidate/face-notes.json --asset character.glb
+python scripts/face_check.py portrait.json baseline candidate --verify candidate/face-notes.json --asset character.glb --bare-head heads/Face
 ```
 
 Replace the example filename with the file the user will open. The command recomputes the report and compares the file's SHA-256 with the measured candidate. Record the review ID and show matching artwork, earlier and current head crops, including clay. Report each eye, brow, muzzle or nose, lip seam and chin separately. Inspect both shallow turns for painted duplicates and floating details. Check registration and iris coverage even when the full silhouette improves. A hash cannot establish visual likeness. If the review is missing or fails, label the output as a study and resolve it before clothing or rigging.
+
+A command with `--verify` alone checks a single set of observations. For a requested diagnostic on an existing model, use `--focused "Inspect eyelid contact"` in place of `--bare-head` with the asset. Neither grants full approval for hair, clothing or rigging.
 
 For the Godot review, put a `portrait_reviews` map in the study alongside `anatomy`. Use exactly the same face names. Resolve paths from the final capture folder. Store each candidate's verified observations in its own `face-notes.json`.
 

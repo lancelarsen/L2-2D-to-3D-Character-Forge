@@ -12,7 +12,7 @@ Use five core sheets plus four detail studies (hands, feet, styled head and head
 | 4. Equipment and Effects | Each detachable item in useful local views, its grip or mount, and separate spell studies | Size, depth, handedness, orientation, contact points, sockets and removable effects |
 | 5. Signature Poses | The same character performing a few defining gestures, with the right kit for each | Attitude, limits of reach, contact, balance and the final composition |
 
-For each visible head, show [styled and hair-free studies](faces.md#head-without-hair) with matched framing in square front, profile, three-quarter and rear views. Compare ear placement, jaw and neck with the hair removed. Keep the approved portrait as the identity reference when fitting another hairstyle.
+For each visible head, generate [styled and hair-free studies](faces.md#head-without-hair) in square front, profile, three-quarter and rear views. Attach the approved styled portrait when drawing the clean-shaven construction sheet. Compare shared facial landmarks at the same scale. Correct drift before sculpting. The uncovered drawing controls the first 3D match, including the skull, ear roots, lips, chin, jaw and neck. Keep the styled portrait for the later hair and beard fit.
 
 Use detail studies for small or obscured features such as horn roots, tails, hair, hems or mechanisms. Preserve the approved design and label any inferred reverse or hidden construction. Skip irrelevant parts. A caster without a weapon may need a spell core, halo and hand-contact study. Do not add a weapon to fill the page.
 

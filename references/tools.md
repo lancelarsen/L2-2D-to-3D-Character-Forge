@@ -66,7 +66,7 @@ For a character, add a top-level `anatomy` object. Map each face to seven distin
 
 The inspection plan creates nine findings per face, including the bare head with hair removed and restored, and five each per hand and foot. Use named camera roles where possible. Legacy lists named `Left Hand`, `Right Hand`, `Left Foot` and `Right Foot` also require the matching reviews. Keep one entry per side. Use `"anatomy": {}` only for objects without these features.
 
-Add [portrait reviews](faces.md#verify-the-delivered-face) for faces and [hand and foot reviews](hands.md#verify-hands-and-feet-like-faces) for each limb. The main study can use three hand cameras as shown above. Its linked measurement plan always requires all seven. For each entry in `limb_reviews`, use the exact name from `anatomy`. Paths resolve from the study directory. The following example shows two entries. Include every declared side in a real study.
+Add [portrait reviews](faces.md#verify-the-delivered-face) for faces and [hand and foot reviews](hands.md#verify-hands-and-feet-like-faces) for each limb. For each face, include `bare_head` pointing to its verified history. The paired face plans add `rear` to the seven inspection cameras. Give both plans the same `subject` and put the current `bare_review_id` in the styled plan and the hair-off delivery notes. The main study can use three hand cameras as shown above. Its linked measurement plan always requires all seven. For each entry in `limb_reviews`, use the exact name from `anatomy`. Paths resolve from the study directory. The following example shows two entries. Include every declared side in a real study.
 
 ```json
 {

@@ -263,7 +263,11 @@ def landmarks(view, coords, size, shape, flags, key):
     return distances
 
 
-def silhouette(view, source, captures, directory, flags, key, kind, tail_masks=None):
+def meets_head_target(score):
+    return 100 * (score["union"] - score["intersection"]) <= LIMITS["face"][0] * score["union"]
+
+
+def silhouette(view, source, captures, directory, flags, key, kind, tail_masks=None, *, bare_head=False):
     """Use one reference grid for both exports. Only integer counts decide the gate."""
     left, top, width, height = box(view.get("frame", [0, 0, source.shape[1], source.shape[0]]))
     w, h = round(width), round(height)
@@ -308,9 +312,13 @@ def silhouette(view, source, captures, directory, flags, key, kind, tail_masks=N
             intersection = int(np.count_nonzero(actual & expected))
             union = int(np.count_nonzero(actual | expected))
             scores[label] = dict(intersection=intersection, union=union, iou=intersection / union)
-            if label == "candidate" and evaluate(kind, intersection, union)["status"] == "repair":
-                flags.append(f"{key}/{finish}: silhouette IoU {intersection / union:.4%} "
-                             f"({intersection}/{union}) must exceed {100 - LIMITS[kind][1]}%")
+            if label == "candidate":
+                if bare_head and not meets_head_target(scores[label]):
+                    flags.append(f"{key}/{finish}: bare head IoU {intersection / union:.4%} "
+                                 f"({intersection}/{union}) must reach {100 - LIMITS['face'][0]}%")
+                elif evaluate(kind, intersection, union)["status"] == "repair":
+                    flags.append(f"{key}/{finish}: silhouette IoU {intersection / union:.4%} "
+                                 f"({intersection}/{union}) must exceed {100 - LIMITS[kind][1]}%")
     return summary
 
 
@@ -319,6 +327,7 @@ def measure(plan, baseline, candidate):
     photos = config["cameras"]
     views = config["views"]
     kind = kind_of(config)
+    bare_head = kind == "face" and config.get("stage") == "bare_head"
     require(set(ANGLES[kind]) <= set(photos), f"Include all seven {kind} angles")
     if kind != "face":
         require(isinstance(config.get("subject"), str) and config["subject"].strip(),
@@ -341,7 +350,9 @@ def measure(plan, baseline, candidate):
     need_points = any(v.get("landmarks") for v in views.values())
     for label, folder in (("baseline", baseline), ("candidate", candidate)):
         files = result["captures"][label] = {}
-        files["model"] = sha(folder / config["model"])
+        model = folder / config["model"]
+        require(model.is_file() and model.stat().st_size, f"{folder}: missing or empty model")
+        files["model"] = sha(model)
         if need_points:
             files["landmarks"] = sha(folder / "landmarks.json")
     tail_masks = {} if kind == "tail" else None
@@ -372,7 +383,8 @@ def measure(plan, baseline, candidate):
             source = np.asarray(im.convert("RGBA"))
         row = features(view, source, images, result["flags"], key)
         row["silhouette"] = silhouette(view, source, {"paint": images, "clay": clay},
-                                       plan.parent, result["flags"], key, kind, tail_masks)
+                                       plan.parent, result["flags"], key, kind, tail_masks,
+                                       bare_head=bare_head)
         if view.get("landmarks"):
             coords = [read(p / "landmarks.json") for p in (baseline, candidate)]
             row["landmarks"] = landmarks(
@@ -398,7 +410,7 @@ def measure(plan, baseline, candidate):
     if kind != "face":
         result.update(kind=kind, subject=config["subject"])
     result["checks"] = CHECKS[kind]
-    if kind == "face" and config.get("stage") == "bare_head":
+    if bare_head:
         result["checks"] = dict(
             FACE_CHECKS,
             head_base="Compare the bare sculpt directly to all four 2D views in clay and paint. "
@@ -430,8 +442,21 @@ def notes_file(result):
     return result.get("kind", "face") + "-notes.json"
 
 
-def verify_saved(plan, baseline, candidate, notes, asset_sha=None):
-    """Replay the checks on disk and bind them to the model being delivered."""
+def verify_saved(plan, baseline, candidate, notes, asset_sha=None, *, bare_head=None,
+                 subject=None, body_history=None, focused=None):
+    """Use the same head-first verification for standalone exports and Godot."""
+    config = read(plan)
+    is_face = kind_of(config) == "face"
+    if bare_head is not None or focused is not None:
+        require(is_face and asset_sha, "Head review options require a face and a delivery asset")
+    if is_face and asset_sha:
+        if focused is not None:
+            require(isinstance(focused, str) and focused.strip() and bare_head is None,
+                    "Explain the limited review separately from full head approval")
+        else:
+            from bare_head import verify_pair
+            require(bare_head is not None, "Supply bare_head history with --bare-head before styled review")
+            verify_pair(bare_head, subject, asset_sha, plan, candidate, body_history)
     result = measure(plan, baseline, candidate)
     require(
         read(candidate / report_file(result)) == result,
@@ -442,7 +467,12 @@ def verify_saved(plan, baseline, candidate, notes, asset_sha=None):
             result["captures"]["candidate"]["model"] == asset_sha,
             "Review model differs from the delivered asset. Recapture the saved model.",
         )
-    verify(result, read(notes))
+    observations = read(notes)
+    verify(result, observations)
+    if bare_head is not None:
+        for key in ("identity", "head_base", "attachments"):
+            require(observations["checks"][key]["decision"] == "pass",
+                    f"Unresolved {key} on delivered head")
     return result["review_id"]
 
 
@@ -473,18 +503,19 @@ def verify_release(study, face_names, directory, capture, limb_kinds=None):
         require(kind == limb_kinds.get(name, "face"), f"{name}: wrong review kind")
         if kind != "face":
             require(config.get("subject") == name, f"{name}: reused another limb's review")
-        if kind == "face" and study.get("static_review", {}).get("scope", "base") != "focused":
-            from bare_head import assess
-            require(isinstance(paths.get("bare_head"), str) and paths["bare_head"].strip(),
-                    f"{name}: supply bare_head history before styled review")
-            root = directory / paths["bare_head"]
-            require(root.joinpath("plan.json").resolve() != plan.resolve()
-                    and root.joinpath("delivery").resolve() != candidate.resolve(),
-                    f"{name}: capture the bare and styled heads separately")
-            require(config.get("stage") != "bare_head", "Supply the restored portrait separately")
-            assess(root, name, capture["asset_sha"], directory / "static-reviews")
+        options = {}
+        if kind == "face":
+            scope = study.get("static_review", {})
+            if scope.get("scope") == "focused" and "bare_head" not in paths:
+                options["focused"] = scope.get("reason", "")
+            else:
+                require(isinstance(paths.get("bare_head"), str) and paths["bare_head"].strip(),
+                        f"{name}: supply bare_head history before styled review")
+                options.update(bare_head=directory / paths["bare_head"], subject=name,
+                               body_history=directory / "static-reviews")
         review_id = verify_saved(
-            plan, baseline, candidate, candidate / (kind + "-notes.json"), capture["asset_sha"]
+            plan, baseline, candidate, candidate / (kind + "-notes.json"), capture["asset_sha"],
+            **options,
         )
         require(review_id not in used, f"{name}: reused another face's review")
         used.add(review_id)
@@ -497,17 +528,29 @@ def main():
     parser.add_argument("candidate", type=Path)
     parser.add_argument("--verify", type=Path, metavar="NOTES")
     parser.add_argument("--asset", type=Path, help="Verify against the exact delivered model file")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--bare-head", type=Path, help="Hair-free head history and delivery captures")
+    mode.add_argument("--focused", metavar="REASON", help="Limited face check only, no styling approval")
     args = parser.parse_args()
     try:
         require(not args.asset or args.verify, "Use --asset with --verify")
+        require(args.bare_head is None and args.focused is None or args.asset,
+                "Use --bare-head or --focused with --verify and --asset")
         if args.verify:
             token = verify_saved(
                 args.plan, args.baseline, args.candidate, args.verify,
                 sha(args.asset) if args.asset else None,
+                bare_head=args.bare_head, focused=args.focused,
+                body_history=args.asset.parent / "static-reviews" if args.asset else None,
             )
-            print("Verified", kind_of(read(args.plan)), "review", token)
-            if read(args.plan).get("stage") == "bare_head":
-                print("Single revision only. Run bare_head.py on the complete history before styling.")
+            if args.focused is not None:
+                print("Focused check only. No full head approval.", args.focused, token)
+            elif not args.asset:
+                print("Verified local observations only. No delivery approval.", token)
+                if read(args.plan).get("stage") == "bare_head":
+                    print("Single revision only. Run bare_head.py on the complete history before styling.")
+            else:
+                print("Verified", kind_of(read(args.plan)), "delivery", token)
         else:
             result = measure(args.plan, args.baseline, args.candidate)
             output = args.candidate / report_file(result)

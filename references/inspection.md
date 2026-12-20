@@ -18,7 +18,7 @@ Inventory projecting parts in the assembly review. [Inspect every attachment](st
 
 ## Face and Hand Checks
 
-For every visible face, follow [Facial Likeness From Reference to Motion](faces.md). Inspect seven fixed portrait cameras. Record a separate decision for each `face/` entry. Rerender after corrections and run [the feature checks](faces.md#capture-and-measure) on the actual saved asset before rigging.
+For every visible face, [verify the bare head against its own drawing](faces.md#verify-the-bare-head-before-hair) before styling. Inspect the seven fixed portrait cameras plus the rear in the linked face plans, with hair hidden and restored. Record a separate decision for each `face/` entry. Rerender after corrections and [verify the delivered file](faces.md#verify-the-delivered-face) before clothing or rigging.
 
 For each hand, complete [Hands from Reference to Motion](hands.md) in the neutral and task poses. Review each `hand/` entry in the inspection plan. Count, shape and articulation are separate decisions. Inspect the empty form in clay before evaluating the grip or light effects. A hidden palm, cropped finger or missing reverse angle needs another camera.
 

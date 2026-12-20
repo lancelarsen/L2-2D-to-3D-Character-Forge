@@ -2,7 +2,7 @@
 
 For character and creature work, follow the [anatomy checks](anatomy.md) for proportions, local relief and joint placement. Keep the report with the other evidence for that export.
 
-For full reconstructions and broad refits, verify [ten critical base revisions](static-passes.md#verify-the-review-history) before release. Keep failed or missing checks in review. Report silhouette error as 100 times one minus IoU. An overlap score alone cannot establish likeness.
+For every visible head in a full reconstruction or broad refit, [verify the uncovered head](faces.md#verify-the-bare-head-before-hair) against dedicated 2D art before fitting hair or facial hair. Keep its ten revisions separate from the [ten critical base revisions](static-passes.md#verify-the-review-history). Report silhouette error as 100 times one minus IoU. Resolve missing evidence or visible differences before approval.
 
 ## Check Reference Consistency Before Modeling
 
@@ -110,7 +110,7 @@ Use the surface archive above and run `python scripts/symmetry.py samples.npz --
 
 ## Check the Joint Under the Surface
 
-Aim for 2% silhouette error on the full body and face, and 3% on hair, beard, each hand, each foot and every individual finger and toe. Require **under 3% for the face and under 5% for each other part**. Check every matched angle, side and pose separately in paint and clay. Equality fails. Never average away a failure. Measure individual digits with gaps intact. Inspect skin for mottling, seams and baked shadows from above, below and both sides. Resolve visual defects, likeness, digit separation and ground contact before clothing or rigging.
+Require **at most 2% silhouette error for the bare head, under 3% for the styled face and under 5% for each other part**. Aim for 2% on the body and styled face, and 3% on hair, beard, each hand, each foot and every individual finger and toe. Check every matched angle, side and pose separately in paint and clay. Never average away a failure. Measure individual digits with gaps intact. Inspect skin for mottling, seams and baked shadows from above, below and both sides. Resolve visual defects, likeness, digit separation and ground contact before clothing or rigging.
 
 Continue correcting and retesting until each view and the separate local checks pass. Reopen each delivered variant before approving it.
 

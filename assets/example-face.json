@@ -1,4 +1,6 @@
 {
+  "stage": "bare_head",
+  "subject": "Face",
   "model": "model.glb",
   "cameras": {
     "front": "front",
@@ -7,146 +9,190 @@
     "left_three_quarter": "l45",
     "right_three_quarter": "r45",
     "left_profile": "l90",
-    "right_profile": "r90"
+    "right_profile": "r90",
+    "rear": "rear"
   },
   "visual_only": {
-    "left_turn": "Only the front and right profile have approved drawings.",
+    "left_turn": "No matching shallow turn in the portrait sheet.",
     "right_turn": "No matching shallow turn in the portrait sheet.",
     "left_three_quarter": "Left three-quarter drawing unavailable.",
-    "right_three_quarter": "Right three-quarter drawing unavailable.",
     "left_profile": "Only the opposite profile is documented."
   },
   "views": {
     "front": {
-      "source": "portrait.png",
-      "frame": [
-        0,
-        0,
-        256,
-        256
-      ],
+      "source": "bare-head.png",
+      "frame": [0, 0, 256, 256],
       "regions": {
         "face": {
-          "box": [
-            58,
-            60,
-            140,
-            155
-          ],
+          "box": [58, 60, 140, 155],
           "polygon": [
-            [
-              63,
-              60
-            ],
-            [
-              191,
-              60
-            ],
-            [
-              193,
-              174
-            ],
-            [
-              138,
-              214
-            ],
-            [
-              122,
-              214
-            ],
-            [
-              64,
-              174
-            ]
+            [63, 60],
+            [191, 60],
+            [193, 174],
+            [138, 214],
+            [122, 214],
+            [64, 174]
           ],
           "max_mean": 22,
           "max_increase": 1
         },
         "left_eye": {
-          "box": [
-            145,
-            96,
-            34,
-            20
-          ],
+          "box": [145, 96, 34, 20],
           "max_mean": 19,
           "max_increase": 2,
           "light": {
-            "min_rgb": [
-              160,
-              120,
-              60
-            ],
+            "min_rgb": [160, 120, 60],
             "max_difference": 6
           }
         },
-        "right_eye": {
-          "box": [
-            77,
-            96,
-            34,
-            20
-          ],
-          "max_mean": 19,
-          "max_increase": 2
-        },
-        "mouth": {
-          "box": [
-            99,
-            153,
-            58,
-            24
-          ],
-          "max_mean": 18,
-          "max_increase": 1
-        }
+        "right_eye": {"box": [77, 96, 34, 20], "max_mean": 19, "max_increase": 2},
+        "mouth": {"box": [99, 153, 58, 24], "max_mean": 18, "max_increase": 1},
+        "nose": {"box": [116, 116, 24, 24], "max_mean": 20, "max_increase": 1},
+        "chin": {"box": [112, 186, 32, 16], "max_mean": 20, "max_increase": 1}
       },
       "landmarks": {
-        "lip_center": {
-          "xy": [
-            128,
-            165
+        "lip_center": {"xy": [128, 165], "max_px": 2},
+        "left_pupil": {"xy": [162, 105], "max_px": 2},
+        "right_pupil": {"xy": [94, 105], "max_px": 2},
+        "nose_tip": {"xy": [128, 136], "max_px": 2}
+      },
+      "profiles": {
+        "right_jaw": {
+          "edge": "left",
+          "points": [
+            [52, 152],
+            [66, 178],
+            [103, 207]
           ],
-          "max_px": 2
+          "max_mean": 2,
+          "max_increase": 0.5,
+          "max_peak": 5
+        },
+        "left_jaw": {
+          "edge": "right",
+          "points": [
+            [204, 152],
+            [190, 178],
+            [153, 207]
+          ],
+          "max_mean": 2,
+          "max_increase": 0.5,
+          "max_peak": 5
         }
       }
     },
     "right_profile": {
-      "source": "portrait.png",
-      "frame": [
-        256,
-        0,
-        256,
-        256
-      ],
+      "source": "bare-head.png",
+      "frame": [256, 0, 256, 256],
       "regions": {
-        "near_eye": {
-          "box": [
-            394,
-            91,
-            29,
-            20
-          ],
-          "max_mean": 25,
-          "max_increase": 2
-        }
+        "near_eye": {"box": [394, 91, 29, 20], "max_mean": 25, "max_increase": 2},
+        "ear_root": {"box": [348, 114, 16, 24], "max_mean": 20, "max_increase": 1},
+        "neck": {"box": [360, 206, 28, 28], "max_mean": 20, "max_increase": 1}
       },
       "profiles": {
         "nose": {
           "edge": "right",
           "points": [
-            [
-              432,
-              108
-            ],
-            [
-              448,
-              133
-            ],
-            [
-              437,
-              140
-            ]
+            [432, 108],
+            [448, 133],
+            [437, 140]
+          ],
+          "max_mean": 2,
+          "max_increase": 0.5,
+          "max_peak": 5
+        },
+        "lips": {
+          "edge": "right",
+          "points": [
+            [434, 152],
+            [440, 159],
+            [436, 163],
+            [438, 168]
+          ],
+          "max_mean": 2,
+          "max_increase": 0.5,
+          "max_peak": 5
+        },
+        "chin": {
+          "edge": "right",
+          "points": [
+            [432, 181],
+            [436, 193],
+            [423, 204]
+          ],
+          "max_mean": 2,
+          "max_increase": 0.5,
+          "max_peak": 5
+        }
+      },
+      "landmarks": {
+        "ear_root": {"xy": [355, 109], "max_px": 2},
+        "lip_seam": {"xy": [431, 163], "max_px": 2},
+        "pupil": {"xy": [414, 102], "max_px": 2}
+      }
+    },
+    "right_three_quarter": {
+      "source": "bare-head.png",
+      "frame": [512, 0, 256, 256],
+      "regions": {
+        "near_eye": {"box": [620, 96, 32, 18], "max_mean": 20, "max_increase": 1},
+        "far_eye": {"box": [680, 96, 22, 18], "max_mean": 20, "max_increase": 1},
+        "mouth": {"box": [643, 156, 44, 16], "max_mean": 20, "max_increase": 1},
+        "cheek": {"box": [609, 128, 30, 28], "max_mean": 20, "max_increase": 1}
+      },
+      "landmarks": {
+        "near_pupil": {"xy": [638, 105], "max_px": 2},
+        "far_pupil": {"xy": [693, 105], "max_px": 2},
+        "nose_tip": {"xy": [685, 137], "max_px": 2},
+        "lip_center": {"xy": [668, 164], "max_px": 2}
+      },
+      "profiles": {
+        "cheek_jaw": {
+          "edge": "right",
+          "points": [
+            [714, 121],
+            [711, 151],
+            [700, 181],
+            [674, 205]
+          ],
+          "max_mean": 2,
+          "max_increase": 0.5,
+          "max_peak": 5
+        }
+      }
+    },
+    "rear": {
+      "source": "bare-head.png",
+      "frame": [768, 0, 256, 256],
+      "regions": {
+        "crown": {"box": [861, 45, 70, 44], "max_mean": 20, "max_increase": 1},
+        "left_ear_root": {"box": [823, 108, 12, 22], "max_mean": 20, "max_increase": 1},
+        "right_ear_root": {"box": [957, 108, 12, 22], "max_mean": 20, "max_increase": 1},
+        "nape": {"box": [876, 176, 40, 48], "max_mean": 20, "max_increase": 1}
+      },
+      "landmarks": {
+        "left_ear_root": {"xy": [829, 112], "max_px": 2},
+        "right_ear_root": {"xy": [963, 112], "max_px": 2},
+        "nape": {"xy": [896, 181], "max_px": 2}
+      },
+      "profiles": {
+        "left_neck": {
+          "edge": "left",
+          "points": [
+            [848, 171],
+            [853, 202],
+            [823, 231]
+          ],
+          "max_mean": 2,
+          "max_increase": 0.5,
+          "max_peak": 5
+        },
+        "right_neck": {
+          "edge": "right",
+          "points": [
+            [944, 171],
+            [939, 202],
+            [969, 231]
           ],
           "max_mean": 2,
           "max_increase": 0.5,

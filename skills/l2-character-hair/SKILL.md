@@ -5,13 +5,15 @@ description: Design, sculpt, compare or repair 3D character hair, curls, beards,
 
 # Character Hair
 
-For full builds and broad refits, generate or recover the matching hair-free 2D head study first. Compare the bare 3D head directly against all four drawn views. Follow Character Forge's `references/faces.md` and run `scripts/bare_head.py` after at least ten dedicated head revisions. Block hair fitting until the head passes both measurements and visual likeness. Recheck the export with hair hidden. Preserve narrower requests.
+Before fitting 3D hair or a beard on a new or rebuilt face, verify the separate hair-free drawing and the bare sculpt. For an older character missing that drawing, generate it from the approved styled portrait. Remove the beard, moustache, stubble, caps and hair shadows from the construction study. Follow Character Forge’s `references/faces.md`. Require ten dedicated head revisions and a passing `scripts/bare_head.py` review, including 98% or more overlap per drawn view in paint and clay and a visual identity match.
+
+Reuse a verified unchanged head for hairstyle swaps. Preserve its `bare_review_id` in the styled plan. Recheck both states on the final export. A focused style comparison or repair can stay scoped without granting full head approval.
 
 Start with the actual saved model. For a comparison, find the requested earlier export, identify both versions and render matched close-ups. Reuse verified captures from those exports when available. Separate visible findings from suspected causes. Confirm the cause in the source or isolated geometry. Show the evidence and stop before editing either model. For a build or repair, save a baseline and keep the approved face, body, hairstyle and length.
 
 ## Establish the Hairline and Flow
 
-Use matched styled and hair-free head sheets. Keep the anatomical scalp on the body. Group every style’s cap, roots, locks, cards and accessories separately on the same head rig. Save the skull shape, ear and horn landmarks, hairline and attachment frame once. Fit each style to that frame. Remove, swap and restore the available styles, checking that no cap or shadow remains and that the face, ear roots, nape and skin weights stay unchanged.
+Use matched styled and hair-free head sheets. Keep the anatomical scalp on the body. Group every style’s cap, roots, locks, cards, facial hair and accessories separately on the same head rig. Save the skull shape, ear and horn landmarks, hairline and attachment frame once. Fit each style to that frame. Remove, swap and restore the available styles, checking that no cap or shadow remains and that the face, ear roots, nape and skin weights stay unchanged.
 
 - Identify the style and the reference that controls it. Separate the way the earlier model was sculpted from the current design. A hat can hide an entire crown. Mark that area as unknown on the older model.
 - Register the head once using the eyes, ears and jaw. Keep the same scale, pose, cameras and lighting through the review. Compare front, both profiles, rear and three-quarter views. Add the crown, nape and underside when obscured. For 2D-only work show the part, fall, overlaps and tips in the portrait study and stop there.
