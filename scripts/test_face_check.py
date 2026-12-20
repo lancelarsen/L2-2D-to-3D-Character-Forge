@@ -342,6 +342,15 @@ class FaceTest(unittest.TestCase):
                 study["limb_reviews"] = {name: paths}
                 verify_release(study, set(), self.root, capture, audit.limb_kinds)
                 self.assertEqual(assess(self.plan, self.before, [self.after])["action"], "verify delivery")
+                if kind == "hand":
+                    self.assertIn("sections", report["checks"])
+                    self.assertIn(f"hand/{name}/sections", audit.cases)
+                    prior = dict(notes["checks"])
+                    del prior["sections"]
+                    save(self.after / "hand-notes.json", dict(notes, checks=prior))
+                    with self.assertRaisesRegex(ValueError, "Inspection IDs changed"):
+                        verify_release(study, set(), self.root, capture, audit.limb_kinds)
+                    save(self.after / "hand-notes.json", notes)
                 with self.assertRaisesRegex(ValueError, "differs"):
                     verify_release(study, set(), self.root, {"asset_sha": "old"}, audit.limb_kinds)
                 with self.assertRaisesRegex(ValueError, "reused"):

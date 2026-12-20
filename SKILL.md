@@ -93,6 +93,8 @@ Before calling a character complete, fitting its first outfit or starting a rig,
 
 Use [Hands from Reference to Motion](references/hands.md) for every hand. Build the empty hand in isolation and approve the wrist, cupped palm, thumb web, joint shapes and fingertip pads in clay before fitting gloves, gear or effects. Check the two sides separately in the intended gestures. For an articulated hand, exercise the individual bends and thumb opposition on the saved rig.
 
+[Check each finger in isolation](references/hands.md#check-each-finger-in-isolation). Measure thickness across the joints and between them in neutral and in action. Overlap can hide a collapsed finger even when every whole-hand silhouette passes. A pinch blocks delivery.
+
 [Require more than 90% silhouette IoU in every matched view](references/faces.md#check-every-matched-silhouette) of each face, hand and foot. Check paint and clay separately on each delivered model. Exactly 90% fails. Report the weakest angle and every individual score. Keep correcting and retesting until all angles and local checks pass. Document unmatched views as visual only.
 
 [Verify each hand and foot independently](references/hands.md#verify-hands-and-feet-like-faces) to the same standard as the face. Require seven fixed views per part in paint and clay, local profile, landmark and color limits, visual findings, pass history and verification against the exact delivery file. Include the intended gesture and the loaded foot. Repeat after skinning, animation, outfit changes and optimization. Keep the asset in review if any required part lacks evidence or fails.

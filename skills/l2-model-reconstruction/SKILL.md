@@ -45,6 +45,8 @@ Use the suite’s `scripts/face_check.py` and `scripts/face_passes.py` with a de
 
 Build one relaxed hand from the wrist through the cupped palm, thumb mound, webs, staggered knuckles, individual bends, pads and nails. Review palm, back and edge in clay before mirroring the neutral anatomy. Pose each hand independently. Reject ball palms, tube fingers, missing thumb opposition and pointed skin tips. Check again without props, cuffs and glow.
 
+Isolate each finger and thumb. Measure both dimensions across the skin before, through and after each bend. Preserve pad volume and a continuous taper when fitting overlapping outlines. Recheck in motion on both saved hands. A pinched shaft blocks delivery even above 90% silhouette overlap. See the `sections` check in `references/hands.md`.
+
 Map every textile. Give hanging panels depth, folds and enough geometry for independent movement across the hem and down the length. Fit lining and flexible trim to the same surface. Keep hard fittings separate.
 
 ## Revise Before Motion

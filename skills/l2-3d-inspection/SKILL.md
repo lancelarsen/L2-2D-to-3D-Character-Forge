@@ -37,6 +37,8 @@ Require **more than 90% silhouette intersection over union (IoU)** in every matc
 
 Apply the face accuracy checks to every visible hand and foot separately. Freeze the approved art, original export, matching pose, camera, light and tolerances. Capture seven close-ups per part in paint and clay. Include both edges of the hand and the intended gesture. Check both sides of the foot, the sole and ground contact. Hide equipment and effects, then restore them.
 
+Complete the `sections` check for each hand. Hide neighboring fingers and claws. Inspect each digit edge-on in clay. Record width and depth through the joints and along the shafts in neutral, in the main gesture and during the transition. Recheck every delivered mesh. Reject any unexplained pinch even if the combined silhouette exceeds 90%. See `references/hands.md` in the suite.
+
 Use the suite’s `scripts/face_check.py` and `scripts/face_passes.py` with a dedicated hand or foot plan per side. Measure local color, profile and independent landmarks in each matched view. Record the worst error and any regressions. Inspect unmatched views visually. Correct failures and retest. After two attempts without fewer issues, check registration and change methods. Verify the reports and observations against each delivered file with `--verify` and `--asset`. Missing evidence or an unresolved defect blocks approval before rigging, the first outfit and delivery. Repeat on the moving rig. Follow `references/hands.md` in the suite.
 
 ## Inspect Each Hand and Textile

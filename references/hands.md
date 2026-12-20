@@ -8,6 +8,14 @@ For a humanoid, work from a relaxed, empty hand. Identify the subject’s side, 
 
 Record wrist width and thickness, palm length and breadth, thumb base, knuckle centers, web depths, joint centers and fingertips. Compare each digit’s length and widths at the base, middle and pad. Measure real lengths in a neutral local frame. A foreshortened finger in the action art gives a projected length only. Mark inferred depth and missing landmarks. Keep a separate silhouette trace so a good joint fit cannot hide an oversized palm or undersized pads.
 
+## Check Each Finger in Isolation
+
+Hide neighboring digits, claws, props and effects. Turn each finger and thumb through both edges in clay at close range. Follow the two outlines from the web to the pad. Then restore the neighbors and check the same angles. An overlapping finger can fill a gap in the silhouette while the nearer one narrows to a sliver.
+
+On each saved model, sample the actual skin across each free segment, immediately before, through and after every bend. Measure width and depth in the local plane across the digit. Record the narrowest section, both neighboring sections and their units. Compare them with the approved taper and joint landmarks. Mark inferred depth where the drawing hides it. Exclude the claw and the intentional taper at the end of the fingertip.
+
+Repeat on both hands in the relaxed pose, the signature gesture and through the transition. A pinch in the rest mesh needs a sculpt correction. A new crease that appears only in motion calls for a check of pivot placement, skin weights and rotation. Correct abrupt thinning, swelling or folding and repeat the checks on every export. Include the measurements and the weakest location in the `sections` review. Passing the whole-hand silhouette test cannot clear this finding.
+
 ## Sculpt One Neutral Hand First
 
 1. **Wrist and palm.** Carry the forearm into a narrower wrist and a broad, gently cupped palm. Shape the heel, thumb mound, little-finger pad and shallow hollow between them. Preserve a flatter back with a knuckle ridge. Inspect the side thickness with the cuff hidden. Remove the seam where a wrist tube enters a palm primitive.

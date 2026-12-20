@@ -100,7 +100,9 @@ class DeformationTests(unittest.TestCase):
         self.assertIn("face/Face/eyes", audit.cases)
         self.assertFalse(audit.blockers)
         keys = [k for k in audit.cases if k.startswith("hand/")]
-        self.assertEqual(len(keys), 10)
+        self.assertEqual(len(keys), 12)
+        self.assertIn("hand/Left Hand/sections", keys)
+        self.assertIn("hand/right_hand/sections", keys)
         notes = {key: {"decision":"pass", "observed":f"Distinct measured observation on {key}"}
                  for key in audit.cases}
         self.assertFalse(findings(audit.cases, notes))

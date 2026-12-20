@@ -206,6 +206,7 @@ HAND_CHECKS = {
     "palm": "Trace the wrist and cuff into the palm. Compare the arch, heel, pads and thickness in clay.",
     "thumb": "Trace the thumb root, web, bends and pad. Verify side and opposition from both faces.",
     "digits": "Trace each separate digit from the knuckle arc through the bends. Inspect webs and gaps.",
+    "sections": "Isolate every finger and thumb. Record shaft width and depth before, through and after each bend in neutral and the intended gesture. Reject unexplained thinning or swelling even when the outline passes.",
     "tips": "Check the edge view for pad volume, taper, nail beds, fingertip shape and ring seating.",
     "gesture": "Check the empty gesture, wrist line and contacts with props or effects hidden, then restored.",
 }
