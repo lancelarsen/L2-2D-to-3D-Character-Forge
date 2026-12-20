@@ -1,4 +1,4 @@
-"""Compare registered face detail from any renderer. Visual decisions stay with the reviewer."""
+"""Compare registered face, hand or foot detail from any renderer. Visual decisions stay with the reviewer."""
 
 import argparse
 import hashlib
@@ -7,9 +7,22 @@ import math
 from pathlib import Path
 
 import numpy as np
-from fit import read, require, save, sha
-from inspection import FACE_ANGLES, FACE_CHECKS, findings
 from PIL import Image, ImageDraw
+from fit import read, require, save, sha
+from inspection import (
+    FACE_ANGLES, FACE_CHECKS, HAND_ANGLES, HAND_CHECKS,
+    FOOT_ANGLES, FOOT_CHECKS, DETAIL_CHECKS, findings,
+)
+
+ANGLES = {"face": FACE_ANGLES, "hand": HAND_ANGLES, "foot": FOOT_ANGLES}
+CHECKS = {"face": FACE_CHECKS, "hand": {**HAND_CHECKS, **DETAIL_CHECKS},
+          "foot": {**FOOT_CHECKS, **DETAIL_CHECKS}}
+
+
+def kind_of(plan):
+    kind = plan.get("kind", "face")
+    require(kind in ANGLES, "Use face, hand or foot for kind")
+    return kind
 
 
 def number(n, name, minimum=0):
@@ -252,7 +265,14 @@ def measure(plan, baseline, candidate):
     config = read(plan)
     photos = config["cameras"]
     views = config["views"]
-    require(set(FACE_ANGLES) <= set(photos), "Include all seven portrait angles")
+    kind = kind_of(config)
+    require(set(ANGLES[kind]) <= set(photos), f"Include all seven {kind} angles")
+    if kind != "face":
+        require(isinstance(config.get("subject"), str) and config["subject"].strip(),
+                "Name the individual hand or foot in subject")
+        for key, view in views.items():
+            require(view.get("landmarks") and view.get("profiles"),
+                    f"{key}: include held-out landmarks and silhouette profiles")
     require(views and set(views) <= set(photos), "Register at least one matching view")
     require(len(set(photos.values())) == len(photos), "Camera file stems must differ")
     result = {"plan_sha256": sha(plan), "captures": {}, "views": {}, "flags": []}
@@ -293,7 +313,9 @@ def measure(plan, baseline, candidate):
             )
         row["reference_sha256"] = sha(reference)
         result["views"][key] = row
-    result["checks"] = FACE_CHECKS
+    if kind != "face":
+        result.update(kind=kind, subject=config["subject"])
+    result["checks"] = CHECKS[kind]
     result["review_id"] = hashlib.sha256(
         json.dumps(result, sort_keys=True, allow_nan=False).encode()
     ).hexdigest()
@@ -305,45 +327,64 @@ def verify(result, notes):
         result["review_id"] == notes.get("review_id"),
         "Evidence changed. Reinspect the current captures.",
     )
-    issues = result["flags"] + findings({k: {} for k in FACE_CHECKS}, notes["checks"])
-    require(not issues, "Face review incomplete. " + " | ".join(issues))
+    kind = result.get("kind", "face")
+    issues = result["flags"] + findings({k: {} for k in CHECKS[kind]}, notes["checks"])
+    require(not issues, f"{kind.title()} review incomplete. " + " | ".join(issues))
+
+
+def report_file(result):
+    return result.get("kind", "face") + "-report.json"
+
+
+def notes_file(result):
+    return result.get("kind", "face") + "-notes.json"
 
 
 def verify_saved(plan, baseline, candidate, notes, asset_sha=None):
     """Replay the checks on disk and bind them to the model being delivered."""
     result = measure(plan, baseline, candidate)
     require(
-        read(candidate / "face-report.json") == result,
+        read(candidate / report_file(result)) == result,
         "Stale report. Rebuild the report and inspect the new evidence.",
     )
     if asset_sha is not None:
         require(
             result["captures"]["candidate"]["model"] == asset_sha,
-            "Portrait model differs from the delivered asset. Recapture the saved model.",
+            "Review model differs from the delivered asset. Recapture the saved model.",
         )
     verify(result, read(notes))
     return result["review_id"]
 
 
-def verify_release(study, face_names, directory, capture):
-    """Require one independently verified study per visible face on a final export."""
+def verify_release(study, face_names, directory, capture, limb_kinds=None):
+    """Require one independent verified study per declared face, hand or foot."""
     if capture.get("draft"):
         return
-    require("anatomy" in study, "Declare anatomy in the study. Use {} for objects without faces or hands.")
+    require("anatomy" in study, "Declare anatomy in the study. Use {} for objects without faces, hands or feet.")
     links = study.get("portrait_reviews", {})
     require(
         isinstance(links, dict) and set(links) == face_names,
         "Supply portrait_reviews for every face in anatomy. See references/faces.md.",
     )
+    limb_kinds = limb_kinds or {}
+    limbs = study.get("limb_reviews", {})
+    require(isinstance(limbs, dict) and set(limbs) == set(limb_kinds),
+            "Supply limb_reviews for every hand and foot in anatomy. See references/hands.md.")
+    require(not face_names.intersection(limb_kinds), "Use a distinct name for each anatomical part")
     used = set()
-    for name, paths in links.items():
+    for name, paths in {**links, **limbs}.items():
         require(isinstance(paths, dict), f"{name}: supply plan, baseline and candidate paths")
         plan, baseline, candidate = (
             directory / paths[key] for key in ("plan", "baseline", "candidate")
         )
         require(capture.get("asset_sha"), "Missing final asset digest.")
+        config = read(plan)
+        kind = kind_of(config)
+        require(kind == limb_kinds.get(name, "face"), f"{name}: wrong review kind")
+        if kind != "face":
+            require(config.get("subject") == name, f"{name}: reused another limb's review")
         review_id = verify_saved(
-            plan, baseline, candidate, candidate / "face-notes.json", capture["asset_sha"]
+            plan, baseline, candidate, candidate / (kind + "-notes.json"), capture["asset_sha"]
         )
         require(review_id not in used, f"{name}: reused another face's review")
         used.add(review_id)
@@ -364,10 +405,10 @@ def main():
                 args.plan, args.baseline, args.candidate, args.verify,
                 sha(args.asset) if args.asset else None,
             )
-            print("Verified face review", token)
+            print("Verified", kind_of(read(args.plan)), "review", token)
         else:
             result = measure(args.plan, args.baseline, args.candidate)
-            output = args.candidate / "face-report.json"
+            output = args.candidate / report_file(result)
             save(output, result)
             print(output, result["review_id"])
             for view, row in result["views"].items():

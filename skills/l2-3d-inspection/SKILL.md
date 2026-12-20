@@ -31,6 +31,12 @@ Use feature limits and visual identity to decide when to stop. Keep the baseline
 
 Before handoff or the first outfit, run `face_check.py --verify` with the saved notes and `--asset` pointing to the actual delivery file. Include the plan, baseline and candidate paths as positional arguments. This applies to standalone GLBs and custom viewers. Show the original, previous and revised portraits together. Check the shape in clay, compare local features in paint and disclose individual regressions. Keep the model in review if any face lacks current evidence or fails a check.
 
+## Verify Each Hand and Foot
+
+Apply the face accuracy checks to every visible hand and foot separately. Freeze the approved art, original export, matching pose, camera, light and tolerances. Capture seven close-ups per part in paint and clay. Include both edges of the hand and the intended gesture. Check both sides of the foot, the sole and ground contact. Hide equipment and effects, then restore them.
+
+Use the suite’s `scripts/face_check.py` and `scripts/face_passes.py` with a dedicated hand or foot plan per side. Measure local color, profile and independent landmarks in each matched view. Record the worst error and any regressions. Inspect unmatched views visually. Correct failures and retest. After two attempts without fewer issues, check registration and change methods. Verify the reports and observations against each delivered file with `--verify` and `--asset`. Missing evidence or an unresolved defect blocks approval before rigging, the first outfit and delivery. Repeat on the moving rig. Follow `references/hands.md` in the suite.
+
 ## Inspect Each Hand and Textile
 
 Make separate findings for each hand’s palm and wrist, thumb, fingers, tips and gesture. Require close-ups of the palm, back and edge in clay and paint. Hide props and glow. Repeat with them restored. Reject tubes, fused webs, missing opposition or floating contacts even if the landmark scores pass.

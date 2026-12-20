@@ -69,3 +69,7 @@ Compare against the last accepted export from identical cameras. changes.json re
 Keep a private record for each part with reference, frame IDs, observation, severity, cause, repair and retest evidence. Treat broken anatomy, penetration and detached equipment as blockers. Treat lost reference detail and visible material seams as major defects. Record minor deviations too. Preserve adjacent decoration when removing a defect. Fix the source, rebuild, recapture affected views and rerun the full regression set before release. Repeat until the evidence clears the findings or document the specific limitation and leave failed work unverified. Never publish an unresolved blocker as approved.
 
 When a user spots a missed defect, reproduce it on the previous export. Add a general check and a passing control when the cause can recur. Keep project-specific coordinates and fixtures outside this shared skill.
+
+## Verify Each Hand and Foot
+
+Use the [same measurement and visual review as the face](hands.md#verify-hands-and-feet-like-faces) before rigging and on each delivered model. Include the neutral and posed views, the previously failing region and the nearest good control. Reject an incomplete, stale or failed report for either side. Preserve the previous verified export.

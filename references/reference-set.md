@@ -18,6 +18,8 @@ Use detail studies for small or obscured features such as horn roots, tails, hai
 
 ## Hand and Foot Sheets
 
+Preserve native-resolution details for [the same accuracy review as faces](hands.md#verify-hands-and-feet-like-faces). Identify the subject’s side, held pose, scale and visible landmarks on each study.
+
 For every full build, create or reuse two separate, high-resolution 2D references before modeling. Save a dedicated hand sheet and a dedicated foot sheet with the neutral body study. A full-body crop, action pose, glove or boot study cannot replace either sheet. Adapt to the species and record any genuinely absent structures.
 
 Use the [supporting prompts](#reusable-prompts-for-supporting-sheets) with the approved neutral design attached. Record the expected count and pattern in the prompt, including opposable digits or split hooves. Show both sides where they differ. For symmetric pairs label the master side, then verify the reflected counterpart. Keep one neutral pose per set of angles. Supplement it with a grip, bent toes or a raised heel on a separate view.

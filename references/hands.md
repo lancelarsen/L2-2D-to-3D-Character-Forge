@@ -55,3 +55,31 @@ Use this on a deliberate flex test. A hand may hold a steady grip for an entire 
 Use [named camera views](tools.md#prepare-the-study) for each hand. Save matching clay and painted evidence in neutral and in the intended pose. Keep the wrist, whole thumb and all fingertips in frame. Add low and high obliques for foreshortened gestures. Review the palm, thumb, individual digits, tips and contact in separate findings. Compare landmark errors, silhouette, open gaps and intended contacts per compatible view. Never average the two hands into a single score.
 
 Inspect the saved mesh again at normal play distance and at the highest supported zoom, with any reduced detail or compression enabled. Repair a failed shape or gesture in the editable master. Repeat the same views and exercise before approving.
+
+## Verify Hands and Feet Like Faces
+
+Give each visible hand and foot its own plan, measurements, pass history and visual decision. Use the subject's left and right. Keep the camera transforms, lighting per view, source crops, baseline and feature limits fixed. Pose the empty hand first and the intended grip or casting gesture separately. Record loaded and unloaded foot contacts. Expose each surface, then inspect it again with clothing, props and effects restored.
+
+Use the [portrait measurement format](faces.md#capture-and-measure) and the same scripts for all three kinds of anatomy. For each hand or foot, set `kind` to `hand` or `foot` and `subject` to its exact name in `anatomy`. A plan without `kind` remains a face plan. Give each of the following camera roles its own file stem. Save both `stem.png` and `stem-clay.png` as registered RGBA captures from the actual model in every pass, including the baseline.
+
+| Part | Required Camera Roles | What to Inspect |
+|---|---|---|
+| Hand | `palm`, `back`, `edge`, `outer_edge`, `palm_turn`, `back_turn`, `gesture` | Wrist, both edges, palm cup, thumb web, knuckle arc, every finger bend, pad, nail bed and fingertip. Check negative space around the held object or spell. |
+| Foot | `front`, `rear`, `outer`, `inner`, `above`, `sole`, `three_quarter` | Ankle, heel width, arch clearance, instep height, toe order and spread, pads, claw direction, ground contact and footwear clearance. |
+
+Use the separate [hand and foot sheets](reference-set.md#hand-and-foot-sheets) at original resolution. Include every genuinely matching pose and angle in `views`. Keep unmatched angles for visual inspection only and identify inferred depth. Each matched view needs `regions`, `profiles` and `landmarks`. Use distinct registration points and validation landmarks. Trace both visible sides where possible. Check local means, peaks, coverage loss, landmark displacement and regression against the frozen controls. Include individual tips, digit gaps and a stable patch of skin. Set limits in the drawing's units before editing. Use at least one matched view per part. Where a second projection is needed to establish depth, obtain it or record the uncertainty.
+
+Compare the original, previous and candidate side by side. Review paint in neutral and production light. Inspect clay from the opposite angle for fused fingers, floating claws, clipped heels and broken webs. If a registration error is found, retain the earlier study, explain the correction and replay every export under the corrected plan. Never move just the latest capture to improve its score.
+
+Use these commands from the suite root, substituting each plan and its folders. Run the first command for each correction. Complete the `checks` in the corresponding notes, including the matching `review_id`, using the [visual review format](faces.md#verify-the-delivered-face). Reports and notes use the part name as a prefix, such as `hand-report.json`, `hand-notes.json`, `foot-report.json` and `foot-notes.json`.
+
+```sh
+python scripts/face_check.py left-hand.json baseline/left-hand pass1/left-hand
+python scripts/face_check.py left-hand.json baseline/left-hand final/left-hand
+python scripts/face_passes.py left-hand.json baseline/left-hand pass1/left-hand final/left-hand
+python scripts/face_check.py left-hand.json baseline/left-hand final/left-hand --verify final/left-hand/hand-notes.json --asset character.glb
+```
+
+For a Godot study, [link each review](tools.md#prepare-the-study) in `limb_reviews`. Use a separate folder per side. The same evidence is required for standalone GLBs and custom viewers. Reopen each optimized or packaged file. Repeat the hand checks through opening, curling, the held gesture and release. Review the feet through support, toe-off, flight and recovery. Measure contact and fixed joint lengths separately from likeness.
+
+Use the [face stopping rule](faces.md#decide-when-to-stop). Keep all attempts. If two corrections leave as many open issues, check registration and change approach. A pass count, a stronger overall silhouette or a plateau cannot clear a failed local check. Withhold approval before rigging, the first outfit and delivery until all required reports and visual observations verify against the selected files.

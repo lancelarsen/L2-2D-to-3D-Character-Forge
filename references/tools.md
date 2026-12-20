@@ -35,7 +35,7 @@ The example below shows two 512 by 1024 panels in a horizontal sheet. A feature 
 - Give each point its clearly visible observations, a justified `tolerance_px` and optional relative `weights` keyed by view ID. Omit hidden observations. An optional `model_xyz` projects a known model anchor into the same cameras. Its errors appear separately in the JSON. Update those coordinates when the model changes.
 - Attach each additional detail drawing to the appropriate camera using its `studies` list. Each entry takes a unique `name`, a `source`, an `inspect` instruction and optional `source_box` and `view_box` rectangles. The first crops the separate drawing. The second crops that camera's view in unscaled pixels. Omit a box for the whole image. Each study gets its own artwork, paint and clay sheet. Different poses are compared visually without stretching either image to match. Use a dedicated camera if a feature is hidden, as in a close-up of the palm or knuckles.
 
-For a character, add a top-level `anatomy` object. Map each face to seven distinct close-up cameras as shown below. Use the subject's own left and right. Register only angles with matching art. For each hand, map `palm`, `back` and `edge` to inspection IDs from three distinct cameras. Include a detail or study from at least two cameras. Add further IDs for contacts or alternate angles. Replace the sample IDs with actual views from your study.
+For a character, add a top-level `anatomy` object. Map each face to seven distinct close-up cameras as shown below. Use the subject's own left and right. Register only angles with matching art. For each hand, map `palm`, `back` and `edge` to inspection IDs from three distinct cameras. Include a detail or study from at least two cameras. For each foot, map `front`, `rear`, `outer`, `inner`, `above`, `sole` and `three_quarter` to seven separate detail or study cameras. Add further IDs for contacts or alternate angles. Replace the sample IDs with actual views from your study.
 
 ```json
 {
@@ -64,7 +64,20 @@ For a character, add a top-level `anatomy` object. Map each face to seven distin
 }
 ```
 
-The plan creates eight findings per face and five per hand. Legacy lists labeled `Face` also require seven distinct detail or study cameras. Upgrade shorter lists before verification. Run [the separate portrait measurements](faces.md#capture-and-measure) on the saved model. Legacy lists named `Left Hand` and `Right Hand` also receive them. Camera counts cannot tell which way the palm faces. Verify the actual images using [Face and Hand Checks](inspection.md#face-and-hand-checks). Declare `"anatomy": {}` for objects without these features. For faces, add [portrait review paths](faces.md#verify-the-delivered-face) before fitting the study. Final verification requires the saved model, registered portraits, matching reports and visual findings for every declared face. For motion, follow the [hand exercise](hands.md#prove-articulation) and [fabric test](cloth.md#measure-bending-and-hem-shape).
+The inspection plan creates eight findings per face and five each per hand and foot. Use named camera roles where possible. Legacy lists named `Left Hand`, `Right Hand`, `Left Foot` and `Right Foot` also require the matching reviews. Keep one entry per side. Use `"anatomy": {}` only for objects without these features.
+
+Add [portrait reviews](faces.md#verify-the-delivered-face) for faces and [hand and foot reviews](hands.md#verify-hands-and-feet-like-faces) for each limb. The main study can use three hand cameras as shown above. Its linked measurement plan always requires all seven. For each entry in `limb_reviews`, use the exact name from `anatomy`. Paths resolve from the study directory. The following example shows two entries. Include every declared side in a real study.
+
+```json
+{
+  "limb_reviews": {
+    "Left Hand": {"plan": "lh.json", "baseline": "base/lh", "candidate": "final/lh"},
+    "Right Foot": {"plan": "rf.json", "baseline": "base/rf", "candidate": "final/rf"}
+  }
+}
+```
+
+Final verification reopens every report, checks its visual findings and compares the saved model digest with the delivery file. Repeat the [hand exercise](hands.md#prove-articulation) and [fabric test](cloth.md#measure-bending-and-hem-shape) for motion.
 
 ## Measure Every Snapshot
 

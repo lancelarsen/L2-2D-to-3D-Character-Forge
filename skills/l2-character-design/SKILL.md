@@ -27,6 +27,8 @@ For every full build, create or reuse two separate, high-resolution 2D reference
 - **Hands.** Show the bare wrist through every fingertip at matching scale from palm, back and edge. Include the thumb web, knuckle arc, pads, nails and joint creases. Add each distinct grip or gesture with effects and props hidden and restored.
 - **Feet.** Show bare ankles, heels, arches, toe pads and tips from front, true side, rear, above and sole. Keep the standing views on one baseline. Include the underside and show toe spread under load. Keep footwear separate.
 
+Keep the hand and foot studies usable for the same accuracy review as the face. Record which side each drawing shows and mark the neutral and task poses separately. Include a scale reference, clear outlines and exposed joint landmarks. Preserve the art at native resolution. Identify mirrored or inferred views before modeling. For each side, hand off the approved references for the seven-view review in `references/hands.md`.
+
 Count the digits and claws on each side in every unobstructed view. Check thumb side, finger and toe order, attachment points, claw direction, handedness and ground contact against the approved body. Account for hidden digits in profile. Regenerate conflicting views before sculpting. Save the accepted images and side assignments in the brief. Compare both sides of the neutral sculpt and the posed export with these references.
 
 ## Preserve Facial Identity

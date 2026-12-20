@@ -25,6 +25,12 @@ Lock the hip sockets in pelvis space. Solve fixed-length limbs with a stable kne
 
 Start with a verified neutral portrait. Compare it with the skinned rest pose in the same seven cameras. Keep each globe seated through gaze changes. Sample supported blinks, brow poses, jaw opening and expressions independently, together and between keys. Check lid closure, iris alignment, lips, teeth, hair, markings and attachments at extremes and after returning to neutral. Repeat on the exported rig. Distinguish static likeness from tested motion.
 
+## Verify Each Hand and Foot
+
+Apply the face accuracy checks to every visible hand and foot separately. Freeze the approved art, original export, matching pose, camera, light and tolerances. Capture seven close-ups per part in paint and clay. Include both edges of the hand and the intended gesture. Check both sides of the foot, the sole and ground contact. Hide equipment and effects, then restore them.
+
+Use the suite’s `scripts/face_check.py` and `scripts/face_passes.py` with a dedicated hand or foot plan per side. Measure local color, profile and independent landmarks in each matched view. Record the worst error and any regressions. Inspect unmatched views visually. Correct failures and retest. After two attempts without fewer issues, check registration and change methods. Verify the reports and observations against each delivered file with `--verify` and `--asset`. Missing evidence or an unresolved defect blocks approval before rigging, the first outfit and delivery. Repeat on the moving rig. Follow `references/hands.md` in the suite.
+
 ## Exercise the Hands and Loose Panels
 
 For an articulated humanoid, place three bending segments per finger. Give the thumb a mobile opposing base and two bends. Test spread, curl, thumb-to-finger contact, grip and release. Inspect the skin in clay. A digit pivoting in one rigid piece fails. Prevent neighboring fingers from pulling one another. Check hand length, independent bends and the palm web on each side.

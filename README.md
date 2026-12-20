@@ -59,6 +59,8 @@ Show a four-legged basalt drake as a finely painted tabletop miniature. Give it 
 
 Trace each projecting part from its root through every bend to the tip. Align the front and rear views on the body centerline and flip the rear view horizontally. Visible landmarks should overlap at the same scale. Check their heights and depth in profile. If a landmark is hidden, use a separate detail view. Correct any conflicting pose before modeling and keep the same pose on every outfit sheet.
 
+[Hands and feet](references/hands.md#verify-hands-and-feet-like-faces) use the same accuracy checks as faces. Each side needs its own seven paint and clay views, measured local limits, correction history and visual review of the delivered file.
+
 For every visible face, add a [portrait sheet](references/faces.md#establish-the-portrait). Match the eyes, profile, expression and markings before rigging. [Measure each feature](references/faces.md#capture-and-measure) and inspect seven angles in paint and clay. The [sample plan](assets/example-face.json) works with registered renders from any engine.
 
 For a humanoid, save [close-ups of the empty hands](references/hands.md) before adding props or effects. The grip or spell gets its own study. Trace [each piece of cloth](references/cloth.md) from its fastening to its edge. Keep the front panel between the legs and both sleeves visible. The rig checks later test finger bends and fabric folds independently.

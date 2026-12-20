@@ -211,6 +211,22 @@ HAND_CHECKS = {
 }
 
 
+HAND_ANGLES = ("palm", "back", "edge", "outer_edge", "palm_turn", "back_turn", "gesture")
+FOOT_ANGLES = ("front", "rear", "outer", "inner", "above", "sole", "three_quarter")
+FOOT_CHECKS = {
+    "ankle": "Follow the ankle through the heel. Check both transitions and any projecting bone or spur.",
+    "structure": "Compare the arch, instep, heel volume and load-bearing surface from both sides and below.",
+    "digits": "Count toes and trace each root, gap, bend, pad and nail or claw to its tip.",
+    "contact": "Check actual support at heel strike, full load and toe-off. Verify the sole against the ground.",
+    "layers": "Inspect exposed feet and repeat with footwear and cloth restored. Check clearance and attachment.",
+}
+DETAIL_CHECKS = {
+    "finish": "Compare paint with clay. Look for seams, noisy highlights, missing detail and unintended asymmetry.",
+    "evidence": "Record the worst feature, nearby control, changes and remaining uncertainty on the reopened asset.",
+    "motion": "Inspect rest, the signature pose, intermediate bends and the return to rest. Identify untested motion.",
+}
+
+
 class Inspection:
     def __init__(self, directory, verify):
         self.directory = directory
@@ -221,6 +237,7 @@ class Inspection:
         self.thumbs = []
         self.areas = []
         self.face_names = set()
+        self.limb_kinds = {}
         if not verify:
             self.root.mkdir(exist_ok=True)
 
@@ -333,7 +350,7 @@ class Inspection:
                 fit.require(key in assigned, f"{key}: include this scan in the attachment review")
 
     def anatomy(self, regions):
-        """Require an independent cross-view decision for every declared face or hand."""
+        """Require an independent cross-view decision for every declared face, hand or foot."""
         fit.require(isinstance(regions, dict), "anatomy must map each feature to its inspection IDs")
         for name, entry in regions.items():
             # Camera roles identify faces and hands independently of the subject's language.
@@ -350,8 +367,14 @@ class Inspection:
                 "evidence": evidence,
                 "inspect": "Reinspect linked close-ups, pose, contact and expression across angles at native size.",
             }
-            face = ((mapped and "front" in entry and "palm" not in entry)
-                    or bool(re.search(r"\bface\b", name.replace("_", " "), re.IGNORECASE)))
+            label = name.replace("_", " ")
+            foot = bool((mapped and "sole" in entry) or
+                        re.search(r"\bfoot\b|^(left|right)foot$", label, re.IGNORECASE))
+            hand = bool((mapped and "palm" in entry) or
+                        re.search(r"\bhand\b|^(left|right)hand$", label, re.IGNORECASE))
+            face = bool((mapped and "front" in entry and not (hand or foot)) or
+                        re.search(r"\bface\b", label, re.IGNORECASE))
+            fit.require(sum((foot, hand, face)) <= 1, f"{name}: split mixed anatomy roles into separate entries")
             if face:
                 self.face_names.add(name)
                 if mapped:
@@ -366,13 +389,28 @@ class Inspection:
                 for part, prompt in FACE_CHECKS.items():
                     self.cases[f"face/{name}/{part}"] = {"evidence": evidence, "inspect": prompt}
                 continue
+            if foot:
+                self.limb_kinds[name] = "foot"
+                if mapped:
+                    fit.require(all(role in entry for role in FOOT_ANGLES) and
+                                len({entry[role].split("/")[1] for role in FOOT_ANGLES}) == len(FOOT_ANGLES),
+                                f"{name}: assign all seven foot roles to separate cameras")
+                    self.cases[f"anatomy/{name}"]["views"] = entry
+                    refs = [entry[role] for role in FOOT_ANGLES]
+                closeups = {k.split("/")[1] for k in refs if k.startswith(("study/", "detail/"))}
+                if len(closeups) < len(FOOT_ANGLES):
+                    self.blockers.append(f"{name}: supply seven distinct foot close-ups in paint and clay")
+                for part, prompt in FOOT_CHECKS.items():
+                    self.cases[f"foot/{name}/{part}"] = {"evidence": evidence, "inspect": prompt}
+                continue
             if mapped:
                 roles = ("palm", "back", "edge")
                 fit.require(all(role in entry for role in roles) and
                             len({entry[role].split("/")[1] for role in roles}) == 3,
                             f"{name}: assign palm, back and edge to separate cameras")
                 self.cases[f"anatomy/{name}"]["views"] = entry
-            if mapped or re.search(r"\bhand\b|^(left|right)hand$", name.replace("_", " "), re.IGNORECASE):
+            if mapped or hand:
+                self.limb_kinds[name] = "hand"
                 angles = {k.split("/")[1] for k in refs}
                 closeups = {k.split("/")[1] for k in refs if k.startswith(("study/", "detail/"))}
                 if len(angles) < 3 or len(closeups) < 2:

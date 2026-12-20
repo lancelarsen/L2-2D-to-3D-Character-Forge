@@ -230,6 +230,88 @@ class FaceTest(unittest.TestCase):
         self.im.save(self.after / "front.png")
         self.assertIn("front/right: clipped or missing outline", self.report()["flags"])
 
+    def limb(self, kind):
+        from face_check import ANGLES
+        angles = ANGLES[kind]
+        name = "Left " + kind.title()
+        role = angles[0]
+        self.config.update(kind=kind, subject=name, views={role: self.view},
+                           cameras={key: stem for key, stem in zip(angles, FACE_ANGLES)})
+        for folder in (self.before, self.after):
+            save(folder / "landmarks.json", {role: {"pupil": [4, 4]}})
+        return name
+
+    def test_hand_and_foot_use_registered_error_limits_and_clay(self):
+        for kind in ("hand", "foot"):
+            with self.subTest(kind=kind):
+                self.limb(kind)
+                self.assertFalse(self.report()["flags"])
+                self.view["landmarks"]["pupil"]["xy"] = [8, 6]
+                self.assertIn("landmark displaced", str(self.report()["flags"]))
+                self.view["landmarks"]["pupil"]["xy"] = [7, 6]
+                profiles = self.view.pop("profiles")
+                with self.assertRaisesRegex(ValueError, "profiles"):
+                    self.report()
+                self.view["profiles"] = profiles
+                self.config["cameras"].popitem()
+                with self.assertRaisesRegex(ValueError, "seven"):
+                    self.report()
+
+    def test_independent_hand_and_foot_release(self):
+        for kind in ("hand", "foot"):
+            with self.subTest(kind=kind):
+                name = self.limb(kind)
+                paths = {"plan": "plan.json", "baseline": "a", "candidate": "b"}
+                entry = {key: f"detail/{stem}/part" for key, stem in self.config["cameras"].items()}
+                audit = Inspection(self.root, True)
+                audit.cases = {key: {"image": key} for key in entry.values()}
+                study = {"anatomy": {name: entry}}
+                audit.anatomy(study["anatomy"])
+                self.assertEqual(audit.limb_kinds, {name: kind})
+                self.assertFalse(audit.face_names)
+                self.assertFalse(audit.blockers)
+                capture = {"asset_sha": sha(self.after / "figure.bin")}
+                report = self.report()
+                save(self.after / (kind+"-report.json"), report)
+                notes = {"review_id": report["review_id"], "checks": {
+                    k: {"decision": "pass", "observed": f"Measured detailed observation of {k}"}
+                    for k in report["checks"]}}
+                save(self.after / (kind+"-notes.json"), notes)
+                with self.assertRaisesRegex(ValueError, "limb_reviews"):
+                    verify_release(study, set(), self.root, capture, audit.limb_kinds)
+                study["limb_reviews"] = {name: paths}
+                verify_release(study, set(), self.root, capture, audit.limb_kinds)
+                self.assertEqual(assess(self.plan, self.before, [self.after])["action"], "verify delivery")
+                with self.assertRaisesRegex(ValueError, "differs"):
+                    verify_release(study, set(), self.root, {"asset_sha": "old"}, audit.limb_kinds)
+                with self.assertRaisesRegex(ValueError, "reused"):
+                    verify_release(dict(study, limb_reviews={"Right": paths}), set(), self.root,
+                                   capture, {"Right": kind})
+                with self.assertRaisesRegex(ValueError, "wrong review kind"):
+                    verify_release(study, set(), self.root, capture, {name: "foot" if kind == "hand" else "hand"})
+                save(self.after / (kind+"-notes.json"), dict(notes, checks={}))
+                with self.assertRaisesRegex(ValueError, "Inspection IDs changed"):
+                    verify_release(study, set(), self.root, capture, audit.limb_kinds)
+                self.im.putpixel((4, 2), (190, 48, 17, 255))
+                self.im.save(self.after / "front-clay.png")
+                with self.assertRaisesRegex(ValueError, "stale report"):
+                    assess(self.plan, self.before, [self.after])
+                self.im.putpixel((4, 2), (80, 40, 20, 255))
+                self.im.save(self.after / "front-clay.png")
+
+    def test_foot_roles_cannot_be_mistaken_for_a_face(self):
+        from inspection import FOOT_ANGLES
+        audit = Inspection(self.root, True)
+        refs = {k: f"detail/{k}/Heel" for k in FOOT_ANGLES}
+        audit.cases = {key: {"image": key} for key in refs.values()}
+        audit.anatomy({"Paw": refs})
+        self.assertIn("foot/Paw/digits", audit.cases)
+        self.assertNotIn("Paw", audit.face_names)
+        with self.assertRaisesRegex(ValueError, "seven foot"):
+            audit.anatomy({"Paw": dict(refs, sole=refs["outer"])})
+        audit.anatomy({"RightFoot": list(refs.values())[:2]})
+        self.assertTrue(audit.blockers)
+
     def test_inspection_roles_and_legacy(self):
         audit = Inspection(self.root, True)
         refs = {n: f"detail/A{i}/Head" for i, n in enumerate(FACE_ANGLES)}

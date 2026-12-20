@@ -1,10 +1,10 @@
-"""Compare repeated portrait corrections with one registered baseline and plan."""
+"""Compare repeated face, hand or foot corrections with one registered baseline and plan."""
 
 import argparse
 import json
 from pathlib import Path
 
-from face_check import measure, verify
+from face_check import measure, notes_file, report_file, verify
 from fit import read, require
 
 
@@ -17,13 +17,13 @@ def assess(plan, baseline, passes):
     seen = set()
     for folder in passes:
         result = measure(plan, baseline, folder)
-        require(read(folder / "face-report.json") == result,
+        require(read(folder / report_file(result)) == result,
                 f"{folder}: stale report or different baseline, artwork or plan")
         token = result["review_id"]
         require(token not in seen, f"{folder}: duplicate pass")
         seen.add(token)
         problems = result["flags"].copy()
-        notes = folder / "face-notes.json"
+        notes = folder / notes_file(result)
         if problems:
             state = "repair"
         elif not notes.exists():
@@ -46,7 +46,7 @@ def assess(plan, baseline, passes):
             stale += 1
         history.append(dict(folder=str(folder), review_id=token, state=state,
                             issues=problems, diagnose=stale >= 2))
-    require(history, "Supply at least one portrait pass")
+    require(history, "Supply at least one correction pass")
     last = history[-1]
     if last["state"] == "verified":
         action = "verify delivery"
