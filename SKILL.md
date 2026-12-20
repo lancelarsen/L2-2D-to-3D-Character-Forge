@@ -28,7 +28,9 @@ Use the subject’s actual anatomy or mechanical structure. Apply the human exam
 
 ## Choose the Right Reference
 
-For a full design, follow the [five-sheet reference set](references/reference-set.md). Keep the approved hero image for identity. Always create or reuse a separate three-view A-pose sheet in minimal, fitted, opaque clothing for each humanoid build. Keep hands empty and remove accessories and effects. Match the front, right profile and rear cameras, scale and pose on a separate sheet for each outfit. Keep separate studies for equipment, effects and signature poses.
+For a full design, follow the [character reference set](references/reference-set.md). Keep the approved hero image for identity. Always create or reuse a separate three-view A-pose sheet in minimal, fitted, opaque clothing for each humanoid build. Keep hands empty and remove accessories and effects. Match the front, right profile and rear cameras, scale and pose on a separate sheet for each outfit. Keep separate studies for equipment, effects and signature poses.
+
+For every full build, create or reuse two separate, high-resolution 2D references before modeling. Save a dedicated hand sheet and a dedicated foot sheet with the neutral body study. A full-body crop, action pose, glove or boot study cannot replace either sheet. Adapt to the species and record any genuinely absent structures. See [Hand and Foot Sheets](references/reference-set.md#hand-and-foot-sheets) for the required views and checks.
 
 For tails, wings, horns and other projecting parts, include the fixed pose instructions in the [turnaround prompt](references/turnaround.md#fixed-instructions). [Check the root, bends and tip](references/turnaround.md#check-the-sheet-before-modeling) across views before using the sheet for geometry.
 

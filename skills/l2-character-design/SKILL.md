@@ -20,6 +20,15 @@ Honor explicit requests for a different count or format. Once the design is sett
 
 For a complete build, preserve or create the hero design. Then create four companion sheets covering neutral construction, clothing and armor, equipment and effects, and signature poses. Use separate close-ups for faces, hands, appendages and occluded surfaces. Reuse approved sources. For a single sheet or prompt, stay within the requested scope.
 
+## Require Separate Hand and Foot Sheets
+
+For every full build, create or reuse two separate, high-resolution 2D references before modeling. Save a dedicated hand sheet and a dedicated foot sheet with the neutral body study. A full-body crop, action pose, glove or boot study cannot replace either sheet. Adapt to the species and record any genuinely absent structures.
+
+- **Hands.** Show the bare wrist through every fingertip at matching scale from palm, back and edge. Include the thumb web, knuckle arc, pads, nails and joint creases. Add each distinct grip or gesture with effects and props hidden and restored.
+- **Feet.** Show bare ankles, heels, arches, toe pads and tips from front, true side, rear, above and sole. Keep the standing views on one baseline. Include the underside and show toe spread under load. Keep footwear separate.
+
+Count the digits and claws on each side in every unobstructed view. Check thumb side, finger and toe order, attachment points, claw direction, handedness and ground contact against the approved body. Account for hidden digits in profile. Regenerate conflicting views before sculpting. Save the accepted images and side assignments in the brief. Compare both sides of the neutral sculpt and the posed export with these references.
+
 ## Preserve Facial Identity
 
 For each visible face in a full build, save a dedicated portrait study. Show one level square front, true profile, 45° three-quarter and rear at a common scale. Keep age, expression, gaze relative to the head and side-specific markings fixed. Show attachment roots and an unobstructed version when necessary. Reuse approved studies, label missing angles and separate temporary hair changes from the intended design.
@@ -40,7 +49,7 @@ For construction, use a relaxed A-pose with upper arms about 35 degrees from dow
 
 Specify silhouette, proportions, palette, materials, pose, costume layers, handedness, equipment orientation and intentional asymmetries. Identify any style reference separately from the design reference. Use the subject’s own left and right. For angled objects request a separate face-on study when the pattern or silhouette is ambiguous.
 
-For a full humanoid build, save an empty-hand study of the palm, back and edge at matching scale. Show wrist thickness, the thumb web, finger joints, pads and nails. Show each distinct gesture with the effect or item hidden and restored. Trace each textile, including front tabs and sleeves, from its support to its free edge. Preserve the material and the cut.
+Trace each textile, including front tabs and sleeves, from its support to its free edge. Preserve the material and the cut.
 
 ## Check the Sheet
 

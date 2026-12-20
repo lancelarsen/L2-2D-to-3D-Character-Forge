@@ -5,6 +5,8 @@ description: Build or refine a static editable 3D model from multiple drawings o
 
 # Model Reconstruction
 
+For every full build, create or reuse two separate, high-resolution 2D references before modeling. Save a dedicated hand sheet and a dedicated foot sheet with the neutral body study. A full-body crop, action pose, glove or boot study cannot replace either sheet. Adapt to the species and record any genuinely absent structures. Verify digit count and side, wrist and ankle transitions, pads and ground contact. Resolve missing views before shaping these parts.
+
 Inventory the supplied views and preserve the originals. Record scale, axes, support plane, camera projections, crop bounds and uncertainty. Register reliable landmarks across views. Keep depth unresolved when the available rays cannot establish it.
 
 Use the neutral construction view for proportions and the approved hero for identity. Start with relaxed, empty hands. Always create or reuse a separate three-view A-pose sheet in minimal, fitted, opaque clothing for each humanoid build. Keep hands empty and remove accessories and effects. Match the front, right profile and rear cameras, scale and pose on a separate sheet for each outfit.

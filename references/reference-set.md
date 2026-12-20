@@ -1,6 +1,6 @@
 # Character Reference Set
 
-Use five complementary sheets for a full character design intended for modeling. Keep any approved art that already answers a question. When asked for one sheet or a prompt, deliver that scope. For a 2D request, stop after the artwork and its review.
+Use the five core sheets plus the required anatomy studies for a full character design intended for modeling. Keep any approved art that already answers a question. When asked for one sheet or a prompt, deliver that scope. For a 2D request, stop after the artwork and its review.
 
 ## What Each Sheet Establishes
 
@@ -14,7 +14,15 @@ Use five complementary sheets for a full character design intended for modeling.
 
 For each visible face add a [dedicated portrait study](faces.md#establish-the-portrait) at one scale in square front, profile, three-quarter and rear views. Use the approved face for identity even if other sheets temporarily expose the ears or neck.
 
-Use detail studies for small or obscured features such as open hands, horn roots, tails, hair, hems or mechanisms. Preserve the approved design and label any inferred reverse or hidden construction. Skip irrelevant parts. A caster without a weapon may need a spell core, halo and hand-contact study. Do not add a weapon to fill the page.
+Use detail studies for small or obscured features such as horn roots, tails, hair, hems or mechanisms. Preserve the approved design and label any inferred reverse or hidden construction. Skip irrelevant parts. A caster without a weapon may need a spell core, halo and hand-contact study. Do not add a weapon to fill the page.
+
+## Hand and Foot Sheets
+
+For every full build, create or reuse two separate, high-resolution 2D references before modeling. Save a dedicated hand sheet and a dedicated foot sheet with the neutral body study. A full-body crop, action pose, glove or boot study cannot replace either sheet. Adapt to the species and record any genuinely absent structures.
+
+Use the [supporting prompts](#reusable-prompts-for-supporting-sheets) with the approved neutral design attached. Record the expected count and pattern in the prompt, including opposable digits or split hooves. Show both sides where they differ. For symmetric pairs label the master side, then verify the reflected counterpart. Keep one neutral pose per set of angles. Supplement it with a grip, bent toes or a raised heel on a separate view.
+
+Count the digits and claws on each side in every unobstructed view. Check thumb side, finger and toe order, attachment points, claw direction, handedness and ground contact against the approved body. Account for hidden digits in profile. Regenerate conflicting views before sculpting. Save the accepted images and side assignments in the brief. Compare both sides of the neutral sculpt and the posed export with these references.
 
 ## Build the Neutral View First
 
@@ -31,6 +39,7 @@ Start each prompt with the same approved design and [model brief](turnaround.md#
 - **Equipment and effects.** Show [items] in isolation at consistent scale from the face, edge and back. Show the grip or mounting surface. Separate [effect] into its source and visual layers. Include an unobstructed view of the receiving hand or socket.
 - **Signature poses.** Keep the same anatomy and outfit. Show [actions] at full length with clear ground contact. Preserve handedness and natural reach. Change the pose and prop state only.
 - **[Hand study](hands.md).** Enlarge the same relaxed [side] hand from the wrist through all fingertips. Show palm, back and true edge at matching scale under soft light. Preserve thumb side, pad thickness, individual webs, knuckles, natural curl and nail shape. Keep the entire wrist and fingertips in frame. Separate the fingers gently. Remove gear and glow. Show each distinct action hand again with the prop or effect hidden and then visible from the same camera.
+- **Foot study.** Enlarge the same bare [side] foot from ankle to toe tips at a common scale. Show level front, true profile, rear, top and sole views. Use one floor line for all standing angles. Preserve heel shape, ankle knobs, arch, weight-bearing pads, toe order, spacing, nail beds and claw tips. Show [number and arrangement of toes] with all tips visible from above. Keep the floor contact visible and remove boots, effects and other obstructions.
 - **Detail study.** Enlarge [feature] and show its attachment and reverse from useful angles under neutral light. Match its proportions and material boundaries to the full figure.
 
 ## Verify Before Handoff

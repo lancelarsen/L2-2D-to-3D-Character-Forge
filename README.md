@@ -19,7 +19,9 @@ Open either viewer to rotate the model, slow the motion or change the stride. Tr
 
 ## Create Your First 2D Image
 
-For a full build, start with a [five-sheet reference set](references/reference-set.md). Choose the hero image for identity. Make the first construction sheet with empty hands, bare feet and simple fitted undergarments. For creatures, show the natural body without removable equipment. Show clothing and armor, equipment and effects, and signature poses on separate sheets.
+For a full build, start with a [character reference set](references/reference-set.md). Choose the hero image for identity. Make the first construction sheet with empty hands, bare feet and simple fitted undergarments. For creatures, show the natural body without removable equipment. Show clothing and armor, equipment and effects, and signature poses on separate sheets.
+
+For every full build, create or reuse two separate, high-resolution 2D references before modeling. Save a dedicated hand sheet and a dedicated foot sheet with the neutral body study. A full-body crop, action pose, glove or boot study cannot replace either sheet. Adapt to the species and record any genuinely absent structures. See [Hand and Foot Sheets](references/reference-set.md#hand-and-foot-sheets) for the required views and checks.
 
 Start in an image generator such as ChatGPT Images. Attach any design or style references you have permission to use. Paste the camera instructions below, then add **one** subject brief. The camera instructions stay the same for every model.
 

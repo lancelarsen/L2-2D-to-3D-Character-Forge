@@ -2,7 +2,7 @@
 
 For a first sheet, see [Create Your First 2D Image](../README.md#create-your-first-2d-image). Copy the fixed instructions and append one model brief per image. Use the subject's own left and right throughout.
 
-Always create or reuse a separate three-view A-pose sheet in minimal, fitted, opaque clothing for each humanoid build. Start with this base for neutral construction in the [five-sheet reference set](reference-set.md). Attach the approved base when making each outfit sheet. Keep the cameras, scale and pose fixed. Save held items and signature gestures for a separate study.
+Always create or reuse a separate three-view A-pose sheet in minimal, fitted, opaque clothing for each humanoid build. Start with this base for neutral construction in the [character reference set](reference-set.md). Attach the approved base when making each outfit sheet. Keep the cameras, scale and pose fixed. Save held items and signature gestures for a separate study.
 
 ## Fixed Instructions
 
@@ -57,6 +57,6 @@ For a separate equipment and pose study, show the embroidered red cloak from beh
 
 Trace each projecting part from its root through every bend to the tip. Align the front and rear views on the body centerline and flip the rear view horizontally. Visible landmarks should overlap at the same scale. Check their heights and depth in profile. If a landmark is hidden, use a separate detail view. Correct any conflicting pose before modeling and keep the same pose on every outfit sheet.
 
-For full builds, check the empty hands against the [hand study](reference-set.md#reusable-prompts-for-supporting-sheets). Verify thumb side, wrist attachment, individual finger outlines and room for a grip. Trace each cloth layer to its support. Request a separate view for any hidden panel or obscured hand.
+For full builds, create and check the [separate hand and foot sheets](reference-set.md#hand-and-foot-sheets) before modeling. Check each ankle, toe, heel and contact patch. Verify thumb side, wrist attachment, individual finger outlines and room for a grip. Trace each cloth layer to its support. Request a separate view for any hidden panel or obscured hand.
 
 Check the centerline, shoulder depth and visible side surfaces for a slight turn in Front. Compare landmark heights across the row. Follow one distinctive item from Front to Back to catch a hand swap. Compare paired details with equal exposure and angle. If a new sheet drifts, correct the affected view while holding the design and scale fixed. For an existing off-axis sheet, register the actual camera and [check paired parts in 3D](sculpt.md#check-paired-parts).
