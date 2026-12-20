@@ -1,0 +1,362 @@
+"""Compare registered face detail from any renderer. Visual decisions stay with the reviewer."""
+
+import argparse
+import hashlib
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+from fit import read, require, save, sha
+from inspection import FACE_ANGLES, FACE_CHECKS, findings
+from PIL import Image, ImageDraw
+
+
+def number(n, name, minimum=0):
+    require(
+        type(n) in (int, float) and math.isfinite(n) and n >= minimum,
+        f"Expected a finite {name} >= {minimum}",
+    )
+    return n
+
+
+def box(rect):
+    require(isinstance(rect, list) and len(rect) == 4, "Use [x,y,width,height]")
+    for v in rect:
+        number(v, "coordinate", -math.inf)
+    require(min(rect[2:]) > 0, "Box dimensions must be positive")
+    return rect
+
+
+def region_mask(spec, shape):
+    """All coordinates on the original sheet, with right and bottom edges excluded."""
+    h, w = shape
+    x, y, dx, dy = box(spec["box"])
+    require(
+        all(type(v) is int for v in (x, y, dx, dy))
+        and 0 <= x < x + dx <= w
+        and 0 <= y < y + dy <= h,
+        "Region outside sheet or noninteger box",
+    )
+    mask = np.zeros((h, w), bool)
+    mask[y : y + dy, x : x + dx] = True
+    if "polygon" in spec:
+        points = spec["polygon"]
+        require(
+            len(points) >= 3
+            and all(len(p) == 2 and 0 <= p[0] < w and 0 <= p[1] < h for p in points),
+            "Invalid region polygon",
+        )
+        im = Image.new("1", (w, h))
+        ImageDraw.Draw(im).polygon([tuple(p) for p in points], fill=1)
+        mask &= np.asarray(im)
+    require(mask.any(), "Empty reference region")
+    return np.nonzero(mask)
+
+
+def sample(image, frame, x, y):
+    """Bilinear sampling with premultiplied alpha at reference pixel centers."""
+    h, w = image.shape[:2]
+    left, top, width, height = frame
+    u = (x + 0.5 - left) * w / width - 0.5
+    v = (y + 0.5 - top) * h / height - 0.5
+    require(
+        np.all((u >= -0.5) & (u < w - 0.5) & (v >= -0.5) & (v < h - 0.5)),
+        "Region outside fixed portrait frame",
+    )
+    u, v = u.clip(0, w - 1), v.clip(0, h - 1)
+    i, j = u.astype(int), v.astype(int)
+    a = np.zeros(len(x))
+    rgb = np.zeros((len(x), 3))
+    for col, wx in [(i, 1 - u + i), (np.minimum(i + 1, w - 1), u - i)]:
+        for row, wy in [(j, 1 - v + j), (np.minimum(j + 1, h - 1), v - j)]:
+            pixel = image[row, col]
+            weight = wx * wy * pixel[:, 3] / 255
+            a += weight
+            rgb += pixel[:, :3] * weight[:, None]
+    return rgb / np.maximum(1e-10, a[:, None]), a >= 0.5
+
+
+def stats(values, x, y):
+    if not values.size:
+        return {"n": 0, "mean": None, "p95": None, "max": None, "worst_xy": None}
+    worst = values.argmax()
+    return {
+        "n": len(values),
+        "mean": float(values.mean()),
+        "p95": float(np.percentile(values, 95)),
+        "max": float(values[worst]),
+        "worst_xy": [float(x[worst]), float(y[worst])],
+    }
+
+
+def compare(errors, valid, x, y, limit, flags, key):
+    a, b = valid
+    both = a & b
+    result = {
+        "expected": len(x),
+        "lost": int((a & ~b).sum()),
+        "added": int((~a & b).sum()),
+        "missing": int((~b).sum()),
+    }
+    for label, e, ok in zip(("baseline", "candidate"), errors, valid):
+        result[label] = stats(e[both], x[both], y[both])
+        result[label]["all_visible"] = stats(e[ok], x[ok], y[ok])
+    threshold = number(limit["max_mean"], "max_mean")
+    increase = number(limit["max_increase"], "max_increase")
+    minimum = number(limit.get("min_coverage", 1), "min_coverage")
+    require(0 < minimum <= 1, "min_coverage must be in (0,1]")
+    if not both.any() or min(a.mean(), b.mean(), both.mean()) + 1e-10 < minimum:
+        flags.append(f"{key}: insufficient shared coverage")
+    if result["lost"] > number(limit.get("max_lost", 0), "max_lost"):
+        flags.append(f"{key}: new missing samples")
+    if b.any() and result["candidate"]["all_visible"]["mean"] > threshold:
+        flags.append(f"{key}: mean exceeds limit")
+    if (
+        "max_peak" in limit
+        and b.any()
+        and errors[1][b].max() > number(limit["max_peak"], "max_peak")
+    ):
+        flags.append(f"{key}: peak exceeds limit")
+    if both.any():
+        result["delta"] = result["candidate"]["mean"] - result["baseline"]["mean"]
+        if result["delta"] > increase:
+            flags.append(f"{key}: regression")
+    return result
+
+
+def profile(images, frame, spec, flags, key):
+    """Compare one exposed silhouette edge to the approved polyline, row by row."""
+    left, top, width, height = frame
+    points = np.asarray(spec["points"], float)
+    require(
+        points.ndim == 2
+        and points.shape[1] == 2
+        and len(points) >= 2
+        and np.isfinite(points).all()
+        and (np.diff(points[:, 1]) > 0).all(),
+        "Trace profile points in increasing y order",
+    )
+    require(spec["edge"] in ("right", "left"), "Profile edge must be left or right")
+    y = np.arange(math.ceil(points[0, 1]), math.floor(points[-1, 1]) + 1)
+    x = np.interp(y, points[:, 1], points[:, 0])
+    require(
+        len(y) > 0
+        and np.all(
+            (x > left)
+            & (x < left + width)
+            & (y + 0.5 >= top)
+            & (y + 0.5 < top + height)
+        ),
+        "Trace outside camera frame",
+    )
+    errors, valid = [], []
+    for image in images:
+        h, w = image.shape[:2]
+        j = ((y + 0.5 - top) * h / height - 0.5).clip(0, h - 1)
+        a = j.astype(int)
+        rows = (1 - j + a)[:, None] * image[a, :, 3] + (j - a)[:, None] * image[
+            np.minimum(a + 1, h - 1), :, 3
+        ]
+        rows = rows >= 127.5
+        if spec["edge"] == "right":
+            rows = rows[:, ::-1]
+            edge = w - rows.argmax(axis=1)
+        else:
+            edge = rows.argmax(axis=1)
+        ok = rows.any(axis=1) & ~rows[:, 0]
+        if not np.all(ok):
+            flags.append(f"{key}: clipped or missing outline")
+        errors.append(abs(left + edge * width / w - x))
+        valid.append(ok)
+    return compare(errors, valid, x, y, spec, flags, key)
+
+
+def features(view, source, images, flags, key):
+    frame = box(view.get("frame", [0, 0, source.shape[1], source.shape[0]]))
+    result = {"regions": {}, "profiles": {}}
+    require(view["regions"], f"{key}: supply registered features")
+    for name, spec in view["regions"].items():
+        label = f"{key}/{name}"
+        y, x = region_mask(spec, source.shape[:2])
+        target = source[y, x]
+        require(
+            (target[:, 3] >= 128).all(),
+            f"{label}: exclude transparent reference pixels",
+        )
+        rgb, valid = zip(*(sample(im, frame, x, y) for im in images))
+        errors = [abs(c - target[:, :3]).mean(axis=1) for c in rgb]
+        entry = compare(errors, valid, x, y, spec, flags, label)
+        if "light" in spec:
+            light = spec["light"]
+            threshold = np.asarray(light["min_rgb"], float)
+            require(
+                threshold.shape == (3,)
+                and np.all((threshold >= 0) & (threshold <= 255)),
+                "Invalid min_rgb",
+            )
+            n = int((target[:, :3] >= threshold).all(axis=1).sum())
+            hits = [
+                int(((c >= threshold).all(axis=1) & ok).sum())
+                for c, ok in zip(rgb, valid)
+            ]
+            entry["light"] = {"reference": n, "baseline": hits[0], "candidate": hits[1]}
+            if abs(hits[1] - n) > number(light["max_difference"], "max_difference"):
+                flags.append(f"{label}: light area changed")
+        result["regions"][name] = entry
+    for name, spec in view.get("profiles", {}).items():
+        require(
+            all(
+                0 <= x <= source.shape[1] and 0 <= y < source.shape[0]
+                for x, y in spec["points"]
+            ),
+            "Trace outside reference",
+        )
+        result["profiles"][name] = profile(images, frame, spec, flags, f"{key}/{name}")
+    return result
+
+
+def landmarks(view, coords, size, shape, flags, key):
+    left, top, w, h = box(view.get("frame", [0, 0, shape[1], shape[0]]))
+    distances = {}
+    for name, spec in view["landmarks"].items():
+        ref = np.asarray(spec["xy"], float)
+        require(
+            ref.shape == (2,)
+            and np.isfinite(ref).all()
+            and 0 <= ref[0] < shape[1]
+            and 0 <= ref[1] < shape[0]
+            and left <= ref[0] < left + w
+            and top <= ref[1] < top + h,
+            "Landmark outside reference",
+        )
+        item = {}
+        for label, data in zip(("baseline", "candidate"), coords):
+            point = np.asarray(data[key][name], float)
+            require(
+                point.shape == (2,) and np.all((point >= 0) & (point < size)),
+                "Landmark outside capture",
+            )
+            delta = [left, top] + (point + 0.5) * [w, h] / size - 0.5 - ref
+            item[label] = {
+                "offset": delta.tolist(),
+                "distance": float(np.linalg.norm(delta)),
+            }
+        if item["candidate"]["distance"] > number(spec["max_px"], "max_px"):
+            flags.append(f"{key}/{name}: landmark displaced")
+        distances[name] = item
+    return distances
+
+
+def measure(plan, baseline, candidate):
+    config = read(plan)
+    photos = config["cameras"]
+    views = config["views"]
+    require(set(FACE_ANGLES) <= set(photos), "Include all seven portrait angles")
+    require(views and set(views) <= set(photos), "Register at least one matching view")
+    require(len(set(photos.values())) == len(photos), "Camera file stems must differ")
+    result = {"plan_sha256": sha(plan), "captures": {}, "views": {}, "flags": []}
+    need_points = any(v.get("landmarks") for v in views.values())
+    for label, folder in (("baseline", baseline), ("candidate", candidate)):
+        files = result["captures"][label] = {}
+        files["model"] = sha(folder / config["model"])
+        if need_points:
+            files["landmarks"] = sha(folder / "landmarks.json")
+    for key, stem in photos.items():
+        images = []
+        size = None
+        for label, folder in (("baseline", baseline), ("candidate", candidate)):
+            for suffix in (".png", "-clay.png"):
+                file = folder / (stem + suffix)
+                result["captures"][label][stem + suffix] = sha(file)
+                with Image.open(file) as im:
+                    require(
+                        im.mode == "RGBA" and (size is None or im.size == size),
+                        f"{file}: expected registered, equal-size RGBA views",
+                    )
+                    size = im.size
+                    a = np.asarray(im)
+                    require((a[:, :, 3] >= 128).any(), f"{file}: blank capture")
+                    if suffix == ".png":
+                        images.append(a)
+        if key not in views:
+            continue
+        view = views[key]
+        reference = plan.parent / view["source"]
+        with Image.open(reference) as im:
+            source = np.asarray(im.convert("RGBA"))
+        row = features(view, source, images, result["flags"], key)
+        if view.get("landmarks"):
+            coords = [read(p / "landmarks.json") for p in (baseline, candidate)]
+            row["landmarks"] = landmarks(
+                view, coords, size, source.shape, result["flags"], key
+            )
+        row["reference_sha256"] = sha(reference)
+        result["views"][key] = row
+    result["checks"] = FACE_CHECKS
+    result["review_id"] = hashlib.sha256(
+        json.dumps(result, sort_keys=True, allow_nan=False).encode()
+    ).hexdigest()
+    return result
+
+
+def verify(result, notes):
+    require(
+        result["review_id"] == notes.get("review_id"),
+        "Evidence changed. Reinspect the current captures.",
+    )
+    issues = result["flags"] + findings({k: {} for k in FACE_CHECKS}, notes["checks"])
+    require(not issues, "Face review incomplete. " + " | ".join(issues))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("plan", type=Path)
+    parser.add_argument("baseline", type=Path)
+    parser.add_argument("candidate", type=Path)
+    parser.add_argument("--verify", type=Path, metavar="NOTES")
+    args = parser.parse_args()
+    try:
+        result = measure(args.plan, args.baseline, args.candidate)
+        output = args.candidate / "face-report.json"
+        if args.verify:
+            require(
+                read(output) == result,
+                "Stale report. Rebuild the report and inspect the new evidence.",
+            )
+            verify(result, read(args.verify))
+            print("Verified face review", result["review_id"])
+        else:
+            save(output, result)
+            print(output, result["review_id"])
+            for view, row in result["views"].items():
+                for metric in ("regions", "profiles"):
+                    for name, values in row[metric].items():
+                        before, after = values["baseline"], values["candidate"]
+                        print(
+                            view,
+                            metric,
+                            name,
+                            before["mean"],
+                            "->",
+                            after["mean"],
+                            "n",
+                            after["n"],
+                        )
+            require(
+                not result["flags"], "Repair and retest. " + " | ".join(result["flags"])
+            )
+            print("Numerical checks passed. Visual review still required.")
+    except (
+        ValueError,
+        KeyError,
+        TypeError,
+        OSError,
+        IndexError,
+        OverflowError,
+    ) as error:
+        parser.error(str(error))
+
+
+if __name__ == "__main__":
+    main()

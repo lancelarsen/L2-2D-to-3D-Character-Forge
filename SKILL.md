@@ -77,6 +77,8 @@ Make the [registered comparison](references/tools.md#measure-every-snapshot) the
 
 ## Give the Face and Each Hand a Separate Review
 
+For every visible face, follow [Facial Likeness From Reference to Motion](references/faces.md). Use a dedicated face study. Approve the bare head in clay, then compare seven painted and clay angles with attachments restored. Run `scripts/face_check.py` for feature and profile measurements and verify the saved export with visual findings. Fix failures and repeat before rigging. A whole-body score cannot clear a face or hand defect.
+
 Use [Hands from Reference to Motion](references/hands.md) for every hand. Build the empty hand in isolation and approve the wrist, cupped palm, thumb web, joint shapes and fingertip pads in clay before fitting gloves, gear or effects. Check the two sides separately in the intended gestures. For an articulated hand, exercise the individual bends and thumb opposition on the saved rig.
 
 On characters, make the [face and hands](references/inspection.md#face-and-hand-checks) the first detail pass after blocking the pose and the last detail pass before delivery. Include an `anatomy` entry for the face and for each visible hand in the study. Inspect native-resolution close-ups, opposing angles and a turn through each profile. Match the likeness, expression and gaze, the anatomy and gesture of individual fingers, and the contact with every held item. Look under headwear at both temples. Trace the roots into the inner rim and check the eyes, brows and ears. Fix the surface and pose before painting wrinkles, hair and nails. Keep face, left hand and right hand findings separate. Do this in the preview and again on the saved asset.
@@ -122,6 +124,8 @@ Deliver the editable sculpt, reference mapping, runtime model, required material
 ## Rig and Verify Character Motion
 
 Treat fixed joint distances as a release requirement for every rig and motion change. Never stretch or compress rigid segments or slide their sockets to achieve extra reach. Verify [bind lengths and socket attachments](references/rigging.md#verify-fixed-lengths) after all runtime modifiers, including at maximum stride. Withhold approval if either check fails or is missing.
+
+After skinning, [recheck facial likeness](references/faces.md#preserve-likeness-through-motion) at rest, through supported expressions, blinks and gaze changes and on return to neutral.
 
 Before skinning, [inventory every textile](references/cloth.md#find-what-holds-each-piece). Fitted cloth flexes with its wearer. Each loose panel needs its own gravity, contact, lag and recovery checks, including the fabric between the legs. [Measure both the lengthwise bend and the free hem](references/cloth.md#measure-bending-and-hem-shape). Reject rigid rows, locked borders and decorations that slide over the folds.
 

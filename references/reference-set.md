@@ -12,7 +12,9 @@ Use five complementary sheets for a full character design intended for modeling.
 | 4. Equipment and Effects | Each detachable item in useful local views, its grip or mount, and separate spell studies | Size, depth, handedness, orientation, contact points, sockets and removable effects |
 | 5. Signature Poses | The same character performing a few defining gestures, with the right kit for each | Attitude, limits of reach, contact, balance and the final composition |
 
-Use detail studies for small or obscured features such as faces, open hands, horn roots, tails, hair, hems or mechanisms. Preserve the approved design and label any inferred reverse or hidden construction. Skip irrelevant parts. A caster without a weapon may need a spell core, halo and hand-contact study. Do not add a weapon to fill the page.
+For each visible face add a [dedicated portrait study](faces.md#establish-the-portrait) at one scale in square front, profile, three-quarter and rear views. Use the approved face for identity even if other sheets temporarily expose the ears or neck.
+
+Use detail studies for small or obscured features such as open hands, horn roots, tails, hair, hems or mechanisms. Preserve the approved design and label any inferred reverse or hidden construction. Skip irrelevant parts. A caster without a weapon may need a spell core, halo and hand-contact study. Do not add a weapon to fill the page.
 
 ## Build the Neutral View First
 

@@ -20,6 +20,10 @@ Honor explicit requests for a different count or format. Once the design is sett
 
 For a complete build, preserve or create the hero design. Then create four companion sheets covering neutral construction, clothing and armor, equipment and effects, and signature poses. Use separate close-ups for faces, hands, appendages and occluded surfaces. Reuse approved sources. For a single sheet or prompt, stay within the requested scope.
 
+## Preserve Facial Identity
+
+For each visible face in a full build, save a dedicated portrait study. Show one level square front, true profile, 45° three-quarter and rear at a common scale. Keep age, expression, gaze relative to the head and side-specific markings fixed. Show attachment roots and an unobstructed version when necessary. Reuse approved studies, label missing angles and separate temporary hair changes from the intended design.
+
 ## Create the Turnaround
 
 Start with a fixed camera instruction and a separate subject brief. If the user wants only a prompt, deliver the two blocks and stop. If they want art, generate the sheet with the available image tool and review the result before modeling.
@@ -42,4 +46,4 @@ Check corresponding upper arms and forearms separately, then hands, legs and fee
 
 ## Shared Tools
 
-For the full suite, locate `l2-2d-to-3d-character-forge` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/reference-set.md`, `references/hands.md`, `references/cloth.md`, `references/turnaround.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.
+For the full suite, locate `l2-2d-to-3d-character-forge` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/reference-set.md`, `references/faces.md`, `references/hands.md`, `references/cloth.md`, `references/turnaround.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.

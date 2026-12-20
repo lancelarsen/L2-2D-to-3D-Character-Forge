@@ -14,6 +14,8 @@ Use the [five static reviews](static-passes.md) on a full build or broad refit. 
 
 ## Face and Hand Checks
 
+For every visible face, follow [Facial Likeness From Reference to Motion](faces.md). Inspect seven fixed portrait cameras. Record a separate decision for each `face/` entry. Rerender after corrections and run [the feature checks](faces.md#capture-and-measure) on the actual saved asset before rigging.
+
 For each hand, complete [Hands from Reference to Motion](hands.md) in the neutral and task poses. Review each `hand/` entry in the inspection plan. Count, shape and articulation are separate decisions. Inspect the empty form in clay before evaluating the grip or light effects. A hidden palm, cropped finger or missing reverse angle needs another camera.
 
 For each visible face or hand, use [the study format](tools.md#prepare-the-study) to link its best fixed-camera crop to one or more other angles. Inspect every linked image at native resolution in Paint and Clay. Use Wipe on the registered views, then rotate through the intervening angles. Look again at normal play distance. Record a separate finding under each `anatomy/` ID. Include the specific evidence from both sides, any corrections and their verification.

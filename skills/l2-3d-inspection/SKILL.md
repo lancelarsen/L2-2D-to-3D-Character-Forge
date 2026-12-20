@@ -15,6 +15,10 @@ Compare empty hands, separated arms and exposed joint landmarks against the cons
 
 Compare every comparable reference in paint and clay. Report per-view silhouette and landmark errors and identify the worst region. Inspect a full rotation, intermediate angles, underside and close-ups. Compare local mirrored shapes in neutral pose, including boots, soles, buckles, armor decoration, engraving, insets and attachment positions. Mask intentional asymmetry explicitly. Inspect normals, seams, UVs, material IDs, flicker, dark projection artifacts and lost detail.
 
+## Inspect Each Face
+
+Require seven fixed close-ups in clay and paint per face. Check the front and both sides at shallow, three-quarter and profile angles. Inspect the uncovered head and restored assembly. Compare identity, depth, gaze, each lid and pupil, nose, lip seam, chin, skin, markings and attachment roots separately. Run `scripts/face_check.py` against matching artwork and verify the visual notes. Keep unmatched angles visual only. Repair local failures even if the silhouette passes. Withhold rigging until the saved portrait passes. Recheck likeness through supported motion.
+
 ## Inspect Each Hand and Textile
 
 Make separate findings for each hand’s palm and wrist, thumb, fingers, tips and gesture. Require close-ups of the palm, back and edge in clay and paint. Hide props and glow. Repeat with them restored. Reject tubes, fused webs, missing opposition or floating contacts even if the landmark scores pass.
@@ -41,4 +45,4 @@ If a target exceeds reach, change timing, flight, joint angles or shared body po
 
 ## Shared Tools
 
-For the full suite, locate `l2-2d-to-3d-character-forge` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/reference-set.md`, `references/hands.md`, `references/cloth.md`, `references/quality.md`, `references/inspection.md`, `references/static-passes.md`, `references/rigging.md`, `references/tools.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.
+For the full suite, locate `l2-2d-to-3d-character-forge` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/reference-set.md`, `references/faces.md`, `references/hands.md`, `references/cloth.md`, `references/quality.md`, `references/inspection.md`, `references/static-passes.md`, `references/rigging.md`, `references/tools.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.

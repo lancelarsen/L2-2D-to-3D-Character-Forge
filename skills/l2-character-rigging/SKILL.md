@@ -19,6 +19,10 @@ Use continuous weights for skin and cloth. Keep a rigid shell and its metal edgi
 
 Lock the hip sockets in pelvis space. Solve fixed-length limbs with a stable knee direction. When a target is out of reach, adjust the shared body position or contact timing. Check that a single thigh never slides out of its socket. Preserve head follow-through, grip transforms and equipment pivots.
 
+## Protect the Face
+
+Start with a verified neutral portrait. Compare it with the skinned rest pose in the same seven cameras. Keep each globe seated through gaze changes. Sample supported blinks, brow poses, jaw opening and expressions independently, together and between keys. Check lid closure, iris alignment, lips, teeth, hair, markings and attachments at extremes and after returning to neutral. Repeat on the exported rig. Distinguish static likeness from tested motion.
+
 ## Exercise the Hands and Loose Panels
 
 For an articulated humanoid, place three bending segments per finger. Give the thumb a mobile opposing base and two bends. Test spread, curl, thumb-to-finger contact, grip and release. Inspect the skin in clay. A digit pivoting in one rigid piece fails. Prevent neighboring fingers from pulling one another. Check hand length, independent bends and the palm web on each side.
@@ -37,4 +41,4 @@ If a target exceeds reach, change timing, flight, joint angles or shared body po
 
 ## Shared Tools
 
-For the full suite, locate `l2-2d-to-3d-character-forge` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/reference-set.md`, `references/hands.md`, `references/cloth.md`, `references/rigging.md`, `references/motion.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.
+For the full suite, locate `l2-2d-to-3d-character-forge` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/reference-set.md`, `references/faces.md`, `references/hands.md`, `references/cloth.md`, `references/rigging.md`, `references/motion.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.

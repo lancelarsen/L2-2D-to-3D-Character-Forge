@@ -187,6 +187,21 @@ def check_bake(directory, capture, project):
                 "Saved part geometry or study differs from the preview. Recheck the sculpt and bake.")
 
 
+FACE_ANGLES = ("front", "left_turn", "right_turn", "left_three_quarter", "right_three_quarter",
+               "left_profile", "right_profile")
+
+FACE_CHECKS = {
+    "identity": "Compare age, expression, gaze and silhouette against the approved face at portrait and play scale.",
+    "structure": "Read the brow, cheeks, jaw and chin in clay. Compare depth and both profile outlines.",
+    "eyes": "Check each socket, lid, iris, pupil and catchlight from both sides. Look below the brow.",
+    "nose": "Inspect bridge, tip, underside and nostril rims, or the corresponding snout or beak.",
+    "mouth": "Trace the lip seam, corners, volume and chin transition. Look for doubled marks while turning.",
+    "finish": "Follow pigment, markings and seams in neutral light. Check symmetry and preserve deliberate differences.",
+    "attachments": "Inspect hairline, ears and attachments hidden and restored. Check roots, gaps and coverage.",
+    "evidence": "Recheck the saved asset. Cite feature errors, missing coverage, fixes and the nearest good control.",
+}
+
+
 HAND_CHECKS = {
     "palm": "Trace the wrist and cuff into the palm. Compare the arch, heel, pads and thickness in clay.",
     "thumb": "Trace the thumb root, web, bends and pad. Verify side and opposition from both faces.",
@@ -282,7 +297,7 @@ class Inspection:
         """Require an independent cross-view decision for every declared face or hand."""
         fit.require(isinstance(regions, dict), "anatomy must map each feature to its inspection IDs")
         for name, entry in regions.items():
-            # A role map explicitly identifies a hand in any language. Keep existing list studies usable.
+            # Camera roles identify faces and hands independently of the subject's language.
             mapped = isinstance(entry, dict)
             refs = list(entry.values()) if mapped else entry
             fit.require(name.strip() and isinstance(refs, list) and
@@ -296,6 +311,21 @@ class Inspection:
                 "evidence": evidence,
                 "inspect": "Reinspect linked close-ups, pose, contact and expression across angles at native size.",
             }
+            face = ((mapped and "front" in entry and "palm" not in entry)
+                    or bool(re.search(r"\bface\b", name.replace("_", " "), re.IGNORECASE)))
+            if face:
+                if mapped:
+                    fit.require(all(role in entry for role in FACE_ANGLES) and
+                                len({entry[role].split("/")[1] for role in FACE_ANGLES}) == len(FACE_ANGLES),
+                                f"{name}: assign all seven portrait roles to separate cameras")
+                    self.cases[f"anatomy/{name}"]["views"] = entry
+                    refs = [entry[role] for role in FACE_ANGLES]
+                closeups = {k.split("/")[1] for k in refs if k.startswith(("study/", "detail/"))}
+                if len(closeups) < len(FACE_ANGLES):
+                    self.blockers.append(f"{name}: supply seven distinct portrait close-ups in paint and clay")
+                for part, prompt in FACE_CHECKS.items():
+                    self.cases[f"face/{name}/{part}"] = {"evidence": evidence, "inspect": prompt}
+                continue
             if mapped:
                 roles = ("palm", "back", "edge")
                 fit.require(all(role in entry for role in roles) and

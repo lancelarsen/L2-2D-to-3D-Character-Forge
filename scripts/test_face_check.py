@@ -1,0 +1,141 @@
+"""Synthetic matched and deliberately defective face reviews, without private assets."""
+
+import tempfile
+import unittest
+from pathlib import Path
+
+from face_check import FACE_ANGLES, FACE_CHECKS, measure, verify
+from fit import save
+from inspection import Inspection
+from PIL import Image
+
+
+class FaceTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.plan = self.root / "plan.json"
+        self.before = self.root / "a"
+        self.after = self.root / "b"
+        self.im = Image.new("RGBA", (12, 10))
+        self.im.paste((80, 40, 20, 255), (2, 0, 10, 10))
+        self.im.putpixel((4, 4), (255, 160, 90, 255))
+        sheet = Image.new("RGBA", (20, 15), (10, 10, 10, 255))
+        sheet.paste(self.im, (3, 2))
+        sheet.save(self.root / "art.png")
+        for folder in [self.before, self.after]:
+            folder.mkdir()
+            for k in FACE_ANGLES:
+                self.im.save(folder / (k + ".png"))
+                self.im.save(folder / (k + "-clay.png"))
+            (folder / "figure.bin").write_bytes(b"model")
+            save(folder / "landmarks.json", {"front": {"pupil": [4, 4]}})
+        self.view = {
+            "frame": [3, 2, 12, 10],
+            "source": "art.png",
+            "regions": {
+                "eye": {
+                    "box": [6, 5, 4, 4],
+                    "max_mean": 20,
+                    "max_increase": 1,
+                    "light": {"min_rgb": [200, 90, 45], "max_difference": 0},
+                }
+            },
+            "profiles": {
+                k: {
+                    "edge": k,
+                    "points": [[x, 2], [x, 11]],
+                    "max_mean": 0.5,
+                    "max_increase": 0.5,
+                }
+                for k, x in [("left", 5), ("right", 13)]
+            },
+            "landmarks": {"pupil": {"xy": [7, 6], "max_px": 0.5}},
+        }
+        self.config = {
+            "cameras": {k: k for k in FACE_ANGLES},
+            "model": "figure.bin",
+            "views": {"front": self.view},
+        }
+
+    def report(self):
+        save(self.plan, self.config)
+        return measure(self.plan, self.before, self.after)
+
+    def test_registration_and_visual_receipt(self):
+        result = self.report()
+        self.assertFalse(result["flags"])
+        row = result["views"]["front"]
+        self.assertEqual(row["regions"]["eye"]["candidate"]["mean"], 0)
+        self.assertEqual(row["profiles"]["left"]["candidate"]["max"], 0)
+        self.assertEqual(row["landmarks"]["pupil"]["candidate"]["distance"], 0)
+        notes = {
+            "review_id": result["review_id"],
+            "checks": {
+                k: {
+                    "decision": "pass",
+                    "observed": "Specific inspection evidence for " + k,
+                }
+                for k in FACE_CHECKS
+            },
+        }
+        verify(result, notes)
+        notes["checks"]["mouth"]["decision"] = "fix"
+        with self.assertRaisesRegex(ValueError, "mouth"):
+            verify(result, notes)
+        self.im.putpixel((5, 1), (90, 49, 31, 255))
+        self.im.save(self.after / "left_turn-clay.png")
+        with self.assertRaisesRegex(ValueError, "Evidence changed"):
+            verify(self.report(), notes)
+
+    def test_shifted_profile_and_landmark(self):
+        moved = Image.new("RGBA", self.im.size)
+        moved.paste(self.im, (1, 0))
+        moved.save(self.after / "front.png")
+        save(self.after / "landmarks.json", {"front": {"pupil": [5, 4]}})
+        report = self.report()
+        for row in report["views"]["front"]["profiles"].values():
+            self.assertEqual(row["candidate"]["mean"], 1)
+        self.assertIn("front/pupil: landmark displaced", report["flags"])
+
+    def test_equal_whole_outline_hides_local_loss(self):
+        self.im.putpixel((4, 4), (80, 40, 20, 255))
+        self.im.save(self.after / "front.png")
+        report = self.report()
+        self.assertIn("front/eye: light area changed", report["flags"])
+        self.assertIn("front/eye: regression", report["flags"])
+        self.assertEqual(
+            report["views"]["front"]["profiles"]["right"]["candidate"]["mean"], 0
+        )
+        self.im.paste((0, 0, 0, 0), (3, 3, 7, 7))
+        self.im.save(self.after / "front.png")
+        lost = self.report()
+        self.assertIn("front/eye: insufficient shared coverage", lost["flags"])
+        self.assertIsNone(lost["views"]["front"]["regions"]["eye"]["candidate"]["mean"])
+
+    def test_cameras_and_coordinates(self):
+        self.view["regions"]["eye"]["box"] = [0, 0, 1, 1]
+        with self.assertRaisesRegex(ValueError, "outside fixed"):
+            self.report()
+        self.config["cameras"].pop("left_profile")
+        with self.assertRaisesRegex(ValueError, "seven"):
+            self.report()
+
+    def test_clipped_profile(self):
+        self.im.paste((15, 10, 10, 255), (10, 0, 12, 3))
+        self.im.save(self.after / "front.png")
+        self.assertIn("front/right: clipped or missing outline", self.report()["flags"])
+
+    def test_inspection_roles_and_legacy(self):
+        audit = Inspection(self.root, True)
+        refs = {n: f"detail/A{i}/Head" for i, n in enumerate(FACE_ANGLES)}
+        audit.cases = {name: {"image": str(i)} for i, name in enumerate(refs.values())}
+        audit.anatomy({"Visage": refs})
+        self.assertFalse(audit.blockers)
+        self.assertIn("face/Visage/attachments", audit.cases)
+        self.assertNotIn("hand/Visage/gesture", audit.cases)
+        with self.assertRaisesRegex(ValueError, "separate cameras"):
+            audit.anatomy({"Other": {**refs, "left_turn": refs["front"]}})
+        audit.anatomy({"Face": list(refs.values())[:2]})
+        self.assertTrue(audit.blockers)

@@ -1,0 +1,151 @@
+{
+  "model": "model.glb",
+  "cameras": {
+    "front": "front",
+    "left_turn": "l25",
+    "right_turn": "r25",
+    "left_three_quarter": "l45",
+    "right_three_quarter": "r45",
+    "left_profile": "l90",
+    "right_profile": "r90"
+  },
+  "views": {
+    "front": {
+      "source": "portrait.png",
+      "frame": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "regions": {
+        "face": {
+          "box": [
+            58,
+            60,
+            140,
+            155
+          ],
+          "polygon": [
+            [
+              63,
+              60
+            ],
+            [
+              191,
+              60
+            ],
+            [
+              193,
+              174
+            ],
+            [
+              138,
+              214
+            ],
+            [
+              122,
+              214
+            ],
+            [
+              64,
+              174
+            ]
+          ],
+          "max_mean": 22,
+          "max_increase": 1
+        },
+        "left_eye": {
+          "box": [
+            145,
+            96,
+            34,
+            20
+          ],
+          "max_mean": 19,
+          "max_increase": 2,
+          "light": {
+            "min_rgb": [
+              160,
+              120,
+              60
+            ],
+            "max_difference": 6
+          }
+        },
+        "right_eye": {
+          "box": [
+            77,
+            96,
+            34,
+            20
+          ],
+          "max_mean": 19,
+          "max_increase": 2
+        },
+        "mouth": {
+          "box": [
+            99,
+            153,
+            58,
+            24
+          ],
+          "max_mean": 18,
+          "max_increase": 1
+        }
+      },
+      "landmarks": {
+        "lip_center": {
+          "xy": [
+            128,
+            165
+          ],
+          "max_px": 2
+        }
+      }
+    },
+    "right_profile": {
+      "source": "portrait.png",
+      "frame": [
+        256,
+        0,
+        256,
+        256
+      ],
+      "regions": {
+        "near_eye": {
+          "box": [
+            394,
+            91,
+            29,
+            20
+          ],
+          "max_mean": 25,
+          "max_increase": 2
+        }
+      },
+      "profiles": {
+        "nose": {
+          "edge": "right",
+          "points": [
+            [
+              432,
+              108
+            ],
+            [
+              448,
+              133
+            ],
+            [
+              437,
+              140
+            ]
+          ],
+          "max_mean": 2,
+          "max_increase": 0.5,
+          "max_peak": 5
+        }
+      }
+    }
+  }
+}

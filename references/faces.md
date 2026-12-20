@@ -1,0 +1,56 @@
+# Facial Likeness From Reference to Motion
+
+Review each visible face independently. A whole-body score can hide a misplaced eye or a receding chin. Use the subject's anatomy, including multiple heads, offset eyes, muzzles, beaks or mechanical plates. Keep approved asymmetry. For a sealed helmet, review its visible faceplate and openings. Mark the hidden wearer unobserved.
+
+## Establish the Portrait
+
+Collect a dedicated face sheet for a full build. Reuse approved details at native resolution. Keep the head square to the camera for the front. Include a true profile, three-quarter view and rear at the same scale. Add the opposite side for asymmetrical or obscured features. Keep hair, ears and attachments in frame, then expose covered anatomy in a separate study. Record which drawing controls identity, proportions, hair, expression and equipment. A temporary tied hairstyle can reveal the neck without replacing the approved loose hair.
+
+**Reusable Prompt**
+
+> Show the same subject's head and neck in four equal panels. Rotate one neutral head in place under even studio light. Show a level square front, strict right-facing profile, 45-degree three-quarter and straight rear view. Hold scale, expression, gaze relative to the head, coloring and anatomy constant. Keep the entire silhouette, jaw and neck visible against a plain contrasting background. Use crisp, diffuse detail without bloom, camera tilt or perspective exaggeration.
+
+**Subject Block**
+
+> Match [approved identity and age]. Preserve [features, texture, expression, eye and pupil structure, hair or fur, ears or other appendages, markings and intentional side differences]. Keep [attachments]. Supply a separate unobstructed study of [hidden contacts]. Identify left and right from the subject's perspective.
+
+Use the available matched views on an existing model. Mark a missing angle as inferred. An invented reverse or a new render cannot stand in for an approved drawing. Keep visual-only angles out of the reference averages.
+
+## Sculpt the Bare Head
+
+1. Lock the head frame, eye line, midline, jaw hinge and neck. Register a few well-separated landmarks in every usable view. Keep a different set for validation. Record scale, camera and landmark uncertainty once. Never realign the candidate to its own features.
+2. Work in clay with removable hair, ornaments and effects hidden. Block the cranium, temples, brow planes, cheek projection, jaw taper and chin. Compare the forehead-to-chin contour at both profiles. Rotate continuously through the intermediate angles.
+3. Seat each eye in its socket. Fit the wet edge of both lids to the globe, including the inner corner. Keep the iris, pupil and reflection on the same optical surface. Inspect from below, above and along the temple for protruding pupils, exposed gaps and buried lids. Match the direction and amount of visible iris in each eye.
+4. Trace the bridge, tip, nostril wings and underside. Shape the philtrum, lip bow, seam, corners, lower lip and chin crease in depth. Check the space between lips and nose in profile. Follow the corresponding structures on a snout, beak or mandible.
+5. Restore hair, brows, lashes, ears, horns, jewelry and headgear in stages. Check roots, thickness, occlusion and skin contact on each side. Look for a second painted eye, brow, lip or hairline under a modeled one. A projection from the side must fade before it paints a second mouth on the cheek.
+6. Judge identity and expression at play size and portrait size. In neutral and production light, compare skin tone, roughness, visible eye light and mark placement. Turn the surface to distinguish pigment from a baked shadow, stretched detail or mirrored lighting. Mirror only the intended anatomy and motif. Preserve scars and asymmetric gestures.
+
+## Capture and Measure
+
+Freeze a baseline export, camera height, registration, framing, resolution, masks, lighting, gaze and limits. Use seven distinct close-ups in **both paint and clay**. Capture the front and each side at a shallow turn (about 25°), three-quarter (45°) and profile (90°). Label the subject's visible side. Add the rear, underside, angle sweeps and covered or uncovered controls as needed. Compare the same poses and equipment. Inspect every view at native resolution. Include a play-distance check.
+
+For the standard inspection, supply the [anatomy camera roles](tools.md#prepare-the-study) and complete every `face/` entry. For the close-up measurements run `scripts/face_check.py` on registered captures. The checker accepts any renderer that supplies RGBA PNGs. Use the suite's NumPy and Pillow requirements.
+
+1. Copy [example-face.json](../assets/example-face.json) outside the skill. Set `model` to a path in each export folder. Each `cameras` value is a relative stem for `<stem>.png` and `<stem>-clay.png`. Extra camera pairs can cover attachments. Save the same filenames in each folder.
+2. In `views`, include only the cameras with matching artwork. Resolve `source` from the plan's folder. All boxes use `[x, y, width, height]` from the sheet's top left. The optional `frame` places the full capture on the reference sheet in pixels, including fractional margins. It defaults to the whole sheet. Use the same registration for both exports.
+3. Bound each visible feature with an integer `box` and optional `polygon` of absolute pixel pairs. Exclude openings and background. Score each eye and brow separately, nose, lips, chin, markings and other defining regions. Include a wider control. Record features that cannot be separated. The example illustrates the format, not universal limits.
+4. Set each region's `max_mean` and `max_increase` in mean absolute RGB levels (0–255). Set limits from drawing uncertainty and the smallest visible defect, before revising. Optional `max_peak` guards local outliers. Shared coverage defaults to 100% and `max_lost` to zero. Document any lower `min_coverage` fraction or allowed loss along an edge. The report separates common locations, all visible samples, additions and losses. A blank region cannot pass. Optional `light` counts pixels at or above all three channel minima and limits the count difference from the drawing. Check their locations visually.
+5. In profiles, trace a visible outer edge with `[x, y]` points at increasing rows. Choose `left` or `right` for the image edge. Use the boundary just outside the last filled pixel on the right. Give the nose, lips and chin separate traces. Here limits are in sheet pixels. Keep the edge free of hair and props in the capture. A missing or clipped scanline fails. Use landmarks for internal edges and features with no silhouette.
+6. For a `landmarks` entry, give reference `xy` and `max_px`. Store measured or projected capture pixel centers for each export in `landmarks.json`, for example `{"front":{"lip_center":[128,165]}}`. Pixel indices start at zero. Never copy expected points into a measured file. Keep the measurement method with the plan.
+
+```sh
+python scripts/face_check.py portrait.json baseline candidate
+python scripts/face_check.py portrait.json baseline candidate --verify candidate/face-notes.json
+```
+
+The first command writes `candidate/face-report.json`. Read the counts, means, p95, peaks, worst positions, landmark offsets, coverage and flags. Compare prior and best earlier captures, including the worst individual feature. Keep the unchanged baseline. On a first study, use the initial export in both positions to measure absolute errors and retain a separate copy before editing.
+
+## Repair and Verify
+
+Review all eight prompts in `checks`. Write `face-notes.json` with the report's `review_id` and a `checks` object keyed by every prompt ID. Each value needs a `decision` and a distinct, specific `observed` finding. Record evidence and a `resolution` for conflicts or inferred surfaces. Use `fix` for visible defects, `blocked` for missing evidence and `pass` only after visual inspection. For example, a structure finding can read `{"decision":"pass","observed":"Both clay profiles show the chin behind the lower lip. The tip falls within one reference pixel."}` when those measurements hold.
+
+Correct each failed feature in the source, recapture the same views from the saved export and rerun the checks automatically. Preserve each failed report and the next correction. Test a nearby unaffected area and both sides for regressions. Repeat until visual and numeric checks pass or a specific missing reference or tool prevents progress. Never relax a limit to clear a revision. The verification command checks the current plan, model, art, captures and findings. A hash binds evidence but cannot prove the camera orientation or judge identity. Show a matched before-and-after sheet in paint and clay. Keep rigging on hold for an unresolved visible likeness defect.
+
+## Preserve Likeness Through Motion
+
+Keep the approved neutral export. Compare a skinned copy at rest before adding expression. Check both eyes at focus, left, right, up and down. Exercise each supported blink through partial closure, contact, reopening and return to neutral. Test the jaw, lips and brows separately and together. Inspect between keys for iris drift, lid gaps, lip crossings, sliding marks, detached teeth, stretching and collisions with hair or headgear. Check fixed joint lengths and each attachment in head space. Reopen the delivered rig, repeat at motion extremes and compare the recovered neutral face to the approved portrait. Report unavailable controls as untested. A static pass establishes no motion result.

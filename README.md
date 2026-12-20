@@ -47,6 +47,8 @@ Show a four-legged basalt drake as a finely painted tabletop miniature. Give it 
 
 ### Check the Result
 
+For every visible face, add a [portrait sheet](references/faces.md#establish-the-portrait). Match the eyes, profile, expression and markings before rigging. [Measure each feature](references/faces.md#capture-and-measure) and inspect seven angles in paint and clay. The [sample plan](assets/example-face.json) works with registered renders from any engine.
+
 For a humanoid, save [close-ups of the empty hands](references/hands.md) before adding props or effects. The grip or spell gets its own study. Trace [each piece of cloth](references/cloth.md) from its fastening to its edge. Keep the front panel between the legs and both sleeves visible. The rig checks later test finger bends and fabric folds independently.
 
 This earlier [equipped example from the Warden viewer](https://2d3d.ailabs.com/#model=warden&view=front) shows the finished pose. For new construction sheets leave the hands empty and the torso visible.

@@ -15,6 +15,10 @@ Block out the silhouette and negative spaces. Keep the face, hands, feet, fitted
 
 Fit angled surfaces in their own planes. Rectify the art before applying it to the surface and rotate the finished part into its carrying pose. Check thickness, edges, fasteners and hidden backs. Seat settings directly on curved surfaces. Build complete soles and enough volume at each ankle to survive flexion.
 
+## Match Each Face
+
+Register the face separately from the figure. In bare clay, shape the skull, eye sockets, lids, cheeks, nose, lips, jaw and chin using front and profile landmarks. Keep pupils on the eyes. Restore hair, markings, horns and ornaments one layer at a time. Compare front and both shallow turns, three-quarter views and profiles in paint and clay. Run `scripts/face_check.py` with the approved portrait, then fix, recapture and verify each feature on the saved mesh before rigging. Preserve the actual species, expression and intentional asymmetry.
+
 ## Sculpt Hands and Cloth Separately
 
 Build one relaxed hand from the wrist through the cupped palm, thumb mound, webs, staggered knuckles, individual bends, pads and nails. Review palm, back and edge in clay before mirroring the neutral anatomy. Pose each hand independently. Reject ball palms, tube fingers, missing thumb opposition and pointed skin tips. Check again without props, cuffs and glow.
@@ -31,4 +35,4 @@ Use Godot and a separate saved mesh by default. Compare clay, surface IDs and pa
 
 ## Shared Tools
 
-For the full suite, locate `l2-2d-to-3d-character-forge` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/reference-set.md`, `references/hands.md`, `references/cloth.md`, `references/sculpt.md`, `references/static-passes.md`, `references/tools.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.
+For the full suite, locate `l2-2d-to-3d-character-forge` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/reference-set.md`, `references/faces.md`, `references/hands.md`, `references/cloth.md`, `references/sculpt.md`, `references/static-passes.md`, `references/tools.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.

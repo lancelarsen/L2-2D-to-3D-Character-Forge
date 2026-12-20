@@ -94,8 +94,10 @@ class DeformationTests(unittest.TestCase):
     def test_two_hands_need_separate_clay_and_contact_findings(self):
         audit = Inspection(Path("."), True)
         refs = ["detail/Top/Palm", "study/Bottom/Back", "view/Edge"]
-        audit.cases = {k: {"image": str(i)} for i, k in enumerate(refs)}
-        audit.anatomy({"Left Hand": refs, "right_hand": refs, "Face": refs})
+        portraits = [f"detail/Angle{i}/Head" for i in range(7)]
+        audit.cases = {k: {"image": str(i)} for i, k in enumerate(refs + portraits)}
+        audit.anatomy({"Left Hand": refs, "right_hand": refs, "Face": portraits})
+        self.assertIn("face/Face/eyes", audit.cases)
         self.assertFalse(audit.blockers)
         keys = [k for k in audit.cases if k.startswith("hand/")]
         self.assertEqual(len(keys), 10)
