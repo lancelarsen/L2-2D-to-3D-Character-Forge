@@ -2,6 +2,10 @@
 
 Do this inside the conversion. The agent running the skill provides the visual judgment. The local tools prepare evidence, measure differences and enforce coverage. They never decide that the artwork matches. Do not delegate the checklist to the user or send artwork to another service.
 
+## Compare Standing Revisions
+
+Use the [five static reviews](static-passes.md) on a full build or broad refit. Keep a dated or numbered baseline and all intervening views. Separate open seams, mesh crossings and ordinary occlusion. Check the same areas with and without their neighbors and keep both the failing sample and a nearby control. Compare the final export to the best earlier view and identify any lost detail.
+
 ## Prepare the Evidence
 
 1. Match the list of supplied drawings and design features against the study. Add any missing camera, detail, prior correction or measurable contact before rendering. Preserve previous tests. If a close-up shows another pose, inspect it alongside the relevant detail and record which features it governs. Never force it into a false registration.

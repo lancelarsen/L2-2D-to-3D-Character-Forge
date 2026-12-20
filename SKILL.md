@@ -81,6 +81,10 @@ Use [the sculpting method](references/sculpt.md) for construction and [the local
 - Address the difficult joins early. Inspect the face, both hands, closed grips, layered hems, shoulder and collar fit, straps, books, boots and support points when present. Check analogous small features on props, creatures and products. Use close inspection angles even where the main views look convincing.
 - Model every feature that changes the outline, parallax, gaps, contact or cast shadow. Match the drawing's surface detail using stable texture coordinates, material boundaries and painted or traced motifs. Preserve the number, direction and placement of markings across folds. Inspect geometry in plain clay, then inspect the finish in neutral and project lighting.
 
+## Review the Standing Model Before Motion
+
+For full builds and broad refits, use [five static reviews](references/static-passes.md). Freeze the current model as iteration 1. Inspect, critique and revise it four times, carrying each finding into the next pass. Save a front, profile and back sheet for every iteration with the same cameras. Test open seams, physical crossings and hidden details separately. Compare against the drawing and the best prior result in each view. Report remaining differences before adding motion. Respect narrower requests and explicit pass counts.
+
 ## Catch Errors Before the Final Bake
 
 Run one coordinated review of the full geometry with inexpensive shading. Use the same topology, part ownership and mounts planned for delivery. With the procedural sculpt API, call `sculpt()` then `bake(0)` in memory for this preview. Keep previews separate from the runtime resource. See [preview and comparison commands](references/tools.md).

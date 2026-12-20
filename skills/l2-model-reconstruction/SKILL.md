@@ -13,10 +13,14 @@ Block out the silhouette and negative spaces. Keep the face, hands, feet, fitted
 
 Fit angled surfaces in their own planes. Rectify the art before applying it to the surface and rotate the finished part into its carrying pose. Check thickness, edges, fasteners and hidden backs. Seat settings directly on curved surfaces. Build complete soles and enough volume at each ankle to survive flexion.
 
+## Revise Before Motion
+
+For a full build or broad refit, freeze the first complete standing model. Unless the brief says otherwise, critique and revise it four times. Review likeness and gesture, fitted armor or other rigid layers, cloth and finishes, then how the parts fit together. Carry each finding into the next edit. Render the same front, profile and back cameras after each revision. Retain each sheet, the critique and the closest earlier matches. Model the hidden returns, linings and attachment points when the drawing shows only one side.
+
 ## Bake and Compare
 
 Use Godot and a separate saved mesh by default. Compare clay, surface IDs and painted views. Reject projected background, baked shadows, duplicate faces and seams. Keep approved engraving when removing dark patches. Compare silhouettes and landmarks per view at native resolution, including hands and obscured edges. Reopen the export and repeat the checks with identical cameras. Hand off the editable source, baked asset, part names, coordinate system, scale and measured differences.
 
 ## Shared Tools
 
-For the full suite, locate `l2-2d-to-3d-character-forge` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/sculpt.md`, `references/tools.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.
+For the full suite, locate `l2-2d-to-3d-character-forge` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/sculpt.md`, `references/static-passes.md`, `references/tools.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.

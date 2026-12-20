@@ -57,6 +57,10 @@ Save the full-resolution sheet and prompt. Attach the image in Codex after insta
 
 For a fill-in brief and a detailed warrior example, keep the [Reusable Three-View Template](references/turnaround.md) handy.
 
+## Check the Model Before Animation
+
+The [five static reviews](references/static-passes.md) start with the first complete model. Each revision gets a front, profile and back sheet, a critique and a targeted repair. Compare any two passes to see which one best matches each view. The [layer visibility check](scripts/layer_check.py) measures how much of a detail disappears behind a neighboring part.
+
 ## Choose a Skill
 
 Use `$l2-2d-to-3d-character-forge` to coordinate a complete build. For focused work, call a specialist directly. The orchestrator includes all eight workflows and the shared tools.

@@ -11,6 +11,10 @@ Freeze the approved reference, prior export, cameras, units and lighting. Respec
 
 Compare every comparable reference in paint and clay. Report per-view silhouette and landmark errors and identify the worst region. Inspect a full rotation, intermediate angles, underside and close-ups. Compare local mirrored shapes in neutral pose, including boots, soles, buckles, armor decoration, engraving, insets and attachment positions. Mask intentional asymmetry explicitly. Inspect normals, seams, UVs, material IDs, flicker, dark projection artifacts and lost detail.
 
+## Compare Static Revisions
+
+For full builds and refits, review the starting export and four actual revisions before motion unless the user sets a different scope. Save one numbered front, profile and back sheet per pass using fixed cameras. Record the critique and carry each defect to the next pass. Measure gaps around joints, mesh crossings outside intentional joins and details hidden by neighboring parts separately. Compare isolated and assembled views, keep nearby controls and retest on the saved asset. Report regressions against the best earlier view.
+
 ## Inspect Motion
 
 Check both sides through a full cycle, transitions, frame boundaries, intermediate control values and loop seams. Include the fastest and slowest settings. Inspect both the bare rig and dressed character. Measure socket drift in pelvis space, plate deformation in bone space, contact slide in ground space and actual intersections on the deformed mesh. Distinguish a designed hidden overlap from a visible crossing. Check waist occlusion, head follow, staff clearance, knee centers, ankle silhouettes, grips and cloth layering.
@@ -27,4 +31,4 @@ If a target exceeds reach, change timing, flight, joint angles or shared body po
 
 ## Shared Tools
 
-For the full suite, locate `l2-2d-to-3d-character-forge` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/quality.md`, `references/inspection.md`, `references/rigging.md`, `references/tools.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.
+For the full suite, locate `l2-2d-to-3d-character-forge` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/quality.md`, `references/inspection.md`, `references/static-passes.md`, `references/rigging.md`, `references/tools.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.
