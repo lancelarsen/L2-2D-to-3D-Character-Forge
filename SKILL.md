@@ -94,6 +94,12 @@ Apply the user's standing GitHub instructions across all character threads, incl
 
 Follow the user's current scope and any local-only request. A Site deployment and a GitHub push have separate destinations and permissions. Verify each requested delivery independently.
 
+### Preserve Character Sources
+
+When the user has configured a private character source backup, run it at the end of each character turn. Review the files created or revised in this turn, including work in art generators, modeling folders and ignored build directories. Include original images, prompts, reference sheets, editable meshes, materials, rigs, layers, animation clips, cloth tracks and the scripts that produced them. Register new workspaces with the user's backup command.
+
+Verify the private destination before sending files and confirm the resulting commit on GitHub. Honor local-only requests, keep credentials and conversations out, and skip empty commits. Report any source files left local. Keep character assets out of the shared skills repository.
+
 ## Check the Viewer Destination
 
 When the Site binding includes `private_github`, [back up every production release](references/publishing.md#back-up-releases-to-private-github) with the exact deployed source SHA. Include direct viewer updates with an empty model queue. Verify the private remote before reporting completion.
