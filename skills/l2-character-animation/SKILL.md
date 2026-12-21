@@ -21,6 +21,12 @@ Test both empty and equipped gestures through their transitions. Check thumb opp
 
 Review every loose panel through alternating knee lifts and a stop in still air. Require local bending and a free edge that changes shape. Check both sleeve drapes, front and rear panels, hems and trim. Watch each layer settle under gravity. Use fitted folds around a joint where the fabric is tight.
 
+## Check Hand Clearance Through Every Gait
+
+Test both hands and forearms against both legs, hips and every clothing layer throughout Walk, Run, each Limp side and intensity, Jump and any transitions. Include palms, thumbs, fingers, claws and carried gear. Sample the exported moving surfaces after skinning, corrective shapes, stride adjustments and cloth motion. Include frames between keys, loop boundaries, control extremes, intermediate settings and wind from either side.
+
+Require zero unintended crossings in every tested variant. Resolve possible overlaps on the actual surfaces and inspect the closest frames from the front, side and an oblique angle. Record the side, phase, settings, minimum clearance or penetration and number of affected frames. Repeat on the full model and the optimized player. Follow the hand clearance procedure in `references/motion.md`.
+
 ## Animate Each Tail
 
 Follow the Forge guide in `references/tails.md`. Anchor the root to the pelvis or corresponding body segment. In locomotion, swing the tail from side to side with the gait. Let the middle and then the tip follow the base with increasing delay. Tune the arc to the tail's mass and the movement. Check both limp directions, jump takeoff and landing, idle and gesture recovery where present.

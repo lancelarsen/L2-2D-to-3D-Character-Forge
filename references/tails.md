@@ -26,6 +26,8 @@ Carry each dorsal ridge down the middle of the upper surface. Follow the local c
 
 Inspect the intact join in close-up with outer layers hidden and with each outfit fitted. Compare clay and paint under grazing light. Smooth the contour and the bend across several rows of vertices. Check coincident vertices on both sides of every material and UV boundary, including duplicate copies. Match their motion through skin weights and corrective shapes. Blend normals, tangents, color and roughness. Continue the direction, spacing and alignment of scales, fur or markings through the root. A closed mesh can still show a dark ring or a change in texture.
 
+Check the first exposed section in motion. Measure the width and depth at the body, at the garment edge and at closely spaced sections through the first bend. A narrow opening can hide the broad base and leave a visible pinch. Compare these sections with the shaft beyond them at both swing extremes and the center crossing. Refit the opening and the underlying attachment together. A taper check that starts farther down the shaft cannot establish a smooth join.
+
 ## Verify the Moving Tail
 
 Anchor the base to the pelvis or corresponding body segment. Drive the swing from the gait and let changes travel outward. Keep the base steady relative to the body and let the tip reverse later. Adapt the arc and delay to the tail's length, weight and speed. Check the loaded and unloaded steps of a limp separately. Let a jump carry the tail through takeoff, flight, landing and recovery. Give idle and gestures appropriate settling motion.

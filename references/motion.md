@@ -51,6 +51,14 @@ Run `python scripts/gait.py stride.npz` on each exported stride. Supply scalar `
 
 Compare peak-to-peak spans as fractions of pelvis travel across differently sized characters. Positive `lag_ms` means the gaze shifts sideways after the shoulders. A flat trace has no measurable lag. Inspect weak correlations and asymmetric steps visually. A lateral phase difference does not measure the delay in head rotation.
 
+## Check Hand Clearance
+
+1. Save a complete cycle of each gait before editing. Capture the user's reported view and phase. Include both limp sides at every strength, jump takeoff through recovery, opposite arm swings, reversals, transitions and the last frame back to the first.
+2. Sample both hands and forearms against both thighs, knees, lower legs, hips, clothing and equipment. Include the thumb, every fingertip and claw. Evaluate actual triangles after corrective shapes, animation, skinning, stride adjustment and cloth motion. Test the base layer and each outfit, minimum, normal, intermediate and maximum controls, and still air and opposing winds. Check a normal playback loop as well as paused frames.
+3. Sample at playback rate or finer, including between keys. Subdivide fast and close passes or use swept collision tests. Use bounding boxes to rule out distant pairs. For candidates, check surface intersections and containment. Measure the closest separation or penetration in model units. A hand can disappear inside a thigh even when its wrist stays clear.
+4. Require zero unintended crossings per side and variant. Identify any intentional contact and keep the test active on either side of that contact. Inspect the worst phases from the front, profile and a three-quarter view. Distinguish a camera overlap from penetration by inspecting another angle and the underlying geometry.
+5. Preserve the approved rhythm, planted feet, shoulder sockets, segment lengths and grip. Adjust arm swing, elbow flexion and wrist orientation smoothly around the affected phase. Repeat the same tests after export on the full model and in the optimized player. Record clip, side, settings, sample count, affected frames, worst phase and clearance before and after. Report gaps in coverage.
+
 ## Inspect Moving Layers and Joints
 
 Follow the [textile inventory](cloth.md#find-what-holds-each-piece) through the whole clip. Verify each loose surface in still air first and compare [two directions of bending](cloth.md#measure-bending-and-hem-shape). Review both [hand gestures](hands.md#pose-for-the-task) with equipment and effects hidden and restored. Keep a steady grip where the action calls for one.
