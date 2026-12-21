@@ -31,7 +31,14 @@ Require zero unintended crossings in every tested variant. Resolve possible over
 
 Follow the Forge guide in `references/tails.md`. Anchor the root to the pelvis or corresponding body segment. In locomotion, swing the tail from side to side with the gait. Let the middle and then the tip follow the base with increasing delay. Tune the arc to the tail's mass and the movement. Check both limp directions, jump takeoff and landing, idle and gesture recovery where present.
 
-Measure the exported tail tip relative to the pelvis across a complete gait cycle. Record left and right extrema and the timing of reversals. Require travel to both sides unless the design calls for a constrained or asymmetric motion. Inspect the back, overhead and side views through the loop. Keep the widest section at the body, the taper smooth and any dorsal ridge centered. Check the join at close range in clay and paint, with and without outer layers. Repair visible seams, rolling spines, sliding scales and clipping before delivery.
+Measure the exported tail tip relative to the pelvis across a complete gait cycle. Record left and right extrema and the timing of reversals. Require travel to both sides unless the design calls for a constrained or asymmetric motion. Inspect the back, overhead and side views through the loop. Keep the widest section at the body, the taper smooth and any dorsal ridge centered. Repair visible seams, rolling spines, sliding scales and clipping before delivery.
+
+Check each exported join in clay and paint at rest and throughout every clip and transition. Pause at both swing extremes, the center crossing, maximum flexion and landing. Inspect the evaluated skin and cloth between keys. Record two independent results for each tail.
+
+- **Root profile.** Trace the side outline from the back through the first bend, with the root exposed and dressed. Reject a hump, dip or sudden change of slope even when the width tapers correctly.
+- **Garment fit.** Check the underlayer and each outfit from the side, rear and three-quarter views. Reject bunching, a raised rim or pinching even when nothing clips. Check that the fabric settles after the tail reverses.
+
+Save the worst frame, camera, layer and motion settings. Fix the underlying shape, weights or cloth fit and repeat both checks on the full export and optimized player before approval.
 
 ## Verify the Visible Bend
 

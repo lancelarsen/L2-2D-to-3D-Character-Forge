@@ -12,7 +12,7 @@ from reference_masks import LIMITS, TAIL_ANGLES, TAIL_PAIRS, evaluate
 from fit import read, require, save, sha
 from inspection import (
     FACE_ANGLES, FACE_CHECKS, HAND_ANGLES, HAND_CHECKS,
-    FOOT_ANGLES, FOOT_CHECKS, TAIL_CHECKS, DETAIL_CHECKS, findings,
+    FOOT_ANGLES, FOOT_CHECKS, TAIL_CHECKS, TAIL_JOIN_CHECKS, DETAIL_CHECKS, findings,
 )
 
 ANGLES = {"face": FACE_ANGLES, "hand": HAND_ANGLES, "foot": FOOT_ANGLES, "tail": TAIL_ANGLES}
@@ -430,7 +430,8 @@ def verify(result, notes):
         "Evidence changed. Reinspect the current captures.",
     )
     kind = result.get("kind", "face")
-    issues = result["flags"] + findings({k: {} for k in CHECKS[kind]}, notes["checks"])
+    cases = {k: {"require_pass": kind == "tail" and k in TAIL_JOIN_CHECKS} for k in CHECKS[kind]}
+    issues = result["flags"] + findings(cases, notes["checks"])
     require(not issues, f"{kind.title()} review incomplete. " + " | ".join(issues))
 
 

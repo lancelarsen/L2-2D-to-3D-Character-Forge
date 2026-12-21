@@ -23,6 +23,8 @@ For a humanoid construction view use a relaxed A-pose. Both upper arms extend ab
 
 If the design includes a tail, wings, horns or other projecting parts, freeze each one from root to tip as the camera moves. Keep every bend, twist and attachment in the same place relative to the body. A tail curving toward the character's right appears on the viewer's left from the front and on the viewer's right from behind. Keep the same distance from the body centerline and the same height above the ground at each bend. Let the body hide parts naturally. Never swing a tail aside to make it visible.
 
+For each tail, show the back flowing smoothly into the tail through the first bend in profile. Avoid an unintended hump or step at the root. Fit the base layer and each outfit smoothly around the opening without bunching, a raised rim or a pinched exit.
+
 Match paired parts in shape, physical size, thickness and distance from the centerline unless the brief specifies a difference. Preserve the same attachment points, grips, markings and materials in all views. Keep angled accessories at their actual mounting angles, even when their faces become narrow or hidden. Never turn an accessory toward a new camera to show more detail.
 ```
 

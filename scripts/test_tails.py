@@ -2,6 +2,7 @@ import copy
 import json
 import unittest
 
+import inspection
 import static_reviews
 import test_face_check as faces
 import test_static_reviews as static
@@ -36,6 +37,42 @@ class TailTests(unittest.TestCase):
                     self.assertEqual(result["minimum_iou"], .95)
                     self.assertTrue(any(k + "/" in f and "silhouette" in f for f in result["flags"]))
                     t.im.save(path)
+
+    def test_perfect_masks_still_need_profile_and_clothing_reviews(self):
+        report = self.study().report()
+        self.assertEqual(report["minimum_iou"], 1)
+        checks = {k: {"decision": "pass", "observed": f"Verified {k} on the reopened tail study."}
+                  for k in report["checks"]}
+        notes = {"review_id": report["review_id"], "checks": checks}
+        faces.verify(report, notes)
+        for key in ("root_profile", "garment_fit"):
+            with self.subTest(key=key):
+                original = checks.pop(key)
+                with self.assertRaisesRegex(ValueError, "Inspection IDs changed"):
+                    faces.verify(report, notes)
+                for decision in ("fix", "inferred", "conflict"):
+                    checks[key] = dict(original, decision=decision,
+                                       resolution="The visible tail outline passed at every angle.")
+                    with self.assertRaisesRegex(ValueError, key):
+                        faces.verify(report, notes)
+                checks[key] = original
+
+    def test_inspection_checks_each_tail_independently(self):
+        study = self.study()
+        audit = inspection.Inspection(study.root, True)
+        for name in ("Tail1", "Tail2"):
+            views = {role: f"detail/{role}/{name}" for role in TAIL_ANGLES}
+            audit.cases.update({ref: {"image": ref} for ref in views.values()})
+            audit.anatomy({name: views})
+        notes = {k: {"decision": "pass", "observed": f"Checked the installed model at {k}."}
+                 for k in audit.cases}
+        self.assertEqual(inspection.findings(audit.cases, notes), [])
+        for key in ("tail/Tail1/root_profile", "tail/Tail2/garment_fit"):
+            notes[key].update(decision="inferred", resolution="The opening was hidden by the outer coat.")
+        issues = inspection.findings(audit.cases, notes)
+        self.assertEqual(len(issues), 2)
+        self.assertTrue(any("tail/Tail1/root_profile" in issue for issue in issues))
+        self.assertTrue(any("tail/Tail2/garment_fit" in issue for issue in issues))
 
     def test_no_unmeasured_view_or_tip_crop(self):
         t = self.study()

@@ -107,7 +107,9 @@ Make the [registered comparison](references/tools.md#measure-every-snapshot) the
 
 For each tail, create a [dedicated, consistent seven-view reference set](references/tails.md) before modeling. Freeze the root, pose, signed bends, scale and tip. Verify opposing pairs. Keep repairing and recapturing until **every matched angle exceeds 95% silhouette IoU** in paint and clay on each delivered model. Include each tail in the static plan and detail reviews.
 
-Build the broadest section at the body, taper smoothly toward the tip and keep any dorsal ridge centered along the bends. [Blend the attachment](references/tails.md#blend-the-attachment) so the skin and its surface pattern flow through the join. [Verify the moving tail](references/tails.md#verify-the-moving-tail) from behind and above. Require side-to-side follow-through during locomotion. A visible seam, rolled ridge or one-sided swing still needs repair even when every outline passes. Preserve intentional exceptions in the approved anatomy.
+Build the broadest section at the body, taper smoothly toward the tip and keep any dorsal ridge centered along the bends. [Blend the attachment](references/tails.md#blend-the-attachment) so the skin and its surface pattern flow through the join. Preserve intentional exceptions in the approved anatomy.
+
+Require [two separate checks at each tail opening](references/tails.md#check-the-profile-and-clothing). Trace a smooth side profile from the body through the first bend, free of unintended humps or dips. Check that the underlayer and each outfit lie smoothly around the opening without bunching or a raised rim. Repeat both checks [in motion](references/tails.md#verify-the-moving-tail), including side-to-side follow-through during locomotion. Repair either defect before approval even when taper, clearance and silhouette scores pass.
 
 ## Give the Face and Each Hand a Separate Review
 

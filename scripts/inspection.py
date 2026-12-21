@@ -216,8 +216,21 @@ HAND_CHECKS = {
 
 HAND_ANGLES = ("palm", "back", "edge", "outer_edge", "palm_turn", "back_turn", "gesture")
 FOOT_ANGLES = ("front", "rear", "outer", "inner", "above", "sole", "three_quarter")
+TAIL_JOIN_CHECKS = {
+    "root_profile": (
+        "Trace the side outline from the body through the first tail bend. Check the exposed root "
+        "and the dressed profile for a hump, dip or abrupt change in slope. Record the worst view "
+        "and, for animation, the clip and phase."
+    ),
+    "garment_fit": (
+        "Inspect each layer at the tail opening from the side, rear and three-quarter views. "
+        "Check for bunching, a raised rim, pinching or gaps at rest and through any delivered motion. "
+        "Identify the layers checked or confirm that none crosses the root."
+    ),
+}
 TAIL_CHECKS = {
     "root": "Check the attachment, emergence angle, skin continuity and clearance at the opening.",
+    **TAIL_JOIN_CHECKS,
     "curve": "Trace the centerline and width at each bend from root to tip against the fixed pose.",
     "tip": "Compare taper, tip direction, spines, negative spaces and the reverse side.",
     "clearance": "Check the tail alone and attached, including clothing, legs, ground and self-contact.",
@@ -409,7 +422,9 @@ class Inspection:
                 if not all(entry[role].startswith(("study/", "detail/")) for role in TAIL_ANGLES):
                     self.blockers.append(f"{name}: supply seven tail close-ups in paint and clay")
                 for part, prompt in TAIL_CHECKS.items():
-                    self.cases[f"tail/{name}/{part}"] = {"evidence": evidence, "inspect": prompt}
+                    self.cases[f"tail/{name}/{part}"] = {
+                        "evidence": evidence, "inspect": prompt, "require_pass": part in TAIL_JOIN_CHECKS,
+                    }
                 continue
             if foot:
                 self.limb_kinds[name] = "foot"
@@ -556,7 +571,8 @@ def findings(cases, checks):
         if len(description) < 24 or description in seen:
             issues.append(f"{key}: record a unique visual observation")
         seen.add(description)
-        if (key in ("controls", "assembly") or key.startswith("attachment/")) and decision != "pass":
+        if (case.get("require_pass") or key in ("controls", "assembly")
+                or key.startswith("attachment/")) and decision != "pass":
             issues.append(f"{key}: checks incomplete")
         # An anomalous sample or intentional crop needs an explicit explanation.
         score = case.get("score", case.get("detail", {}).get("score"))

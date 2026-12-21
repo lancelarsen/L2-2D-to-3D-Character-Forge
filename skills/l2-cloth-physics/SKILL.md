@@ -9,6 +9,8 @@ Record the rest drape with wind off. Trace the fastening points, free edges, lin
 
 Compare the fitted construction layer with the fully dressed view. Use separate garment studies to identify lining, folds, free edges and sewn or pinned attachments. Validate the still drape before posing. Never infer a wider body or different limb length from a flared garment.
 
+For each tail opening, compare the exposed root, underlayer and each outfit in profile, rear and three-quarter views. The fabric should follow the body without bunching into a raised rim, pinching the tail or distorting its profile. Refit the opening and distribute tension across nearby fabric. Keep the waistband, hems and intended folds in place. Check both swing extremes, the center crossing, landing and settling on the exported model. Clear collision tests alone cannot establish a smooth fit.
+
 ## Account for Every Textile
 
 List every piece from the inner layers out. Fitted cloth folds at bends. Free panels respond to local contact, gravity and inertia. Include front and back tabs, both sleeves, split skirts, ribbons, linings and embroidery. Keep genuine hardware rigid. A well-simulated cape cannot establish how a hanging sash moves.
