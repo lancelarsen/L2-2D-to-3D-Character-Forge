@@ -108,3 +108,7 @@ Check corresponding upper arms and forearms separately, then hands, legs and fee
 ## Shared Tools
 
 For the full suite, locate `l2-2d-to-3d-character-forge` beside this installed skill or two levels above this file’s directory in the source checkout. Read `references/reference-set.md`, `references/faces.md`, `references/hands.md`, `references/cloth.md`, `references/turnaround.md` there for the detailed workflow and available tools. Resolve suite commands from that root. If installed alone, follow the steps above with the project’s own tools. State which measurements you could verify. Keep the task scoped to the requested work.
+
+## Finish Each Character Turn
+
+Follow the user's standing GitHub instructions, including for skill-only edits. When authorized, run the relevant checks, commit only this turn's changes, push to each owning GitHub repository and verify the remote commit before replying. Skip empty commits. Respect local-only requests and report any work left unpushed.

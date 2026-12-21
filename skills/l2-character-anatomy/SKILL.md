@@ -42,3 +42,7 @@ When the user selects hand and foot detail sheets, use the compatible close-ups 
 Keep measurements, review evidence and the exact asset digest together. Use the Forge guide in `references/anatomy.md` and run `python scripts/anatomy.py measurements.json --plan plan.json --asset model.glb` from the suite. A missing check, a critical local failure or a visual mismatch stays open even when the averages pass. Report the largest error, its location and any unverified view. Follow the suite's symmetry, face, hand, foot and rig checks as applicable.
 
 The suite is `l2-2d-to-3d-character-forge` beside the installed skill or two levels above this directory in the source checkout.
+
+## Finish Each Character Turn
+
+Follow the user's standing GitHub instructions, including for skill-only edits. When authorized, run the relevant checks, commit only this turn's changes, push to each owning GitHub repository and verify the remote commit before replying. Skip empty commits. Respect local-only requests and report any work left unpushed.

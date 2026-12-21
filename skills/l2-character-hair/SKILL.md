@@ -96,3 +96,7 @@ Repeat for each style with the cape on and off. If the cape lifts into the hair,
 - A passing outline and closed mesh can still hide a lost curl. Reject visible failures in the part, flow, overlap, roots, tips or paint. For repair work, fix the first failed layer and repeat the same views before adding clothing. For review work, name what to preserve and show the strongest failure in paint and clay.
 
 The suite is `l2-2d-to-3d-character-forge` beside the installed skill or two levels above this directory in the source checkout. Use its `references/quality.md` and `references/faces.md` for the shared checks.
+
+## Finish Each Character Turn
+
+Follow the user's standing GitHub instructions, including for skill-only edits. When authorized, run the relevant checks, commit only this turn's changes, push to each owning GitHub repository and verify the remote commit before replying. Skip empty commits. Respect local-only requests and report any work left unpushed.

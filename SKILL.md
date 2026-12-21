@@ -84,6 +84,16 @@ For 3D work, treat a short request with a turnaround as a request to build, insp
 
 Follow the user's explicit target, format and scope. Work in the intended project when it is identifiable. Otherwise build a standalone Godot asset with its source and dependencies. Ask only for a blocking input, such as missing artwork or a design choice that changes the subject. Keep generation local. Publish only the artwork, current renders and optional [art prompts](references/publishing.md#link-the-art-prompts) approved for the destination. A downloadable animated model requires [explicit owner permission](references/publishing.md#approve-an-animated-model).
 
+## Finish Each Character Turn
+
+Apply the user's standing GitHub instructions across all character threads, including individual revisions and skill-only work. When authorized, finish each changed turn before replying.
+
+1. Identify the repository and branch that own each change. Keep character assets in their project. Edit reusable skill sources in the Forge checkout and run `python -B scripts/install_skills.py` after changing a specialist.
+2. Run the relevant checks. Review the staged diff and include only this turn's files or hunks. Preserve work from other threads. Exclude secrets, private studies and temporary review files.
+3. Commit the completed changes, push to the configured GitHub branch and verify the remote contains the commit. Skip empty commits. Report the commit link or any specific blocker and work still local.
+
+Follow the user's current scope and any local-only request. A Site deployment and a GitHub push have separate destinations and permissions. Verify each requested delivery independently.
+
 ## Check the Viewer Destination
 
 Read [Viewer Publishing](references/publishing.md) when creating a viewer or running a model turn. Use the project folder containing `project.godot` for the binding lookup. On every turn that produces a verified model or changes the configured viewer, finish the update to the same Site before replying. Keep unconfigured projects local unless the user requests hosting. Never use another project's Site by default.

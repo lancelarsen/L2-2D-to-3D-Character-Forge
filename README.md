@@ -133,6 +133,10 @@ git pull --ff-only
 python scripts/install_skills.py
 ```
 
+## GitHub for Character Work
+
+To apply a standing GitHub workflow across character threads, record it in your Codex or project instructions. [Character Forge](SKILL.md#finish-each-character-turn) and each specialist follow that authorization for every turn with changes. They check the work, commit only the relevant changes, push to the owning repository and verify the remote commit. Viewer publishing stays separate.
+
 ## Verify a Rig
 
 First [compare the neutral left and right segments](references/rigging.md#compare-paired-bind-lengths). Then [check the exported joints](references/rigging.md) with `python scripts/rig_check.py samples.json --tolerance 0.001`. Supply point tracks in their intended parent frames and use the same units for coordinates and tolerance. The linked guide includes a failing example and explains how to interpret it.
