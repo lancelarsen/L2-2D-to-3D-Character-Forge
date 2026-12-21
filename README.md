@@ -65,6 +65,8 @@ For every visible face, generate [two matching head studies](references/faces.md
 
 For a humanoid, save [close-ups of the empty hands](references/hands.md) before adding props or effects. The grip or spell gets its own study. Trace [each piece of cloth](references/cloth.md) from its fastening to its edge. For new outfits, [keep loose fabric clear of both knees](references/cloth.md#keep-hanging-fabric-clear-of-the-knees) when walking and running. Show both sleeves and the edges of any loose panels. The rig checks later test finger bends and fabric folds independently.
 
+[Fit sleeves and pants independently](references/cloth.md#fit-sleeves-and-pants-independently). If the pants look right and the sleeves need a closer fit, keep the pants fixed. Compare the cuffs, elbow folds and knee room in the drawing and in motion. The [gallery review](references/quality.md#capture-the-export) accepts `--fit` to capture both garments at matching angles and phases.
+
 This earlier [equipped example from the Warden viewer](https://2d3d.ailabs.com/#model=warden&view=front) shows the finished pose. For new construction sheets leave the hands empty and the torso visible.
 
 [![Warden reference sheet showing front, profile and back views](https://2d3d.ailabs.com/models/warden/art-0.png?v=cc955389e4c85a49)](https://2d3d.ailabs.com/#model=warden&view=front)

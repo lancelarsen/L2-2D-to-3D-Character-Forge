@@ -48,6 +48,8 @@ Use the subjectâ€™s actual anatomy or mechanical structure. Apply the human
 
 ## Choose the Right Reference
 
+[Fit sleeves and pants independently](references/cloth.md#fit-sleeves-and-pants-independently) against the approved outfit drawing. Match the taper, room for movement and cuff placement on both sides. If the pants are approved and the sleeves need work, keep the pants fixed. Verify the protected garment and [recheck the fit in motion](references/cloth.md#check-the-fit-in-motion) on each delivered model.
+
 For new outfits, [keep hanging fabric clear of both knees](references/cloth.md#keep-hanging-fabric-clear-of-the-knees) through Walk and Run. Apply this to every concept and outfit swap. Favor a short or fitted front with longer cloth at the sides or back.
 
 For a full design, follow the [character reference set](references/reference-set.md). Keep the approved hero image for identity. Always create or reuse a separate three-view A-pose sheet in minimal, fitted, opaque clothing for each humanoid build. Keep hands empty and remove accessories and effects. Match the front, right profile and rear cameras, scale and pose on a separate sheet for each outfit. Keep separate studies for equipment, effects and signature poses.

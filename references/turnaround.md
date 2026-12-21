@@ -25,6 +25,8 @@ If the design includes a tail, wings, horns or other projecting parts, freeze ea
 
 For new outfits, keep hanging fabric out of the path of either knee during walking and running. Use a short or fitted front. Place longer fabric to the sides or back and secure loose belt ends. Keep the approved neutral pose and show the cut clearly from the front and side.
 
+For sleeves and pants, show the fit of each garment independently. Keep the same amount of room around the upper arms, elbows, seat, thighs and knees across views. Match the taper, gathering, seam paths and cuff heights. Preserve the approved shape of any garment outside the requested change.
+
 For each tail, show the back flowing smoothly into the first bend in profile. Avoid an unintended hump or step at the root. Wherever the tail passes through undergarments or an outfit, draw a rounded cutout fitted to the tail base. Show a narrow folded or bound hem with visible stitches around the full opening, including underneath. Keep the fabric flat without bunching, a bulky ring or a pinched exit.
 
 Match paired parts in shape, physical size, thickness and distance from the centerline unless the brief specifies a difference. Preserve the same attachment points, grips, markings and materials in all views. Keep angled accessories at their actual mounting angles, even when their faces become narrow or hidden. Never turn an accessory toward a new camera to show more detail.

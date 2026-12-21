@@ -75,6 +75,8 @@ Isolate each finger and thumb. Measure both dimensions across the skin before, t
 
 Map every textile. Give hanging panels depth, folds and enough geometry for independent movement across the hem and down the length. Fit lining and flexible trim to the same surface. Keep hard fittings separate.
 
+Shape sleeves and pants independently over the verified body. Take sections perpendicular to each limb and compare width and depth with the outfit drawing. Taper the biceps, cuff, thigh and knee locally. Preserve the intended folds, cuff thickness and room to bend. Check both sides and verify that approved garments stayed fixed after export. See `references/cloth.md` for the fitting procedure.
+
 ## Revise Before Motion
 
 For a full build or broad refit, freeze the first complete standing model. Unless the brief says otherwise, critique and revise it at least four times. Continue while any required view, attachment or fit check fails. After two stalled attempts, recheck the reference and change methods. Review likeness and gesture, fitted armor or other rigid layers, cloth and finishes, then how the parts fit together. Carry each finding into the next edit. Render the same front, profile and back cameras after each revision. Retain each sheet, the critique and the closest earlier matches. Model the hidden returns, linings and attachment points when the drawing shows only one side.

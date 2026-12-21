@@ -52,6 +52,46 @@ test("both knee profiles match the front view at each Walk and Run sample",()=>{
   assert.ok(!plan({actions:[{clip:"Idle"}]}).some(f=>f.group.startsWith("knees")));
 });
 
+test("garment review pairs both layers in four views at the same uneven steps",()=>{
+  const motion={strides:{Walk:1,Run:1,LimpLeft2:1},contacts:{Walk:[0,.41,1],Run:[0,.17,.5,.67,1]}};
+  const usual=plan(motion), all=plan(motion,{fit:true});
+  assert.deepEqual(all.slice(0,usual.length),usual);
+  const fit=all.slice(usual.length);
+  assert.equal(fit.length,8*(1+8+16+8));
+  for(const name of ["Walk","Run"]){
+    const phases=usual.filter(f=>f.group==="hem"+name).map(f=>f.phase);
+    for(const yaw of [90,0,180,270]){
+      const views=fit.filter(f=>f.name===name && f.yaw===yaw);
+      for(const part of ["sleeves","pants"]){
+        const crops=views.filter(f=>f.group.startsWith(part+"-"));
+        assert.deepEqual(crops.map(f=>f.phase),phases);
+        assert.ok(crops.every(f=>f.zoom>1 && f.wind===0 && (part==="sleeves" ? f.y>0 : f.y<0)));
+      }
+    }
+  }
+});
+
+test("garment review covers actions, limp variants and the jump without inventing clips",()=>{
+  const motion={actions:[{clip:"Cast/Right",pose:.47}],calm:"still.bin",
+    locomotion:{LimpRight4:{contact:.58},Jump:{}}};
+  const views=plan(motion,{fit:true}).filter(f=>/^(sleeves|pants)-/.test(f.group));
+  assert.deepEqual(new Set(views.map(f=>f.name)),new Set(["Spin","Cast/Right","LimpRight4","Jump"]));
+  assert.ok(views.every(f=>f.breeze==="still" && !f.group.includes("/")));
+  for(const [clip,phases] of [["Jump",[0,1/3,.5,2/3,1]],["LimpRight4",[0,.58]],["Cast/Right",[.47]]]){
+    for(const phase of phases){
+      const row=views.filter(f=>f.name===clip && f.phase===phase);
+      assert.equal(row.length,8);
+      assert.equal(new Set(row.map(f=>f.group+":"+f.yaw)).size,8);
+    }
+  }
+  const profile=phase=>views.find(f=>f.name==="Jump" && f.phase===phase &&
+    f.yaw===0 && f.group.startsWith("sleeves-"));
+  assert.ok(profile(0).x>profile(.5).x && profile(.5).x>profile(1).x);
+  assert.ok(profile(.5).y>profile(0).y);
+  const baked=plan({actions:[{clip:"Idle",pose:0}]},{fit:true});
+  assert.equal(baked.filter(f=>f.name==="Idle" && f.breeze==="clip").length,32);
+});
+
 test("centered gestures have opposing clay and painted crops",()=>{
   for(const gear of [undefined,{disarmed:["staff"]}]){
     const frames=plan({strides:{},gear});

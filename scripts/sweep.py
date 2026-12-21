@@ -51,8 +51,9 @@ def report(folder, previous=None):
     results = {}
     for group in dict.fromkeys(f["group"] for f in frames):
         items = [f for f in frames if f["group"] == group]
-        size = 320 if group in ("detail", "hands", "handClay", "waist", "boots", "drape",
-                                "hemWalk", "hemRun", "kneesWalk", "kneesRun") else 192
+        fit = group.startswith(("sleeves-", "pants-"))
+        size = 320 if fit or group in ("detail", "hands", "handClay", "waist", "boots", "drape",
+                                       "hemWalk", "hemRun", "kneesWalk", "kneesRun") else 192
         sheet = Image.new("RGB", (4*size, ((len(items)+3)//4)*(size+20)), "#16151a")
         draw = ImageDraw.Draw(sheet)
         for i, f in enumerate(items):
@@ -61,7 +62,9 @@ def report(folder, previous=None):
                 results[f["file"]] = compare(surface(previous / f["file"]), im)
             x, y = (i%4)*size, (i//4)*(size+20)
             sheet.paste(im.resize((size,size)), (x,y))
-            label = f'{f["file"][:3]} {f["yaw"]}/{f["pitch"]} {f["phase"]:.3f}'
+            label = f'{Path(f["file"]).stem} {f["yaw"]}/{f["pitch"]} {f["phase"]:.3f}'
+            if fit:
+                label += " " + f["name"]
             draw.text((x+4,y+size+2), label + (" bare" if f["gear"] else ""), fill="white")
         sheet.save(folder / (group+".jpg"), quality=92)
     (folder/"changes.json").write_text(json.dumps(results, indent=2))

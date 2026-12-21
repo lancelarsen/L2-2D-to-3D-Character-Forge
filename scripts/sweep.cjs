@@ -2,9 +2,16 @@
 const fs = require("node:fs"), path = require("node:path"), assert = require("node:assert/strict");
 const {createRequire} = require("node:module");
 const {createHash} = require("node:crypto");
-const [root, out, ...ids] = process.argv.slice(2);
+const [root, out, ...args] = process.argv.slice(2);
+const ids = args.filter(arg=>arg!=="--fit");
 const digest = bytes => createHash("sha256").update(bytes).digest("hex");
-function plan(m) {
+function stepPhases(m,name) {
+  const beats=m.contacts?.[name] ?? [0,m.locomotion?.[name]?.contact ?? .5,1];
+  assert(beats.length>=3 && beats[0]===0 && beats.at(-1)===1 &&
+    beats.every((t,i)=>Number.isFinite(t) && (!i || t>beats[i-1])));
+  return beats.slice(1).flatMap((end,i)=>[0,.25,.5,.75].map(f=>beats[i]+f*(end-beats[i])));
+}
+function plan(m,{fit=false}={}) {
   const frames = [];
   function add(group, yaw, pitch=0, zoom=1, x=0, y=0, name="Spin", phase=0, gear=null, wind=1) {
     const frame = {group,yaw,pitch,zoom,x,y,name,phase,gear,wind};
@@ -37,11 +44,7 @@ function plan(m) {
     for(const yaw of [0,120]) for(let i=0;i<=8;i++) add(name,yaw,0,1,0,0,name,i/8);
     // Match the front and both profiles so a knee pushing cloth forward is visible.
     if(name==="Walk" || name==="Run"){
-      const beats=m.contacts?.[name] ?? [0,gait?.contact ?? .5,1];
-      assert(beats.length>=3 && beats[0]===0 && beats.at(-1)===1 &&
-        beats.every((t,i)=>Number.isFinite(t) && (!i || t>beats[i-1])));
-      for(let step=0;step<beats.length-1;step++) for(const f of [0,.25,.5,.75]){
-        const phase=beats[step]+f*(beats[step+1]-beats[step]);
+      for(const phase of stepPhases(m,name)){
         add("hem"+name,90,0,gait ? 2.25 : 3,0,gait ? -.29 : -.42,name,phase,null,0);
         const lead = gait ? .26 : .12;
         add("knees"+name,0,0,2,-lead,-.3,name,phase,null,0);
@@ -54,6 +57,33 @@ function plan(m) {
       }
     }
     if(bare) for(const phase of [.25,.75]) add(name,45,0,1,0,0,name,phase,bare);
+  }
+  if(fit){
+    // Append paired rows without renumbering the standard inspection views.
+    const clips = new Map([["Spin",[0]]]);
+    for(const {clip,pose} of m.actions ?? []){
+      if(clip) clips.set(clip,[...new Set([0,.25,.5,.75,pose ?? 0])].sort((a,b)=>a-b));
+    }
+    for(const name of Object.keys({...m.strides,...m.locomotion})){
+      if(name!=="Jump") clips.set(name,stepPhases(m,name));
+    }
+    if(m.jump || m.locomotion?.Jump) clips.set("Jump",[0,.2,1/3,5/12,.5,7/12,2/3,.8,1]);
+    let index=0;
+    for(const [name,phases] of clips){
+      // Use numeric sheet IDs. Clip names can contain path separators.
+      const id=String(index++).padStart(2,"0"), leap=name==="Jump";
+      const moving=!!m.locomotion?.[name];
+      for(const phase of phases) for(const yaw of [90,0,180,270]){
+        const side=yaw===0 ? -1 : yaw===180 ? 1 : 0;
+        // Follow the action rig's travel during the middle third of the standard jump.
+        const t=leap && moving ? Math.max(0,Math.min(1,phase*3-1)) : .5;
+        const x=side*((moving ? .15 : 0)+.65*(t-.5));
+        const rise=leap && moving ? .26*(4*t*(1-t)-.5) : 0;
+        const zoom=leap ? (moving ? 2.15 : 1.5) : 1.9;
+        add("sleeves-"+id,yaw,0,zoom,x,rise+.21,name,phase,null,0);
+        add("pants-"+id,yaw,0,zoom,x,rise-.21,name,phase,null,0);
+      }
+    }
   }
   return frames;
 }
@@ -114,7 +144,7 @@ async function capture(){
         window.stage=await window.create(document.querySelector("canvas"),motion,new AbortController().signal);
         if(motion.jump&&!stage.canJump) throw Error("Jump unavailable");
       },model.motion);
-      const frames=plan(model.motion);
+      const frames=plan(model.motion,{fit:args.includes("--fit")});
       for(const [i,f] of frames.entries()){
         const data=await p.evaluate(f=>{
           window.mode=f.group==="handClay"?"clay":["neutral","clay"].includes(f.group)?f.group:null;

@@ -23,6 +23,14 @@ Test both empty and equipped gestures through their transitions. Check thumb opp
 
 Review every loose panel through alternating knee lifts and a stop in still air. Check both sleeves, hems and trim for local bending and a free edge that changes shape. Watch each layer settle under gravity. Fitted cloth can crease with the joint.
 
+## Check Sleeve and Pants Fit in Motion
+
+Start with the approved cut at rest. Check both sides through every available clip and transition, including idle, reaches, Walk, Run, both limps, takeoff, peak jump and landing. Scrub between keys and test stride limits. Inspect raised arms from below and lifted thighs from both sides. For gallery models, append `--fit` to the capture commands in `references/quality.md`. Follow `references/cloth.md` for the full checks.
+
+Watch the shoulder, armpit, biceps and inside elbow for skin breaking through or a cuff slipping. Track the waistband, seat, inner thighs, knees and hems for bridging, ballooning or pinching. Folds should compress and release with the joint. Recheck hands, boots and any tail opening. Keep the approved gait and other garments fixed.
+
+Record the worst view, side, phase and clearance. Correct the cloth locally, then replay the same frames and neighboring poses on the full export and optimized player. Compare approved garments before and after at the same scale.
+
 ## Keep Hanging Fabric Clear of the Knees
 
 For each outfit, review full Walk and Run cycles from the front and both sides. Check both knees at peak lift and through the forward swing, including frames between keys and the longest supported stride. Start with wind off, then repeat with supported wind settings. Watch for side panels swinging across the front.

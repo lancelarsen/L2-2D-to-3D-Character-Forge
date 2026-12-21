@@ -97,6 +97,8 @@ Specify silhouette, proportions, palette, materials, pose, costume layers, hande
 
 Trace each textile from its support to its free edge. Include knee clearance in outfit prompts. Preserve an explicitly requested long front and flag the need to test it in motion.
 
+Specify the cut of sleeves and pants separately. Show how closely each follows the limb, where the fabric gathers and where each cuff ends. Match the taper, folds and seam placement across the front, side and rear views. When revising one garment, carry the approved fit of the others into every view.
+
 ## Check the Sheet
 
 Trace each projecting part from its root through every bend to the tip. Align the front and rear views on the body centerline and flip the rear view horizontally. Visible landmarks should overlap at the same scale. Check their heights and depth in profile. If a landmark is hidden, use a separate detail view. Correct any conflicting pose before modeling and keep the same pose on every outfit sheet.

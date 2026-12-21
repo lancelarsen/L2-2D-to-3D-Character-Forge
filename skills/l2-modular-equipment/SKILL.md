@@ -19,6 +19,8 @@ For a full character reconstruction or broad refit, follow the Forge guide in `r
 
 ## Fit the Mount
 
+Keep sleeve and pants adjustments independent. Move each garment's seams, lining, pockets and cuffs with it. Preserve approved pieces and compare their shape and weights after each swap. Check that a raised arm clears the vest and a bent knee clears the straps and boots. Follow the fit checks in `references/cloth.md`.
+
 Check each outfit on its own as well as over the underlayer. Keep hanging hems, belt ends and sashes clear of both knees through Walk and Run. After each swap, check that loose side panels cannot swing across a rising knee.
 
 At a tail exit, hide the lining to confirm the outer garment has its own finished opening. Trace the underside around the full curve. Keep split panels clear and make sure toggling the outfit removes its stitching and leaves the underlying hem intact.

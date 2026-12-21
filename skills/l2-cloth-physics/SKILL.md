@@ -1,6 +1,6 @@
 ---
 name: l2-cloth-physics
-description: Fit and simulate cloth, capes, robes, belts, sashes or layered garments. Diagnose clipping, excessive flare, drift and stiff hems.
+description: Fit and simulate sleeves, pants, capes, robes, belts, sashes or layered garments. Diagnose clipping, excessive flare, drift and stiff hems.
 ---
 
 # Cloth Physics
@@ -8,6 +8,8 @@ description: Fit and simulate cloth, capes, robes, belts, sashes or layered garm
 Record the rest drape with wind off. Trace the fastening points, free edges, lining, trim and layer order. Fit the inner clothing against the body before solving the outer layers. Give each independently moving panel its own constraints.
 
 Compare the fitted construction layer with the fully dressed view. Use separate garment studies to identify lining, folds, free edges and sewn or pinned attachments. Validate the still drape before posing. Never infer a wider body or different limb length from a flared garment.
+
+Fit sleeves and pants independently using the approved drawing. Check width, depth and clearance along each limb, especially above a rolled cuff and around the thigh and knee. Adjust the taper locally. Keep approved pieces fixed. Preserve cuff thickness and let folds compress at a bend and relax on extension. Check armpits, elbows, seat and inner thighs at peak flexion in every clip on both exports. Follow the fitting procedure in `references/cloth.md`.
 
 Cut a fitted opening in every layer the tail passes through. Turn or bind the edge and stitch the full perimeter. Let the hem flex with the tail base and distribute tension into nearby fabric. Keep the stitches attached to the same cloth points through simulation. Preserve the waistband, other hems and intended folds.
 

@@ -43,6 +43,10 @@ Walk and Run capture the front and both knee profiles at four matching phases pe
 
 Supply normalized footfall times in `motion.contacts.Walk` and `motion.contacts.Run` from 0 through 1 for uneven or repeated strides. Otherwise the sweep uses the second footfall from `motion.locomotion` or assumes two equal steps. Recapture both versions with the same sweep script before comparing images.
 
+For [sleeve or pants work](cloth.md#fit-sleeves-and-pants-independently), append `--fit` to **both** capture commands below. The report pairs `sleeves-NN.jpg` with `pants-NN.jpg` by clip. Read each row from front to both profiles to rear. Compare the same row and column before and after. Captures cover the rest pose, listed actions, gait steps including limp variants and the jump where available. They use the default outfit and stride, with still air where supported.
+
+Verify that the garment stays in frame. Reframe for unusual proportions, raised arms or long pants. Inspect the actual mesh at suspect contacts and add views of hidden seams. Check other outfits, motion limits and transitions separately. A sleeve or shadow can enter a pants crop, so confirm an approved garment stayed fixed on the exported mesh.
+
 For animated galleries use the staged dist directory with catalog.json. Install the runtime dependencies with `npm ci` in assets/viewer/runtime. Install Playwright separately and set PLAYWRIGHT_PATH to its absolute module directory if needed. Install Chromium with Playwright or set CHROME_CHANNEL to chrome. Use Python with Pillow and NumPy.
 
 ```sh

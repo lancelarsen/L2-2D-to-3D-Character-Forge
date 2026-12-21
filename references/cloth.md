@@ -2,6 +2,30 @@
 
 A robe can look right in the front view and still pass through a boot on the next step. Keep the original cast. Work on a separate rig and save the same front, profile, rear, low and three-quarter views before changing the fit.
 
+## Fit Sleeves and Pants Independently
+
+Use the approved outfit drawing to decide how much room to leave between the fabric and the body. Tailors call that room *ease*. Mark where the cloth follows the limb, where it hangs free and where it gathers. A fitted sleeve and relaxed pants can belong to the same outfit. Preserve intentional volume, asymmetry and the user's last approved fit.
+
+1. Match the body and outfit sheets at the same pose and scale. Trace the front, both profiles where available and back. Mark the seams, folds and the top and bottom of each cuff. Label hidden edges as inferred.
+2. Measure both limbs at the same distances along each segment. Cut a cross section perpendicular to the limb and record the garment width and depth over the body and any layers underneath. Compare the corresponding visible widths in each matched drawing. Record the target, measured difference and units for each view. Check the smallest gap around the section too. A correct width can hide a pinched inner seam.
+3. Change the cut locally. Blend each adjustment into the next section. Keep the approved body, rig and other garments fixed. Compare before and after at the same camera, pose and scale. Verify protected parts on each export using their geometry and skin weights, or matching mesh hashes when the layout is unchanged.
+
+| Garment | Where to Measure | What to Shape |
+|---|---|---|
+| Sleeves | Shoulder cap, biceps, inner elbow, forearm and just above each cuff where covered | Follow the arm taper. Remove excess puff at the biceps and above the roll separately. Leave room under the arm and inside the elbow. Keep the cuff seated with its rolled thickness, lining and stitching intact. |
+| Pants | Waist, seat, crotch, upper and lower thigh, knee, calf and hem where covered | Keep the waistband seated and follow each leg separately. Leave room to sit and lift a thigh. For a trim cut, soften the contour with short folds at the knee or above the hem. Keep pockets, seams and straps aligned with the fabric. |
+
+For example, the Dragonkin Alchemist needed a little more room from thigh to knee with the hem still snug. Once those pants were approved, the sleeves needed more taper above the rolled cuffs than at the biceps. Use each new drawing to set the proportions. A single scale factor for the whole outfit would change both decisions.
+
+### Check the Fit in Motion
+
+Check the underlayer, each garment and the full outfit on the animated body. Compare left and right at equivalent bends. Watch from the front, rear, both sides and below the arms. Inspect between keys, at transitions and across the loop. Include the actual clips, stride limits and supported cloth settings.
+
+- **Sleeves.** Raise, reach, swing and bend each arm. Watch the armpit, back of the shoulder, biceps and inner elbow through the deepest bend and release. Check that the roll stays attached without sliding or opening. Look for brief flashes of skin or scales, especially with both arms raised in a jump.
+- **Pants.** Watch the seat, inner thighs, knees and cuffs through a high step, longest stride, bent landing and recovery. Look for a stretched bridge between the legs, a sagging seat, ballooning knees, disappearing folds or a hem slipping through a boot. Recheck hand clearance and any stitched tail opening.
+
+Fitted cloth should compress at the bend and relax on extension. Check the actual moving surfaces and inspect the worst frame in the player. Distinguish exposed skin at an open cuff from skin breaking through cloth. Repair local clearance, weights or folds and replay the failed frame and its neighbors. Preserve the approved gait. Repeat on the full export and the optimized model. Save the side, clip, phase, settings, minimum clearance or penetration and matched views. [Capture paired sleeve and pants views](quality.md#capture-the-export) when using the gallery.
+
 ## Keep Hanging Fabric Clear of the Knees
 
 Design for the highest step in Walk and Run. Keep the front short, fitted or tucked above the path of both knees. Longer panels can hang beside or behind the legs if they stay clear as they swing. Check both halves of a split robe. A slit down the center can leave a flap directly over each knee.

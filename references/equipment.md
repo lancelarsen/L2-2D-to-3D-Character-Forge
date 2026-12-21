@@ -18,6 +18,8 @@ For a standalone character with no established scheme, keep the body or base gar
 
 For a fitted garment, define its seam loop and clearance against the underlying form. Keep lining, thickness and trim with the layer. Hide covered patches as needed to avoid flicker and poking through. Check what is revealed at the shoulder, waist, neck, cuff and boot when removing it. Keep permanent details off the piece that disappears.
 
+[Fit sleeves and pants separately](cloth.md#fit-sleeves-and-pants-independently). Keep approved garments fixed during a local alteration. Verify their shape, seams and attachments when equipped alone and after refitting the complete outfit.
+
 ## Build Rigid Parts Separately
 
 Use a separate sculpt when the drawing shows a rigid part at an angle, partly hidden, or with a design that depends on precise alignment. This also works for a permanent attachment. Keep flexible details such as embroidery on the surface that bends with them.

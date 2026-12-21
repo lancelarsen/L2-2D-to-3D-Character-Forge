@@ -77,6 +77,8 @@ Make separate findings for each hand’s palm and wrist, thumb, fingers, tips an
 
 Review every garment in still air and through movement. Review both knees in Walk and Run from the front and both sides. Flag a loose panel that catches or bows forward on a rising knee even when the surfaces never intersect. Test the shape of the free edge independently of the panel’s swing. Check the trim as well as the cloth. Use `scripts/deformation.py` on moving panels and dedicated hand exercises, then verify the visible result.
 
+Compare sleeves and pants separately against the drawing and the approved fit. Check both sides at the same bend. Look under raised arms and behind knees for brief breakthroughs, pinched folds and sliding cuffs. Recheck protected pieces on the exported mesh. For gallery captures add `--fit` to both sweep commands in `references/quality.md` and review matching rows.
+
 ## Compare Static Revisions
 
 For full builds and refits, review the starting export and at least four actual revisions before motion unless the user sets a different scope. Keep going until each view and local feature passes. Revisit registration and method after two attempts without progress. Save one numbered front, profile and back sheet per pass using fixed cameras. Record the critique and carry each defect to the next pass. Measure gaps around joints, mesh crossings outside intentional joins and details hidden by neighboring parts separately. Compare isolated and assembled views, keep nearby controls and retest on the saved asset. Report regressions against the best earlier view.
