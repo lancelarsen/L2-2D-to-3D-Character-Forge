@@ -25,6 +25,8 @@ Sweep the whole control range, including intermediate values. Check the same pha
 
 ## Build a Complete Cycle
 
+For Walk and Run with layers or equipment, use the [stride checks](stride-checks.md). Supply the actual key times from the delivered clip. Inspect the midpoints and both sides of the seam. Include the moving supports for hair, beard and cape and the clearance of each knee and trailing heel.
+
 Start and end on right heel contact. A cycle can contain one or more complete strides. Record the duration in seconds and forward travel in meters for the full loop. Use in-place motion for the viewer. Keep the pelvis free to rise, settle, shift sideways and rotate while the ground travels backward. Check the passage from the last sample to the first at normal speed and in slow motion.
 
 | Clip | What to Inspect |
@@ -90,7 +92,9 @@ For each planted interval, find the largest horizontal distance from the first p
 
 ## Verify Playback After Export
 
-Export a GLB 2.0 file with one embedded buffer, skinned geometry, the four base clips and any configured intensity variants. Use linear translation and rotation channels. Keep textures as embedded PNGs without metadata. Use simple letters, digits and underscores for rig and mesh names. Omit extensions, generator details and custom fields. Reopen the optimized GLB, repeat the rest pose comparison and check the same gait phases, foot measurements and loop seams.
+For a focused local revision, preserve the existing clips and deliver the requested gaits. Record their names, units, axes, floor, travel per loop and supported variants. Apply the gallery requirements when preparing a gallery release.
+
+For the gallery, export a GLB 2.0 file with one embedded buffer, skinned geometry, the four base clips and any configured intensity variants. Use linear translation and rotation channels. Keep textures as embedded PNGs without metadata. Use simple letters, digits and underscores for rig and mesh names. Omit extensions, generator details and custom fields. Reopen the optimized GLB, repeat the rest pose comparison and check the same gait phases, foot measurements and loop seams.
 
 Follow [Viewer Publishing](publishing.md#approve-an-animated-model) before distributing the file. Verify the following in the offline viewer, the staged gallery and the live release when applicable.
 

@@ -105,6 +105,8 @@ Run `scripts/joint_landmarks.py` using the inventory and sampling method in `ref
 
 ## Inspect Motion
 
+For Walk and Run, follow `references/stride-checks.md` in Character Forge. Evaluate the exported mesh at every key and at least once midway between keys, including the seam. Check moving hair and beard against their actual supports, the cape against hair and trailing heels and both knees against clothing, cuffs and gear. Resolve overlapping bounds with a separating plane or triangle tests. Review coverage with occluding layers hidden and restored. Give signed gaps or conservative bounds with units, side, phase, sample counts and omissions. Treat a missing test as unverified.
+
 Check both sides through a full cycle, transitions, frame boundaries, intermediate control values and loop seams. Include the fastest and slowest settings. Inspect both the bare rig and dressed character. Measure socket drift in pelvis space, plate deformation in bone space, contact slide in ground space and actual intersections on the deformed mesh. Distinguish a designed hidden overlap from a visible crossing. Check waist occlusion, head follow, staff clearance, knee centers, ankle silhouettes, grips and cloth layering.
 
 ## Report

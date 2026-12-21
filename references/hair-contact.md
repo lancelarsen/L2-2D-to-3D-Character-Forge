@@ -58,6 +58,10 @@ np.savez("gaps.npz", asset_sha256=hashlib.sha256(asset.read_bytes()).hexdigest()
 
 Include additional named moving and released states for independent disturbances. The checker tests penetration in every state. At rest and after release it also tests median clearance, row coverage and patch area. Exit 1 indicates a failed measurement and exit 2 indicates invalid evidence. Exit 0 still needs inspection of intervals, exposed surfaces and motion. The checker consumes sampled grids. It cannot establish how the grids were captured, prove continuous collision freedom or verify a reset-free return.
 
+## Check the Moving Support
+
+For Walk and Run, use [stride checks](stride-checks.md#move-hair-beard-and-cape-together) in addition to the rest and recovery grids. Recompute the contact surface after posing each garment at the same instant as the hair. Check each styled variant and clothing combination against its own support. A stationary wind test leaves gait contact unverified.
+
 ## Test the Return to Rest
 
 Use the [hair physics procedure](../skills/l2-character-hair/SKILL.md#simulate-the-locks) and [cloth constraints](cloth.md#make-the-layers-move-together). Pin the roots in the moving attachment frame. Let the lining, ridges and wisps follow each lock. Near a steep shoulder use a smooth distance field for weights and allow for lateral travel. Audit the skinned triangles at peaks, reversals and between keys. Short, stable guide segments can still pull nearby surface vertices in opposite directions.

@@ -31,6 +31,12 @@ Pair each arrangement with its own art. Keep separate hair and beard controls wh
 
 Keep the normal Spin entry for the gallery. For a focused drape comparison, open a steady side view in still air at a scale that shows the nape, chest, back and tips. Distinguish live wind, saved clip playback, camera rotation and immediate reset. Check natural settling after switching to still air without resetting. Verify embedded geometry, alternate layer data and clip times against the actual delivery. Test desktop and narrow layouts in the browser. Report separate physical device evidence where available.
 
+## Inspect Walk and Run
+
+For movement reviews, follow `references/stride-checks.md` in Character Forge. Use the exported clip clock for the wearer, removable hair, beard, gear, cape and ground. Keep the support leg and phase when switching compatible gaits. Distinguish switching from blending. Verify pause, scrubbing and slow motion at a knee lift and a heel recovery. Check a portrait and both knees from either side with all supported layers on and off.
+
+Size close-ups from the camera's visible width and height. Check that the narrow knee view actually enlarges the joint. Confirm that detail cameras follow the moving target, full body restores framing and rest restores the approved neutral layers.
+
 ## Release
 
 Check the saved viewer at high zoom. Inspect both hands with effects and equipment hidden where supported, then restore them. In Walk and Run, turn off wind and watch both knees from the front and both sides through a full stride. Flag hanging fabric that catches or bows forward with each step. Check that loose pieces, lining and trim flex. Confirm the fallback preserves visible folds and a complete grip.

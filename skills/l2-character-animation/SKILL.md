@@ -33,6 +33,8 @@ Record the worst view, side, phase and clearance. Correct the cloth locally, the
 
 ## Keep Hanging Fabric Clear of the Knees
 
+Use the Forge guide `references/stride-checks.md` for Walk and Run. Test each key, each midpoint and the loop closure on the reopened export. Track the surface around each kneecap against both boots, the opposite leg, hands, swinging book, pouches and every loose panel. Include the recovering heel against the cape. Record the closest pair, side and phase for each gait and wind setting. Investigate overlapping bounds on the actual triangles.
+
 For each outfit, review full Walk and Run cycles from the front and both sides. Check both knees at peak lift and through the forward swing, including frames between keys and the longest supported stride. Start with wind off, then repeat with supported wind settings. Watch for side panels swinging across the front.
 
 Reject a loose hem, sash or tabard that either knee catches, kicks forward or pushes into a bulge, even without clipping. Keep the approved stride. Shorten, secure or move the offending fabric and replay the same frames on the export and in the player. Record the side, phase and worst view. If the user requires a long front, preserve the design and check for local folding, release and settling.
@@ -63,11 +65,13 @@ Track each kneecap and other visible hinge landmarks against their own pivots us
 
 ## Verify Hair and Beard Motion
 
+Drive each layer from the moving attachment even in still air. Compare hair and beard tips in head or jaw space and the cape hem in chest space. Check the hair against the moving cape and the beard against the moving collar and clasps. Inspect their relative motion at foot contact, lift, reversal and the loop seam.
+
 When long locks are simulated, use `$l2-character-hair` and the Forge guide `references/hair-contact.md`. Start in still air. Save the fitted rest pose, isolate an impulse on each layer, reverse the wind and release it. Measure the return without a reset or a forced final key. Inspect independently moving tips, root drift and surface folds between samples in the delivered clips and live simulation. Test supported head turns, tilts, gait starts and stops. Label wind on a stationary body separately from character motion. A camera orbit only changes the view.
 
 ## Verify Playback
 
-Keep playback rate independent of stride distance. Fit locked hips and fixed limb lengths before adjusting the floor. Measure each planted contact in ground space and aim for drift below 2% of foot length. Sample intermediate slider values, both limp sides, slow playback, pause, scrubbing, switching and the loop seam. Retest the exported player and report the worst phase, units and unresolved contacts.
+Keep playback rate independent of stride distance. Fit locked hips and fixed limb lengths before adjusting the floor. Measure each planted contact in ground space and require drift below 2% of that foot or boot length. Sample intermediate slider values, both limp sides, slow playback, pause, scrubbing, switching and the loop seam. Retest the exported player and report the worst phase, units and unresolved contacts.
 
 ## Keep Joint Distances Fixed
 

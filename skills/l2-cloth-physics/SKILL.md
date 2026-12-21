@@ -37,6 +37,12 @@ Start a shoulder cape with the actual clasps and a center attachment if supporte
 
 Use a coarse simulation mesh, joint lattice or baked tracks according to the target device. Keep stretching low. Gradually relax bending resistance near the hem for a soft trailing edge. Bind lining, embroidery and trim to the local folds. Keep rigid fasteners seated. Check the visible surface after interpolation, including the reverse side.
 
+## Check the Cape Through a Stride
+
+Use `references/stride-checks.md` in Character Forge. Start with the fitted hair, collar and shoulder attachments. Spread the bend over several rows below the locks. Inspect the upper cape in profile for a shelf and the free hem from behind for a rigid edge. Measure pin drift and hem travel relative to the chest. Check the moving cloth, lining, trim and embroidery against hair tips, arms, both knees and each recovering heel at keys and midpoints.
+
+Hide the cape and inspect exposed shoulder seams, inner elbows, wrists, waistband and raised thighs from diagonal views. Restore the cape and test the full stack in still air and each supported wind direction. Keep the approved gait and body fixed while repairing the clothing.
+
 ## Review
 
 Use `scripts/deformation.py cloth` to check each loose piece in the saved animation. Sample at least three rows of three surface points from attachment to hem. Compare changes down the panel and across the hem after removing rigid motion. Test a simple swing and a locked border as failing controls. In still air, watch knee lift, release and settling independently of the wind effect.

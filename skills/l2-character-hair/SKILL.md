@@ -75,6 +75,12 @@ Test against the jaw, neck, shoulders, chest, back and any fitted clothing or he
 
 A closed rest mesh and stable guides can still hide folded triangles in motion. Check area, edge stretch and triangle orientation on the deformed surface at peaks and reversals. Compare in the local attachment frame and inspect flagged faces to distinguish a real fold from a rotating lock. Near a steep shoulder or neck edge, blend contact weights by distance in 3D. Abrupt changes from one depth sample to the next can pull adjacent vertices in opposite directions.
 
+### Check the Moving Outfit
+
+For Walk or Run, follow the Forge guides `references/hair-contact.md` and `references/stride-checks.md`. Drive separate scalp and jaw guides with gait acceleration in still air. Compare the moving inner locks to the moving support in a common frame, including the ends of the beard near the clasp and the hair over the first cape fold. Measure each layer's free motion after removing its anchor's translation and rotation. A pinned wisp can cut into the collar while the main lock swings clear.
+
+Repeat for each style with the cape on and off. If the cape lifts into the hair, ease the first bend below the resting locks and distribute it down the panel. If a rigid wisp catches, blend its free end onto the parent guide. Preserve the approved face, roots and rest curves. Recheck support after settling and replay the failed stride.
+
 ### Verify Motion and Recovery
 
 1. Test calm air, a disturbance, wind from both sides at multiple strengths, reversal and release. Include starts, stops, turns and tilts supported by the rig. Inspect side, rear, underside and three-quarter views at peak motion and between keys. Separate a camera orbit from a moving head.

@@ -28,6 +28,8 @@ Fitted cloth should compress at the bend and relax on extension. Check the actua
 
 ## Keep Hanging Fabric Clear of the Knees
 
+Use the [knee and heel checks](stride-checks.md#clear-both-knees-and-heels) with the full outfit and the [coverage check](stride-checks.md#check-what-the-cape-hides) with the cape hidden. Include lining and raised trim in the measured surfaces.
+
 Design for the highest step in Walk and Run. Keep the front short, fitted or tucked above the path of both knees. Longer panels can hang beside or behind the legs if they stay clear as they swing. Check both halves of a split robe. A slit down the center can leave a flap directly over each knee.
 
 Review each outfit from the front and both sides through a full cycle, first in still air and then with supported wind. Inspect the forward swing, peak lift and release at normal and maximum stride. A knee can push the whole panel into a bow without breaking through. Shorten, secure or move the fabric and replay the same steps. Preserve the gait. Fitted trousers creasing over a bent knee are expected.
@@ -70,6 +72,8 @@ Use this procedure only when the user or an approved design requires a long fron
 5. Warm up looped motion until it repeats. Compare position and velocity where the last sample meets the first. For jumps, keep both feet planted during the crouch. Let the hem lag on takeoff, rise on descent and settle after the feet land. Use the same clock for the body, cloth and ground.
 
 ## Apply the Solver to Locks
+
+Check [how the upper cape and hanging locks move together](stride-checks.md#move-hair-beard-and-cape-together) under gait acceleration. Repeat with the cape removed if that is a supported configuration.
 
 For hair and beards use [Character Hair](../skills/l2-character-hair/SKILL.md#hair-physics). Transfer fixed time steps, wind, damping and collision handling to individual curved guides. Fit the [resting drape](hair-contact.md) on the current support first. Keep roots seated and preserve the bend of each curl. Measure movement of the visible locks relative to the head or jaw. Repeat the resting and released measurements after any change to the support garment.
 

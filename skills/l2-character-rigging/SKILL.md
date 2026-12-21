@@ -71,6 +71,12 @@ For an articulated humanoid, place three bending segments per finger. Give the t
 
 Give loose fabric independent motion across and down each panel. Check the lining and border for rigid weights. Run `scripts/deformation.py` on the evaluated finger exercise and the free fabric before approving the rig.
 
+## Check the Rig Under Load
+
+For Walk and Run, use `references/stride-checks.md` in Character Forge. Keep the approved anatomy and underlayer intact when adding weights. Compare original bind attributes, indices and materials separately from new skin channels. Track a fixed anterior surface patch against each knee hinge through flexion and recheck boot clearance in shin space.
+
+Fit the heel, forefoot and toe pivots to the actual tread. Look under the foot during push-off. Long triangles spanning the flex line can open a gap even with correct pivots. Subdivide the affected boot surface locally and blend its weights across the bend. Recheck the boot sole, cuff, skin coverage and protected model.
+
 ## Verify the Export
 
 Sample the actual exported skin between keys. Compare socket coordinates in pelvis space, segment lengths, plate vertices in bone space, boot contacts and opposite-side pivots. Inspect front, side, rear and below for collapses and holes. Return the rig, rest transform conventions, joint map, contact landmarks and worst errors with their phases.

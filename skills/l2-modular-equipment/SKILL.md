@@ -35,6 +35,10 @@ Check the thumb web, pad contacts and bends of each digit with the item hidden, 
 
 For a hat, collar, cape or shoulder piece, identify the locks that need to lift, tuck or rest on the new surface. Keep the approved skull, jaw and torso fixed. Fit any equipment-specific hair arrangement to the same attachment frame. Test hair alone, beard alone, both and neither with the item on and off. Verify the original free shape returns when the item is removed. For moving hair repeat the contact and release checks in Character Forge's `references/hair-contact.md`.
 
+## Check Gear on a Moving Belt
+
+Follow the Forge guide `references/stride-checks.md` for Walk and Run. Check the lower corners of a book, pouch or scabbard against both raised thighs, knees, hands and sleeves. Let the object pivot from its actual hanger while the belt stays seated. Preserve the rigid cover and hardware. Test the return swing and opposite step. If the hand needs a narrower path, bring it in as it clears the gear, then check the elbow and bracer again.
+
 ## Exercise Every State
 
 Load the saved body alone. Equip an outfit, change to each available alternative and remove all outfit layers. Compare the restored body with its original front, profile and rear views. Look for holes, missing hair or limbs, stray trim and baked clothing shadows. Check each item, empty slots, full kit and saved presets on Spin and each supported motion. Switch equipment while moving and paused. Verify state survives camera changes and that hiding one item leaves unrelated garments intact. Check swinging props against feet, terrain and cloth. Return a slot map, compatible variants, attachment transforms and failing configurations.

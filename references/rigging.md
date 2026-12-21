@@ -12,6 +12,8 @@ Run the [hand exercise](hands.md#prove-articulation) on both sides. A perfectly 
 
 ## Check the Exported Skin
 
+For a new binding on approved geometry, [compare the protected model](stride-checks.md#preserve-the-approved-model) and test [the moving knee and boot](stride-checks.md#clear-both-knees-and-heels). Inspect the sole from below through toe-off. Look for a long triangle fan bridging two differently weighted regions. Add local subdivisions to the tread while preserving its outline, normals, material and winding. Recheck paired weights, toe clearance and the visible underside.
+
 Sample the engine or exported player after modifiers, inverse binds and skinning. Include the first pose as a known good baseline. Record unrounded coordinates. Transform the sample point by the inverse of the reference bone's current world matrix. With column vectors this is `inverse(parent_world) @ point_world`. Check nonuniform scale separately. A scaled reference frame can hide stretching.
 
 - Track each hip center in pelvis space, even if the thigh and shin lengths are constant.
