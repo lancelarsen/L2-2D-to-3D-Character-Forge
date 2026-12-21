@@ -60,6 +60,10 @@ For a humanoid, default to a relaxed A-pose with arms about 35 degrees from down
 
 ## Carry Evidence Between Stages
 
+Keep a project record of the chosen design, species, neutral layers, signature poses and approved details. Preserve the actual image or crop with each choice. Separate options reserved for a future character from the current build. Use corrected names in the brief and keep existing asset IDs and shared links stable.
+
+Build the complete body in its setting-appropriate undergarments first. Confirm the face, each hand and foot, and each tail against their own consistent studies before covering them. For a reported mismatch, reproduce the user's angle, layer and animation phase. Inspect neighboring anatomy and the underside even when all silhouette scores pass. After an outfit change, verify the underlayer alone, the outfit alone and the full stack on the same moving body.
+
 Keep one project record of the source art, scale, axes, handedness, pose, approved asymmetries, part IDs, mount frames, joint names, contacts, asset versions and output paths. Pass along unresolved issues and the camera, phase and settings that reproduce them. Rebuild dependent tracks and rerun the affected checks after each change. Preserve approved details and unrelated assets. Review-only work ends with findings. For a model delivery, continue through final inspection and the configured viewer workflow.
 
 For a new reference sheet, use the [Three-View Turnaround Prompt](references/turnaround.md). Keep the camera instructions fixed and fill in the model brief. If the user asks only for a prompt, return the assembled prompt and stop there. For existing artwork, check the actual viewing angles before taking measurements.

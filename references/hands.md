@@ -10,6 +10,8 @@ Record wrist width and thickness, palm length and breadth, thumb base, knuckle c
 
 ## Check Each Finger in Isolation
 
+Measure knuckle-to-pad length separately from claw length. Compare width and depth at the same fractions of each segment on both hands. For longer, more slender fingers, distribute the change along the segments and preserve joint volume. Check the claw bed, the visible joint before the claw and the gap between neighboring tips in relaxed and casting poses. A longer claw cannot correct a short finger.
+
 Hide neighboring digits, claws, props and effects. Turn each finger and thumb through both edges in clay at close range. Follow the two outlines from the web to the pad. Then restore the neighbors and check the same angles. An overlapping finger can fill a gap in the silhouette while the nearer one narrows to a sliver.
 
 On each saved model, sample the actual skin across each free segment, immediately before, through and after every bend. Measure width and depth in the local plane across the digit. Record the narrowest section, both neighboring sections and their units. Compare them with the approved taper and joint landmarks. Mark inferred depth where the drawing hides it. Exclude the claw and the intentional taper at the end of the fingertip.

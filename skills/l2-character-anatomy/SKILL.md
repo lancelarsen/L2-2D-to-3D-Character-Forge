@@ -18,6 +18,8 @@ Start with the approved reference and the actual saved model. For a review, expl
 
 ## Examine the Region in Question
 
+For a muscular torso, check both profiles and a low three-quarter view in clay. Follow the paired pectorals from the sternum to the upper arms. Check the lower edges, armpits and transition into the deltoids for isolated bulges. Judge the rear silhouette with and without clothing. Separate pelvic depth from fabric thickness and the volume of a tail root before changing any of them.
+
 - **Uncovered head.** Compare the matched styled and hair-free studies. Check the skull profile, both ear roots relative to the eyes and jaw, the curve under the chin and the nape into the shoulders. Check from below if the jaw hides the throat. Mark any inferred contours.
 
 - **Head and neck.** Separate skull size from hair volume, jaw projection from neck length and shoulder slope from head position. On a humanoid trace the two bands from behind the ears toward the inner collarbones. Look for a central hollow, distinct clavicle ends, the outward sweep to each shoulder and a gradual transition at the nape. Match the strength of those forms to the design. Compare the under-chin shadow with and without direct shadows.

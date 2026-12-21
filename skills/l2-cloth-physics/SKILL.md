@@ -15,6 +15,8 @@ Compare the exposed root, underlayer and each outfit in profile, rear, low and t
 
 ## Account for Every Textile
 
+At a layered tail opening, inspect the undergarments, trousers, robe and any hanging panel separately and together. Trace which pieces enclose the tail and which part around it. Keep the fitted opening secure while the loose panels still move. Watch from below for exposed lining, a panel cutting across the tail or trim that separates at high steps. Check wind on and off where supported.
+
 List every piece from the inner layers out. Fitted cloth folds at bends. Free panels respond to local contact, gravity and inertia. Include front and back tabs, both sleeves, split skirts, ribbons, linings and embroidery. Keep genuine hardware rigid. A well-simulated cape cannot establish how a hanging sash moves.
 
 For the panel between the legs, constrain the sewn edge and let each knee lift its own part of the surface. Give both corners and the center independent motion connected by fabric tension. Reject identical weights across every row or a whole hem fixed to one bone. Let the braid follow the folds.

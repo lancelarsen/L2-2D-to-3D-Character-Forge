@@ -19,6 +19,8 @@ For a full character reconstruction or broad refit, follow the Forge guide in `r
 
 ## Fit the Mount
 
+Check each outfit on its own as well as over the underlayer. At a tail exit, hide the lining to confirm the outer garment has its own finished opening. Trace the underside around the full curve. Keep split panels clear and make sure toggling the outfit removes its stitching and leaves the underlying hem intact.
+
 Build each item in local coordinates. Inspect it face-on, edge-on and from behind. Center the design on the physical surface before rotating the item into its grip. Align blade direction, palm contact, finger wrap and wrist. Place a palm effect using the hand’s moving local frame. Test the effect with the hand open and empty.
 
 Seat paired gems in matching shallow settings, mirrored along the surface normal. Fit belts to waist contours. Hang articulated thigh plates from both top corners where appropriate. Use pivots and sliding overlaps to preserve strap lengths during motion. Keep metal plates and studs rigid. Bind sewn trim to the fabric. Verify material color under neutral light.

@@ -30,6 +30,8 @@ Measure width and depth at the body, at the garment edge and at closely spaced s
 
 ## Cut and Stitch Each Opening
 
+Trace the tail through the complete stack from skin to outer fabric. Cut each garment at its own exit plane. A robe with split panels can use a fitted insert around the root while the panels hang free below it. Keep the insert and its trim with the robe. Hide the underlayer to confirm the outfit closes around the tail on its own, then restore the underlayer and check that lining and stitches stay inside.
+
 Start with the undergarments. In each layer the tail passes through, cut a smooth, rounded opening to fit the cross section and angle of the tail at that layer. Leave room for the full swing without exposing a gap. Keep the broad root intact. A tail poking through solid fabric or a painted circle leaves the garment unfinished.
 
 Turn the edge under or bind it with a narrow strip. Sew a complete line of visible stitches around the opening, including the underside. Match the thread, spacing and finish to the garment's other seams. Keep the hem and thread with their garment when swapping outfits. Check the finished edge with the tail temporarily hidden, then restore it to judge the fit.

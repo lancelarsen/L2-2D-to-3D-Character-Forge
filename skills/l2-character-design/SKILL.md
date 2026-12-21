@@ -31,6 +31,8 @@ Before replying, reconcile the list against actual files. Link each generated or
 
 ## Interview With Images
 
+Keep each numbered choice with its source sheet and role. Record idle and casting selections independently. Set aside any option the user reserves for a future character with its image and description. A number alone loses its meaning on the next sheet. Preserve the user's term for the species and carry its anatomy into every view.
+
 When developing a character or creature together, ask for the basic concept if missing. Skip decisions the user has already made. For each remaining visual choice, such as silhouette, ancestry, clothing, equipment or magic, follow this sequence.
 
 1. Invent eight visibly distinct variations of that one feature. Automatically generate and show a single four-column, two-row image numbered 1 through 8 in reading order. Skip the text menu.

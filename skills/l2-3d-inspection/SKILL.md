@@ -57,6 +57,8 @@ Check the root profile, garment fit and stitched opening separately for each tai
 
 ## Verify Each Hand and Foot
 
+Check length, thickness and claw separation independently of outline overlap. Turn the casting hand edge-on with the effects off. Isolate each digit and inspect both sides of each bend for sudden thinning. Compare each planted foot in true profile and from below, including heel, arch, ankle, toe pads and the angle of every claw. Keep an approved foot unchanged during later leg and texture passes.
+
 Before modeling, compare opposing 2D views of each pose on a fixed, landmark-registered canvas. Use `scripts/reference_masks.py --opposing` in the suite and follow `references/quality.md`. Preserve originals, masks, scale, centerline and registration evidence. Resolve conflicts in the source art before fitting. Never shift individual parts to clear a failed score.
 
 Require **at most 2% silhouette error for the bare head, under 3% for the styled face and under 5% for each other part**. Aim for 2% on the body and styled face, and 3% on hair, beard, each hand, each foot and every individual finger and toe. Check every matched angle, side and pose separately in paint and clay. Never average away a failure. Measure individual digits with gaps intact. Inspect skin for mottling, seams and baked shadows from above, below and both sides. Resolve visual defects, likeness, digit separation and ground contact before clothing or rigging.

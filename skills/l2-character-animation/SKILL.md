@@ -13,6 +13,8 @@ Check the neutral figure and matching left and right bind lengths before recreat
 
 ## Author the Motion
 
+Check the selected idle and action poses from the front, side and both rear turns. Trace shoulder, elbow and wrist together. If an elbow crowds the ribs or forces a sharp wrist angle, adjust the shoulder and elbow plane while preserving the intended hand position and segment lengths. Review relaxed fingers and the casting hand with effects off, then restore the effects. Recheck idle after adding gait clips.
+
 For Walk, roll heel to toe, transfer weight over the stance leg, rotate pelvis and shoulders in opposition and keep lateral sway modest. Let the head follow the chest with restrained lag and a stable gaze. For Run, check support, flight, bent-knee recovery, opposite arm timing and landing under the body. A longer stride can spend more time airborne. Keep stance speed matched to ground travel and ease back into the next contact without freezing.
 
 For Limp, specify the affected side and severity. Shorten its loaded phase and adapt trunk support without swapping the equipment. For Jump, separate height from travel, anticipate, extend, land and recover. Check the feet, cloth, staff tip and hand effects at takeoff and impact.

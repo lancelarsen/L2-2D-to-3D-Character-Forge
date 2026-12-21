@@ -29,6 +29,8 @@ Fit angled surfaces in their own planes. Rectify the art before applying it to t
 
 ## Shape the Attachment
 
+For a scaled character, use an approved patch as the reference for plate shape, overlap, color and relief. Continue it from hands through wrists and arms, feet through ankles and legs, and across the shoulders, chest, back, neck and tail where the design calls for scales. Let size and direction change with anatomy. Inspect the transitions under grazing light at rest and in flexion. Protect approved digit, claw and foot shapes while extending surface detail.
+
 For every projection, mark the seat on the parent surface, the direction it leaves, its first bend and a point on the next stable section. Check the profile, mounting view and a turn between them. Fit the visible edge and body-facing edge separately. Preserve the intended width and taper as the part clears the surrounding layers. Check the cross-sections in isolation. A round tube forced around a seam can add an unintended elbow. A flattened root can hide a pinch.
 
 Keep the accepted seat, free length and tip fixed for a local repair. Inspect contact with the parent and clearance to each layer, including binding and stitching. Reopen the saved mesh, repeat the local edge and direction tests and inspect the assembled turn in clay and paint. Use the attachment checks in `references/static-passes.md` and `references/tools.md`.
