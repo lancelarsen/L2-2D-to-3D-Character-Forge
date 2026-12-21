@@ -19,7 +19,9 @@ For a full character reconstruction or broad refit, follow the Forge guide in `r
 
 ## Fit the Mount
 
-Check each outfit on its own as well as over the underlayer. At a tail exit, hide the lining to confirm the outer garment has its own finished opening. Trace the underside around the full curve. Keep split panels clear and make sure toggling the outfit removes its stitching and leaves the underlying hem intact.
+Check each outfit on its own as well as over the underlayer. Keep hanging hems, belt ends and sashes clear of both knees through Walk and Run. After each swap, check that loose side panels cannot swing across a rising knee.
+
+At a tail exit, hide the lining to confirm the outer garment has its own finished opening. Trace the underside around the full curve. Keep split panels clear and make sure toggling the outfit removes its stitching and leaves the underlying hem intact.
 
 Build each item in local coordinates. Inspect it face-on, edge-on and from behind. Center the design on the physical surface before rotating the item into its grip. Align blade direction, palm contact, finger wrap and wrist. Place a palm effect using the hand’s moving local frame. Test the effect with the hand open and empty.
 

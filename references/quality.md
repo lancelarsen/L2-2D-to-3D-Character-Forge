@@ -39,7 +39,9 @@ Follow [Character Hair](../skills/l2-character-hair/SKILL.md#compare-the-saved-r
 
 The sweep saves painted and clay hand close-ups at the sides and in front of the chest. Check that every digit is in frame. Add dedicated [palm, back and edge views](hands.md#review-each-hand-on-export) for each hand. The preset crops can miss a raised hand or a long reach.
 
-Walk and Run include still-air front hem close-ups four times per step. Walk also captures the waist, boots and side drape. Supply normalized footfall times in `motion.contacts.Walk` and `motion.contacts.Run` from 0 through 1 for uneven or repeated strides. The fallback assumes two equal steps. Check framing on each rig. Recapture both versions with the same sweep script before comparing images.
+Walk and Run capture the front and both knee profiles at four matching phases per step. Review `hemWalk`, `kneesWalk`, `hemRun` and `kneesRun` for [fabric catching on either knee](cloth.md#keep-hanging-fabric-clear-of-the-knees). These views use still air where available. Action rigs without a calm track use the baked clip. Check framing and scrub between samples at peak lift. Walk also captures the waist, boots and side drape.
+
+Supply normalized footfall times in `motion.contacts.Walk` and `motion.contacts.Run` from 0 through 1 for uneven or repeated strides. Otherwise the sweep uses the second footfall from `motion.locomotion` or assumes two equal steps. Recapture both versions with the same sweep script before comparing images.
 
 For animated galleries use the staged dist directory with catalog.json. Install the runtime dependencies with `npm ci` in assets/viewer/runtime. Install Playwright separately and set PLAYWRIGHT_PATH to its absolute module directory if needed. Install Chromium with Playwright or set CHROME_CHANNEL to chrome. Use Python with Pillow and NumPy.
 

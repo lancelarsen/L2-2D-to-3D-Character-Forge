@@ -31,6 +31,27 @@ test("still-air front hem tracks each step independently of the profile",()=>{
   assert.throws(()=>plan({strides:{Run:1},contacts:{Run:[0,1]}}));
 });
 
+test("both knee profiles match the front view at each Walk and Run sample",()=>{
+  for(const motion of [
+    {strides:{Walk:1,Run:1},contacts:{Walk:[0,.43,1],Run:[0,.27,.5,.77,1]}},
+    {actions:[{clip:"Idle"}],calm:"still.bin",locomotion:{Walk:{contact:.43},Run:{contact:.47}}}
+  ]){
+    const frames=plan(motion);
+    for(const name of ["Walk","Run"]){
+      const front=frames.filter(f=>f.group==="hem"+name);
+      const profiles=frames.filter(f=>f.group==="knees"+name);
+      const phases=front.map(f=>f.phase);
+      assert.equal(phases[4],motion.contacts?.[name][1] ?? motion.locomotion[name].contact);
+      for(const yaw of [0,180]){
+        assert.deepEqual(profiles.filter(f=>f.yaw===yaw).map(f=>f.phase),phases);
+      }
+      assert.ok(profiles.every(f=>f.name===name && f.wind===0 && f.zoom>1));
+      if(motion.calm) assert.ok([...front,...profiles].every(f=>f.breeze==="still"));
+    }
+  }
+  assert.ok(!plan({actions:[{clip:"Idle"}]}).some(f=>f.group.startsWith("knees")));
+});
+
 test("centered gestures have opposing clay and painted crops",()=>{
   for(const gear of [undefined,{disarmed:["staff"]}]){
     const frames=plan({strides:{},gear});

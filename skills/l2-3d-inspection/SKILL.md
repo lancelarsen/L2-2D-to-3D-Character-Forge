@@ -75,7 +75,7 @@ Use the suite’s `scripts/face_check.py` and `scripts/face_passes.py` with a de
 
 Make separate findings for each hand’s palm and wrist, thumb, fingers, tips and gesture. Require close-ups of the palm, back and edge in clay and paint. Hide props and glow. Repeat with them restored. Reject tubes, fused webs, missing opposition or floating contacts even if the landmark scores pass.
 
-Review every garment in still air and through movement. Watch the front cloth between the legs when each knee rises. Test the shape of the free edge independently of the panel’s swing. Check the trim as well as the cloth. Use `scripts/deformation.py` on moving panels and dedicated hand exercises, then verify the visible result.
+Review every garment in still air and through movement. Review both knees in Walk and Run from the front and both sides. Flag a loose panel that catches or bows forward on a rising knee even when the surfaces never intersect. Test the shape of the free edge independently of the panel’s swing. Check the trim as well as the cloth. Use `scripts/deformation.py` on moving panels and dedicated hand exercises, then verify the visible result.
 
 ## Compare Static Revisions
 

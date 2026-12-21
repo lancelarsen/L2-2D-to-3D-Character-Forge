@@ -33,6 +33,8 @@ Before replying, reconcile the list against actual files. Link each generated or
 
 Keep each numbered choice with its source sheet and role. Record idle and casting selections independently. Set aside any option the user reserves for a future character with its image and description. A number alone loses its meaning on the next sheet. Preserve the user's term for the species and carry its anatomy into every view.
 
+For every new outfit option and turnaround, keep hanging fabric out of the path of both knees when walking and running. Use a short or fitted front, tuck sash ends into the belt or place long panels at the sides or back. A center slit can still leave a flap over each knee. Check the front and profile against a high step and redraw risky cuts before showing the options.
+
 When developing a character or creature together, ask for the basic concept if missing. Skip decisions the user has already made. For each remaining visual choice, such as silhouette, ancestry, clothing, equipment or magic, follow this sequence.
 
 1. Invent eight visibly distinct variations of that one feature. Automatically generate and show a single four-column, two-row image numbered 1 through 8 in reading order. Skip the text menu.
@@ -93,7 +95,7 @@ For construction, use a relaxed A-pose with upper arms about 35 degrees from dow
 
 Specify silhouette, proportions, palette, materials, pose, costume layers, handedness, equipment orientation and intentional asymmetries. Identify any style reference separately from the design reference. Use the subject’s own left and right. For angled objects request a separate face-on study when the pattern or silhouette is ambiguous.
 
-Trace each textile, including front tabs and sleeves, from its support to its free edge. Preserve the material and the cut.
+Trace each textile from its support to its free edge. Include knee clearance in outfit prompts. Preserve an explicitly requested long front and flag the need to test it in motion.
 
 ## Check the Sheet
 

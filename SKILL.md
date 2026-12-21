@@ -48,6 +48,8 @@ Use the subjectâ€™s actual anatomy or mechanical structure. Apply the human
 
 ## Choose the Right Reference
 
+For new outfits, [keep hanging fabric clear of both knees](references/cloth.md#keep-hanging-fabric-clear-of-the-knees) through Walk and Run. Apply this to every concept and outfit swap. Favor a short or fitted front with longer cloth at the sides or back.
+
 For a full design, follow the [character reference set](references/reference-set.md). Keep the approved hero image for identity. Always create or reuse a separate three-view A-pose sheet in minimal, fitted, opaque clothing for each humanoid build. Keep hands empty and remove accessories and effects. Match the front, right profile and rear cameras, scale and pose on a separate sheet for each outfit. Keep separate studies for equipment, effects and signature poses.
 
 For every full build, create or reuse two separate, high-resolution 2D references before modeling. Save a dedicated hand sheet and a dedicated foot sheet with the neutral body study. A full-body crop, action pose, glove or boot study cannot replace either sheet. Adapt to the species and record any genuinely absent structures. See [Hand and Foot Sheets](references/reference-set.md#hand-and-foot-sheets) for the required views and checks.
@@ -187,7 +189,7 @@ Treat fixed joint distances as a release requirement for every rig and motion ch
 
 After skinning, [recheck facial likeness](references/faces.md#preserve-likeness-through-motion) at rest, through supported expressions, blinks and gaze changes and on return to neutral.
 
-Before skinning, [inventory every textile](references/cloth.md#find-what-holds-each-piece). Fitted cloth flexes with its wearer. Each loose panel needs its own gravity, contact, lag and recovery checks, including the fabric between the legs. [Measure both the lengthwise bend and the free hem](references/cloth.md#measure-bending-and-hem-shape). Reject rigid rows, locked borders and decorations that slide over the folds.
+Before skinning, [inventory every textile](references/cloth.md#find-what-holds-each-piece). Fitted cloth flexes with its wearer. Check gravity, contact, lag and recovery for each loose panel. Review both knee lifts from the front and both sides in Walk and Run. Revise any cut that the knees push forward, even if nothing clips. [Measure both the lengthwise bend and the free hem](references/cloth.md#measure-bending-and-hem-shape). Reject rigid rows, locked borders and decorations that slide over the folds.
 
 For animated characters, follow [Character Motion](references/motion.md). Verify the bare rig and any enhanced cloth playback separately. Preserve the approved rest pose and build a separate skinned copy. Inspect every angle through each gait, including the loop seam. [Measure the gaze and headwear](references/motion.md#check-the-walk-from-the-front) through each stride. [Inspect moving layers and joints](references/motion.md#inspect-moving-layers-and-joints) at every step. Measure both planted feet against the moving ground. Keep drift below 2% of each boot's length. Recheck the exported file in the target player before sharing it. Keep static models on the existing Spin workflow.
 

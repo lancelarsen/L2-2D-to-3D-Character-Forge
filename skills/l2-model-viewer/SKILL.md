@@ -27,7 +27,7 @@ Show controls only for supported features. Use a steady side view for locomotion
 
 ## Release
 
-Check the saved viewer at high zoom. Inspect both hands with effects and equipment hidden where supported, then restore them. In Walk and Run, turn off wind and watch the front panel during alternating knee lifts. Verify the other loose pieces, lining and trim also flex. Confirm the fallback preserves visible folds and a complete grip.
+Check the saved viewer at high zoom. Inspect both hands with effects and equipment hidden where supported, then restore them. In Walk and Run, turn off wind and watch both knees from the front and both sides through a full stride. Flag hanging fabric that catches or bows forward with each step. Check that loose pieces, lining and trim flex. Confirm the fallback preserves visible folds and a complete grip.
 
 Reopen the actual local viewer and compare it with the verified export. Check the rig, garment and jump tracks belong to the same revision. Reject stale bindings. For an authorized deployment, verify the target, stage only approved files, publish and reopen the live model link. Confirm asset hashes and interaction on the hosted version before clearing the pending update. Report the local path and deployment status separately.
 

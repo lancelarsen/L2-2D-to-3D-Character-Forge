@@ -19,11 +19,13 @@ At a layered tail opening, inspect the undergarments, trousers, robe and any han
 
 List every piece from the inner layers out. Fitted cloth folds at bends. Free panels respond to local contact, gravity and inertia. Include front and back tabs, both sleeves, split skirts, ribbons, linings and embroidery. Keep genuine hardware rigid. A well-simulated cape cannot establish how a hanging sash moves.
 
-For the panel between the legs, constrain the sewn edge and let each knee lift its own part of the surface. Give both corners and the center independent motion connected by fabric tension. Reject identical weights across every row or a whole hem fixed to one bone. Let the braid follow the folds.
+Keep loose cloth clear of both knees through Walk and Run. Shorten or secure front panels and place longer fabric at the sides or back. Check both profiles at full stride. If the knees push a panel forward or catch its trim, correct the cut before tuning the solver.
+
+For a required long front, constrain the sewn edge and let the cloth fold locally and settle after contact. Give both corners and the center independent motion connected by fabric tension. Reject identical weights across every row or a whole hem fixed to one bone. Let the braid follow the folds.
 
 ## Drape and Movement
 
-Start a shoulder cape with the actual clasps and a center attachment if supported by its design. Leave the rest free. Fit a robe close through the waist and thighs with local clearance around the moving leg. Avoid an inflated circular collision volume. Let a belt panel hang centrally in still air. Separate left and right panels and account for the raised knee, trailing heel and adjacent plates.
+Start a shoulder cape with the actual clasps and a center attachment if supported by its design. Leave the rest free. Fit a robe close through the waist and thighs with local clearance around the moving leg. Avoid an inflated circular collision volume. Keep belt ends clear of the raised knee. Check each side panel against the trailing heel and adjacent plates.
 
 Use a coarse simulation mesh, joint lattice or baked tracks according to the target device. Keep stretching low. Gradually relax bending resistance near the hem for a soft trailing edge. Bind lining, embroidery and trim to the local folds. Keep rigid fasteners seated. Check the visible surface after interpolation, including the reverse side.
 

@@ -7,7 +7,10 @@ const digest = bytes => createHash("sha256").update(bytes).digest("hex");
 function plan(m) {
   const frames = [];
   function add(group, yaw, pitch=0, zoom=1, x=0, y=0, name="Spin", phase=0, gear=null, wind=1) {
-    frames.push({group,yaw,pitch,zoom,x,y,name,phase,gear,wind});
+    const frame = {group,yaw,pitch,zoom,x,y,name,phase,gear,wind};
+    // Action rigs use a separate still-air track instead of the numeric wind control.
+    if(m.actions?.length) frame.breeze = wind===0 && m.calm ? "still" : "clip";
+    frames.push(frame);
   }
   for(let i=0;i<24;i++) add("turn",90-i*15);
   for(const pitch of [-35,35]) for(let i=0;i<4;i++) add("tilt",90-i*90,pitch);
@@ -29,16 +32,20 @@ function plan(m) {
   }
   if(bare) for(let i=0;i<4;i++) add("disarmed",90-i*90,0,1,0,0,"Spin",0,bare);
   for(const name of ["Walk","Run","LimpLeft","LimpRight","Jump"]) {
-    if(name==="Jump" ? !m.jump : !Object.hasOwn(m.strides,name)) continue;
+    const gait=m.locomotion?.[name];
+    if(!gait && !(name==="Jump" ? m.jump : Object.hasOwn(m.strides ?? {},name))) continue;
     for(const yaw of [0,120]) for(let i=0;i<=8;i++) add(name,yaw,0,1,0,0,name,i/8);
-    // A profile can hide both corners of a tabard behind the lead leg.
+    // Match the front and both profiles so a knee pushing cloth forward is visible.
     if(name==="Walk" || name==="Run"){
-      const beats=m.contacts?.[name] ?? [0,.5,1];
+      const beats=m.contacts?.[name] ?? [0,gait?.contact ?? .5,1];
       assert(beats.length>=3 && beats[0]===0 && beats.at(-1)===1 &&
         beats.every((t,i)=>Number.isFinite(t) && (!i || t>beats[i-1])));
       for(let step=0;step<beats.length-1;step++) for(const f of [0,.25,.5,.75]){
         const phase=beats[step]+f*(beats[step+1]-beats[step]);
-        add("hem"+name,90,0,3,0,-.42,name,phase,null,0);
+        add("hem"+name,90,0,gait ? 2.25 : 3,0,gait ? -.29 : -.42,name,phase,null,0);
+        const lead = gait ? .26 : .12;
+        add("knees"+name,0,0,2,-lead,-.3,name,phase,null,0);
+        add("knees"+name,180,0,2,lead,-.3,name,phase,null,0);
         if(name==="Walk"){
           add("waist",90,0,4,0,.12,name,phase);
           add("boots",0,0,3,0,-.98,name,phase);
@@ -113,7 +120,7 @@ async function capture(){
           window.mode=f.group==="handClay"?"clay":["neutral","clay"].includes(f.group)?f.group:null;
           if(window.last!==f.name) stage.select(f.name,0,false);
           window.last=f.name;
-          stage.draw({...f,height:.4,length:1,speed:1,playing:false},0);
+          stage.draw({...f,height:.4,length:1,stride:1,speed:1,playing:false},0);
           return document.querySelector("canvas").toDataURL();
         },f);
         const bytes=Buffer.from(data.split(",")[1],"base64");

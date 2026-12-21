@@ -21,7 +21,13 @@ For Limp, specify the affected side and severity. Shorten its loaded phase and a
 
 Test both empty and equipped gestures through their transitions. Check thumb opposition, finger bends, soft pad contact and wrist continuity without glow. Keep an intentional grip steady. Validate the rig’s articulation with a separate flex exercise.
 
-Review every loose panel through alternating knee lifts and a stop in still air. Require local bending and a free edge that changes shape. Check both sleeve drapes, front and rear panels, hems and trim. Watch each layer settle under gravity. Use fitted folds around a joint where the fabric is tight.
+Review every loose panel through alternating knee lifts and a stop in still air. Check both sleeves, hems and trim for local bending and a free edge that changes shape. Watch each layer settle under gravity. Fitted cloth can crease with the joint.
+
+## Keep Hanging Fabric Clear of the Knees
+
+For each outfit, review full Walk and Run cycles from the front and both sides. Check both knees at peak lift and through the forward swing, including frames between keys and the longest supported stride. Start with wind off, then repeat with supported wind settings. Watch for side panels swinging across the front.
+
+Reject a loose hem, sash or tabard that either knee catches, kicks forward or pushes into a bulge, even without clipping. Keep the approved stride. Shorten, secure or move the offending fabric and replay the same frames on the export and in the player. Record the side, phase and worst view. If the user requires a long front, preserve the design and check for local folding, release and settling.
 
 ## Check Hand Clearance Through Every Gait
 
