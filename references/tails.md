@@ -28,14 +28,23 @@ Inspect the intact join in close-up with outer layers hidden and with each outfi
 
 Measure width and depth at the body, at the garment edge and at closely spaced sections through the first bend. Compare them with the shaft beyond it. Start at the attachment so a narrow opening cannot hide a pinch. Repeat at both swing extremes and the center crossing.
 
+## Cut and Stitch Each Opening
+
+Start with the undergarments. In each layer the tail passes through, cut a smooth, rounded opening to fit the cross section and angle of the tail at that layer. Leave room for the full swing without exposing a gap. Keep the broad root intact. A tail poking through solid fabric or a painted circle leaves the garment unfinished.
+
+Turn the edge under or bind it with a narrow strip. Sew a complete line of visible stitches around the opening, including the underside. Match the thread, spacing and finish to the garment's other seams. Keep the hem and thread with their garment when swapping outfits. Check the finished edge with the tail temporarily hidden, then restore it to judge the fit.
+
+Let the opening flex with the tail base. Blend that motion into the surrounding cloth toward the pelvis and legs. Keep the thread attached to the same points on the hem through skinning, corrective shapes and cloth simulation. If a lifted thigh pulls the lower edge into a point, adjust the local weights or constraints. Preserve the tail's swing and the garment's natural drape.
+
 ## Check the Profile and Clothing
 
-Record two separate observations for **each tail** on the reopened export. Both require a `pass` in the tail review and the corresponding inspection. A decreasing diameter can still hide a hump. Fabric can clear the skin while bunching around the opening.
+Record three separate observations for **each tail** on the reopened export. Each requires a `pass` in the tail review and the corresponding inspection. If no garment crosses a tail, describe the exposed root and confirm which layers clear it in the two clothing checks.
 
 1. **Root profile (`root_profile`).** In true side view, trace the exposed outline from the back across the attachment and through the first bend. Repeat with each layer fitted. Follow the approved curve and its direction through the join. Reject an unintended hump, hollow, step or kink. Preserve the character's natural curvature and any intentional crest.
-2. **Garment fit (`garment_fit`).** Compare the exposed root, the base layer, each garment and the assembled outfit from the side, rear and three-quarter views. Check the full opening for fabric gathered into a lump, a raised rim, pinching, gaping or clipping. Refit the opening and spread tension across nearby fabric while preserving the waistband and intended folds. If no garment crosses the root, record that observation.
+2. **Garment fit (`garment_fit`).** Compare the exposed root, the base layer, each garment and the assembled outfit from the side, rear and three-quarter views. Check the full opening for fabric gathered into a lump, a bulky rim, pinching, gaping or clipping. Refit the opening and spread tension across nearby fabric while preserving the waistband and intended folds.
+3. **Stitched opening (`stitched_opening`).** Inspect the cut edge in clay and trace the stitches in paint from behind and below. Save close-ups of the full perimeter, lifting or hiding outer layers as needed. Reject raw or jagged edges, missing sections of stitching, floating thread and stitches that slide across the fabric. For animated exports, record how the opening follows the tail base through the most demanding pose in each garment.
 
-When the user marks a contour, match the camera, pose, phase and scale using unchanged landmarks. State which edge of the mark you used. [Measure the local profile](tools.md#measure-an-attachment) against the guide and include an adjacent section that should stay unchanged. Record the peak deviation and its location. Set tolerances from the reference resolution and line thickness. Keep matching before and after close-ups. Fix the underlying shape with the layers hidden, then refit the clothes and repeat both checks.
+When the user marks a contour, match the camera, pose, phase and scale using unchanged landmarks. State which edge of the mark you used. [Measure the local profile](tools.md#measure-an-attachment) against the guide and include an adjacent section that should stay unchanged. Record the peak deviation and its location. Set tolerances from the reference resolution and line thickness. Keep matching before and after close-ups. Fix the underlying shape with the layers hidden, then refit the clothes and repeat all three checks.
 
 ## Verify the Moving Tail
 
@@ -43,4 +52,6 @@ Anchor the base to the pelvis or corresponding body segment. Drive the swing fro
 
 For each repeating gait, sample a complete cycle on the exported skin, including both strides and the loop boundary. Track the signed lateral position of the tip relative to the pelvis and the direction of travel. Record both extremes and the timing of turns at the base, middle and tip. Require the tip to travel to both sides. Whole-body drift, a rigid sweep and a tip moving entirely on one side can all look like sway in profile. Document intentional asymmetry or a constrained pose from the brief.
 
-Replay each delivered clip from behind, above and in profile. Pause at opposite swing extremes, the center crossing, maximum flexion and landing. Repeat [both opening checks](#check-the-profile-and-clothing) on the moving skin and clothing after simulation, including frames between keys, transitions and the loop seam. Watch the fabric settle after a reversal. Save the worst view, clip, phase, layer and settings. Recheck the taper, centered ridge, embedded spine roots, legs, ground and self-contact. Repeat after optimization. A visible hump, bunching, crease, gap, sliding pattern or detached spine blocks approval regardless of the silhouette score.
+Replay each delivered clip from behind, above, below and in profile. Pause at opposite swing extremes, the center crossing, maximum flexion, high steps and landing. Repeat [all three checks](#check-the-profile-and-clothing) on the moving skin and clothing after simulation, including frames between keys, transitions and the loop seam.
+
+Follow the lower hem through a reversal and watch the fabric settle. Sample the sewn band against the moving tail around the full opening. Check for skin poking through, stitches slipping or stretching apart, and cloth dragged by a thigh or the tail tip. Record the sample count, any crossings and the worst view, clip, phase, layer and settings. Recheck the taper, centered ridge, embedded spine roots, legs, ground and self-contact. Repeat after optimization. Any visible defect blocks approval regardless of the silhouette score.

@@ -16,7 +16,7 @@ When the user asks broadly for new 2D character images or references, generate t
 Before generating, track each applicable item separately. Start with the approved design and prioritize the five anatomy references.
 
 1. Hero design for identity.
-2. Neutral barefoot A-pose in minimal fitted opaque clothing, front, right profile and rear. For adult male humanoids, default to a bare torso and bare feet in all three construction views. Use only the Dragonborn's opaque, natural oatmeal linen braies with a mid-thigh cut, folded waistband, short front drawstring and stitched hems. Add a fitted tail opening only for characters with tails.
+2. Neutral barefoot A-pose in minimal fitted opaque clothing, front, right profile and rear. For adult male humanoids, default to a bare torso and bare feet in all three construction views. Use only the Dragonborn's opaque, natural oatmeal linen braies with a mid-thigh cut, folded waistband, short front drawstring and stitched hems. Where a tail passes through the cloth, show a fitted cutout with visible stitching around the entire edge.
 3. Dedicated bare hand close-ups.
 4. Dedicated bare foot close-ups including soles.
 5. Styled portrait in front, profile, three-quarter and rear views.
@@ -48,7 +48,7 @@ For a complete build, preserve or create the hero design. Then create four compa
 
 Use the Character Forge guide `references/tails.md`. Paint one consistent pose from front, rear, right, left, above, below and three-quarter cameras. Show the widest section growing out of the body, a smooth taper and any dorsal ridge centered through every bend. Continue the skin pattern through the attachment. Preserve intentional anatomical exceptions. Lock the bends, individual spines and tip. Register the three opposing pairs and fix conflicts before modeling. Freeze paintings and masks for the strict above-95% test on every angle.
 
-Include a true side close-up that shows the back flowing into the first bend without an unintended hump, dip or kink. Show the same join from behind and at three-quarter view. Check the base layer and each outfit separately. Redraw any bunched fabric, raised ring or pinched opening before using the art to fit the model.
+Include a true side close-up that shows the back flowing into the first bend without an unintended hump, dip or kink. Show the same join from behind, below and at three-quarter view. For the base layer and each outfit, draw a rounded opening cut to fit the tail. Show the turned or bound hem and follow the stitches all the way underneath. Redraw any bunched fabric, bulky ring or pinched opening before using the art to fit the model.
 
 ## Require Separate Hand and Foot Sheets
 

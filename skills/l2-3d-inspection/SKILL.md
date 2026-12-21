@@ -53,6 +53,8 @@ Use `$l2-character-hair` to compare the saved versions. Trace major locks throug
 
 Follow Character Forge `references/tails.md`. Require a separate consistent seven-view sheet before sculpting each tail. Use registered paint and clay captures for all seven and every additional matched angle. Keep correcting the mesh and rechecking every export until each view exceeds 95% silhouette IoU. Check the widest section at the body, smooth taper and centered dorsal ridge against the approved anatomy. Inspect the intact join in close-up for a crease or break in the skin pattern, in clay and paint. Repeat in motion at both extremes of the side-to-side swing, the center crossing and maximum flexion. Check clothing and ground clearance.
 
+Check the root profile, garment fit and stitched opening separately for each tail. Inspect the fitted cutout in each layer from behind and below. Trace the stitches around the entire hem. Reject unfinished edges, bunching, gaps and clipping. In motion, confirm the hem follows the tail base and the thread stays on the fabric, especially when a thigh lifts. If no clothing crosses the root, record that observation.
+
 ## Verify Each Hand and Foot
 
 Before modeling, compare opposing 2D views of each pose on a fixed, landmark-registered canvas. Use `scripts/reference_masks.py --opposing` in the suite and follow `references/quality.md`. Preserve originals, masks, scale, centerline and registration evidence. Resolve conflicts in the source art before fitting. Never shift individual parts to clear a failed score.

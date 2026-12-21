@@ -109,7 +109,9 @@ For each tail, create a [dedicated, consistent seven-view reference set](referen
 
 Build the broadest section at the body, taper smoothly toward the tip and keep any dorsal ridge centered along the bends. [Blend the attachment](references/tails.md#blend-the-attachment) so the skin and its surface pattern flow through the join. Preserve intentional exceptions in the approved anatomy.
 
-Require [two separate checks at each tail opening](references/tails.md#check-the-profile-and-clothing). Trace a smooth side profile from the body through the first bend, free of unintended humps or dips. Check that the underlayer and each outfit lie smoothly around the opening without bunching or a raised rim. Repeat both checks [in motion](references/tails.md#verify-the-moving-tail), including side-to-side follow-through during locomotion. Repair either defect before approval even when taper, clearance and silhouette scores pass.
+Give every garment the tail passes through a [fitted cutout with a stitched hem](references/tails.md#cut-and-stitch-each-opening), starting with the undergarments. Match the opening to the tail base and carry the stitching all the way around, including underneath.
+
+Check the [root profile, garment fit and stitched opening](references/tails.md#check-the-profile-and-clothing) separately. Trace a smooth side profile from the body through the first bend, free of unintended humps or dips. Keep the fabric flat around the opening without bunching or a bulky rim. Repeat [in motion](references/tails.md#verify-the-moving-tail). The hem should flex with the tail base and the stitches should stay attached to the fabric through each swing. Repair visible defects even when taper, clearance and silhouette scores pass.
 
 ## Give the Face and Each Hand a Separate Review
 

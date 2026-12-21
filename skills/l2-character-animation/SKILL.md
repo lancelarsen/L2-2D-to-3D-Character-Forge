@@ -33,12 +33,13 @@ Follow the Forge guide in `references/tails.md`. Anchor the root to the pelvis o
 
 Measure the exported tail tip relative to the pelvis across a complete gait cycle. Record left and right extrema and the timing of reversals. Require travel to both sides unless the design calls for a constrained or asymmetric motion. Inspect the back, overhead and side views through the loop. Keep the widest section at the body, the taper smooth and any dorsal ridge centered. Repair visible seams, rolling spines, sliding scales and clipping before delivery.
 
-Check each exported join in clay and paint at rest and throughout every clip and transition. Pause at both swing extremes, the center crossing, maximum flexion and landing. Inspect the evaluated skin and cloth between keys. Record two independent results for each tail.
+Check each exported join in clay and paint at rest and throughout every clip and transition. Pause at both swing extremes, the center crossing, maximum flexion, high steps and landing. Inspect the evaluated skin and cloth between keys. Record three independent results for each tail. If no clothing crosses the root, document that in both clothing checks.
 
 - **Root profile.** Trace the side outline from the back through the first bend, with the root exposed and dressed. Reject a hump, dip or sudden change of slope even when the width tapers correctly.
-- **Garment fit.** Check the underlayer and each outfit from the side, rear and three-quarter views. Reject bunching, a raised rim or pinching even when nothing clips. Check that the fabric settles after the tail reverses.
+- **Garment fit.** Check the underlayer and each outfit from the side, rear and three-quarter views. Reject bunching, a bulky rim or pinching even when nothing clips. Check that the fabric settles after the tail reverses.
+- **Stitched opening.** Every layer the tail passes through needs a fitted cutout stitched all the way around. Watch from behind and below as the hem flexes with the tail base. The stitches must stay on the same fabric through each swing. Sample the full band for crossings and record the results. Fix any sliding thread, gaping or sharp pull from a raised thigh.
 
-Save the worst frame, camera, layer and motion settings. Fix the underlying shape, weights or cloth fit and repeat both checks on the full export and optimized player before approval.
+Save the worst frame, camera, layer and motion settings. Fix the underlying shape, weights or cloth fit and repeat all three checks on the full export and optimized player before approval.
 
 ## Verify the Visible Bend
 

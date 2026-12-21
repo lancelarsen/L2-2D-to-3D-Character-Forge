@@ -4,7 +4,7 @@ Keep the approved still model and its camera study intact. Animate a separate co
 
 For layered costumes, read [Cloth in Motion](cloth.md). Preserve the same anchors, gait clock and leg clearance when adding wind or jump tracks.
 
-For each tail, [check the moving attachment](tails.md#verify-the-moving-tail) in every clip and transition. Record separate results for a smooth side profile and the fit of each garment around the opening. Repeat after export with the actual playback settings.
+For each tail, [check the moving attachment](tails.md#verify-the-moving-tail) in every clip and transition. Record separate results for the side profile, garment fit and stitched opening. Watch from below as the hem follows the tail base through leg lifts and reversals. Check that each stitch stays on the fabric. Repeat after export with the actual playback settings.
 
 ## Protect the Rig at Long Strides
 

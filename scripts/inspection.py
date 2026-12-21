@@ -224,8 +224,14 @@ TAIL_JOIN_CHECKS = {
     ),
     "garment_fit": (
         "Inspect each layer at the tail opening from the side, rear and three-quarter views. "
-        "Check for bunching, a raised rim, pinching or gaps at rest and through any delivered motion. "
+        "Check for bunching, a bulky rim, pinching or gaps at rest and through any delivered motion. "
         "Identify the layers checked or confirm that none crosses the root."
+    ),
+    "stitched_opening": (
+        "Trace the fitted cutout and stitches around the entire hem of each layer, including the "
+        "underside. In animated exports, check that the opening follows the tail base, the stitches "
+        "stay sewn to the cloth and the fabric settles without pulling or clipping. Record the "
+        "worst view and motion phase if applicable, or confirm no garment crosses this tail."
     ),
 }
 TAIL_CHECKS = {

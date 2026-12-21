@@ -9,6 +9,8 @@ Build or reuse one complete body before fitting any outfit. Save it independentl
 
 Define each slot, owner, mount frame, rest transform, allowed items and empty state. Record what stays visible when an item is removed. Separate the body, costume, fasteners, removable gear and optional effects. Complete hidden surfaces before allowing removal.
 
+Give every garment the tail passes through its own fitted cutout with a stitched hem. Keep the hem and thread with that garment during swaps. Check the underside with each layer alone and in the full outfit. When animated, the hem should flex with the tail base without snagging the next layer.
+
 Use an empty-handed construction reference for anatomy and a separate equipment study for scale, front, edge, reverse and grip. Build detachable gear independently. Keep magical effects separate from the mesh, including the glow, trail and light spill. Verify clean empty palms, then restore the equipped pose and check contact against the action art.
 
 ## Verify the Base Before Advancing

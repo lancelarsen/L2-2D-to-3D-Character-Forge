@@ -4,7 +4,7 @@ A robe can look right in the front view and still pass through a boot on the nex
 
 ## Find What Holds Each Piece
 
-For a tailed character, [check the profile and clothing](tails.md#check-the-profile-and-clothing) where each layer meets the tail. Inspect the fabric around the full opening at rest, at the limits of the swing and as the cloth settles.
+For a tailed character, [cut and stitch the opening](tails.md#cut-and-stitch-each-opening) in every layer the tail passes through. Let the hem flex with the tail base and bind the thread to the fabric. [Inspect the entire edge](tails.md#check-the-profile-and-clothing), especially underneath, at rest, at the limits of the swing and as the cloth settles.
 
 Inventory **every textile** in the dressed model, including the front and rear tabs between the legs, side panels, sleeves, hanging ribbons, wraps, lining, sashes and narrow decorative strips. Give each independently moving piece a name. Record material weight, fastening, free area, collision neighbors, trim, movement test and fallback. Keep the inventory with the model so an omitted panel is visible at review.
 

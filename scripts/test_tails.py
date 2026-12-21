@@ -38,14 +38,14 @@ class TailTests(unittest.TestCase):
                     self.assertTrue(any(k + "/" in f and "silhouette" in f for f in result["flags"]))
                     t.im.save(path)
 
-    def test_perfect_masks_still_need_profile_and_clothing_reviews(self):
+    def test_perfect_masks_still_need_profile_fit_and_stitching_reviews(self):
         report = self.study().report()
         self.assertEqual(report["minimum_iou"], 1)
         checks = {k: {"decision": "pass", "observed": f"Verified {k} on the reopened tail study."}
                   for k in report["checks"]}
         notes = {"review_id": report["review_id"], "checks": checks}
         faces.verify(report, notes)
-        for key in ("root_profile", "garment_fit"):
+        for key in ("root_profile", "garment_fit", "stitched_opening"):
             with self.subTest(key=key):
                 original = checks.pop(key)
                 with self.assertRaisesRegex(ValueError, "Inspection IDs changed"):
@@ -67,12 +67,14 @@ class TailTests(unittest.TestCase):
         notes = {k: {"decision": "pass", "observed": f"Checked the installed model at {k}."}
                  for k in audit.cases}
         self.assertEqual(inspection.findings(audit.cases, notes), [])
-        for key in ("tail/Tail1/root_profile", "tail/Tail2/garment_fit"):
+        required = ("tail/Tail1/root_profile", "tail/Tail2/garment_fit",
+                    "tail/Tail1/stitched_opening", "tail/Tail2/stitched_opening")
+        for key in required:
             notes[key].update(decision="inferred", resolution="The opening was hidden by the outer coat.")
         issues = inspection.findings(audit.cases, notes)
-        self.assertEqual(len(issues), 2)
-        self.assertTrue(any("tail/Tail1/root_profile" in issue for issue in issues))
-        self.assertTrue(any("tail/Tail2/garment_fit" in issue for issue in issues))
+        self.assertEqual(len(issues), len(required))
+        for key in required:
+            self.assertTrue(any(key in issue for issue in issues), key)
 
     def test_no_unmeasured_view_or_tip_crop(self):
         t = self.study()
