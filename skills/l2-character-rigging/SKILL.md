@@ -47,9 +47,15 @@ Hide the hairstyle and inspect head turns, nods and tilts from both sides and be
 
 Start with a verified neutral portrait. Compare it with the skinned rest pose in the same seven cameras. Keep each globe seated through gaze changes. Sample supported blinks, brow poses, jaw opening and expressions independently, together and between keys. Check lid closure, iris alignment, lips, teeth, hair, markings and attachments at extremes and after returning to neutral. Repeat on the exported rig. Distinguish static likeness from tested motion.
 
+## Bind Removable Hair and Beards
+
+Use `$l2-character-hair` and the Forge guide `references/hair-contact.md` for moving locks. Bind the verified resting shape to a separate set of guides in head or jaw space. Keep skin, brows, lashes, body weights and approved expression controls unchanged. Match the weights across split boundaries and carry ridges, lining and wisps with their parent curl. Blend influence by smooth 3D distance near steep neck and shoulder contours. Check the skinned surface for folds between keys even when guide lengths pass.
+
+Keep stable layer IDs on every rigid and skinned part in the saved model. Importers can place skinned mesh nodes outside their original group. Verify that each switch reaches every part and keeps any shared guides available. Compare the uncovered face before and after binding on every variant.
+
 ## Verify Each Hand and Foot
 
-Before modeling, compare opposing 2D views of each pose on a fixed, landmark-registered canvas. Use `scripts/reference_masks.py --opposing` in the suite and follow `references/quality.md`. Preserve originals, masks, scale, centerline and registration evidence. Resolve conflicts in the source art before fitting. Never shift individual parts to clear a failed score.
+Compare opposing drawings of the same pose on one landmark-registered canvas. Use `scripts/reference_masks.py --opposing` and the controlling reference guidance in `references/quality.md`. Preserve originals, masks, registration and raw discrepancies. Follow the user's chosen close-ups for shape, even when the stance must change. Keep wrist and ankle placement, proportions and ground contact under review. See `references/hands.md` for conflicting poses. Never shift individual parts in a capture to clear a failed score.
 
 Require **at most 2% silhouette error for the bare head, under 3% for the styled face and under 5% for each other part**. Aim for 2% on the body and styled face, and 3% on hair, beard, each hand, each foot and every individual finger and toe. Check every matched angle, side and pose separately in paint and clay. Never average away a failure. Measure individual digits with gaps intact. Inspect skin for mottling, seams and baked shadows from above, below and both sides. Resolve visual defects, likeness, digit separation and ground contact before clothing or rigging.
 

@@ -13,7 +13,7 @@ For a build reference, use `$l2-character-anatomy` to mark the crown, chin, shou
 
 When the user asks broadly for new 2D character images or references, generate the complete set even without a 3D request. For example, “make new images for our original wizard” uses the existing design and calls for all nine references below. Honor a narrower list, count, scene, edit, prompt or interview. If the user names several sheets, include every one.
 
-Before generating, track each applicable item separately. Start with the approved design and prioritize the five anatomy references.
+Before generating, track every applicable role. When the user asks to start over, recover the original identity and their explicit design choices. Exclude the discarded batch from generation inputs. A style reference contributes only the named feature. For example, carry the linen cut across characters without copying the donor's anatomy.
 
 1. Hero design for identity.
 2. Neutral barefoot A-pose in minimal fitted opaque clothing, front, right profile and rear. For adult male humanoids, default to a bare torso and bare feet in all three construction views. Use only the Dragonborn's opaque, natural oatmeal linen braies with a mid-thigh cut, folded waistband, short front drawstring and stitched hems. Where a tail passes through the cloth, show a fitted cutout with visible stitching around the entire edge.
@@ -46,7 +46,7 @@ Honor explicit requests for a different count or format. Once the design is sett
 
 ## Plan the Reference Set
 
-For a complete build, preserve or create the hero design. Then create four companion sheets covering neutral construction, clothing and armor, equipment and effects, and signature poses. Use separate close-ups for faces, hands, appendages and occluded surfaces. Reuse approved sources. For a single sheet or prompt, stay within the requested scope.
+For a full set, use the nine roles above and follow "Account for All Nine Roles" in the Forge guide `references/reference-set.md`. Check the actual files with `python -B scripts/reference_set.py sheets.json`. A successful file check still requires opening every sheet and checking its views. Keep the original outfit and each later outfit on the same base. Give long hair and beards a still-air profile showing the full fall against the shoulders, back and chest.
 
 ## Require a Separate Sheet for Each Tail
 
@@ -58,18 +58,18 @@ Include a true side close-up that shows the back flowing into the first bend wit
 
 Supply an isolated silhouette for every planned face, hand and foot angle, including both edges and the signature gesture. Preserve scale, wrist or ankle landmarks, joint positions and visible gaps across turns of a pose. Separate contact shadows from anatomy. Check opposing views against each other before modeling.
 
-Before modeling, compare opposing 2D views of each pose on a fixed, landmark-registered canvas. Use `scripts/reference_masks.py --opposing` in the suite and follow `references/quality.md`. Preserve originals, masks, scale, centerline and registration evidence. Resolve conflicts in the source art before fitting. Never shift individual parts to clear a failed score.
+Compare opposing drawings of the same pose on one landmark-registered canvas. Use `scripts/reference_masks.py --opposing` and the controlling reference guidance in `references/quality.md`. Preserve originals, masks, registration and raw discrepancies. Follow the user's chosen close-ups for shape, even when the stance must change. Keep wrist and ankle placement, proportions and ground contact under review. See `references/hands.md` for conflicting poses. Never shift individual parts in a capture to clear a failed score.
 
 Require **at most 2% silhouette error for the bare head, under 3% for the styled face and under 5% for each other part**. Aim for 2% on the body and styled face, and 3% on hair, beard, each hand, each foot and every individual finger and toe. Check every matched angle, side and pose separately in paint and clay. Never average away a failure. Measure individual digits with gaps intact. Inspect skin for mottling, seams and baked shadows from above, below and both sides. Resolve visual defects, likeness, digit separation and ground contact before clothing or rigging.
 
 For every full build, create or reuse two separate, high-resolution 2D references before modeling. Save a dedicated hand sheet and a dedicated foot sheet with the neutral body study. A full-body crop, action pose, glove or boot study cannot replace either sheet. Adapt to the species and record any genuinely absent structures.
 
-- **Hands.** Show the bare wrist through every fingertip at matching scale from palm, back and edge. Include the thumb web, knuckle arc, pads, nails and joint creases. Add each distinct grip or gesture with effects and props hidden and restored.
-- **Feet.** Show bare ankles, heels, arches, toe pads and tips from front, true side, rear, above and sole. Keep the standing views on one baseline. Include the underside and show toe spread under load. Keep footwear separate.
+- **Hands.** Show the bare wrist through every fingertip at matching scale from palm, back, both edges and turns toward palm and back. Include the thumb web, knuckle arc, pads, nails and joint creases. Add each distinct grip or gesture with effects and props hidden and restored.
+- **Feet.** Show bare ankles, heels, arches, toe pads and tips from front, rear, both true sides, above, sole and three-quarter. Keep the standing views on one baseline. Show toe spread under load. Keep footwear separate.
 
 Keep the hand and foot studies usable for the same accuracy review as the face. Record which side each drawing shows and mark the neutral and task poses separately. Include a scale reference, clear outlines and exposed joint landmarks. Preserve the art at native resolution. Identify mirrored or inferred views before modeling. For each side, hand off the approved references for the seven-view review in `references/hands.md`.
 
-Count the digits and claws on each side in every unobstructed view. Check thumb side, finger and toe order, attachment points, claw direction, handedness and ground contact against the approved body. Account for hidden digits in profile. Regenerate conflicting views before sculpting. Save the accepted images and side assignments in the brief. Compare both sides of the neutral sculpt and the posed export with these references.
+Count the digits and claws on each side in every unobstructed view. Check thumb side, finger and toe order, attachment points, claw direction, handedness and ground contact against the approved body. Account for hidden digits in profile. Correct errors in new art. For existing art record which compatible views govern each feature and preserve disputed originals. Save the accepted images and side assignments in the brief. Compare both sides of the neutral sculpt and the posed export with these references.
 
 ## Preserve Facial Identity
 

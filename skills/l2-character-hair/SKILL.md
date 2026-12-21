@@ -1,6 +1,6 @@
 ---
 name: l2-character-hair
-description: Design, sculpt, compare or repair 3D character hair, curls, beards, moustaches, brows and manes from 2D studies or older models. Use when locks look fused, striped, flat, lumpy or tubular, when hair loses shape in clay, or when matching a previous character's hair quality.
+description: Design, sculpt, compare, simulate or repair 3D character hair, curls, beards, moustaches, brows and manes. Use for floating locks, gravity, resting contact, hair physics, wind, collisions, curl recovery and matching earlier models or 2D studies.
 ---
 
 # Character Hair
@@ -10,6 +10,12 @@ Before fitting 3D hair or a beard on a new or rebuilt face, verify the separate 
 Reuse a verified unchanged head for hairstyle swaps. Preserve its `bare_review_id` in the styled plan. Recheck both states on the final export. A focused style comparison or repair can stay scoped without granting full head approval.
 
 Start with the actual saved model. For a comparison, find the requested earlier export, identify both versions and render matched close-ups. Reuse verified captures from those exports when available. Separate visible findings from suspected causes. Confirm the cause in the source or isolated geometry. Show the evidence and stop before editing either model. For a build or repair, save a baseline and keep the approved face, body, hairstyle and length.
+
+## Preserve the Approved Head
+
+For a rebuild from an earlier technique, compare the actual earlier and current exports in the same side, rear and three-quarter cameras. Identify the cross-section, path, taper, crossings and finer ridges that made the earlier locks work. Transfer that method to the approved drawings. A hat can conceal the earlier crown. Label the inferred part and verify it from current art.
+
+If the portrait and construction drawings show different arrangements, compare their registered hair masks before fitting. Keep distinct approved styles on a single protected head. Record the reference, full length and close-ups for each. Fit the beard alone and check the mouth and jaw. Fit the hair alone and check the ears and nape. Inspect both together and remove both again. Preserve brows and lashes with the approved face. Use the buffer and capture checks in Character Forge's `references/hair-contact.md` when the face must stay unchanged.
 
 ## Establish the Hairline and Flow
 
@@ -43,10 +49,43 @@ Reopen the export. Pair paint and plain matte clay from each camera. Turn off co
 
 For a rigged asset test head turns, tilt and the most extreme pose with and without removable headwear. Look for sliding roots, shoulder penetration and clipping through the jaw, collar or back.
 
+Compare close-up and full-length masks at the registered resolution. Check the beard separately, including cheek tufts and moustache forks. Keep the raw result where an ear, temple or lip in the drawing extends beyond the locked face. A comparison restricted to shared anatomy can explain a conflict. Only the original mask supplies the full score.
+
+## Hair Physics
+
+Keep the approved still model and work on a separate copy. Record scale, rest curves, root frames, visible lock groups, the bare review ID and both removable layers. Preserve the face, skin, brows and scalp. Bind fine strands, lining and ridges to the lock they follow. Keep the hair and beard independently removable and test all four combinations.
+
+### Establish the Resting Drape
+
+Start with wind off. Identify which inner locks should bear on the shoulders and back and which beard sections should touch the chest. Include the outer surface of any outfit. A curl can bridge a hollow or swing free below a contact. Keep those breaks, the thickness of the hair and the natural lift at the ends. Leave room for deliberate styling, short locks and a body that slopes away.
+
+Fit the hanging mass under gravity with the scalp and jaw attachments fixed. Test support and penetration separately. A floating lock can clear a collider and still fail. Do not treat the old sculpt as the equilibrium until it passes. Inspect both profiles, obliques and the underside in color and clay. Check whether a dark opening is air or shadow on the lining.
+
+Before fitting, mark several upper, middle and lower support regions on the model. Record the units, collision thickness and acceptable separation for the scale. Measure the inner surface against the matching body surface in 3D, excluding buried roots. For a life-size human, start with about 1 to 3 mm of clearance at intended contacts. Inspect the area between samples as well. A single touching vertex cannot establish support along the whole lock. Reject sustained unsupported gaps, flattened curls and penetration. Save the neutral fit and repeat the same measurements on the exported model after wind and motion die away, without a reset.
+
+If the drawing holds a heavy lock away from its support and natural drape takes priority, keep the original registration, masks and full error scores. Identify the exact conflicting region and show the side views before and after. Judge that contact by the measured fit, silhouette flow and recovery. Keep the normal limits on every unaffected region and view. Report an exceeded reference limit as an exception, never as a numeric pass. Recheck contact whenever the support surface changes.
+
+For a measured repair, follow `references/hair-contact.md` in Character Forge. Use `scripts/hair_contact.py` on registered clearance grids for each layer and style. Check the actual visible locks and the lining. Ease penetrating tips out locally before drawing the rest closer. Preserve volume along the outer crests. Quantify contact area and row coverage so a single touching strand cannot hide an unsupported mass.
+
+### Simulate the Locks
+
+Use the fixed time steps, inertia, damping, gravity, wind and contact handling in Character Forge's `references/cloth.md`. Simulate short chains or narrow strips along the major locks. Pin the roots in scalp or jaw space. Constrain segment lengths and restore each lock's original bends and twist. Use the verified hanging shape for recovery and let contacts release and reform. Ease stiffness toward the ends so adjacent curls can lag and settle independently. Keep the crown stable, the moustache subtle and the heavier beard slower than loose hair. Adjust for the actual style.
+
+Test against the jaw, neck, shoulders, chest, back and any fitted clothing or headwear. Distinguish buried roots and intentional overlaps from new penetration. Keep free tips clear, preserve front-to-back order at crossings and check the visible surface after skinning. Correct the binding, contacts or stiffness if curls stretch, flatten or cut through the body. Leave the approved anatomy alone.
+
+A closed rest mesh and stable guides can still hide folded triangles in motion. Check area, edge stretch and triangle orientation on the deformed surface at peaks and reversals. Compare in the local attachment frame and inspect flagged faces to distinguish a real fold from a rotating lock. Near a steep shoulder or neck edge, blend contact weights by distance in 3D. Abrupt changes from one depth sample to the next can pull adjacent vertices in opposite directions.
+
+### Verify Motion and Recovery
+
+1. Test calm air, a disturbance, wind from both sides at multiple strengths, reversal and release. Include starts, stops, turns and tilts supported by the rig. Inspect side, rear, underside and three-quarter views at peak motion and between keys. Separate a camera orbit from a moving head.
+2. Measure root drift in the attachment frame, segment stretch, tip travel, attachment clearance, residual motion and settling time. Declare units, tolerances, the tested force range and sampling rate. Check independent response down and across locks. Reject rigid swings, runaway stretch, visible clipping, sliding roots or persistent drift. Test natural recovery without forcing the final frame back to rest.
+3. Reopen the delivered file. Verify the uncovered face against the approved base and repeat the separate hair and beard checks below at rest and after settling. Use the original masks and cameras. Judge a moving pose against a matching reference when available. Keep testing and repairing until every applicable view and motion check passes.
+4. Verify hide and restore, pause, restart and loop boundaries where supported. Distinguish live simulation from baked motion and test each delivered path. Report frame cost, collision coverage, visual exceptions and untested devices or poses. Preserve the still model as a fallback.
+
 ## Decide Whether It Passes
 
 - Use `scripts/reference_masks.py` on registered isolated masks. Compare opposing 2D references with `--opposing` only when they show the same projected region and occlusion. Label different hairstyles, covered surfaces and unmatched views as visual comparisons. A head crop includes other anatomy.
-- Measure **hair and beard separately** against their approved references. Aim for 3% silhouette error and require **under 5%** for each comparable view in paint and clay. Exactly 5% fails. Report individual errors, the worst view and missing evidence. Keep the suite's stricter face checks.
+- Measure **hair and beard separately** against their approved references. Aim for 3% silhouette error and require **under 5%** for each comparable view in paint and clay. Exactly 5% fails. Record any [resting drape exception](#establish-the-resting-drape) separately. Report individual errors, the worst view and missing evidence. Keep the suite's stricter face checks.
 - Run `python scripts/mesh_integrity.py model.glb` on the saved export. Require watertight solids, zero open edges, zero degenerate triangles and consistent face winding. Inspect attachments, self-intersections and outward normals separately.
 - A passing outline and closed mesh can still hide a lost curl. Reject visible failures in the part, flow, overlap, roots, tips or paint. For repair work, fix the first failed layer and repeat the same views before adding clothing. For review work, name what to preserve and show the strongest failure in paint and clay.
 

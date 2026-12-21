@@ -1,4 +1,4 @@
 interface:
   display_name: "L2 Character Hair"
-  short_description: "Build and compare 3D hair, beards and curls"
+  short_description: "Sculpt, simulate and verify 3D hair and beards"
   default_prompt: "Use $l2-character-hair to compare the current hair and beard with the original in paint and clay and explain what changed."

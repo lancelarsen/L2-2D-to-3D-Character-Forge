@@ -5,6 +5,12 @@ description: Coordinate a multi-view 2D-to-3D character or creature build or rev
 
 # L2 2D to 3D Character Forge
 
+## Restart a Rejected Head
+
+If a user requests a fresh sculpt, preserve the rejected export as a benchmark. Start a separate lineage from an anatomical base and record its provenance. Transfer only explicitly protected features. Freeze the front and profile masters, camera scale and feature measurements before fitting. Keep derived construction guides separate from independent painted evidence.
+
+Prioritize the rejected angle in each iteration and compare the approved angle and protected features alongside it. Complete at least ten distinct reviewed geometry changes on the new lineage. Repeat until each requested view passes its own target and the clay passes visual review. Hold paint and hair until then. A passing automated report cannot overrule a visible defect.
+
 ## Match the Bare Head First
 
 **The approved hair-free 2D study sets the identity.** When a user flags a head mismatch, make likeness the first priority. Put the artwork beside the uncovered sculpt at the same scale, [check that the drawings agree](references/faces.md#check-the-head-drawings-against-each-other) and isolate the head review from the body. Even a perfect outline score leaves the eyes, expression and facial planes to verify.
@@ -19,7 +25,7 @@ For a full character reconstruction or broad refit, follow the Forge guide in `r
 
 ## Choose the Work
 
-For broad requests for new 2D character images, follow [Character Design](skills/l2-character-design/SKILL.md#choose-the-scope-and-check-delivery) through the complete nine-part reference set. Show the styled portrait and a [matching study without hair](references/faces.md#head-without-hair) alongside the construction, hand and foot studies. Respect narrower requests.
+For broad requests for new 2D character images, follow [Character Design](skills/l2-character-design/SKILL.md#choose-the-scope-and-check-delivery) through the [complete nine-part inventory](references/reference-set.md#account-for-all-nine-roles). Verify actual files and views. Include the minimal linen construction sheet, separate hands and feet, the styled portrait and a [matching study without hair](references/faces.md#head-without-hair). A fresh start keeps the approved identity and explicit design choices while excluding the rejected batch. Respect narrower requests.
 
 For character or creature design interviews, start with [Character Design](skills/l2-character-design/SKILL.md). Automatically show eight numbered image variations for each open visual choice before asking one question in chat. Carry the selected design into the next round.
 
@@ -30,7 +36,7 @@ Start from the latest approved asset. Identify the requested deliverable and rea
 | [Character Design](skills/l2-character-design/SKILL.md) | `$l2-character-design` | Create or correct a 2D three-view turnaround, reusable art prompt or model brief for consistent 3D references. |
 | [Model Reconstruction](skills/l2-model-reconstruction/SKILL.md) | `$l2-model-reconstruction` | Build or refine a static editable 3D model from multiple drawings or photos. |
 | [Character Anatomy](skills/l2-character-anatomy/SKILL.md) | `$l2-character-anatomy` | Check body proportions, joint centers and surface detail against the reference and the exported model. |
-| [Character Hair](skills/l2-character-hair/SKILL.md) | `$l2-character-hair` | Sculpt or compare hair, beards and manes, including attachment, flow, layering and tips in clay and paint. |
+| [Character Hair](skills/l2-character-hair/SKILL.md) | `$l2-character-hair` | Sculpt, swap, simulate and compare hair, beards and manes. Check the roots, resting drape and recovery after motion. |
 | [Character Rigging](skills/l2-character-rigging/SKILL.md) | `$l2-character-rigging` | Fit or repair skeletons, skin weights, joints, foot pivots and rigid armor on an existing character. |
 | [Character Animation](skills/l2-character-animation/SKILL.md) | `$l2-character-animation` | Create, retime or repair character motion, including Walk, Run, Limp, Jump, stride controls, foot planting and gait transitions. |
 | [Cloth Physics](skills/l2-cloth-physics/SKILL.md) | `$l2-cloth-physics` | Fit and simulate cloth, capes, robes, belts, sashes or layered garments. |
@@ -40,7 +46,9 @@ Start from the latest approved asset. Identify the requested deliverable and rea
 
 Use [Character Anatomy](skills/l2-character-anatomy/SKILL.md) to set proportions during construction, check surface landmarks before rigging, inspect deformations after rigging and repeat the checks on the delivered model. Keep a [measurement plan and evidence](references/anatomy.md) for the same export. For a local repair, verify the affected region and the features that must stay fixed.
 
-For visible hair, beards or manes, use [Character Hair](skills/l2-character-hair/SKILL.md) during reference review, reconstruction and inspection. Follow the same locks from root to tip in clay and paint before fitting clothing or headwear.
+For visible hair, beards or manes, use [Character Hair](skills/l2-character-hair/SKILL.md) from reference review through export. Preserve the verified bare head. Review the anatomy in the approved underlayer, then fit the style as removable parts. Test bare, hair alone, beard alone and both. Check [contact at rest](references/hair-contact.md) before clothing. When motion is requested, use the cloth solver principles for individual locks and verify the return to rest.
+
+Keep the current stage open when the user says to pass it before moving on. Correct and remeasure the weakest view with protected features alongside it. A successful local repair, supporting contact or a documented drawing conflict cannot clear a failed reference limit. Report the raw failure and hold dependent work until it is resolved or the user changes the requirement.
 
 For a prompt, stop after design. For a static asset, start at reconstruction, inspect and deliver. For a gait repair on a supplied rig, inspect the failing frame first, then check rigging and animation. Only revisit cloth or equipment affected by the change. Skip unavailable or irrelevant stages and identify concrete blockers.
 
@@ -133,7 +141,7 @@ Use [Hands from Reference to Motion](references/hands.md) for every hand. Build 
 
 [Check each finger in isolation](references/hands.md#check-each-finger-in-isolation). Measure thickness across the joints and between them in neutral and in action. Overlap can hide a collapsed finger even when every whole-hand silhouette passes. A pinch blocks delivery.
 
-Before modeling, compare opposing 2D views of each pose on a fixed, landmark-registered canvas. Use `scripts/reference_masks.py --opposing` in the suite and follow `references/quality.md`. Preserve originals, masks, scale, centerline and registration evidence. Resolve conflicts in the source art before fitting. Never shift individual parts to clear a failed score.
+Compare opposing drawings of the same pose on one landmark-registered canvas. Use `scripts/reference_masks.py --opposing` and the controlling reference guidance in `references/quality.md`. Preserve originals, masks, registration and raw discrepancies. Follow the user's chosen close-ups for shape, even when the stance must change. Keep wrist and ankle placement, proportions and ground contact under review. See `references/hands.md` for conflicting poses. Never shift individual parts in a capture to clear a failed score.
 
 Require **at most 2% silhouette error for the bare head, under 3% for the styled face and under 5% for each other part**. Aim for 2% on the body and styled face, and 3% on hair, beard, each hand, each foot and every individual finger and toe. Check every matched angle, side and pose separately in paint and clay. Never average away a failure. Measure individual digits with gaps intact. Inspect skin for mottling, seams and baked shadows from above, below and both sides. Resolve visual defects, likeness, digit separation and ground contact before clothing or rigging.
 
@@ -184,6 +192,8 @@ After the geometry and swaps pass, bake the changed model at final quality. Reus
 Reopen the saved resource in the target engine. Repeat the full AI inspection on fresh final captures, outfit changes and relevant motion checks. Confirm scale, axes, pivot, shading, UVs, texture resolution, normals, part tags and attachment behavior survived export. Inspect both detail and normal viewing distances. When delivering a build, [check the exported asset](references/tools.md#verify-the-delivered-model) against the reviewed resource. Report desktop and device evidence separately.
 
 Deliver the editable sculpt, reference mapping, runtime model, required materials, and a visual comparison. Include dimensions, mesh statistics, supported swaps, checks performed, deviations and inferred areas. Prefer a native Godot scene or mesh plus dependencies for custom shaders. When a portable model is needed, supply a GLB with compatible materials and named parts and verify its import. Keep the creation source available for the next revision.
+
+For a dark mark, mottling or a suspected gap, [separate skin color from shape](references/quality.md#separate-skin-color-from-shape). Check shaded paint, unlit color and clay at the reported angle. Verify the surface owner before moving any vertices.
 
 ## Rig and Verify Character Motion
 

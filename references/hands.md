@@ -66,6 +66,18 @@ Use [named camera views](tools.md#prepare-the-study) for each hand. Save matchin
 
 Inspect the saved mesh again at normal play distance and at the highest supported zoom, with any reduced detail or compression enabled. Repair a failed shape or gesture in the editable master. Repeat the same views and exercise before approving.
 
+## Resolve a Conflicting Stance
+
+Check neutral close-ups against one another as well as against the turnaround. Compare the same side and articulation at fixed scale. Mirror an opposing orthographic pair once. A flexed palm, extended back of the hand, loaded sole and curled toes can describe different poses. Keep the measured disagreements and record which views supply shape, depth, markings and placement. Use the [reference consistency test](quality.md#check-reference-consistency-before-modeling) only on matching projections.
+
+When the user gives the close-ups priority, fit one neutral shape per side from the compatible studies. The spread palm controls finger spacing and a true edge controls thickness. Use the sole for the footprint and toe gaps, the front for spread under load and the outer side for heel and arch depth. Keep the turnaround for overall proportions and joint placement. Adjust stance through the joints where authorized, preserve segment lengths and recheck the wrist, ankle, floor and whole-body views. Save the revised neutral pose for later outfits. Keep the rejected outlines and their original scores.
+
+Inspect top, sole and angled clay views for a thin bridge between neighboring toes. Check finger webs, pad depth and nail orientation with adjacent digits hidden and restored. Measure each digit in a fixed window with the empty space beside it intact. Check position, surface direction and shading across wrist and ankle joins. If a baseline lacks coverage, retain the warning and verify the recovered regions directly against the drawing.
+
+### Wizard Reference Decision
+
+For the original wizard, the user chose the separate hand and foot studies for neutral shape even if the stance changed. The linen views disagreed by 23.07% on the left hand, 8.77% on the right hand and 27.20% and 22.83% on the left and right feet. Even the close-ups changed pose. The spread palm and true edge controlled the hand. The sole, front and outer side controlled the foot. Opposite views with bent fingers, changed toe spread or a hidden heel informed surface detail. Keep these decisions with this wizard unless the user changes them. Establish the controlling views afresh on other characters.
+
 ## Verify Hands and Feet Like Faces
 
 Apply the [same per-angle silhouette check](faces.md#check-every-matched-silhouette) to each side and pose. Every matched hand and foot view must exceed 95% IoU in both paint and clay. Treat a profile or casting pose at or below 95% as an open defect. Repair it, recapture all angles and verify the exact exports. Show all values and the weakest view. Keep independent feature, contact and movement checks.

@@ -25,6 +25,12 @@ Place a selector above the original artwork and the current model beneath it. Li
 
 Show controls only for supported features. Use a steady side view for locomotion with a moving floor. Keep playback rate independent of stride length. Preserve equipment, effect and cloth settings during camera changes. Verify pause, seek, loop, gait switching, link restoration and loading failures. Check fallback playback without live physics.
 
+## Review Hair and Beard Variants
+
+Pair each arrangement with its own art. Keep separate hair and beard controls when the asset supports them. Include the caps, lining, wisps and facial hair, even when skinned nodes are outside their original groups. Test all four combinations on each style. The uncovered face must match across styles. Restore both layers and compare the original frame after changing camera, style, paint and clay.
+
+Keep the normal Spin entry for the gallery. For a focused drape comparison, open a steady side view in still air at a scale that shows the nape, chest, back and tips. Distinguish live wind, saved clip playback, camera rotation and immediate reset. Check natural settling after switching to still air without resetting. Verify embedded geometry, alternate layer data and clip times against the actual delivery. Test desktop and narrow layouts in the browser. Report separate physical device evidence where available.
+
 ## Release
 
 Check the saved viewer at high zoom. Inspect both hands with effects and equipment hidden where supported, then restore them. In Walk and Run, turn off wind and watch both knees from the front and both sides through a full stride. Flag hanging fabric that catches or bows forward with each step. Check that loose pieces, lining and trim flex. Confirm the fallback preserves visible folds and a complete grip.

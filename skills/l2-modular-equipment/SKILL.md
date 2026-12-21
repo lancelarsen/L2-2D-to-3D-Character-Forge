@@ -31,6 +31,10 @@ Seat paired gems in matching shallow settings, mirrored along the surface normal
 
 Check the thumb web, pad contacts and bends of each digit with the item hidden, then restored. Review the inside of the grip and the empty palm from both sides. A hovering effect needs a visible gap, while a handle needs physical contact. Keep the wrist and cuff clear. Let any loose ribbon, tassel or sash flex at its attachment and along its free length.
 
+## Check Hair Against Equipment
+
+For a hat, collar, cape or shoulder piece, identify the locks that need to lift, tuck or rest on the new surface. Keep the approved skull, jaw and torso fixed. Fit any equipment-specific hair arrangement to the same attachment frame. Test hair alone, beard alone, both and neither with the item on and off. Verify the original free shape returns when the item is removed. For moving hair repeat the contact and release checks in Character Forge's `references/hair-contact.md`.
+
 ## Exercise Every State
 
 Load the saved body alone. Equip an outfit, change to each available alternative and remove all outfit layers. Compare the restored body with its original front, profile and rear views. Look for holes, missing hair or limbs, stray trim and baked clothing shadows. Check each item, empty slots, full kit and saved presets on Spin and each supported motion. Switch equipment while moving and paused. Verify state survives camera changes and that hiding one item leaves unrelated garments intact. Check swinging props against feet, terrain and cloth. Return a slot map, compatible variants, attachment transforms and failing configurations.

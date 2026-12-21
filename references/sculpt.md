@@ -44,6 +44,8 @@ Bind the artwork to the surface using an atlas, UVs, vertex data or a combinatio
 
 Check geometry with plain materials and check markings separately in diffuse or neutral light. Inspect the actual shader in motion. Match local material colors without copying fixed studio highlights into every viewing angle. Confirm fine lines remain readable after mipmapping and import. Keep the editable paint sources with the sculpt.
 
+If the skin looks mottled or a dark line resembles a gap, [compare the same region in three finishes](quality.md#separate-skin-color-from-shape). Hide the covering layers. Use nearby clean skin as the paint control and the last approved surface as the shape control. Preserve authored normals through import and update bounds for any edited GLB attributes.
+
 ## Prevent Repeat Work
 
 Build the preview from the same geometry used by the final bake. Test difficult parts together at full density. For a new Godot sculpt, expose `sculpt()` and `bake(samples)` returning an indexed `ArrayMesh`. Make zero samples skip ambient visibility only. Keep vertex order, normals, materials, UVs, tags and all geometry identical. For existing projects check the bake code before using this shortcut.

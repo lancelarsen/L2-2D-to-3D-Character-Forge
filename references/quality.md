@@ -14,6 +14,12 @@ For an exported view omit `--opposing` and compare the reference mask to each re
 
 Run this pass on every revision, including a material-only edit. Keep reports private. Finish the existing [inspection](inspection.md) and reference measurements as well.
 
+### Choose the Controlling Reference
+
+When a pair disagrees, first check scale, mirroring, camera, stance, occlusion and whether both images show the same styling. With the strict 5% per-view limit, a 10% disagreement already rules out one common projected mask. A 23% disagreement means at least 11.5% error on one side. Apply this bound only to the same isolated silhouette seen from opposing orthographic cameras. Use `scripts/head_consistency.py` for the inclusive bare-head limit.
+
+Retain the source images and raw results. Record the controlling reference for each disputed region, who selected it and why. Follow an existing user decision, including [priority for hand and foot close-ups](hands.md#resolve-a-conflicting-stance). Resolve a genuine drawing error at its source when authorized. If two approved drawings show different hair arrangements, preserve each as a named variant on one head. Keep both scores with their own references. Never use the better score from a different variant, pose or crop to clear a failed view.
+
 ## Check Mesh Integrity and Hidden Surfaces
 
 Run `python scripts/mesh_integrity.py model.glb > integrity.json` with NumPy and trimesh installed. Save the file hash and results for each exported mesh. Any failed solid blocks approval. Report these four checks separately.
@@ -31,9 +37,24 @@ Reproduce the reported camera on the exact export. Compare paint, clay and the i
 
 Assign each silhouette sample to the visible part with a depth or part mask before moving vertices. Keep covered anatomy anchored to its verified shape. Hair can define the profile beyond the back, just as a beard can hide the chest. Never pull the underlying torso out to meet either outline. Fit the covering mesh independently. Reopen the export, hide and restore each layer, compare the same sections and retest neighboring surfaces and all four checks.
 
+### Separate Skin Color From Shape
+
+At a suspected chest slit, mottled shoulder or stretched back, first reproduce the reported angle and save a clean control nearby. Capture the same frame in shaded paint, unlit base color and matte clay without textures or normal maps. Inspect with a moving light, shadows off and the hair, beard and wardrobe hidden individually. Compare the part IDs, depth, alpha, normals and wireframe before deciding on a fix.
+
+| Observation | What to Check and Repair |
+| --- | --- |
+| The mark remains in unlit color | Inspect texture projection, vertex color, UV boundaries and baked shadows. Restore skin from clean nearby samples. Preserve deliberate age, markings and color variation. |
+| Only the lit surface shows the mark | Isolate shadowing, roughness, tangents and normal interpolation. Compare authored normals with the ones the player imports. |
+| The mark survives in clay | Cut a section across it. Check for a fold, deeply pinched crease, interpenetration or a true boundary. Inspect from the reverse side. |
+| The torso spikes when the hair is hidden | Compare the skin to the last clean torso. Restore the covered region, then fit the visible lock to the correct surface. |
+
+After a paint or normal repair, compare positions and triangle indices to the prior version. Check the newly exposed chest, jaw and nape under both light directions. When editing a GLB, refresh any declared accessor bounds for every changed stream, including vertex colors in their stored component units. Validate the final GLB and any separate layer files, then rebuild the viewer and verify the embedded data. Repeat the affected captures after any change to the export.
+
 ### Check Hair and Beard Shape
 
 Follow [Character Hair](../skills/l2-character-hair/SKILL.md#compare-the-saved-result) for each visible hairstyle, mane and beard. A whole-head crop can include the skull, face and neck. Use separate masks for hair and beard. Inspect the internal shapes in clay even when both outlines pass. Record a missing curl, exposed root, abrupt seam or fused group of tips as a visual failure.
+
+Measure the matching close-up and the complete visible length separately, including the ends. Compare original masks at their registered resolution. Show misses along the locked face or ears even when an additional comparison on shared anatomy looks better. If motion or a fit correction changes the profile, use the [rest and release checks](hair-contact.md) to separate a drape conflict from a regression. Keep contact, likeness and raw reference decisions separate. An exception stays visible in the release summary and cannot turn a failed numerical check into a pass.
 
 ## Capture the Export
 

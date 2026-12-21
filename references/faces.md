@@ -24,6 +24,8 @@ Attach the approved styled 2D portrait as the identity source and generate a sep
 
 Show both drawings side by side. Compare the eye line, nose, visible mouth, ears, permanent attachments and neck at the same scale. Correct the construction drawing if shared features drift. For a jaw hidden by a beard, label the new design as inferred, check that it agrees across the four views and record which drawing now governs it. Add the opposite profile or a low angle if a root is still hidden. Keep unsupported details out of measured errors. Repeat for every visible head.
 
+If hair and skin share one sculpt, expose or reconstruct the continuous scalp, ears, lips, jaw, throat and nape. Compare those surfaces with the independent construction drawing before restoring any removable style. Where the two drawings disagree on a visible eye, nose, expression or age cue, retain the approved identity and correct the construction study. Keep the same head across style variants.
+
 ## Check the Head Drawings Against Each Other
 
 Before sculpting, check whether one rigid head could produce the supplied views. Start with the approved art. Record the scale, pose, camera direction, origin and tracing uncertainty. Align to stable anatomy such as the crown and eye line. Keep the same neck cutoff and include the complete ears, horns and other permanent features. For level orthographic front and rear views, trace separate grayscale masks at one scale and run the following command from the Forge folder.
@@ -34,7 +36,9 @@ python scripts/head_consistency.py front.png rear.png --offset 0 0 --uncertainty
 
 The tool mirrors the rear mask, then applies the measured pixel offset to the right and down. It keeps the full extents of both masks. Choose the uncertainty from the precision of the outlines before reading the result. The example allows one pixel on either side of each trace. Supply grayscale masks with white foreground and black background. Use the same command on a second pair of isolated outlines to locate a conflict in an appendage.
 
-The two opposite projections should share a silhouette. At least one view must miss by half the Jaccard distance between their masks or more. The conservative bound counts only pixels that still disagree after allowing for uncertain edges, divided by twice the largest possible union. Exit 1 means the bound exceeds the 2% target. Exit 0 leaves the likeness review open. Exit 2 indicates invalid input. This test assumes equal scale, pose and orthographic cameras. For perspective, changed expression or uncertain yaw, report the limitation and compare common landmarks instead.
+Use the project's per-view outline target. For 99% overlap, add `--min-iou 99` to the command. The default is 98%. The two opposite projections should share a silhouette. At least one view must miss by half the Jaccard distance between the masks or more. Subtract that lower bound on error from 100% to get the highest overlap the weaker view could reach. The report gives this ceiling for both the exact traces and the chosen uncertainty. Keep both values with the original masks.
+
+Exit 1 means the drawings conflict even after the stated uncertainty. Exit 0 leaves the visual and feature checks open. Exit 2 indicates invalid input. The conservative bound counts pixels that must still disagree and divides by twice the largest possible union. This test assumes equal scale, pose and orthographic cameras. For perspective, changed expression or uncertain yaw, report the limitation and compare common landmarks instead.
 
 When views conflict, check registration and tracing first. Show where the drawings disagree and identify which view controls each disputed feature. Preserve the approved original. For an exact match, resolve the construction drawing with the user before approving the model. Continue independent repairs and label the disputed fit provisional. Keep the same mesh and fixed cameras throughout. Never turn a horn separately for a particular camera, hide an ear, warp the reference or average away a failed view.
 
@@ -164,6 +168,8 @@ For the Godot review, put a `portrait_reviews` map in the study alongside `anato
 ```
 
 The final review repeats each check against the saved asset before writing the viewer. A preview can still be inspected during construction. For another renderer, run the file verification command directly on the exported model.
+
+When the face must remain unchanged, follow [Keep the Face Fixed](hair-contact.md#keep-the-face-fixed). Compare the protected base data and repeat matching bare and styled captures on each export. Keep a true baseline, including any missing patches. Report newly visible skin against the reference directly. A wider shot that includes edited curls can legitimately change even when the head detail stays identical.
 
 ## Preserve Likeness Through Motion
 

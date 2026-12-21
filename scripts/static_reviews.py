@@ -5,7 +5,6 @@ import json
 from pathlib import Path
 
 from PIL import Image
-
 from reference_masks import LIMITS, TAIL_ANGLES, TAIL_PAIRS, compare
 
 MINIMUM = 10
@@ -54,6 +53,17 @@ def plan(root):
     if data["hair"]:
         for view in VIEWS:
             require(checks.get("hair-" + view) == "hair", f"Missing hair-{view}")
+    # Leave signed legacy inventories intact. New plans declare the layers
+    # independently, including a beard on a head without scalp hair.
+    if "beard" in data:
+        require(isinstance(data["beard"], bool), "Specify whether a beard is present")
+        if data["beard"]:
+            for view in ("front", "profile"):
+                require(checks.get("beard-" + view) == "beard", f"Missing beard-{view}")
+        for name, kind in checks.items():
+            if kind == "beard" or name.startswith("beard-"):
+                require(data["beard"] and kind == "beard",
+                        f"Check the beard declaration and mask kind for {name}")
     # Existing tailless plans can omit tails. A partial or undeclared tail is never sufficient.
     tails = data.get("tails", 0)
     require(type(tails) is int and tails >= 0, "Specify a nonnegative tail count")
@@ -110,7 +120,7 @@ def assess(root):
         critique = tuple(notes[k].strip() for k in NOTES)
         require(all(critique) and critique not in critiques, f"{folder}: missing or copied critique")
         critiques.add(critique)
-    result = dict(revisions=i, minimum=MINIMUM, model=model, action="continue critique")
+    result = {"revisions": i, "minimum": MINIMUM, "model": model, "action": "continue critique"}
     if i < MINIMUM:
         return result
     scores, failures = {}, []
@@ -163,8 +173,8 @@ def main():
             require(args.fingerprint.isdecimal(), "Use a numbered folder")
             folder = args.root / args.fingerprint
             model, images = evidence(folder)
-            print(json.dumps(dict(registration=plan(args.root)[1], model=model, images=images,
-                                  masks={p.stem: digest(p) for p in (folder / "masks").glob("*.png")}),
+            print(json.dumps({"registration": plan(args.root)[1], "model": model, "images": images,
+                                  "masks": {p.stem: digest(p) for p in (folder / "masks").glob("*.png")}},
                              indent=2))
             return
         result = assess(args.root)

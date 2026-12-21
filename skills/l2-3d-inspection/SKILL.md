@@ -5,13 +5,25 @@ description: Audit 3D assets and animated exports for reference mismatches, symm
 
 # 3D Inspection
 
-Start a reported head mismatch with the approved uncovered artwork beside the uncovered model. For fixed opposing orthographic views, run the Forge check in `scripts/head_consistency.py` before fitting. Follow “Check the Head Drawings Against Each Other” in `references/faces.md`. Keep conflicting views visible and report each angle separately.
+## Reject False Likeness Passes
+
+Compare same-scale artwork, prior clay and candidate clay at full size. Inspect the nasal wing and nostril arch, eyelid contact, cheek plane and inner ear in profile and an intermediate rotation. Check both sides under a second light. Record specific defects, edits, regressions and remaining gaps per revision. Reopen the exported mesh for final verification.
+
+Report silhouette overlap separately for each camera. Also measure independent internal landmarks, feature curves and protected-region drift against frozen references. Identify inferred depth or curvature when no measured 3D reference exists. Never translate outline overlap into a percentage of facial likeness. Reject a visibly wrong result even when numerical tests pass.
+
+Start a reported head mismatch with the approved uncovered artwork beside the uncovered model. For fixed opposing orthographic views, run Forge's `scripts/head_consistency.py` with the project's outline target before fitting. Use `--min-iou 99` for 99%. Follow "Check the Head Drawings Against Each Other" in `references/faces.md`. Keep conflicting views visible. Report the ceiling for the drawings separately from each measured model overlap. Recheck local contours at native resolution and under magnification. A clean silhouette can hide a pinched rim or a mouth seam that opens at a slight turn.
 
 For full builds, broad refits and face reconstructions, generate or recover a separate 2D head study without hair or beard. Confirm the face agrees with the approved styled portrait. Check the bare model directly against the four hair-free drawings. Follow Character Forge’s `references/faces.md` and run `scripts/bare_head.py` after at least ten dedicated head revisions. Require at least 98% silhouette overlap per matched angle in paint and clay, local feature checks and visual likeness before styling. Recheck the export with hair hidden and restored. Keep narrower diagnostics scoped.
 
 Run `$l2-character-anatomy` on the exact export. Recheck each proportion, paired surface landmark and bend independently in clay, paint and any supported motion. A symmetric silhouette can hide missing relief on both sides. Follow the Forge guide in `references/anatomy.md`.
 
 Freeze the approved reference, prior export, cameras, units and lighting. Respect review-only requests. Otherwise repair defects in their editable source and recapture the same evidence. Distinguish measured failures, visual judgments and hidden surfaces inferred from other views.
+
+## Verify Facial Contact and Mask Boundaries
+
+Check the exported head for self-intersections at the mouth, eyelids and ear roots. A watertight mesh can still cross itself. Record the tested mesh, locations, pair count and test exclusions, including coplanar or adjacent triangles. Compare against the neutral base when a crossing appears. Check both the visible contour and vertex displacement inside approved regions.
+
+When a painted detail extends beyond skin, report outline overlap against both the original mask and the documented skin estimate. Compare the affected area separately and show intermediate angles. Do not treat an inferred guide as independent likeness evidence.
 
 ## Verify the Base Before Advancing
 
@@ -28,6 +40,8 @@ For a character with interchangeable clothes, reload the saved body without any 
 Run `python scripts/mesh_integrity.py model.glb` from the suite on every saved export. Require a watertight mesh, zero open edges, zero degenerate triangles and consistent face winding for every solid. Check the close-up in paint and clay with covering parts hidden and restored. A closed mesh can still have a spike. Fit each visible contour only to the part that creates it. See `references/quality.md` in the suite.
 
 Compare every comparable reference in paint and clay. Report per-view silhouette and landmark errors and identify the worst region. Inspect a full rotation, intermediate angles, underside and close-ups. Compare local mirrored shapes in neutral pose, including boots, soles, buckles, armor decoration, engraving, insets and attachment positions. Mask intentional asymmetry explicitly. Inspect normals, seams, UVs, material IDs, flicker, dark projection artifacts and lost detail.
+
+For suspected gaps or mottling, reproduce the reported angle and use "Separate Skin Color From Shape" in `references/quality.md`. Inspect lit, unlit and clay passes with each covering part hidden. Save raw counts per solid, including nonmanifold edges. Check outward normals and visible intersections separately. Validate all changed GLB streams, including vertex color bounds, and recheck the exact viewer asset.
 
 ## Inspect Every Attachment
 
@@ -49,6 +63,8 @@ Before handoff, rigging or the first outfit, run `python scripts/face_check.py p
 
 Use `$l2-character-hair` to compare the saved versions. Trace major locks through both profiles, rear turns, crown and undercuts in clay and paint. Check roots, crossings, gaps and tips. Report hair and beard separately. A passing head outline cannot clear a lost curl or a visible seam.
 
+Compare isolated head details and full-length masks per style. Test hair alone, beard alone, both and neither. Use `references/hair-contact.md` to verify the protected face and to check the visible locks against the chest and back. Measure support separately from penetration at rest and after release without a reset. Record any disagreement with the original full profile even when contact passes. Report an unresolved score under its own view and layer.
+
 ## Verify Each Tail
 
 Follow Character Forge `references/tails.md`. Require a separate consistent seven-view sheet before sculpting each tail. Use registered paint and clay captures for all seven and every additional matched angle. Keep correcting the mesh and rechecking every export until each view exceeds 95% silhouette IoU. Check the widest section at the body, smooth taper and centered dorsal ridge against the approved anatomy. Inspect the intact join in close-up for a crease or break in the skin pattern, in clay and paint. Repeat in motion at both extremes of the side-to-side swing, the center crossing and maximum flexion. Check clothing and ground clearance.
@@ -59,7 +75,7 @@ Check the root profile, garment fit and stitched opening separately for each tai
 
 Check length, thickness and claw separation independently of outline overlap. Turn the casting hand edge-on with the effects off. Isolate each digit and inspect both sides of each bend for sudden thinning. Compare each planted foot in true profile and from below, including heel, arch, ankle, toe pads and the angle of every claw. Keep an approved foot unchanged during later leg and texture passes.
 
-Before modeling, compare opposing 2D views of each pose on a fixed, landmark-registered canvas. Use `scripts/reference_masks.py --opposing` in the suite and follow `references/quality.md`. Preserve originals, masks, scale, centerline and registration evidence. Resolve conflicts in the source art before fitting. Never shift individual parts to clear a failed score.
+Compare opposing drawings of the same pose on one landmark-registered canvas. Use `scripts/reference_masks.py --opposing` and the controlling reference guidance in `references/quality.md`. Preserve originals, masks, registration and raw discrepancies. Follow the user's chosen close-ups for shape, even when the stance must change. Keep wrist and ankle placement, proportions and ground contact under review. See `references/hands.md` for conflicting poses. Never shift individual parts in a capture to clear a failed score.
 
 Require **at most 2% silhouette error for the bare head, under 3% for the styled face and under 5% for each other part**. Aim for 2% on the body and styled face, and 3% on hair, beard, each hand, each foot and every individual finger and toe. Check every matched angle, side and pose separately in paint and clay. Never average away a failure. Measure individual digits with gaps intact. Inspect skin for mottling, seams and baked shadows from above, below and both sides. Resolve visual defects, likeness, digit separation and ground contact before clothing or rigging.
 

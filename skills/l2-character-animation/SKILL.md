@@ -61,6 +61,10 @@ Save the worst frame, camera, layer and motion settings. Fix the underlying shap
 
 Track each kneecap and other visible hinge landmarks against their own pivots using `scripts/joint_landmarks.py` and `references/rigging.md`. Sample the evaluated skin after all solvers through support, swing, peak flexion, landing, transitions and the full control range. A sliding cap must move relative to both adjacent segments. Check the opposite crease and preserve the approved limb lengths. Repeat on the optimized playback asset.
 
+## Verify Hair and Beard Motion
+
+When long locks are simulated, use `$l2-character-hair` and the Forge guide `references/hair-contact.md`. Start in still air. Save the fitted rest pose, isolate an impulse on each layer, reverse the wind and release it. Measure the return without a reset or a forced final key. Inspect independently moving tips, root drift and surface folds between samples in the delivered clips and live simulation. Test supported head turns, tilts, gait starts and stops. Label wind on a stationary body separately from character motion. A camera orbit only changes the view.
+
 ## Verify Playback
 
 Keep playback rate independent of stride distance. Fit locked hips and fixed limb lengths before adjusting the floor. Measure each planted contact in ground space and aim for drift below 2% of foot length. Sample intermediate slider values, both limp sides, slow playback, pause, scrubbing, switching and the loop seam. Retest the exported player and report the worst phase, units and unresolved contacts.

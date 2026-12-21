@@ -50,6 +50,35 @@ class HeadConsistencyTests(unittest.TestCase):
         self.assertEqual(result["status"], "conflict")
         self.assertEqual(result["disagreement_percent"], 100)
 
+    def test_project_target_preserves_the_evidence(self):
+        b = self.a.copy()
+        ImageDraw.Draw(b).rectangle((51, 12, 51, 61), fill=255)
+        ImageOps.mirror(b).save(self.rear)
+        default = check(self.front, self.rear)
+        strict = check(self.front, self.rear, min_iou=99)
+        self.assertEqual(default["status"], "review")
+        self.assertEqual(strict["status"], "conflict")
+        self.assertEqual(strict["target_percent"], 1)
+        self.assertEqual(strict["disagreement_percent"], default["disagreement_percent"])
+        self.assertAlmostEqual(strict["exact_trace_worst_view_iou_ceiling_percent"], 100 - 50 / 41)
+        tolerance = check(self.front, self.rear, uncertainty=1, min_iou=99)
+        self.assertEqual(tolerance["status"], "review")
+        self.assertEqual(tolerance["minimum_iou_percent"], 99)
+        self.assertEqual(tolerance["conservative_worst_view_iou_ceiling_percent"], 100)
+
+    def test_fractional_threshold_is_inclusive(self):
+        b = self.a.copy()
+        ImageDraw.Draw(b).rectangle((11, 12, 11, 61), fill=0)
+        ImageOps.mirror(b).save(self.rear)
+        self.assertEqual(check(self.front, self.rear, min_iou=98.75)["status"], "review")
+        self.assertEqual(check(self.front, self.rear, min_iou=98.751)["status"], "conflict")
+
+    def test_invalid_project_targets(self):
+        ImageOps.mirror(self.a).save(self.rear)
+        for value in [0, -1, 101, True, "99", float("nan"), float("inf")]:
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                check(self.front, self.rear, min_iou=value)
+
     def test_bad_inputs(self):
         for bad in (Image.new("L", self.a.size), Image.new("L", self.a.size, 255),
                     self.a.convert("RGB"), self.a.resize((99, 80))):

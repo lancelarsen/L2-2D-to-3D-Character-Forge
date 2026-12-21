@@ -5,6 +5,14 @@ description: Build or refine a static editable 3D model from multiple drawings o
 
 # Model Reconstruction
 
+## Build the Profile in Clay
+
+For opposing orthographic head drawings, run Forge's `scripts/head_consistency.py` with the project's per-view outline target before fitting. Use `--min-iou 99` for 99%. Preserve the master pair and identify conflicting landmarks in the secondary views. Check the nostril rim and mouth seam in both projections and at an intermediate angle. Keep the surface continuous where an edit meets a protected region.
+
+For a side-profile rebuild, fit the skull and jaw against the profile while constraining widths from the front. Use anatomical topology with eyeballs under wrapping lids, recessed nostrils with a rim, continuous cheek planes and a pinna with a recessed bowl and raised folds. Check between the master angles under raking light before adding detail.
+
+Save a baseline and measure the protected region in registered coordinates. Show changes in the approved view after every edit. If repeated local adjustments introduce pinching, replace the underlying surface or topology before further fitting. Keep geometric detail independent of pigment and custom shading.
+
 For full builds, broad refits and face reconstructions, generate or recover a separate 2D head study without hair or beard. Confirm the face agrees with the approved styled portrait. Check the bare model directly against the four hair-free drawings. Follow Character Forge’s `references/faces.md` and run `scripts/bare_head.py` after at least ten dedicated head revisions. Require at least 98% silhouette overlap per matched angle in paint and clay, local feature checks and visual likeness before styling. Recheck the export with hair hidden and restored. Keep narrower diagnostics scoped.
 
 Use `$l2-character-anatomy` to record the approved proportions and local surface landmarks during construction. Check them again on the neutral base before rigging. Compare side-lit clay and paint so a correct outline cannot hide missing relief. Follow the Forge guide in `references/anatomy.md`.
@@ -16,6 +24,14 @@ Inventory the supplied views and preserve the originals. Record scale, axes, sup
 Use the neutral construction view for proportions and the approved hero for identity. Start with relaxed, empty hands. Always create or reuse a separate three-view A-pose sheet in minimal, fitted, opaque clothing for each humanoid build. Keep hands empty and remove accessories and effects. Match the front, right profile and rear cameras, scale and pose on a separate sheet for each outfit.
 
 Fully model and verify the base body first, including surfaces hidden by clothing. Save it as a reusable asset. Fit the first outfit and each later outfit as separate removable layers on that same body. Hide each outfit and check all three views for holes, missing anatomy or leftover garment details. Match each corresponding limb segment in neutral 3D, then fit layers and props. Validate the neutral silhouette before reproducing the action. Record any depth inferred from posed art.
+
+## Separate Skin From Painted Details
+
+Inspect the outer eye, brow and ear at high magnification before fitting a bare head. Trace skin separately from lashes, brow hairs, jewelry and painted shadows. Keep the original art and mask alongside the revised guide. Mark inferred skin edges and check the turn between the approved cameras for ridges.
+
+For closed lips, retain the neutral mesh correspondence. If contact surfaces cross, restore their ordering and move both walls together. Check the mouth corners and the profile for daylight. Preserve approved external contours and record any change at the seam.
+
+For mottling, a dark slit or an unexpected ridge, follow "Separate Skin Color From Shape" in Character Forge's `references/quality.md`. Compare shaded paint, unlit base color and clay. Inspect part IDs and sections with the beard and hair off. Repair the first faulty layer. Reopen the export with the target player's normals and material settings.
 
 ## Verify the Base Before Advancing
 
@@ -47,7 +63,7 @@ Before handoff, rigging or the first outfit, run `python scripts/face_check.py p
 
 ## Sculpt Hair and Beards
 
-Use `$l2-character-hair` for hair, manes and facial hair. Preserve the underlying head and back. Build primary locks in clay and check the overlap, taper and depth through a turn before painting finer strands. See `references/tools.md` for the swept lock example.
+Use `$l2-character-hair` for hair, manes and facial hair. If an old sculpt fuses skin and hair, reconstruct and verify the uncovered head before adding separate locks. Preserve the approved head, chest and back. Move the covering part to fit its own contour. Build primary locks in clay and check the overlap, taper and depth through a turn before painting finer strands. See `references/tools.md` for the swept lock example and `references/hair-contact.md` for resting fit and four-state verification.
 
 ## Verify Each Tail
 
@@ -57,7 +73,7 @@ Cut a rounded opening in every layer the tail passes through, starting with the 
 
 ## Verify Each Hand and Foot
 
-Before modeling, compare opposing 2D views of each pose on a fixed, landmark-registered canvas. Use `scripts/reference_masks.py --opposing` in the suite and follow `references/quality.md`. Preserve originals, masks, scale, centerline and registration evidence. Resolve conflicts in the source art before fitting. Never shift individual parts to clear a failed score.
+Compare opposing drawings of the same pose on one landmark-registered canvas. Use `scripts/reference_masks.py --opposing` and the controlling reference guidance in `references/quality.md`. Preserve originals, masks, registration and raw discrepancies. Follow the user's chosen close-ups for shape, even when the stance must change. Keep wrist and ankle placement, proportions and ground contact under review. See `references/hands.md` for conflicting poses. Never shift individual parts in a capture to clear a failed score.
 
 Require **at most 2% silhouette error for the bare head, under 3% for the styled face and under 5% for each other part**. Aim for 2% on the body and styled face, and 3% on hair, beard, each hand, each foot and every individual finger and toe. Check every matched angle, side and pose separately in paint and clay. Never average away a failure. Measure individual digits with gaps intact. Inspect skin for mottling, seams and baked shadows from above, below and both sides. Resolve visual defects, likeness, digit separation and ground contact before clothing or rigging.
 

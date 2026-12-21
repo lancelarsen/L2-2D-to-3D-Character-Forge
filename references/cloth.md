@@ -69,6 +69,10 @@ Use this procedure only when the user or an approved design requires a long fron
 4. Start with zero wind. Let each loose piece settle under its own attachment when the body stops. Sweep the supported wind range and check a value between samples. Keep the same world direction when the camera turns.
 5. Warm up looped motion until it repeats. Compare position and velocity where the last sample meets the first. For jumps, keep both feet planted during the crouch. Let the hem lag on takeoff, rise on descent and settle after the feet land. Use the same clock for the body, cloth and ground.
 
+## Apply the Solver to Locks
+
+For hair and beards use [Character Hair](../skills/l2-character-hair/SKILL.md#hair-physics). Transfer fixed time steps, wind, damping and collision handling to individual curved guides. Fit the [resting drape](hair-contact.md) on the current support first. Keep roots seated and preserve the bend of each curl. Measure movement of the visible locks relative to the head or jaw. Repeat the resting and released measurements after any change to the support garment.
+
 ## Measure Bending and Hem Shape
 
 Test each **loose** panel in the inventory under a motion that should change its shape. Use an asymmetric knee lift or a turn and stop in still air, then a wind change when supported. Include a settled start and enough frames to see the response. A still pose or taut fitted sleeve has no minimum flutter requirement. Inspect fitted cloth for bending with the joint, local compression, seam contact and retained thickness.

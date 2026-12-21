@@ -15,6 +15,12 @@ Cut a fitted opening in every layer the tail passes through. Turn or bind the ed
 
 Compare the exposed root, underlayer and each outfit in profile, rear, low and three-quarter views. Check both swing extremes, the center crossing, high steps, landing and settling on the exported model. Watch underneath for a thigh pulling the hem into a point. Reject bunching, pinching, gaps, clipping or slipping thread even if the side profile looks clean.
 
+## Use Cloth Physics for Hair
+
+For long hair and beards, pair this skill with `$l2-character-hair`. Start with the verified hanging shape. Use short guide chains or narrow strips with fixed roots, gravity, bending resistance and damping. Preserve the curl paths and let neighboring tips lag independently. Check the actual skinned locks against the chest, back and shoulders. Test support at rest, separation during motion and natural recovery as distinct checks. Use the measured procedure in Character Forge's `references/hair-contact.md`.
+
+When a collar, cape, robe or hat changes the contact surface, repeat the fit with the item on and off. Check the new resting shape, wind reversal, motion extremes and return to calm. Preserve the original uncovered body and rest pose.
+
 ## Account for Every Textile
 
 At a layered tail opening, inspect the undergarments, trousers, robe and any hanging panel separately and together. Trace which pieces enclose the tail and which part around it. Keep the fitted opening secure while the loose panels still move. Watch from below for exposed lining, a panel cutting across the tail or trim that separates at high steps. Check wind on and off where supported.

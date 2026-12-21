@@ -26,6 +26,12 @@ For a muscular torso, check both profiles and a low three-quarter view in clay. 
 - **Trunk and attachments.** Follow the rib cage, waist, pelvis and shoulder blades in profile. Inspect the roots of tails, wings and extra limbs with the outer layers hidden. Check volume and a continuous transition at the attachment.
 - **Limbs.** Put the elbow, wrist, knee, ankle and toe pivots inside the corresponding anatomy. Find the kneecap and back crease separately. Compare calf peaks, Achilles taper, heel placement, arches and the wrist to palm transition. Reflect corresponding sections in joint-local space at rest and under matching loads. Preserve handedness and the inside and outside of each foot.
 
+## Check Uncovered Surfaces
+
+Hide the hair, beard and other coverings independently. Trace the skin from the nape into the back and from the jaw to the chest. A contour beyond the shoulder may belong to a lock. Compare depth, part IDs and cross-sections to the approved bare body before adjusting anatomy. A closed shell can still have a spike or a deeply pinched crease. Use the skin checks in Character Forge's `references/quality.md` for mottling or apparent slits.
+
+When the user selects hand and foot detail sheets, use the compatible close-ups for neutral shape and the full figure for scale and placement. Correct the stance at the joints where allowed. Check the toe gaps from above and below, finger webs edge-on and the wrist and ankle joins through a turn. See "Resolve a Conflicting Stance" in `references/hands.md`.
+
 ## Check Again as the Model Changes
 
 - **During construction** record landmark positions, ratio targets, uncertainty, acceptable ranges and the reference views before editing. Lock the approved face, hands and other identity features.
