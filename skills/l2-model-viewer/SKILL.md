@@ -43,6 +43,8 @@ Check the saved viewer at high zoom. Inspect both hands with effects and equipme
 
 Reopen the actual local viewer and compare it with the verified export. Check the rig, garment and jump tracks belong to the same revision. Reject stale bindings. For an authorized deployment, verify the target, stage only approved files, publish and reopen the live model link. Confirm asset hashes and interaction on the hosted version before clearing the pending update. Report the local path and deployment status separately.
 
+For a Site configured with `private_github`, complete every verified production update with `scripts/gallery.py --project "<project>" --site "<checkout>" --complete --deployed-commit "<full Sites source SHA>"` from Character Forge. This includes viewer-only edits. Follow `references/publishing.md` to verify the private backup and preserve pending work if the push fails.
+
 ## Keep Joint Distances Fixed
 
 Never stretch or shorten a rigid segment to reach a target. Lock each adjacent joint pair to its approved bind length on both sides throughout motion. Keep hip and shoulder sockets anchored to their parents. Disable stretch IK, animated bone scaling and independent socket translation. Allow joint rotation and shared body travel. The distance from hip to ankle can change as the knee bends, but hip to knee and knee to ankle must each stay fixed. Apply the same rule to arms, feet and other rigid chains.

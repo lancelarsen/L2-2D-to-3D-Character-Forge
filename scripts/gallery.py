@@ -19,6 +19,7 @@ from PIL import Image
 import fit
 import inspection
 import static_reviews
+import viewer_github
 
 TEMPLATE = Path(__file__).resolve().parent.parent / "assets" / "viewer"
 PREFERENCES = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex") / "l2-2d-to-3d-character-forge" / "sites.json"
@@ -46,11 +47,17 @@ def save_queue(path, items):
     Path(f.name).replace(path)
 
 
-def scheduled(project, site, complete):
+def scheduled(project, site, complete, deployed_commit=None):
     settings = binding(project)
     fit.require(settings and settings.get("after_verified_turn"), "No enabled publishing destination")
     manifest = fit.read(site / ".openai" / "hosting.json")
     fit.require(manifest["project_id"] == settings["project_id"], "Wrong Site for this project")
+    # Direct viewer edits can deploy without a queued model. Read any pending
+    # receipts after the push so a new review arriving during upload survives.
+    if complete and "private_github" in settings:
+        viewer_github.push_release(site, settings, deployed_commit)
+    elif deployed_commit is not None:
+        raise ValueError("Use --deployed-commit with --complete for a configured private GitHub backup")
     path = queue_path(project)
     pending = fit.read(path) if path.exists() else {}
     if not pending:
@@ -689,14 +696,20 @@ def main():
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--sync", action="store_true", help="Stage queued reviews for the bound Site")
     action.add_argument("--complete", action="store_true", help="Clear staged reviews only after a verified deployment")
+    parser.add_argument("--deployed-commit", help="Verified Site source SHA for a private GitHub backup")
     args = parser.parse_args()
+    if args.deployed_commit is not None and (not args.complete or args.binding):
+        parser.error("--deployed-commit requires --complete")
     if args.binding:
         print(json.dumps(binding(args.project)))
         return
     if args.sync or args.complete:
         if not args.site or args.reviews or args.id or args.name:
             parser.error("Use --sync or --complete with --site and --project only")
-        scheduled(args.project, args.site, args.complete)
+        try:
+            scheduled(args.project, args.site, args.complete, args.deployed_commit)
+        except (KeyError, ValueError, TypeError, OSError, subprocess.SubprocessError) as error:
+            parser.error(str(error))
         return
     if not args.reviews or ((args.id or args.name) and (not args.site or len(args.reviews) != 1)):
         parser.error("Supply final review directories. Overrides apply to a single hosted model.")

@@ -74,6 +74,18 @@ For continuing updates, record the owner's choice outside version control in `$C
 
 Use `after_verified_turn` only when the owner has authorized continuing updates. Turning it off stops queueing and syncing. Registration alone grants no permission to publish. Keep a one-time deployment unbound.
 
+## Back Up Releases to Private GitHub
+
+When the owner requests a GitHub backup, use a dedicated private repository for the viewer. Keep its history separate from the shared skill repository. Record the owner's choice in the same local `sites.json` entry by adding `"private_github": {"repository": "OWNER/REPO", "id": 123456}`. Replace both values with the exact GitHub name and numeric repository ID. Check them with `gh api repos/OWNER/REPO --jq '[.full_name, .id, .visibility, .default_branch]'`. Use a private repository with `main` as the default branch. Keep credentials in the Git and GitHub CLI credential stores.
+
+After **every successful production update**, including a viewer-only edit with no queued models, confirm the live catalog and get the full source commit from the deployed Sites version. Run the following completion command from Character Forge against the clean checkout for that version.
+
+```sh
+python -B scripts/gallery.py --project "<project>" --site "<checkout>" --complete --deployed-commit "<full Sites source SHA>"
+```
+
+Completion verifies the checkout, committed Site ID, GitHub identity, privacy and destination. It adds the HTTPS `origin` if absent, pushes only the deployed commit to `main` and checks the remote SHA before clearing matching receipts. A different origin, unpublished edits, diverged history or failed verification stops completion. Keep the receipts and retry the same command after resolving the issue. If a newer release has landed, verify it includes the earlier commit and back up the newer release. Never force-push or redeploy just to repair a backup.
+
 ## Offer Equipment Choices
 
 Add an optional `gear` object beside `strides` in the approved [motion settings](../assets/viewer/runtime/README.md). Use one skinned mesh. Each entry in `parts` is a zero-based index into its glTF primitive list. Keep each removable piece on separate surfaces. Split the [cloth bindings](cloth.md) in the same order.
@@ -123,16 +135,16 @@ Use `"tracks": {}` to remove hosted tracks. Omitting the field preserves legacy 
 
 1. A successful final `review.py --verify` writes the viewer and queues the latest review per asset for an enabled project. Previews and failed verification never queue. Check that the viewer shows the intended subject and only artwork the owner wants shared. The export includes each complete primary source sheet, including margins and embedded metadata. Use a separate approved sheet if necessary. Supplemental detail studies, previous models, clay, editable assets, source paths and notes stay local. Only the [approved animated GLB](#approve-an-animated-model) can accompany the images.
 2. After the last verification in the turn, use Codex Sites to open the bound Site and refresh its source. Confirm its identity and audience. Run the sync command below against the returned checkout. This stages all pending models while retaining other entries. To change the viewer itself, re-export at least one approved current review so the shared template is refreshed. Skip deployment for an unchanged, already live version.
-3. Check the staged gallery at desktop and narrow widths. Verify the model picker, original artwork, Spin, detail cameras, links, zoom, pan, reset and a copied link. Package, save and deploy with Codex Sites. Wait for success and confirm the live catalog matches the staged revision. Only then run the completion command. Return the live link with the selected model and the local inspection link.
+3. Check the staged gallery at desktop and narrow widths. Verify the model picker, original artwork, Spin, detail cameras, links, zoom, pan, reset and a copied link. Package, save and deploy with Codex Sites. Wait for success and confirm the live catalog matches the staged revision. For a [private GitHub backup](#back-up-releases-to-private-github), use the completion command above with the deployed SHA. Otherwise use the completion command below. Return the live link with the selected model and the local inspection link.
 4. If a tool, deployment or check fails, keep the queue, retry from the last successful step and report the exact state. Do not mark a staged export as published. For a turn with no new model, template change or pending update, keep the existing live link.
 
 ```sh
 python -B scripts/gallery.py --project "<project>" --site "<checkout>" --sync
-# After confirming the same catalog is live
+# After confirming the same catalog is live, for sites without a private GitHub backup
 python -B scripts/gallery.py --project "<project>" --site "<checkout>" --complete
 ```
 
-Codex performs the publication during the skill turn. The Python tools only write local files. They never send credentials or deploy a Site. A shell-only run can prepare a viewer offline. It does not schedule a cloud job.
+Codex Sites handles deployment. Local review and staging stay offline. Only completion with a configured private backup invokes GitHub. The viewer's access settings and the repository's privacy are independent.
 
 ## Reuse Verified Reviews
 
