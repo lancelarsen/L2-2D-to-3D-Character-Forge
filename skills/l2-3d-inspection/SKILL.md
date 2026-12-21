@@ -45,6 +45,12 @@ For suspected gaps or mottling, reproduce the reported angle and use "Separate S
 
 ## Inspect Every Attachment
 
+For horns, tusks and other parts with a rounded cross-section, check the back and underside of each bend in clay under raking light. A dent can hide inside a correct outline. Cut a series of planes across the bend and its neighboring sections on both sides. Use the same cuts and scale before and after the repair.
+
+For a section that should be convex, project one complete outer contour onto two perpendicular unit axes in the cutting plane. Pass those 2D points to `inward_depth(points)` in the suite’s `scripts/section_depth.py`. Measure the whole contour before selecting the affected side. Record the deepest point, its units and the largest intended groove depth. Inspect any recess wider or deeper than the intended detail. Keep separate loops apart and skip this test for deliberately concave shapes.
+
+Correct the underlying curve first. Follow the growth rings around the bend in paint and clay, then check the join and the approved views again on the exported mesh.
+
 Inventory the roots of tails, wings, horns, ears, straps and other projections before editing. Include the first bend and an adjacent section that already looks right. In the suite, declare each measurable join under `attachments` using `references/tools.md`. Use registered edge scans for mean, P95, peak error and direction. Reject clipping, missing samples or any failed local limit even when the whole view passes. For hidden joins, use isolated geometry and document the limits of the evidence.
 
 Compare reference, previous and current profiles at the same scale. Turn to the mounting surface and an intermediate angle. Inspect cross-sections, taper and both edges in clay. Verify contact at the intended seat and clearance elsewhere, with nearby layers hidden and restored. Record curve and fit findings separately. Recheck the saved model and keep the failing example and control.
