@@ -112,17 +112,23 @@ def inspect(path):
         for a, b in combinations(items, 2):
             check(key + " count", a, b, items[a], items[b], 0)
 
+    # A single profile has no opposing mask, but still defines the 3D depth target.
+    targets = {}
+    for name, view in views.items():
+        if "mask" not in view:
+            require(not any(name in pair for pair in pairs), f"{name}: missing comparison mask")
+            continue
+        file = view["mask"]
+        buf = path.parent / file
+        hashes[file] = hashlib.sha256(buf.read_bytes()).hexdigest()
+        with Image.open(buf) as im:
+            require(im.mode in ("1", "L"), "Use isolated grayscale masks")
+            require(im.getbbox() is not None and im.getextrema()[0] == 0,
+                    f"{name}: mask needs a foreground and black background")
+            targets[name] = im.copy()
     silhouettes = {}
     for a, b in pairs:
-        masks = []
-        for name in (a, b):
-            file = views[name]["mask"]
-            buf = path.parent / file
-            hashes[file] = hashlib.sha256(buf.read_bytes()).hexdigest()
-            with Image.open(buf) as im:
-                require(im.mode in ("1", "L"), "Use isolated grayscale masks")
-                masks.append(im.copy())
-        result = compare(data.get("kind", "body"), *masks, opposing=True)
+        result = compare(data.get("kind", "body"), targets[a], targets[b], opposing=True)
         silhouettes[f"{a}/{b}"] = result
         if result["status"] == "conflict" or result["error_percent"] >= result["exclusive_limit_percent"]:
             failures.append(f"{a}/{b} outline needs reconciliation ({result['status']})")

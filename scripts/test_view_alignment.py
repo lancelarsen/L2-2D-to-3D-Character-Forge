@@ -19,6 +19,7 @@ class TestAlignment(unittest.TestCase):
         mask.paste(255, (60, 50, 240, 950))
         mask.paste(255, (30, 100, 60, 500))
         mask.save(self.root / "front.png")
+        mask.save(self.root / "profile.png")
         mask.transpose(Image.Transpose.FLIP_LEFT_RIGHT).save(self.root / "rear.png")
         self.views = {name: dict(image="art.png", bounds=[i*300, i*300+300], center=i*300+150,
                                  top=50, floor=950, mask=name+".png")
@@ -49,6 +50,21 @@ class TestAlignment(unittest.TestCase):
         issues = self.check()["issues"]
         self.assertEqual(len(issues), 1)
         self.assertIn("height", issues[0])
+
+    def test_single_profile_is_protected(self):
+        saved = self.root / "result.json"
+        saved.write_text(json.dumps(self.check()))
+        with Image.open(self.root / "profile.png") as im:
+            changed = im.copy()
+        changed.putpixel((52, 248), 0)
+        changed.save(self.root / "profile.png")
+        with self.assertRaisesRegex(ValueError, "changed"):
+            verify(self.path, saved)
+        Image.new("L", (300, 1000)).save(self.root / "profile.png")
+        with self.assertRaisesRegex(ValueError, "foreground"):
+            self.check()
+        del self.views["profile"]["mask"]
+        self.assertFalse(self.check()["issues"])
 
     def test_wrong_side_count_span_and_scale(self):
         self.points["200"]["rear"][0] = 690

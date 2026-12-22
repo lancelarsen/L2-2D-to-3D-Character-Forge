@@ -22,7 +22,7 @@ Save a JSON manifest beside the source images. Coordinates use pixels from the t
 {
   "views": {
     "front": {"image":"sheet.png","bounds":[0,400],"center":200,"top":20,"floor":920,"mask":"front.png"},
-    "profile": {"image":"sheet.png","bounds":[400,800],"center":600,"top":20,"floor":920},
+    "profile": {"image":"sheet.png","bounds":[400,800],"center":600,"top":20,"floor":920,"mask":"profile.png"},
     "rear": {"image":"sheet.png","bounds":[800,1200],"center":1000,"top":20,"floor":920,"mask":"rear.png"}
   },
   "landmarks": {
@@ -41,6 +41,8 @@ Save a JSON manifest beside the source images. Coordinates use pixels from the t
   }
 }
 ```
+
+Overlay each mask boundary on the unmodified art before scoring. Zoom in on bright hair, fine fingers, shadows between boots, folds and spaces between layers. Verify the sign and extent of discrepancies against the pixels in the art. If extraction drops highlights or includes floor shadow, document the cause and recheck all panels with the same source-based rule. Keep the original masks and results. Never use a render to decide which pixels belong to a drawing. Supply every mask used for 3D measurement, including a lone profile. Its hash is checked even when there is no opposite view.
 
 Run from Character Forge. Use a new receipt for each revision.
 
