@@ -18,6 +18,8 @@ Start with the approved reference and the actual saved model. For a review, expl
 
 ## Examine the Region in Question
 
+For curved paired anatomy, compare registered sections at adjacent levels. Measure the forward taper, depth of the widest point and curvature on each side. Use “Check Cross-Sectional Curvature” in the Forge guide `references/faces.md` and its `scripts/section_curvature.py` helper. Distinguish an inferred contour from a measured reference.
+
 For a muscular torso, check both profiles and a low three-quarter view in clay. Follow the paired pectorals from the sternum to the upper arms. Check the lower edges, armpits and transition into the deltoids for isolated bulges. Judge the rear silhouette with and without clothing. Separate pelvic depth from fabric thickness and the volume of a tail root before changing any of them.
 
 - **Uncovered head.** Compare the matched styled and hair-free studies. Check the skull profile, both ear roots relative to the eyes and jaw, the curve under the chin and the nape into the shoulders. Check from below if the jaw hides the throat. Mark any inferred contours.

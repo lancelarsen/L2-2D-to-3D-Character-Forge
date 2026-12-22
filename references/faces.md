@@ -80,6 +80,23 @@ For a naturally hairless character with no facial hair or other covering, use on
 
 The checker compares saved evidence. Confirm visually that the construction study depicts the same character, the captures show the intended layers, and the export still resembles the drawing.
 
+## Check Cross-Sectional Curvature
+
+Two sculpts can share a front outline and still widen at different depths. When matching paired curved surfaces, check where each side begins to widen, where it reaches full width and how it rolls back. For temples, cut horizontally under the attachment, at the brow arch, above the outer eye and just above the ear. For cheeks, muzzles, limbs or armor, orient the cuts to the local anatomy. Use this check during fitting and repeat it after reduction and on the final export.
+
+1. Register the reference views, accepted model and candidate at one scale. Keep the midline, local axes, cutting planes, depth stations and cameras fixed across revisions. Strip away hair, horns, ears, gear and hidden layers that obscure the surface being tested. Keep a separate copy with those parts visible to verify the joins.
+2. Use at least three adjacent slices and sample both halves independently. Plot the two profiles for each revision at the same scale. Record width at each depth, maximum width, the depth of the maximum, forward width as a fraction of the maximum, and signed curvature. Compare neighboring slices for an abrupt step, a second crest, a flat stretch or a shift that begins too early. A matched outer span or mirrored error alone cannot establish likeness.
+3. Set tolerances from comparable art, an approved sculpt or a declared design hypothesis. A frontal drawing only constrains the silhouette and visible landmarks. Mark inferred depth as an estimate and check it in both three-quarter views, profile and a slow turn in clay and paint. Distinguish a rim highlight from a change in surface shape. Preserve intentional asymmetry.
+4. Where the front is full too soon, adjust the forward surface locally. Keep accepted outer widths, attachment boundaries and surrounding landmarks. Repeat the same point checks in every original view. Inspect and resolve new local regressions even when the mean improves.
+
+Use `scripts/section_curvature.py` from the Forge root for paired outer surfaces. Export one isolated surface as a NumPy archive with `np.savez("skin.npz", vertices=points, faces=triangles)`. Supply an N × 3 array in a common length unit and zero-based M × 3 triangle indices. Center the transverse X axis on zero. Y selects slices and positive Z points forward. Choose a depth range that brackets the peak with uninterrupted skin on both sides. A missing segment or a boundary peak requires review. The tool measures the outer envelope, so inspect folds and layered or overhanging parts separately.
+
+```sh
+python scripts/section_curvature.py skin.npz --levels 10 15 20 --stations -8 -4 0 4 8 12 16
+```
+
+These coordinates illustrate the command. Record the actual levels and stations with the asset. For each side, `peak_depth` spans the first and last maximum, and `front_fraction` uses the last station. Interior `curvature` samples use signed inverse circumradius in inverse length units, positive for an outward bulge. Keep station spacing fixed since small intervals can resolve mesh noise. Supply `--peak-window MIN MAX`, `--front-limit FRACTION`, `--curvature-floor MIN` or `--symmetry-limit DISTANCE` only when justified. The last limit checks paired widths at every station. The command exits 1 for flagged measurements and 2 for invalid input. Without thresholds it is a diagnostic. Save the JSON, reference assumptions, profiles and residuals with the exact mesh revision.
+
 ## Check for Defects Hidden by Averages
 
 - Pick a small, evenly colored control patch near each complicated blend. Keep it clear of deliberate marks and silhouette edges. Inspect its worst pixel in the exported paint and set a local `max_peak` from the drawing and nearby valid skin, fur or plating. A single dark speck can disappear in the mean. If it vanishes in clay, inspect vertex colors, UV seams and any mask that excluded painted details. Where a filter has no valid color samples, fill from nearby valid material before blending.

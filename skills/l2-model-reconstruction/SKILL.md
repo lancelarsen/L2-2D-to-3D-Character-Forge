@@ -55,6 +55,8 @@ Keep the accepted seat, free length and tip fixed for a local repair. Inspect co
 
 ## Match Each Face
 
+Check how the face widens from front to back. Follow “Check Cross-Sectional Curvature” in the Forge guide `references/faces.md`. Match the forward taper and crest across neighboring slices on both sides while preserving the approved silhouette, attachment seams and landmarks. Recheck after reduction.
+
 Finish the hair-free head first. Sculpt the scalp, ear attachments, jaw underside and nape. Make the neck flow into the jaw and skull without a circular ledge or overlapping shells. Keep baked hair shadows and caps with the hairstyle. Compare skin tone, normals and surface response across the join under neutral and grazing light.
 
 Register the face separately from the figure. In bare clay, shape the skull, eye sockets, lids, cheeks, nose, lips, jaw and chin using front and profile landmarks. Keep pupils on the eyes. Keep permanent markings and anatomical horns in the bare comparison. Once the head passes, restore hair, facial hair and ornaments one layer at a time. Compare front, both shallow turns, three-quarter views, profiles and rear in paint and clay. Run `scripts/face_check.py` with the approved portrait, then fix, recapture and verify each feature on the saved mesh before rigging. Preserve the actual species, expression and intentional asymmetry.

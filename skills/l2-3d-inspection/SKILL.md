@@ -59,6 +59,8 @@ Compare reference, previous and current profiles at the same scale. Turn to the 
 
 ## Inspect Each Face
 
+Check cross-sectional curvature on paired surfaces even when the silhouettes match. Use the Forge guide in `references/faces.md` and `scripts/section_curvature.py`. Compare each side’s front taper, widest depth and curvature across neighboring slices in the approved mesh and export. Log hidden depth as inferred unless independently measured. Repeat the original landmarks and inspect both obliques in paint and clay.
+
 Require a separate `head_base` finding on the saved asset. Show the hair-free head beside its 2D study, then restore the style in the same cameras. Check the full crown, ear roots, jaw corners, throat and nape in front, profile, three-quarter and rear. Use clay for form, unlit color for painted seams and grazing light for mismatched finishes. Repeat at motion extremes when rigged. Reopen the export and confirm the hair can come off without revealing a gap or changing the face.
 
 Capture eight fixed close-ups in clay and paint per face. Check front, rear and both sides at shallow, three-quarter and profile angles. Inspect the uncovered head and restored assembly. Compare identity, depth, gaze, each lid and pupil, nose, lip seam, chin, skin, markings and attachment roots separately. Run `scripts/face_check.py` against matching artwork and verify the visual notes. Keep unmatched angles visual only. Repair local failures even if the silhouette passes. Withhold rigging until the saved portrait passes. Recheck likeness through supported motion.
