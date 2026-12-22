@@ -100,6 +100,13 @@ When the user has configured a private character source backup, run it at the en
 
 Verify the private destination before sending files and confirm the resulting commit on GitHub. Honor local-only requests, keep credentials and conversations out, and skip empty commits. Report any source files left local. Keep character assets out of the shared skills repository.
 
+### Clean Up After Backup
+
+1. Keep temporary downloads, staging copies and test restores in a dedicated folder. Track what this turn creates. Protect originals, working files, approved evidence, deliverables and anything another thread uses, even inside an ignored folder.
+2. Before cleanup, verify every required commit on GitHub, including any viewer release backup. Compare the source inventory and checksums with the files selected for backup. Verify any release archives and finish any required restore checks. If a backup is incomplete or unverified, keep the temporary files and report the gap.
+3. Recheck the exact resolved paths and contents against the recorded inventory immediately before removal. Skip changed or unexpected files and paths that cross links, junctions or other reparse points. Remove only unchanged disposable files from this turn and their empty folders. Never sweep a workspace or shared cache.
+4. Confirm removal. For large cleanups, measure free space before and after. Report the measured change and any paths left behind with the reason.
+
 ## Check the Viewer Destination
 
 When the Site binding includes `private_github`, [back up every production release](references/publishing.md#back-up-releases-to-private-github) with the exact deployed source SHA. Include direct viewer updates with an empty model queue. Verify the private remote before reporting completion.
