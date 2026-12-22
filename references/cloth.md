@@ -26,6 +26,26 @@ Check the underlayer, each garment and the full outfit on the animated body. Com
 
 Fitted cloth should compress at the bend and relax on extension. Check the actual moving surfaces and inspect the worst frame in the player. Distinguish exposed skin at an open cuff from skin breaking through cloth. Repair local clearance, weights or folds and replay the failed frame and its neighbors. Preserve the approved gait. Repeat on the full export and the optimized model. Save the side, clip, phase, settings, minimum clearance or penetration and matched views. [Capture paired sleeve and pants views](quality.md#capture-the-export) when using the gallery.
 
+## Measure Cloth Gaps and Clipping
+
+A cloak can clear the arm everywhere and still hover above the sleeve. On the wizard, the median gap along the inside shoulder edge was 74.8 mm. After the cloth settled around the sleeve, the same 150 points per side measured 10.01 mm at rest. Those figures describe one cut at one scale.
+
+Before fitting, mark the attachment lines, supported areas, designed openings and free panels on each side. Name the actual support under each area. A cloak may rest on a sleeve, raised trim or a strap. Measure over the dressed surface. Set the minimum clearance and the allowed spread of gaps in millimetres from the approved drawing, material thickness, ease and measurement precision. Give the clasp, shoulder edge and elbow separate limits when they need different room.
+
+| Check | What to Measure | What Needs Attention |
+|---|---|---|
+| Clipping | Find the minimum signed clearance across each pair of posed surfaces, including lining, piping and raised details. Include free panels, neighboring equipment and folds that can cross. | Negative means penetration. Accept zero only at verified contact where allowed. A positive lower bound can establish clearance. Refine overlapping bounds with triangle tests before deciding. |
+| Excess Space | Sample the inner face across each supported patch and along its edge. Use the same evenly spaced material points in every pose. Measure to the intended outer surface. Record the median, 95th percentile and peak for each patch in each pose. | A whole patch can float, a strip can lift or a single corner can peel away. Keep the worst pose for each statistic. Never pool sides, zones or frames. |
+| Seams and Free Edges | Track matching points along sewn joins for opening and sliding. Follow loose fabric through lift and return. | Keep intentional openings and hidden joins within the approved cut. Leave free hems room to swing. Check for catching, persistent flare, detached trim and failure to settle. |
+
+Use point-to-triangle distances on the facing support, or refine a dense sample of that surface. The nearest sampled support point gives an **upper bound** on the gap. If it exceeds the limit, refine the measurement and inspect the area. A clearance lower bound cannot establish a snug fit. An unsigned distance cannot rule out clipping. Exclude unrelated nearby surfaces and flag missing support instead of dropping those points.
+
+1. **Rest.** Turn off wind and let gravity settle the outfit. Reopen the saved rest pose. Check both measurements before animation. Include the underside, inside edge and opposite shoulder. A convincing front outline can hide open space.
+2. **Movement.** Repeat both measurements on the same clock after skinning, interpolation and cloth motion. Use every key, midpoint and loop seam. Include high reaches, deep bends, knee lift, takeoff, landing, transitions and wind reversals. Sample more densely around fast movement or near a limit. Allow documented lift during motion and check the return to resting limits after the force stops, without resetting the cloth.
+3. **Repair.** Pin only real fastenings. Let gravity, fabric tension and local collisions shape the rest. Blend adjustments into the clasp and elbow. Carry the lining, braid and embroidery on the same material coordinates. Preserve the body, gait and free hem. Recheck the worst frames, their neighbors and the full sequence on each delivered mesh.
+
+For animation use the [cloth measurements in the sample checker](stride-checks.md#check-cloth-support). Keep rest and motion results separate. A static inspection covers rest only.
+
 ## Keep Hanging Fabric Clear of the Knees
 
 Use the [knee and heel checks](stride-checks.md#clear-both-knees-and-heels) with the full outfit and the [coverage check](stride-checks.md#check-what-the-cape-hides) with the cape hidden. Include lining and raised trim in the measured surfaces.

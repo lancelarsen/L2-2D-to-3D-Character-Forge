@@ -60,6 +60,19 @@ class JumpTests(unittest.TestCase):
         self.assertEqual(jump["checks"]["flight_L"]["value"], .25)
         self.assertEqual(jump["checks"]["landing_dip"]["frame"], 10)
 
+    def test_supported_cloth_must_settle_after_landing(self):
+        zone = {"points": 5, "rest_mm": [8, 10, 12], "moving_mm": [15, 20, 25]}
+        self.plan["cloth"] = {"cuff_R": {"zones": {"edge": zone}}}
+        self.data["rest_gap_cuff_R"] = 2.
+        self.data["rest_support_cuff_R.edge"] = np.full(5, 6.)
+        motion = self.data["support_cuff_R.edge"] = np.full((15, 5), 6.)
+        motion[6:12] = 14
+        self.assertTrue(self.check()["sampled_checks_passed"])
+        motion[12, 2] = 15
+        report = self.check()
+        self.assertIn("settled_support_cuff_R.edge.peak", report["failed"])
+        self.assertEqual(report["measurements"]["cloth"]["cuff_R"]["settled_s"], 1.2)
+
     def test_midpoint_penetration_floating_contact_and_false_flight(self):
         self.data["sole_L"][3] = -.61
         self.data["sole_R"][9] = .6

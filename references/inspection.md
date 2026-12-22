@@ -16,6 +16,10 @@ Inventory projecting parts in the assembly review. [Inspect every attachment](st
 2. Use [Run the Study](tools.md#run-the-study) for the preview. For an existing saved model under review, run the final capture directly. Keep working files in a dedicated folder. Repeat on the final build in a separate folder.
 3. Read `inspection/plan.json` and `measurements.json`. The plan links every check to a numbered PNG, named region, relevant measurements and warnings. Open the actual PNGs with an image viewer in small batches. Keep `inspection.html` and the sheets internal. A successful capture only means inspection can begin.
 
+## Inspect Cloth at Rest and in Motion
+
+Use [Measure Cloth Gaps and Clipping](cloth.md#measure-cloth-gaps-and-clipping) on the reopened model. Match the planned layers, sides and zones to the actual outfit. For every supported patch, keep separate results for clearance and excess space at rest, during movement and after release. Compare the worst pose for each finding with a nearby good frame. Use the reported camera, a low angle and the reverse with the outer layer hidden and restored. Keep any visible defect or unmeasured area open even if the overall silhouette passes.
+
 ## Face and Hand Checks
 
 For every visible face, [verify the bare head against its own drawing](faces.md#verify-the-bare-head-before-hair) before styling. Inspect the seven fixed portrait cameras plus the rear in the linked face plans, with hair hidden and restored. Record a separate decision for each `face/` entry. Rerender after corrections and [verify the delivered file](faces.md#verify-the-delivered-face) before clothing or rigging.

@@ -1,6 +1,6 @@
 ---
 name: l2-3d-inspection
-description: Audit 3D assets and animated exports for reference mismatches, symmetry, clipping, surface loss, broken joints and regressions.
+description: Audit 3D assets and animated exports for reference mismatches, symmetry, clothing gaps and clipping at rest and in motion, surface loss, broken joints and regressions.
 ---
 
 # 3D Inspection
@@ -104,6 +104,14 @@ Make separate findings for each hand’s palm and wrist, thumb, fingers, tips an
 Review every garment in still air and through movement. Review both knees in Walk and Run from the front and both sides. Flag a loose panel that catches or bows forward on a rising knee even when the surfaces never intersect. Test the shape of the free edge independently of the panel’s swing. Check the trim as well as the cloth. Use `scripts/deformation.py` on moving panels and dedicated hand exercises, then verify the visible result.
 
 Compare sleeves and pants separately against the drawing and the approved fit. Check both sides at the same bend. Look under raised arms and behind knees for brief breakthroughs, pinched folds and sliding cuffs. Recheck protected pieces on the exported mesh. For gallery captures add `--fit` to both sweep commands in `references/quality.md` and review matching rows.
+
+## Verify Cloth Gaps and Clipping
+
+Reopen each export. Check both sides in settled still air, through every supported motion and wind setting, and after natural recovery. At rest and at each sampled instant, report two findings for each supported area. Record the minimum signed clearance against the underlying layer and the median, 95th percentile and peak gap across the area. Compare each with its planned limit. A safe minimum can hide a floating edge. Check deliberate openings and free hems against the intended cut, motion and collision limits.
+
+Reproduce the reported angle, then look from below, the reverse and both profiles. Hide and restore layers in clay and paint. Review the worst gap and the closest approach separately, including adjacent frames. Record side, layer pair, zone, units, clip, time, sample counts and any untested states. A visible defect, missing measurement or unresolved overlap blocks sign-off. Recheck both findings after every repair.
+
+Follow "Measure Cloth Gaps and Clipping" in Forge's `references/cloth.md`. For animation, run `scripts/stride_checks.py --require-cloth` and verify `measurements.cloth` or equivalent evidence at every key, midpoint, motion extreme, transition and loop seam. A clearance-only report leaves support unverified.
 
 ## Compare Static Revisions
 

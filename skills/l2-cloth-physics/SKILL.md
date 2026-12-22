@@ -1,6 +1,6 @@
 ---
 name: l2-cloth-physics
-description: Fit and simulate sleeves, pants, capes, robes, belts, sashes or layered garments. Diagnose clipping, excessive flare, drift and stiff hems.
+description: Fit and simulate sleeves, pants, capes, robes, belts, sashes or layered garments. Check for floating cloth, gaps and clipping at rest and in motion.
 ---
 
 # Cloth Physics
@@ -38,6 +38,14 @@ For a required long front, constrain the sewn edge and let the cloth fold locall
 Start a shoulder cape with the actual clasps and a center attachment if supported by its design. Leave the rest free. Fit a robe close through the waist and thighs with local clearance around the moving leg. Avoid an inflated circular collision volume. Keep belt ends clear of the raised knee. Check each side panel against the trailing heel and adjacent plates.
 
 Use a coarse simulation mesh, joint lattice or baked tracks according to the target device. Keep stretching low. Gradually relax bending resistance near the hem for a soft trailing edge. Bind lining, embroidery and trim to the local folds. Keep rigid fasteners seated. Check the visible surface after interpolation, including the reverse side.
+
+## Check Gaps and Clipping at Rest and in Motion
+
+Mark the seams, supported areas and free edges on each side. Name the surface that carries each area, such as the sleeve under a shoulder wrap. Set local limits in millimetres from the approved fit, thickness and room needed to move. Let gravity settle the cloth over the dressed body. Ease it around fasteners and bends, keep trim and lining on the same folds and leave loose hems free to swing.
+
+Check the saved surfaces twice at each pose. Measure the smallest signed clearance for clipping. Over each supported area, measure the median, 95th percentile and largest gap from fixed points on the inside of the cloth to its support. One close point can hide a large air pocket. Check sewn edges for opening and slip. Test free panels for collisions, excessive lift and recovery.
+
+Start at settled rest with wind off. Repeat both checks at keys, midpoints, extremes, transitions, loop seams and after motion or wind stops without a reset. Refine the sampling around close calls. Repair the local fit and repeat both checks on the export. Follow "Measure Cloth Gaps and Clipping" in `references/cloth.md` and use `scripts/stride_checks.py --require-cloth` for animated garments.
 
 ## Check the Cape Through a Stride
 

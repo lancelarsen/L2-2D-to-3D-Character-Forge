@@ -47,7 +47,9 @@ Pivot the book and pouches from their belt loops. Fix the cut, attachment or tim
 
 ## Run the Standing Jump Check
 
-Use the [stride sample format](stride-checks.md#run-the-sample-checker) and the same command, `python -B scripts/stride_checks.py model.glb plan.json samples.npz`. Add the following optional `jump` object to the **same** plan as the clearance pairs and loose layers. Supply both feet. These example settings describe a two-foot standing loop with a ballistic vertical track. Select tolerances from the character, intended motion and measurement precision before capture.
+Use the [stride sample format](stride-checks.md#run-the-sample-checker) and add the following `jump` object to the same plan as the clearance pairs and loose layers. Supply both feet. These example settings describe a two-foot standing loop with a ballistic vertical track. Select tolerances from the character, intended motion and measurement precision before capture.
+
+For garments, include the [cloth support checks](stride-checks.md#check-cloth-support) and run `python -B scripts/stride_checks.py --require-cloth model.glb plan.json samples.npz`. The checker reapplies the resting gap limits from the jump's `settled_s` through the end. If a layer settles at a different time, document the reason and specify `settled_s` for that pair.
 
 ```json
 {
@@ -81,7 +83,7 @@ The checker compares the sampled arc and declared peak with the calculated traje
 
 From `settled_s` onward, height, layer tips and tracked panel points must stay within `settle_mm` of their initial positions. The seam velocity difference must stay within `seam_mm_s`. Reserve the layer name `height` for the vertical track. Review the replay for extra bounces and layers moving in lockstep. Passing travel thresholds alone cannot establish that their timing looks natural.
 
-Check for `measurements.jump` in the result. A plan without the object checks only its original clearance and layer measurements. For different support sequences, use the underlying clearance and deformation checks and verify the actual foot windows and intended path separately. Record any test that did not run.
+Check for `measurements.jump` in the result. A plan without the jump object leaves takeoff and landing unverified. For different support sequences, use the underlying clearance and deformation checks and verify the actual foot windows and intended path separately. Record any test that did not run.
 
 ## Verify Playback and Report Coverage
 

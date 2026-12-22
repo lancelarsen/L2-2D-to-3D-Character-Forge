@@ -1,4 +1,4 @@
-from contextlib import redirect_stderr
+from contextlib import redirect_stderr, redirect_stdout
 import hashlib
 import io
 import json
@@ -93,6 +93,117 @@ class StrideTests(unittest.TestCase):
         self.data["gap_cuff_L"][1] = np.nan
         with self.assertRaisesRegex(ValueError, "finite"):
             self.run_check()
+
+    def add_cloth(self):
+        pairs = self.plan["cloth"] = {"heel_cape": {"free": "Trailing hem swings clear of heel"}}
+        self.data["rest_gap_heel_cape"] = 62.
+        for pair in ("cuff_L", "cuff_R"):
+            edge = {"points": 50, "rest_mm": [10, 15, 20], "moving_mm": [14, 19, 24]}
+            pairs[pair] = {"zones": {"edge": edge}}
+            self.data["rest_gap_" + pair] = 2.
+            self.data["rest_support_" + pair + ".edge"] = np.full(50, 7.)
+            self.data["support_" + pair + ".edge"] = np.full((5, 50), 9.)
+
+    def test_cloth_reports_rest_and_moving_support_independently(self):
+        self.add_cloth()
+        report = self.run_check()
+        self.assertTrue(report["sampled_checks_passed"])
+        row = report["measurements"]["cloth"]["cuff_L"]
+        self.assertEqual(row["rest_mm"], 2)
+        self.assertEqual(row["moving_check"], "gap_cuff_L")
+        self.assertEqual(row["zones"]["edge"]["rest"]["median"]["value_mm"], 7)
+        self.assertEqual(row["zones"]["edge"]["moving"]["p95"]["value_mm"], 9)
+
+    def test_require_cloth_rejects_clearance_only_reports(self):
+        plan = self.asset.with_suffix(".json")
+        data = self.asset.with_suffix(".npz")
+        command = ["stride_checks", "--require-cloth", str(self.asset), str(plan), str(data)]
+        with patch("sys.argv", command), redirect_stdout(io.StringIO()):
+            plan.write_text(json.dumps(self.plan))
+            np.savez(data, **self.data)
+            with redirect_stderr(io.StringIO()) as errors, self.assertRaises(SystemExit) as result:
+                main()
+            self.assertEqual(result.exception.code, 2)
+            self.assertIn("Missing cloth plan", errors.getvalue())
+            self.add_cloth()
+            plan.write_text(json.dumps(self.plan))
+            np.savez(data, **self.data)
+            self.assertEqual(main(), 0)
+            self.data["support_cuff_R.edge"][3] = 75
+            np.savez(data, **self.data)
+            self.assertEqual(main(), 1)
+
+    def test_positive_clearance_cannot_hide_floating_cloth(self):
+        self.add_cloth()
+        self.data["rest_support_cuff_L.edge"][:] = 75
+        self.data["support_cuff_R.edge"][1, 37] = 32
+        report = self.run_check()
+        self.assertFalse(report["sampled_checks_passed"])
+        self.assertEqual(report["failed"], ["rest_support_cuff_L.edge.median",
+                         "rest_support_cuff_L.edge.p95", "rest_support_cuff_L.edge.peak",
+                         "support_cuff_R.edge.peak"])
+        edge = report["measurements"]["cloth"]["cuff_R"]["zones"]["edge"]
+        self.assertEqual(edge["moving"]["peak"], {
+            "value_mm": 32, "threshold_mm": 24, "frame": 1, "time_s": .15, "point": 37})
+
+    def test_local_p95_can_fail_with_passing_median_and_peak(self):
+        self.add_cloth()
+        self.data["support_cuff_L.edge"][3, :5] = 21
+        self.assertEqual(self.run_check()["failed"], ["support_cuff_L.edge.p95"])
+
+    def test_good_support_and_free_hem_still_require_clearance(self):
+        self.add_cloth()
+        self.data["rest_gap_cuff_R"] = -.5
+        self.data["gap_cuff_L"][1] = -2.
+        self.data["gap_heel_cape"][3] = -.1
+        self.data["rest_gap_heel_cape"] = .25
+        self.assertEqual(set(self.run_check()["failed"]), {
+            "rest_gap_cuff_R", "gap_cuff_L", "gap_heel_cape", "rest_gap_heel_cape"})
+
+    def test_lift_is_allowed_until_cloth_should_have_settled(self):
+        self.add_cloth()
+        self.plan["cloth"]["cuff_L"]["settled_s"] = .53
+        self.data["support_cuff_L.edge"][1:3] = 13
+        self.assertTrue(self.run_check()["sampled_checks_passed"])
+        self.data["support_cuff_L.edge"][4] = 11
+        report = self.run_check()
+        self.assertEqual(report["failed"], ["settled_support_cuff_L.edge.median"])
+        edge = report["measurements"]["cloth"]["cuff_L"]["zones"]["edge"]
+        self.assertEqual(edge["settled"]["median"]["frame"], 4)
+        for seconds in (.52, .76):
+            self.plan["cloth"]["cuff_L"]["settled_s"] = seconds
+            with self.assertRaisesRegex(ValueError, "settled time"):
+                self.run_check()
+
+    def test_missing_or_invalid_cloth_samples(self):
+        self.add_cloth()
+        for key, value in (("rest_gap_cuff_R", np.nan), ("rest_support_cuff_L.edge", np.ones(49)),
+                           ("support_cuff_R.edge", np.ones((4, 50))),
+                           ("support_cuff_R.edge", np.full((5, 50), -1.))):
+            old = self.data[key]
+            self.data[key] = value
+            with self.assertRaises(ValueError):
+                self.run_check()
+            self.data[key] = old
+        for key in ("rest_gap_cuff_L", "rest_support_cuff_R.edge", "support_cuff_L.edge"):
+            value = self.data.pop(key)
+            with self.assertRaises(KeyError):
+                self.run_check()
+            self.data[key] = value
+
+    def test_cloth_plan_requires_named_clearances_and_ordered_limits(self):
+        self.add_cloth()
+        pairs = self.plan["cloth"]
+        for bad in ({}, {"other": {"free": "unplanned"}}, {"cuff_R": {"free": ""}},
+                    {"cuff_R": {"zones": {}}}):
+            self.plan["cloth"] = bad
+            with self.assertRaises(ValueError):
+                self.run_check()
+        self.plan["cloth"] = pairs
+        for bad in ([10, 9, 12], [10, 15], [0, 15, np.inf], [-1, 10, 14]):
+            pairs["cuff_L"]["zones"]["edge"]["rest_mm"] = bad
+            with self.assertRaises(ValueError):
+                self.run_check()
 
     def test_frozen_beard_and_sliding_hair(self):
         self.data["tips_beard"][:] = self.data["tips_beard"][0]

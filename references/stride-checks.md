@@ -59,7 +59,20 @@ Use [stride_checks.py](../scripts/stride_checks.py) when a capture adapter can s
   "clip": "Run",
   "setup": "Portrait, cape on, still air",
   "keys_s": [0, 0.3, 0.76],
-  "clearance_mm": {"left_cuff": 1, "right_cuff": 1, "hair_cape": 0, "beard_clasp": 0},
+  "clearance_mm": {"left_cuff": 1, "right_cuff": 1, "hem_heel": 1, "hair_cape": 0, "beard_clasp": 0},
+  "cloth": {
+    "left_cuff": {
+      "zones": {
+        "edge": {"points": 150, "rest_mm": [15, 20, 25], "moving_mm": [18, 24, 30]}
+      }
+    },
+    "right_cuff": {
+      "zones": {
+        "edge": {"points": 150, "rest_mm": [15, 20, 25], "moving_mm": [18, 24, 30]}
+      }
+    },
+    "hem_heel": {"free": "The trailing hem swings past the heel"}
+  },
   "layers": {
     "hair": {"pin_mm": 0.01, "travel_mm": 3, "seam_mm": 0.01},
     "beard": {"pin_mm": 0.01, "travel_mm": 3, "seam_mm": 0.01},
@@ -79,7 +92,23 @@ Use the real exported times in `keys_s`. From a Python adapter with the Forge sc
 | `tips_NAME` | N by T by 3 local positions of T tracked free ends. Travel is the largest excursion from the first sample. Check individual locks separately if they must each move. |
 | `panel_NAME` | For layers with both angular floors, use N by rows by columns by 3 local positions with at least three rows and columns, last row at the hem. |
 
-Run `python -B scripts/stride_checks.py model.glb plan.json samples.npz` from the Forge root. Exit 1 means a failed threshold. Exit 2 means missing or invalid evidence. Exit 0 covers the supplied samples only. The tool cannot infer missing pairs from the model, validate the capture method or prove continuous separation. Inspect visuals, support, recovery and transitions separately.
+For garments, include the [cloth measurements](#check-cloth-support) and run `python -B scripts/stride_checks.py --require-cloth model.glb plan.json samples.npz` from the Forge root. This rejects a missing cloth plan. Omit the option and `cloth` for unrelated motion checks. Exit 1 means a failed threshold. Exit 2 means missing or invalid evidence. Exit 0 covers the supplied samples only. The tool cannot infer missing pairs from the model, validate the capture method or prove continuous separation.
+
+## Check Cloth Support
+
+Include every garment pair in `clearance_mm` and in `cloth`, with separate names for each side. Set the [fit limits](cloth.md#measure-cloth-gaps-and-clipping) before capturing. The example above covers two supported cuffs and a free hem. Use the character's own values.
+
+Each triple gives the maximum median, 95th percentile and peak gap in that order. For a release or landing that returns to rest, add `settled_s` beside `zones`. Choose the first sampled time when the cloth should have settled. Include at least one later sample. Rest limits apply again from that time through the end. For a continuous gait, capture the stop and recovery separately.
+
+| Additional NPZ Field | Capture |
+|---|---|
+| `rest_gap_NAME` | One scalar signed minimum clearance or proven lower bound in settled still air for each cloth pair, including free pairs. Use the same threshold as the existing moving `gap_NAME` series. |
+| `rest_support_NAME.ZONE` | P unsigned distances in mm from the inner cloth to the intended support at rest. P is the planned point count. |
+| `support_NAME.ZONE` | N by P distances for the same points in the same order at every time in `seconds`. For example, use `support_left_cuff.edge` and `rest_support_left_cuff.edge`. |
+
+Use names without periods for the pairs and zones. Supply at least three points per zone and enough points to resolve a narrow pocket. Keep the point map with the capture. For a free pair, explain why it hangs free and still check both clearances. Measure lift, bending and recovery separately.
+
+Review `measurements.cloth` and the linked moving clearance for each pair. The report keeps the worst frame and time for each moving statistic and the point index of the largest gap. An out-of-limit result blocks approval even for a single frame. A plan without `cloth` leaves these checks unverified. The checker scores captured distances. Inspect the actual surfaces, correspondence, natural settling and any intervals between samples independently.
 
 ## Wizard Example
 

@@ -1,4 +1,4 @@
-"""Check one exported motion and outfit, including optional standing jump measurements."""
+"""Check an exported motion and outfit, including cloth fit and standing jump measurements."""
 
 import argparse
 import hashlib
@@ -68,6 +68,77 @@ def limit(value, positive=False):
     if type(value) not in (int, float) or not math.isfinite(value) or value < 0 or (positive and not value):
         raise ValueError("Choose finite nonnegative tolerances and positive motion floors")
     return value
+
+
+def support_stats(distances, limits, key, failed, times=None, start=0):
+    """Check each pose independently. Keep the worst pose for each spatial statistic."""
+    if (not isinstance(limits, list) or len(limits) != 3 or
+            [limit(x) for x in limits] != sorted(limits)):
+        raise ValueError(f"Use ordered median, p95 and peak limits in mm for {key}")
+    if np.any(distances < 0):
+        raise ValueError(f"Use unsigned distances to the intended support for {key}")
+    rows = np.atleast_2d(distances)[start:]
+    stats = np.percentile(rows, [50, 95, 100], axis=1)
+    results = {}
+    for metric, values, maximum in zip(("median", "p95", "peak"), stats, limits):
+        i = int(values.argmax())
+        entry = results[metric] = {"value_mm": float(values[i]), "threshold_mm": maximum}
+        if times is not None:
+            entry.update(frame=start + i, time_s=float(times[start + i]))
+        if metric == "peak":
+            entry["point"] = int(rows[i].argmax())
+        if values[i] > maximum:
+            failed.append(f"{key}.{metric}")
+    return results
+
+
+def measure_cloth(pairs, clearance, times, read, failed, settled_s=None):
+    """Pair full-surface clearance with local support at rest and on the same motion clock."""
+    if not isinstance(pairs, dict) or not pairs or not pairs.keys() <= clearance.keys():
+        raise ValueError("Declare each cloth pair in clearance_mm")
+    report = {}
+    for pair, spec in pairs.items():
+        if "." in pair or not isinstance(spec, dict):
+            raise ValueError("Use a cloth pair name without periods and a fit plan")
+        rest_key = "rest_gap_" + pair
+        rest = read(rest_key, 0, rest=True).item()
+        minimum = clearance[pair]
+        if rest < minimum:
+            failed.append(rest_key)
+        row = report[pair] = {"rest_mm": rest, "minimum_mm": minimum, "moving_check": "gap_" + pair}
+        if set(spec) == {"free"}:
+            if not isinstance(spec["free"], str) or not spec["free"].strip():
+                raise ValueError(f"Explain why {pair} hangs free")
+            row["free"] = spec["free"]
+            continue
+        if (set(spec) not in ({"zones"}, {"zones", "settled_s"}) or
+                not isinstance(spec["zones"], dict) or not spec["zones"]):
+            raise ValueError(f"List the supported zones for {pair} or explain why it hangs free")
+        settled = None
+        if "settled_s" in spec or settled_s is not None:
+            seconds = limit(spec.get("settled_s", settled_s))
+            settled = int(np.argmin(abs(times - seconds)))
+            tol = min(1e-7 * times[-1], np.diff(times).min() / 4)
+            if not 0 < settled < len(times) - 1 or abs(times[settled] - seconds) > tol:
+                raise ValueError(f"Capture the settled time and subsequent frames for {pair}")
+            row["settled_s"] = float(times[settled])
+        row["zones"] = {}
+        for zone, plan in spec["zones"].items():
+            if (not zone.strip() or "." in zone or not isinstance(plan, dict) or
+                    set(plan) != {"points", "rest_mm", "moving_mm"} or
+                    type(plan["points"]) is not int or plan["points"] < 3):
+                raise ValueError(f"Check the point count and limits for {pair}.{zone}")
+            key = f"support_{pair}.{zone}"
+            still, moving = read("rest_" + key, 1, rest=True), read(key, 2)
+            if len(still) != plan["points"] or moving.shape[1] != len(still):
+                raise ValueError(f"Missing material points for {key}")
+            result = row["zones"][zone] = {"points": len(still)}
+            result["rest"] = support_stats(still, plan["rest_mm"], "rest_" + key, failed)
+            result["moving"] = support_stats(moving, plan["moving_mm"], key, failed, times)
+            if settled is not None:
+                result["settled"] = support_stats(moving, plan["rest_mm"], "settled_" + key,
+                                                  failed, times, settled)
+    return report
 
 
 def measure_jump(spec, times, read, tracks, failed):
@@ -177,13 +248,13 @@ def measure_jump(spec, times, read, tracks, failed):
 
 
 def audit(asset, plan, samples):
-    """Audit declared clearances, moving layers and any standing jump evidence."""
+    """Audit declared clearances, cloth support, moving layers and standing jump evidence."""
     names = list(samples.keys())
     if len(names) != len(set(names)):
         raise ValueError("Duplicate sample arrays")
     keys = plan["keys_s"]
     gaps, layers = plan["clearance_mm"], plan["layers"]
-    if set(plan) - {"jump"} != {"clip", "setup", "keys_s", "clearance_mm", "layers"}:
+    if set(plan) - {"jump", "cloth"} != {"clip", "setup", "keys_s", "clearance_mm", "layers"}:
         raise ValueError("Check plan fields")
     if not isinstance(gaps, dict) or not gaps or not isinstance(layers, dict):
         raise ValueError("List the required pairs and any moving layers")
@@ -206,10 +277,10 @@ def audit(asset, plan, samples):
     expected = set(tags) | {"seconds"}
     failed, measurements = [], {}
 
-    def read(key, ndim):
+    def read(key, ndim, *, rest=False):
         expected.add(key)
         a = numbers(samples[key], ndim)
-        if len(a) != len(times) or (ndim >= 3 and a.shape[-1] != 3):
+        if (not rest and len(a) != len(times)) or (ndim >= 3 and a.shape[-1] != 3):
             raise ValueError(f"Check sample count or XYZ coordinates for {key}")
         return a
 
@@ -259,6 +330,9 @@ def audit(asset, plan, samples):
         record("seam_" + name, seam, last, limit(spec["seam_mm"]))
     if "jump" in plan:
         measurements["jump"] = measure_jump(plan["jump"], times, read, jump_tracks, failed)
+    if "cloth" in plan:
+        measurements["cloth"] = measure_cloth(plan["cloth"], gaps, times, read, failed,
+                                              plan.get("jump", {}).get("settled_s"))
     if set(samples.keys()) != expected:
         raise ValueError("Sample inventory differs from the plan")
     return {**tags, "frames": len(times), "duration_s": float(times[-1]), "keys": len(keys),
@@ -267,11 +341,15 @@ def audit(asset, plan, samples):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--require-cloth", action="store_true",
+                        help="Require a cloth plan with rest and motion measurements")
     for name in ("asset", "plan", "samples"):
         parser.add_argument(name, type=Path)
     args = parser.parse_args()
     try:
         plan = json.loads(args.plan.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_fields)
+        if args.require_cloth and "cloth" not in plan:
+            raise ValueError("Missing cloth plan for rest and motion")
         with args.samples.open("rb") as stream, np.load(stream, allow_pickle=False) as data:
             result = audit(args.asset, plan, data)
         print(json.dumps(result, indent=2, allow_nan=False))
