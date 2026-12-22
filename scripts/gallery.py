@@ -61,6 +61,8 @@ def scheduled(project, site, complete, deployed_commit=None):
     path = queue_path(project)
     pending = fit.read(path) if path.exists() else {}
     if not pending:
+        if not complete:
+            viewer_github.check_staging(site, settings)
         print("No model updates pending")
         return
     if complete:
@@ -623,6 +625,9 @@ def publish_files(site, entries, project, key=None, label=None):
     root = site.resolve()
     manifest = fit.read(root / ".openai" / "hosting.json")
     fit.require(manifest["static"]["directory"] == "dist" and manifest["project_id"], "Expected a static Site")
+    settings = binding(project)
+    if settings and settings.get("project_id") == manifest["project_id"]:
+        viewer_github.check_staging(root, settings)
     target = root / "dist"
     fit.require(target.resolve() == target, "Use an ordinary dist directory")
     target.mkdir(exist_ok=True)
@@ -692,8 +697,10 @@ def main():
     parser.add_argument("--site", type=Path, help="Open static Sites checkout. Omit for local viewers.")
     parser.add_argument("--id", help="Stable URL slug for one model")
     parser.add_argument("--name", help="Public display name for one model")
-    parser.add_argument("--binding", action="store_true", help="Read the local project publishing preference")
     action = parser.add_mutually_exclusive_group()
+    action.add_argument("--binding", action="store_true", help="Read the local project publishing preference")
+    action.add_argument("--prepare-checkout", action="store_true",
+                        help="Print a new detached worktree sharing the bound viewer's Git history")
     action.add_argument("--sync", action="store_true", help="Stage queued reviews for the bound Site")
     action.add_argument("--complete", action="store_true", help="Clear staged reviews only after a verified deployment")
     parser.add_argument("--deployed-commit", help="Verified Site source SHA for a private GitHub backup")
@@ -702,6 +709,14 @@ def main():
         parser.error("--deployed-commit requires --complete")
     if args.binding:
         print(json.dumps(binding(args.project)))
+        return
+    if args.prepare_checkout:
+        if args.site or args.reviews or args.id or args.name:
+            parser.error("Use --prepare-checkout with --project only")
+        try:
+            print(viewer_github.prepare_checkout(binding(args.project)))
+        except (KeyError, ValueError, TypeError, OSError, subprocess.SubprocessError) as error:
+            parser.error(str(error))
         return
     if args.sync or args.complete:
         if not args.site or args.reviews or args.id or args.name:

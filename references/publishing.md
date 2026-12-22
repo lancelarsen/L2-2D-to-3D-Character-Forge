@@ -74,6 +74,27 @@ For continuing updates, record the owner's choice outside version control in `$C
 
 Use `after_verified_turn` only when the owner has authorized continuing updates. Turning it off stops queueing and syncing. Registration alone grants no permission to publish. Keep a one-time deployment unbound.
 
+## Share Git Storage for Temporary Viewer Checkouts
+
+Keep one permanent viewer repository per Site. Set `checkout` in the binding to that repository's absolute path. You can reuse it directly when it is clean and available. For a temporary release or a concurrent edit, create a detached Git worktree **before opening Site source**. Run this once per release from Character Forge.
+
+```sh
+python -B scripts/gallery.py --project "<project>" --prepare-checkout
+```
+
+The command prints the new worktree's absolute path. Each release gets separate working files and an index. All worktrees share the permanent viewer's Git objects. For a private backup, the command checks the configured origin and starts from the local `origin/main` revision. Otherwise it uses the viewer's committed `HEAD`. It checks the committed Site ID and makes no network requests. If the binding, origin or revision is missing or mismatched, repair the permanent checkout first.
+
+Run the Codex Sites source helper **from the printed path**. Opening in an empty staging folder can create a separate `.sites-checkout` and download the entire history again. Confirm the returned `checkout_path` matches the worktree. Use the refreshed source and the same opening result through staging, packaging, deployment and backup. This applies to viewer-only changes too. Keep the permanent repository in place while any worktree depends on it.
+
+After [backup verification](../SKILL.md#clean-up-after-backup), match this turn's path and revision against the worktree list. Verify the deployed commit is backed up. For an unused worktree, confirm it still points to its original commit. Check for local changes, including ignored files.
+
+```sh
+git -C "<permanent viewer>" worktree list --porcelain
+git -C "<temporary worktree>" status --porcelain --untracked-files=all --ignored
+```
+
+If the worktree is clean, unchanged since verification and no longer in use, run `git -C "<permanent viewer>" worktree remove "<temporary worktree>"`. Confirm its path and registration are gone. Preserve active, changed, unpublished or uncertain work. Never force removal, prune other worktrees or delete shared Git objects.
+
 ## Back Up Releases to Private GitHub
 
 When the owner requests a GitHub backup, use a dedicated private repository for the viewer. Keep its history separate from the shared skill repository. Record the owner's choice in the same local `sites.json` entry by adding `"private_github": {"repository": "OWNER/REPO", "id": 123456}`. Replace both values with the exact GitHub name and numeric repository ID. Check them with `gh api repos/OWNER/REPO --jq '[.full_name, .id, .visibility, .default_branch]'`. Use a private repository with `main` as the default branch. Keep credentials in the Git and GitHub CLI credential stores.
@@ -134,7 +155,7 @@ Use `"tracks": {}` to remove hosted tracks. Omitting the field preserves legacy 
 ## Finish Each Model Turn
 
 1. A successful final `review.py --verify` writes the viewer and queues the latest review per asset for an enabled project. Previews and failed verification never queue. Check that the viewer shows the intended subject and only artwork the owner wants shared. The export includes each complete primary source sheet, including margins and embedded metadata. Use a separate approved sheet if necessary. Supplemental detail studies, previous models, clay, editable assets, source paths and notes stay local. Only the [approved animated GLB](#approve-an-animated-model) can accompany the images.
-2. After the last verification in the turn, use Codex Sites to open the bound Site and refresh its source. Confirm its identity and audience. Run the sync command below against the returned checkout. This stages all pending models while retaining other entries. To change the viewer itself, re-export at least one approved current review so the shared template is refreshed. Skip deployment for an unchanged, already live version.
+2. After the last verification in the turn, [select the viewer checkout](#share-git-storage-for-temporary-viewer-checkouts), then use Codex Sites to open the bound Site and refresh its source. Confirm its identity and audience. Run the sync command below against the returned checkout. This stages all pending models while retaining other entries. To change the viewer itself, re-export at least one approved current review so the shared template is refreshed. Skip deployment for an unchanged, already live version.
 3. Check the staged gallery at desktop and narrow widths. Verify the model picker, original artwork, Spin, detail cameras, links, zoom, pan, reset and a copied link. Package, save and deploy with Codex Sites. Wait for success and confirm the live catalog matches the staged revision. For a [private GitHub backup](#back-up-releases-to-private-github), use the completion command above with the deployed SHA. Otherwise use the completion command below. Return the live link with the selected model and the local inspection link.
 4. If a tool, deployment or check fails, keep the queue, retry from the last successful step and report the exact state. Do not mark a staged export as published. For a turn with no new model, template change or pending update, keep the existing live link.
 

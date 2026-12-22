@@ -109,6 +109,8 @@ Verify the private destination before sending files and confirm the resulting co
 
 ## Check the Viewer Destination
 
+For temporary viewer checkouts, [share the viewer's Git storage](references/publishing.md#share-git-storage-for-temporary-viewer-checkouts). Run `python -B scripts/gallery.py --project "<project>" --prepare-checkout` before opening Site source. Use the returned detached worktree for this release and remove it with Git after backup verification. Keep the permanent checkout and other threads' worktrees intact.
+
 When the Site binding includes `private_github`, [back up every production release](references/publishing.md#back-up-releases-to-private-github) with the exact deployed source SHA. Include direct viewer updates with an empty model queue. Verify the private remote before reporting completion.
 
 Read [Viewer Publishing](references/publishing.md) when creating a viewer or running a model turn. Use the project folder containing `project.godot` for the binding lookup. On every turn that produces a verified model or changes the configured viewer, finish the update to the same Site before replying. Keep unconfigured projects local unless the user requests hosting. Never use another project's Site by default.
