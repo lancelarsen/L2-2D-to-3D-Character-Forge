@@ -1,4 +1,4 @@
-"""Check one exported gait and outfit against planned clearance and motion samples."""
+"""Check one exported motion and outfit, including optional standing jump measurements."""
 
 import argparse
 import hashlib
@@ -70,14 +70,120 @@ def limit(value, positive=False):
     return value
 
 
+def measure_jump(spec, times, read, tracks, failed):
+    """Check a two-foot standing jump with a ballistic vertical track and a return to rest."""
+    events = ("takeoff_s", "apex_s", "touchdown_s", "settled_s")
+    if not isinstance(spec, dict) or set(spec) != {
+        *events, "gravity_mm_s2", "arc_error_mm", "floor_error_mm", "min_dip_mm",
+        "transfer_mm_s", "settle_mm", "seam_mm_s", "feet"
+    }:
+        raise ValueError("Check standing jump fields")
+    eps = min(1e-7 * times[-1], np.diff(times).min() / 4)
+
+    def index(seconds):
+        i = int(np.argmin(abs(times - limit(seconds))))
+        if abs(times[i] - seconds) > eps:
+            raise ValueError(f"Missing jump event or plant boundary at {seconds} s")
+        return i
+
+    off, peak, land, settled = (index(spec[k]) for k in events)
+    if not (1 < off < peak < land < settled - 1 and settled < len(times) - 1):
+        raise ValueError("Sample the load, launch, apex, landing, compression and settled tail in order")
+    checks = {}
+
+    def check(name, value, frame, unit, rule, bound):
+        value = float(value)
+        if not math.isfinite(value):
+            raise ValueError(f"Invalid jump measurement {name}")
+        passed = {"<": value < bound, "<=": value <= bound, ">": value > bound,
+                  ">=": value >= bound}[rule]
+        checks[name] = dict(value=value, unit=unit, rule=rule, threshold=bound,
+                            frame=int(frame), time_s=float(times[frame]), passed=passed)
+        if not passed:
+            failed.append("jump." + name)
+
+    height = read("height_mm", 1)
+    gravity = limit(spec["gravity_mm_s2"], positive=True)
+    dip = limit(spec["min_dip_mm"], positive=True)
+    duration = times[land] - times[off]
+    dt = times[off:land+1] - times[off]
+    launch_speed = (height[land] - height[off]) / duration + gravity * duration / 2
+    arc = height[off] + dt * (launch_speed - gravity * dt / 2)
+    # Equal samples on either side of a missed apex can both look like the highest point.
+    top = np.clip(launch_speed / gravity, 0, duration)
+    crest = height[off] + top * (launch_speed - gravity * top / 2)
+    residual = abs(height[off:land+1] - arc)
+    arc_limit = limit(spec["arc_error_mm"])
+    check("arc", residual.max(), off + residual.argmax(), "mm", "<=", arc_limit)
+    check("rise", height[peak] - max(height[off], height[land]), peak, "mm", ">", 0)
+    check("apex_miss", abs(crest - height[peak]), peak, "mm", "<=", arc_limit)
+    check("higher_sample", height.max() - height[peak], height.argmax(), "mm", "<=", arc_limit)
+    load = int(height[:off].argmin())
+    impact = land + int(height[land:settled].argmin())
+    check("crouch", min(height[0], height[off]) - height[load], load, "mm", ">=", dip)
+    check("landing_dip", min(height[land], height[0]) - height[impact], impact, "mm", ">=", dip)
+    speed = np.diff(height) / np.diff(times)
+    for label, i, sign in (("takeoff", off, 1), ("touchdown", land, -1)):
+        check(label + "_direction", min(sign * speed[i-1:i+1]), i, "mm/s", ">", 0)
+        check(label + "_speed_change", abs(speed[i] - speed[i-1]), i,
+              "mm/s", "<=", limit(spec["transfer_mm_s"]))
+
+    feet = spec["feet"]
+    if not isinstance(feet, dict) or set(feet) != {"L", "R"}:
+        raise ValueError("Supply both jump feet")
+    floor = limit(spec["floor_error_mm"])
+    planted = np.r_[0:off+1, land:len(times)]
+    for side, foot in feet.items():
+        if not isinstance(foot, dict) or set(foot) != {"length_mm", "plants_s"}:
+            raise ValueError(f"Check jump foot {side}")
+        length = limit(foot["length_mm"], positive=True)
+        gap = read("sole_" + side, 1)
+        worst = planted[gap[planted].argmax()]
+        low = off + 1 + gap[off+1:land].argmin()
+        check("penetration_" + side, max(0, -gap.min()), gap.argmin(), "mm", "<=", floor)
+        check("lift_" + side, max(0, gap[worst]), worst, "mm", "<=", floor)
+        check("flight_" + side, gap[low], low, "mm", ">", 0)
+        covered = np.zeros(len(times) - 1, dtype=bool)
+        if not isinstance(foot["plants_s"], dict):
+            raise ValueError("Name each ground contact interval")
+        for patch, window in foot["plants_s"].items():
+            if not patch.strip() or not isinstance(window, list) or len(window) != 2:
+                raise ValueError("Supply a name, start and end per plant")
+            a, b = map(index, window)
+            if a >= b or (a < land and b > off):
+                raise ValueError("A plant must span time entirely within ground support")
+            covered[a:b] = True
+            key = f"{side}_{patch}"
+            xz = read("plant_" + key, 2)
+            if xz.shape[1] != 2:
+                raise ValueError("Track two ground-plane coordinates for each planted patch")
+            slide = np.linalg.norm(xz[a:b+1] - xz[a], axis=1)
+            check("slide_" + key, 100 * slide.max() / length, a + slide.argmax(), "%", "<", 2)
+        if not (covered[:off].all() and covered[land:].all()):
+            raise ValueError(f"Missing planted interval for foot {side}")
+
+    # An identical closing key can conceal a reset. Inspect the preceding tail and both velocities.
+    for name, points in [("height", height[:, None, None]), *tracks.items()]:
+        distance = np.linalg.norm(points[settled:] - points[0], axis=-1).max(axis=1)
+        first = (points[1] - points[0]) / (times[1] - times[0])
+        last = (points[-1] - points[-2]) / (times[-1] - times[-2])
+        change = np.linalg.norm(first - last, axis=-1).max()
+        check("return_" + name, distance.max(), settled + distance.argmax(),
+              "mm", "<=", limit(spec["settle_mm"]))
+        check("seam_speed_" + name, change, len(times)-1, "mm/s", "<=", limit(spec["seam_mm_s"]))
+    return dict(air_s=float(duration), expected_apex_s=float(times[off] + top),
+                rise_mm=float(height[peak] - height[off]),
+                compression_mm=float(height[land] - height[impact]), checks=checks)
+
+
 def audit(asset, plan, samples):
-    """Audit time-aligned samples for the declared pairs and moving layers only."""
+    """Audit declared clearances, moving layers and any standing jump evidence."""
     names = list(samples.keys())
     if len(names) != len(set(names)):
         raise ValueError("Duplicate sample arrays")
     keys = plan["keys_s"]
     gaps, layers = plan["clearance_mm"], plan["layers"]
-    if set(plan) != {"clip", "setup", "keys_s", "clearance_mm", "layers"}:
+    if set(plan) - {"jump"} != {"clip", "setup", "keys_s", "clearance_mm", "layers"}:
         raise ValueError("Check plan fields")
     if not isinstance(gaps, dict) or not gaps or not isinstance(layers, dict):
         raise ValueError("List the required pairs and any moving layers")
@@ -122,6 +228,7 @@ def audit(asset, plan, samples):
         values = read(key, 1)
         record(key, values.min(), values.argmin(), limit(minimum), minimum=True)
 
+    jump_tracks = {}
     for name, spec in layers.items():
         fields = {"pin_mm", "travel_mm", "seam_mm"}
         if not isinstance(spec, dict) or set(spec) not in (fields, fields | {"bend_deg", "hem_deg"}):
@@ -142,9 +249,16 @@ def audit(asset, plan, samples):
             measurements[key] = metrics
             if not metrics["passed"]:
                 failed.append(key)
+        if "jump" in plan:
+            if name == "height":
+                raise ValueError("Reserve height for the vertical jump track")
+            # Include the interior stations so a still hem cannot hide a snapping fold.
+            jump_tracks[name] = np.concatenate(loop_points[1:], axis=1) if "bend_deg" in spec else tips
         last = len(times) - 1
         seam = max(np.linalg.norm(p[-1] - p[0], axis=-1).max() for p in loop_points)
         record("seam_" + name, seam, last, limit(spec["seam_mm"]))
+    if "jump" in plan:
+        measurements["jump"] = measure_jump(plan["jump"], times, read, jump_tracks, failed)
     if set(samples.keys()) != expected:
         raise ValueError("Sample inventory differs from the plan")
     return {**tags, "frames": len(times), "duration_s": float(times[-1]), "keys": len(keys),

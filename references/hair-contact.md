@@ -60,6 +60,8 @@ Include additional named moving and released states for independent disturbances
 
 ## Check the Moving Support
 
+For Jump, [follow the locks through landing](jump-checks.md#let-hair-beard-and-cape-settle). Test temporary lift, contact with the moving cape and chest, then the return to the fitted shape.
+
 For Walk and Run, use [stride checks](stride-checks.md#move-hair-beard-and-cape-together) in addition to the rest and recovery grids. Recompute the contact surface after posing each garment at the same instant as the hair. Check each styled variant and clothing combination against its own support. A stationary wind test leaves gait contact unverified.
 
 ## Test the Return to Rest

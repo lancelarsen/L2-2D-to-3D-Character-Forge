@@ -69,7 +69,7 @@ Use this procedure only when the user or an approved design requires a long fron
 2. Fit a coarse simulation mesh or joint lattice to each cut. Preserve the original folds as local offsets. Simulate gravity, inertia, bending and drag at fixed time steps. Anchor only the sewn or pinned areas. Let broad folds travel toward the hem and give the loose corners a faster response. Keep enough stiffness along the weave to prevent stretching.
 3. Solve from the body out. Give the next layer the thickness of the previous one plus room for the raised trim. Check both legs separately. Share contact motion across neighboring folds so a knee cannot punch a hole between two samples. Check the outside after smoothing and skinning.
 4. Start with zero wind. Let each loose piece settle under its own attachment when the body stops. Sweep the supported wind range and check a value between samples. Keep the same world direction when the camera turns.
-5. Warm up looped motion until it repeats. Compare position and velocity where the last sample meets the first. For jumps, keep both feet planted during the crouch. Let the hem lag on takeoff, rise on descent and settle after the feet land. Use the same clock for the body, cloth and ground.
+5. Warm up looped motion until it repeats. Compare position and velocity where the last sample meets the first. For a standing jump, keep both feet planted during the crouch. [Check the cape and its trim](jump-checks.md#let-hair-beard-and-cape-settle) as the hem lags on takeoff, rises on descent and settles after the feet land. Use the same clock for the body, cloth and ground.
 
 ## Apply the Solver to Locks
 

@@ -77,6 +77,8 @@ A closed rest mesh and stable guides can still hide folded triangles in motion. 
 
 ### Check the Moving Outfit
 
+For Jump, follow `references/jump-checks.md` in Character Forge. Check head tilt in the crouch, lift during flight and delayed contact on landing. Track scalp and beard tips separately through recovery. Compare their peak times, residual motion before the last frame and velocity across the join. Recheck the resting drape with each supported cape and hairstyle.
+
 For Walk or Run, follow the Forge guides `references/hair-contact.md` and `references/stride-checks.md`. Drive separate scalp and jaw guides with gait acceleration in still air. Compare the moving inner locks to the moving support in a common frame, including the ends of the beard near the clasp and the hair over the first cape fold. Measure each layer's free motion after removing its anchor's translation and rotation. A pinned wisp can cut into the collar while the main lock swings clear.
 
 Repeat for each style with the cape on and off. If the cape lifts into the hair, ease the first bend below the resting locks and distribute it down the panel. If a rigid wisp catches, blend its free end onto the parent guide. Preserve the approved face, roots and rest curves. Recheck support after settling and replay the failed stride.

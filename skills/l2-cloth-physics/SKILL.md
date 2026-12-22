@@ -43,6 +43,8 @@ Use `references/stride-checks.md` in Character Forge. Start with the fitted hair
 
 Hide the cape and inspect exposed shoulder seams, inner elbows, wrists, waistband and raised thighs from diagonal views. Restore the cape and test the full stack in still air and each supported wind direction. Keep the approved gait and body fixed while repairing the clothing.
 
+For Jump, follow `references/jump-checks.md` in Character Forge. Watch for excess flare during crouch, delayed lift on descent and a hem that catches a trailing heel or hits the floor after impact. Measure the lowest point of every trim layer. Check that the cape bends below the hair and settles through the loop join without a reset.
+
 ## Review
 
 Use `scripts/deformation.py cloth` to check each loose piece in the saved animation. Sample at least three rows of three surface points from attachment to hem. Compare changes down the panel and across the hem after removing rigid motion. Test a simple swing and a locked border as failing controls. In still air, watch knee lift, release and settling independently of the wind effect.

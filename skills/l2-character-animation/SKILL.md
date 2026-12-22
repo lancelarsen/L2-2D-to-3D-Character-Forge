@@ -17,11 +17,17 @@ Check the selected idle and action poses from the front, side and both rear turn
 
 For Walk, roll heel to toe, transfer weight over the stance leg, rotate pelvis and shoulders in opposition and keep lateral sway modest. Let the head follow the chest with restrained lag and a stable gaze. For Run, check support, flight, bent-knee recovery, opposite arm timing and landing under the body. A longer stride can spend more time airborne. Keep stance speed matched to ground travel and ease back into the next contact without freezing.
 
-For Limp, specify the affected side and severity. Shorten its loaded phase and adapt trunk support without swapping the equipment. For Jump, separate height from travel, anticipate, extend, land and recover. Check the feet, cloth, staff tip and hand effects at takeoff and impact.
+For Limp, specify the affected side and severity. Shorten its loaded phase and adapt trunk support without swapping the equipment.
 
 Test both empty and equipped gestures through their transitions. Check thumb opposition, finger bends, soft pad contact and wrist continuity without glow. Keep an intentional grip steady. Validate the rig’s articulation with a separate flex exercise.
 
 Review every loose panel through alternating knee lifts and a stop in still air. Check both sleeves, hems and trim for local bending and a free edge that changes shape. Watch each layer settle under gravity. Fitted cloth can crease with the joint.
+
+## Build and Check a Jump
+
+Follow the Forge guide `references/jump-checks.md`. Separate vertical rise from forward travel and assign each to one motion source. Map crouch, last toe contact, apex, first touchdown, deepest landing bend and recovery. Fit the arm drive and knee lead to the character. Check the staff tip and hand effects through release and impact.
+
+Reopen the delivered motion. Test both soles between keys, the heel and toe pivots, vertical speed through each transfer, and the hair, beard, cape and gear through recovery. For a two-foot standing loop, use the optional `jump` plan in `scripts/stride_checks.py`. Report any missing phase or contact check.
 
 ## Check Sleeve and Pants Fit in Motion
 

@@ -73,6 +73,8 @@ Give loose fabric independent motion across and down each panel. Check the linin
 
 ## Check the Rig Under Load
 
+For Jump, use `references/jump-checks.md` in Character Forge. Track the lowest deformed sole separately from the planted heel, ball or toe patch. If the tread sinks only between keys, add samples around release and touchdown and refit the foot targets. Keep the floor, segment lengths and sockets fixed. Recheck each kneecap at peak lift and deepest compression.
+
 For Walk and Run, use `references/stride-checks.md` in Character Forge. Keep the approved anatomy and underlayer intact when adding weights. Compare original bind attributes, indices and materials separately from new skin channels. Track a fixed anterior surface patch against each knee hinge through flexion and recheck boot clearance in shin space.
 
 Fit the heel, forefoot and toe pivots to the actual tread. Look under the foot during push-off. Long triangles spanning the flex line can open a gap even with correct pivots. Subdivide the affected boot surface locally and blend its weights across the bend. Recheck the boot sole, cuff, skin coverage and protected model.

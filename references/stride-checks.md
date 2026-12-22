@@ -50,6 +50,8 @@ Keep body, equipment, alternate hair and ground on one clock. Distinguish in-pla
 
 ## Run the Sample Checker
 
+For a two-foot standing jump, [add the jump measurements](jump-checks.md#run-the-standing-jump-check) to the plan and capture below. The original plan checks only the declared moving layers and clearances. It cannot establish when the feet leave or meet the ground.
+
 Use [stride_checks.py](../scripts/stride_checks.py) when a capture adapter can supply measurements. It checks one clip and configuration at a time. Plan every applicable pair, side, loose layer and configuration before capturing. Reconcile the reports with the inventory. The example shows a small subset. Choose clearances and movement floors for the subject, material, scale and capture precision.
 
 ```json
@@ -77,7 +79,7 @@ Use the real exported times in `keys_s`. From a Python adapter with the Forge sc
 | `tips_NAME` | N by T by 3 local positions of T tracked free ends. Travel is the largest excursion from the first sample. Check individual locks separately if they must each move. |
 | `panel_NAME` | For layers with both angular floors, use N by rows by columns by 3 local positions with at least three rows and columns, last row at the hem. |
 
-Run `python -B scripts/stride_checks.py model.glb plan.json samples.npz` from the Forge root. Exit 1 means a failed threshold. Exit 2 means missing or invalid evidence. Exit 0 covers the supplied samples only. The tool cannot infer missing pairs from the model, validate the capture method, detect a velocity discontinuity or prove continuous separation. Inspect visuals, support, recovery and transitions separately.
+Run `python -B scripts/stride_checks.py model.glb plan.json samples.npz` from the Forge root. Exit 1 means a failed threshold. Exit 2 means missing or invalid evidence. Exit 0 covers the supplied samples only. The tool cannot infer missing pairs from the model, validate the capture method or prove continuous separation. Inspect visuals, support, recovery and transitions separately.
 
 ## Wizard Example
 

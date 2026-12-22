@@ -222,6 +222,8 @@ For a dark mark, mottling or a suspected gap, [separate skin color from shape](r
 
 ## Rig and Verify Character Motion
 
+For Jump, follow the [jump checks](references/jump-checks.md) from crouch through recovery. Preserve the approved face, underlayer and previous clips. Test the exported soles at takeoff and touchdown, both knees during flight and compression, and the hair, beard and cape through settling. Record the checks for each supported configuration.
+
 For Walk and Run on an approved character, [test the moving layers together](references/stride-checks.md). Keep the face and underlayer fixed. Sample both knees, trailing heels, swinging gear, hair, beard and cape on the delivered rig at keys and between them. Check coverage with the cape hidden, then restore the full outfit and check contact again. Repair the first failing layer and repeat the same phases across affected variants. Record which tests ran on the saved asset and in the viewer.
 
 Treat fixed joint distances as a release requirement for every rig and motion change. Never stretch or compress rigid segments or slide their sockets to achieve extra reach. Verify [bind lengths and socket attachments](references/rigging.md#verify-fixed-lengths) after all runtime modifiers, including at maximum stride. Withhold approval if either check fails or is missing.

@@ -37,6 +37,10 @@ For movement reviews, follow `references/stride-checks.md` in Character Forge. U
 
 Size close-ups from the camera's visible width and height. Check that the narrow knee view actually enlarges the joint. Confirm that detail cameras follow the moving target, full body restores framing and rest restores the approved neutral layers.
 
+## Inspect a Jump
+
+Use the Forge guide `references/jump-checks.md`. Pause at crouch, takeoff, apex, touchdown and deepest landing compression. Scrub across each contact and the loop seam. Follow the head, beard and knees through the full height change at wide and narrow widths. Keep the hat and trailing cape in the full view. Verify the floor stays still for a standing jump and that the player applies vertical rise only once.
+
 ## Release
 
 Check the saved viewer at high zoom. Inspect both hands with effects and equipment hidden where supported, then restore them. In Walk and Run, turn off wind and watch both knees from the front and both sides through a full stride. Flag hanging fabric that catches or bows forward with each step. Check that loose pieces, lining and trim flex. Confirm the fallback preserves visible folds and a complete grip.

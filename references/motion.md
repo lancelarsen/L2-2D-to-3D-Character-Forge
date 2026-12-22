@@ -25,6 +25,8 @@ Sweep the whole control range, including intermediate values. Check the same pha
 
 ## Build a Complete Cycle
 
+For Jump, [build the load, release, flight, touchdown and recovery](jump-checks.md#build-and-measure-each-phase). Follow the foot pivots through both transfers. Test the airborne trajectory and each moving layer on the same exported clock.
+
 For Walk and Run with layers or equipment, use the [stride checks](stride-checks.md). Supply the actual key times from the delivered clip. Inspect the midpoints and both sides of the seam. Include the moving supports for hair, beard and cape and the clearance of each knee and trailing heel.
 
 Start and end on right heel contact. A cycle can contain one or more complete strides. Record the duration in seconds and forward travel in meters for the full loop. Use in-place motion for the viewer. Keep the pelvis free to rise, settle, shift sideways and rotate while the ground travels backward. Check the passage from the last sample to the first at normal speed and in slow motion.
@@ -98,7 +100,7 @@ For the gallery, export a GLB 2.0 file with one embedded buffer, skinned geometr
 
 Follow [Viewer Publishing](publishing.md#approve-an-animated-model) before distributing the file. Verify the following in the offline viewer, the staged gallery and the live release when applicable.
 
-- At desktop and narrow widths, try **Walk**, **Run** and **Limp** with both affected legs at every available intensity. Pause, scrub, change speed, orbit, zoom and reset. Check several loops, then reload a copied link and compare its model, leg, intensity, pose and angle.
+- At desktop and narrow widths, try **Walk**, **Run** and **Limp** with both affected legs at every available intensity. For **Jump**, [review the contact events and recovery](jump-checks.md#verify-playback-and-report-coverage) across supported heights and lengths. Pause, scrub, change speed, orbit, zoom and reset. Check several loops, then reload a copied link and compare its model, leg, intensity, pose and angle.
 - Switch to Spin, a detail view and another model. Confirm playback stops, static models have no gait controls and returning to the animated model works.
 - Open the local viewer without a network. On the Site, check that only the approved model loads motion, the GLB and playback script come from the intended Site and the downloaded GLB matches its approved digest. Check the console for loading and rendering errors.
 - Report which files, gaits, views and devices were checked, the measured drift and any remaining deviations. Separate staged results from live results.

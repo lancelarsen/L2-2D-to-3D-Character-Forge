@@ -39,6 +39,8 @@ For a hat, collar, cape or shoulder piece, identify the locks that need to lift,
 
 Follow the Forge guide `references/stride-checks.md` for Walk and Run. Check the lower corners of a book, pouch or scabbard against both raised thighs, knees, hands and sleeves. Let the object pivot from its actual hanger while the belt stays seated. Preserve the rigid cover and hardware. Test the return swing and opposite step. If the hand needs a narrower path, bring it in as it clears the gear, then check the elbow and bracer again.
 
+For Jump, use the Forge guide `references/jump-checks.md`. Check the raised thigh and both knees during flight, then check the belt gear again at maximum landing compression and on the return swing. Refit the hanger if a corner catches. Keep the belt seated and the approved leg motion intact.
+
 ## Exercise Every State
 
 Load the saved body alone. Equip an outfit, change to each available alternative and remove all outfit layers. Compare the restored body with its original front, profile and rear views. Look for holes, missing hair or limbs, stray trim and baked clothing shadows. Check each item, empty slots, full kit and saved presets on Spin and each supported motion. Switch equipment while moving and paused. Verify state survives camera changes and that hiding one item leaves unrelated garments intact. Check swinging props against feet, terrain and cloth. Return a slot map, compatible variants, attachment transforms and failing configurations.

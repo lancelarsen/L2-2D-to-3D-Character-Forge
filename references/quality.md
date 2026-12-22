@@ -64,6 +64,8 @@ Walk and Run capture the front and both knee profiles at four matching phases pe
 
 These sheets help locate defects. Use the [exported stride checks](stride-checks.md) for contact at keys and midpoints. Record lower bounds separately from measured surface distances. Include coverage from diagonal views with the cape hidden, followed by the same phases in the full outfit.
 
+For Jump, [check the takeoff and landing intervals](jump-checks.md#check-the-export-between-keys) and [report the coverage of each test](jump-checks.md#verify-playback-and-report-coverage). Separate airborne clearance, horizontal slide, planted gaps and floor penetration.
+
 Supply normalized footfall times in `motion.contacts.Walk` and `motion.contacts.Run` from 0 through 1 for uneven or repeated strides. Otherwise the sweep uses the second footfall from `motion.locomotion` or assumes two equal steps. Recapture both versions with the same sweep script before comparing images.
 
 For [sleeve or pants work](cloth.md#fit-sleeves-and-pants-independently), append `--fit` to **both** capture commands below. The report pairs `sleeves-NN.jpg` with `pants-NN.jpg` by clip. Read each row from front to both profiles to rear. Compare the same row and column before and after. Captures cover the rest pose, listed actions, gait steps including limp variants and the jump where available. They use the default outfit and stride, with still air where supported.
