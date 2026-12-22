@@ -5,6 +5,8 @@ description: Build or refine a static editable 3D model from multiple drawings o
 
 # Model Reconstruction
 
+Before blocking out or refitting from multiple drawings, follow `references/view-alignment.md` in Character Forge. Remeasure the most important visible points independently. Run `scripts/view_alignment.py` with `--verify` on the actual sources. If evidence is missing, do the drawing pass first. Resolve mismatches in 2D before touching the affected geometry.
+
 ## Build the Profile in Clay
 
 For opposing orthographic head drawings, run Forge's `scripts/head_consistency.py` with the project's per-view outline target before fitting. Use `--min-iou 99` for 99%. Preserve the master pair and identify conflicting landmarks in the secondary views. Check the nostril rim and mouth seam in both projections and at an intermediate angle. Keep the surface continuous where an edit meets a protected region.

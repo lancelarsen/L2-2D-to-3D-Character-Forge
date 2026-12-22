@@ -101,6 +101,8 @@ Specify the cut of sleeves and pants separately. Show how closely each follows t
 
 ## Check the Sheet
 
+Before any 3D work, run Character Forge’s `scripts/view_alignment.py` with `--save` on each multiview master. Follow `references/view-alignment.md`. Compare shared landmarks, scale, handedness, cut and counts across every relevant pair, including the profile. Save original misses and corrected drawings separately. A three-quarter study is conditional on an unresolved depth or layer question.
+
 Trace each projecting part from its root through every bend to the tip. Align the front and rear views on the body centerline and flip the rear view horizontally. Visible landmarks should overlap at the same scale. Check their heights and depth in profile. If a landmark is hidden, use a separate detail view. Correct any conflicting pose before modeling and keep the same pose on every outfit sheet.
 
 Check corresponding upper arms and forearms separately, then hands, legs and feet. Use the signature pose only for gesture and placement. Overlay horizontal guides at crown, shoulders, hips, knees and floor. Compare spacing about the front midline, count fingers and fasteners, and trace each prop through the rotation. Flag foreshortening and inconsistent landmarks. Correct the sheet or label uncertain measurements before reconstruction. Save the exact prompt and inputs. Label later approximations as reconstructions.

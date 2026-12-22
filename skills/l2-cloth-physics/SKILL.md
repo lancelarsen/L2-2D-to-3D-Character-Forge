@@ -5,6 +5,8 @@ description: Fit and simulate sleeves, pants, capes, robes, belts, sashes or lay
 
 # Cloth Physics
 
+For multiview garments, complete the drawing review in Character Forge’s `references/view-alignment.md` before fitting cloth. Follow each seam from clasp to hem in all visible projections. Compare cuff axes, underlayer coverage and hem heights. Resolve a conflicting cut on the drawings before simulation.
+
 Record the rest drape with wind off. Trace the fastening points, free edges, lining, trim and layer order. Fit the inner clothing against the body before solving the outer layers. Give each independently moving panel its own constraints.
 
 Compare the fitted construction layer with the fully dressed view. Use separate garment studies to identify lining, folds, free edges and sewn or pinned attachments. Validate the still drape before posing. Never infer a wider body or different limb length from a flared garment.

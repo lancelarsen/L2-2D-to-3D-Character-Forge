@@ -56,6 +56,8 @@ Use the subjectâ€™s actual anatomy or mechanical structure. Apply the human
 
 ## Choose the Right Reference
 
+Before any multiview fit, require the [drawing alignment review](references/view-alignment.md). Check the source views against one another before creating geometry. The 3D artist independently verifies the saved evidence and the physical landmarks. Resolve discrepancies first.
+
 [Fit sleeves and pants independently](references/cloth.md#fit-sleeves-and-pants-independently) against the approved outfit drawing. Match the taper, room for movement and cuff placement on both sides. If the pants are approved and the sleeves need work, keep the pants fixed. Verify the protected garment and [recheck the fit in motion](references/cloth.md#check-the-fit-in-motion) on each delivered model.
 
 For new outfits, [keep hanging fabric clear of both knees](references/cloth.md#keep-hanging-fabric-clear-of-the-knees) through Walk and Run. Apply this to every concept and outfit swap. Favor a short or fitted front with longer cloth at the sides or back.

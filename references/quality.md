@@ -6,6 +6,8 @@ For every visible head in a full reconstruction or broad refit, [verify the unco
 
 ## Check Reference Consistency Before Modeling
 
+Complete the [pairwise landmark and garment review](view-alignment.md) before the first fit. Record the source measurements and the handoff verification separately from export comparisons.
+
 Register front and rear or opposite profiles from the same pose at one orthographic scale. Use independent landmarks and a shared floor. Inspect joint heights, tip order, handedness, occlusions and camera direction. Compare the same anatomical side across views. Mark inferred surfaces and unmatched poses. A missing reference cannot establish a pass.
 
 Run `python scripts/reference_masks.py foot front.png rear.png --opposing` with isolated black-background grayscale masks. The second mask is mirrored once. For opposing silhouettes the larger of the two model errors is at least half the reference disagreement, by the triangle inequality for Jaccard distance. A lower bound at or above the limit blocks the pair. A smaller bound still requires visual review. Resolve the drawing or camera conflict, preserve the prior record and rerun all checks. Keep unresolved parts in review.

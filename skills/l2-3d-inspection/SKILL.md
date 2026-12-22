@@ -5,6 +5,8 @@ description: Audit 3D assets and animated exports for reference mismatches, symm
 
 # 3D Inspection
 
+First compare the source drawings to one another. Follow Character Forge’s `references/view-alignment.md` and verify the saved handoff with `scripts/view_alignment.py --verify` and independent landmark picks. Report source conflicts separately from model errors. Inspect both three-quarter renders for inferred depth.
+
 ## Reject False Likeness Passes
 
 Compare same-scale artwork, prior clay and candidate clay at full size. Inspect the nasal wing and nostril arch, eyelid contact, cheek plane and inner ear in profile and an intermediate rotation. Check both sides under a second light. Record specific defects, edits, regressions and remaining gaps per revision. Reopen the exported mesh for final verification.

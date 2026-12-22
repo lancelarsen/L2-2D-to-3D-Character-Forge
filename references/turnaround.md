@@ -1,5 +1,7 @@
 # Three-View Turnaround Prompt
 
+After generation, [measure the drawings against one another](view-alignment.md) and resolve conflicts before sending a sheet for modeling. Add an oblique only for unresolved depth or overlap.
+
 For a first sheet, see [Create Your First 2D Image](../README.md#create-your-first-2d-image). Copy the fixed instructions and append one model brief per image. Use the subject's own left and right throughout.
 
 Always create or reuse a separate three-view A-pose sheet in minimal, fitted, opaque clothing for each humanoid build. Start with this base for neutral construction in the [character reference set](reference-set.md). Attach the approved base when making each outfit sheet. Keep the cameras, scale and pose fixed. Save held items and signature gestures for a separate study.
