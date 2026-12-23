@@ -45,13 +45,15 @@ Start from the latest approved asset. Identify the requested deliverable and rea
 | [Character Rigging](skills/l2-character-rigging/SKILL.md) | `$l2-character-rigging` | Fit or repair skeletons, skin weights, joints, foot pivots and rigid armor on an existing character. |
 | [Character Animation](skills/l2-character-animation/SKILL.md) | `$l2-character-animation` | Create, retime or repair character motion, including Walk, Run, Limp, Jump, stride controls, foot planting and gait transitions. |
 | [Cloth Physics](skills/l2-cloth-physics/SKILL.md) | `$l2-cloth-physics` | Fit and simulate cloth, capes, robes, belts, sashes or layered garments. |
-| [Modular Equipment](skills/l2-modular-equipment/SKILL.md) | `$l2-modular-equipment` | Build separate props, armor, shields, weapons, accessories and interchangeable loadouts with reliable mounts and unequipped states. |
+| [Modular Equipment](skills/l2-modular-equipment/SKILL.md) | `$l2-modular-equipment` | Build interchangeable props, armor, shields, weapons and accessories. Fit a natural grip on a staff or other held item. Verify rigid mounts, clearance in motion and unequipped states. |
 | [3D Inspection](skills/l2-3d-inspection/SKILL.md) | `$l2-3d-inspection` | Audit 3D assets and animated exports for reference mismatches, symmetry, clipping, surface loss, broken joints and regressions. |
 | [Model Viewer](skills/l2-model-viewer/SKILL.md) | `$l2-model-viewer` | Build or update a local 2D and 3D model viewer, camera and motion controls, review pages or a configured hosted gallery. |
 
 Use [Character Anatomy](skills/l2-character-anatomy/SKILL.md) to set proportions during construction, check surface landmarks before rigging, inspect deformations after rigging and repeat the checks on the delivered model. Keep a [measurement plan and evidence](references/anatomy.md) for the same export. For a local repair, verify the affected region and the features that must stay fixed.
 
 For visible hair, beards or manes, use [Character Hair](skills/l2-character-hair/SKILL.md) from reference review through export. Preserve the verified bare head. Review the anatomy in the approved underlayer, then fit the style as removable parts. Test bare, hair alone, beard alone and both. Check [contact at rest](references/hair-contact.md) before clothing. When motion is requested, use the cloth solver principles for individual locks and verify the return to rest.
+
+For a held prop, follow [Grip, Rigidity and Ground Clearance](references/held-props.md). Fit the actual handhold and check the loaded arm and the far end through the requested motion. Verify the empty hand returns.
 
 Keep the current stage open when the user says to pass it before moving on. Correct and remeasure the weakest view with protected features alongside it. A successful local repair, supporting contact or a documented drawing conflict cannot clear a failed reference limit. Report the raw failure and hold dependent work until it is resolved or the user changes the requirement.
 

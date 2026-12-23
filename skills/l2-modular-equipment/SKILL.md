@@ -1,6 +1,6 @@
 ---
 name: l2-modular-equipment
-description: Build separate props, armor, shields, weapons, accessories and interchangeable loadouts with reliable mounts and unequipped states.
+description: Build interchangeable props, armor, shields, weapons and accessories. Fit a natural grip on a staff or other held item. Verify rigid mounts, clearance in motion and unequipped states.
 ---
 
 # Modular Equipment
@@ -30,6 +30,14 @@ Build each item in local coordinates. Inspect it face-on, edge-on and from behin
 Seat paired gems in matching shallow settings, mirrored along the surface normal. Fit belts to waist contours. Hang articulated thigh plates from both top corners where appropriate. Use pivots and sliding overlaps to preserve strap lengths during motion. Keep metal plates and studs rigid. Bind sewn trim to the fabric. Verify material color under neutral light.
 
 Check the thumb web, pad contacts and bends of each digit with the item hidden, then restored. Review the inside of the grip and the empty palm from both sides. A hovering effect needs a visible gap, while a handle needs physical contact. Keep the wrist and cuff clear. Let any loose ribbon, tassel or sash flex at its attachment and along its free length.
+
+## Fit a Held Prop
+
+Keep the prop independently loadable. Record the holding hand, handle cross section, grip distance from the lower tip and orientation. Mount the whole rigid assembly once on the palm or wrist. Keep the handle, head, gems and tip together. Give loose ornaments their own motion.
+
+For a higher handhold, move the grip and any fitted wrap and bands together along the unchanged shaft. Measure the lowest tip against the actual support floor. Define both a minimum gap and a maximum height for a low carry. Let the end rise with the wearer in flight. Plant it only for an intentional support phase.
+
+Follow the Forge guide `references/held-props.md`. Test the loaded arm as well as both ends of the prop in Walk, Run and Jump. Unequip and re-equip at the same phase to check finger poses, arm tracks, shoulder drape and shadows.
 
 ## Check Hair Against Equipment
 

@@ -71,6 +71,12 @@ For an articulated humanoid, place three bending segments per finger. Give the t
 
 Give loose fabric independent motion across and down each panel. Check the lining and border for rigid weights. Run `scripts/deformation.py` on the evaluated finger exercise and the free fabric before approving the rig.
 
+## Bind a Carried Item
+
+Trace the weights through every distal pad, especially a thumb tip that follows the wrist during opposition. Correct local weights and preserve a separate open hand. Use a reversible grip shape for soft compression. Check the posed normals, webbing and cuff after export.
+
+Attach rigid pieces through a single unscaled hand frame. Measure off-axis landmarks at the grip and both ends in wrist space, then compare their pairwise distances with bind values. The first test catches slipping or twisting. The second catches bending or scaling. Keep hard fittings out of cloth and finger blends. See `references/held-props.md` in Character Forge.
+
 ## Check the Rig Under Load
 
 For Jump, use `references/jump-checks.md` in Character Forge. Track the lowest deformed sole separately from the planted heel, ball or toe patch. If the tread sinks only between keys, add samples around release and touchdown and refit the foot targets. Keep the floor, segment lengths and sockets fixed. Recheck each kneecap at peak lift and deepest compression.

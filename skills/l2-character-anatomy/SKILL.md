@@ -16,6 +16,10 @@ Start with the approved reference and the actual saved model. For a review, expl
 3. Compare stature in head lengths, head width to shoulder span, chin to throat hollow in head lengths, neck width to jaw width, shoulder to pelvis, upper to lower limb segments and hand and foot lengths. Measure corresponding landmarks on both sides. For creatures choose the equivalent load-bearing chain and body axis. Compare profile depths and front widths separately. Mark incompatible views as unmeasured.
 4. Check the shape within the outline. In matched paint and neutral clay, light from both sides and inspect front, both three-quarters and profile. Trace paired landmarks from origin through the crest to the insertion. Sample depth across and along each feature. A symmetric blank area still fails if a reference feature disappears. Check the exported surface again after reduction.
 
+## Check a Loaded Hand
+
+Preserve the neutral hand. Seat the palm against the actual handle, stagger the finger curls and oppose the thumb. Check the thumb web, tip spacing, knuckle arcs and the opening through the fist. Inspect from both sides with the item hidden and restored. Measure contact patches on each intended pad and look for crossings between fingers. Several pads can touch a shaft while the grasp still looks loose. Follow `references/held-props.md` in Character Forge.
+
 ## Examine the Region in Question
 
 For curved paired anatomy, compare registered sections at adjacent levels. Measure the forward taper, depth of the widest point and curvature on each side. Use “Check Cross-Sectional Curvature” in the Forge guide `references/faces.md` and its `scripts/section_curvature.py` helper. Distinguish an inferred contour from a measured reference.

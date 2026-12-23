@@ -123,6 +123,12 @@ For full builds and refits, review the starting export and at least four actual 
 
 Run `scripts/joint_landmarks.py` using the inventory and sampling method in `references/rigging.md`. Test each visible kneecap against its own hinge even when both sides match. Verify surface position, flexion coverage and motion relative to both adjacent bones. Compare the worst frames in clay and paint with pivot and surface overlays. Inspect the opposite crease and check optimized triangles for folds. Include `--landmarks` in the release sweep. Record any missing evidence as a gap.
 
+## Inspect Carried Objects
+
+Verify grip contact and whole-hand penetration separately. Inspect the palm, thumb and each intended pad. Compare wrist-relative landmarks and distances across the rigid assembly. Measure the minimum and maximum tip gap over the supporting floor. Use the Forge guide `references/held-props.md` and `scripts/carry_check.py` for low carries.
+
+Check the full shaft and both ends, then the changed hand, bracer and elbow paths against the body, belt gear and moving cloth. Review rest, both steps, Jump and supported wind and layer variants. Sample the exported keys and midpoints, refining near misses. Report the worst phases, uncovered cases and the restored empty-hand state.
+
 ## Inspect Motion
 
 For Jump, use the Forge guide `references/jump-checks.md`. Inspect both sides of toe release and first contact, the apex, deepest compression and settling. Check knee and thigh clearance with the outfit on, then hide the cape to inspect shoulder and sleeve coverage. Record sample counts separately for each test and wind setting. A stride report without `measurements.jump` leaves the jump phases unverified.

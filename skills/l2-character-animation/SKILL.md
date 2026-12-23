@@ -23,6 +23,12 @@ Test both empty and equipped gestures through their transitions. Check thumb opp
 
 Review every loose panel through alternating knee lifts and a stop in still air. Check both sleeves, hems and trim for local bending and a free edge that changes shape. Watch each layer settle under gravity. Fitted cloth can crease with the joint.
 
+## Carry a Staff
+
+Author the loaded arm swing separately and retain the original empty-hand tracks. Keep one grip location, fixed arm lengths and a comfortable wrist bend. Adjust the elbow path and shaft pitch together. Follow `references/held-props.md` in Character Forge.
+
+For a low carry, check the lowest point against both ends of the approved clearance range through Walk and Run. Check crouch, takeoff, free flight, touchdown, compression and recovery in Jump. Allow a smooth rise and return. A planted support needs explicit contact windows. Recheck both ends, fingers, cuff, elbow, knees, boots, equipment and cloth between keys and through the loop.
+
 ## Build and Check a Jump
 
 Follow the Forge guide `references/jump-checks.md`. Separate vertical rise from forward travel and assign each to one motion source. Map crouch, last toe contact, apex, first touchdown, deepest landing bend and recovery. Fit the arm drive and knee lead to the character. Check the staff tip and hand effects through release and impact.

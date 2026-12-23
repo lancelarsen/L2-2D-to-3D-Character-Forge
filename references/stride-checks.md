@@ -15,6 +15,8 @@ Reopen the actual delivery. Compare the uncovered face and underlayer at rest, a
 3. Check both steps at normal speed, then scrub in slow motion from front, rear, both profiles, diagonal views and below. Include loading, peak knee lift, toe release, heel recovery, flight where applicable and the first frame of the next cycle. Look for a velocity jump even if the endpoints coincide. Verify natural settling separately from loop closure and a manual reset.
 4. Verify all planned contacts on the exported file and check playback in the target viewer. Record the minimum signed gap or conservative lower bound per pair, side, time, view, units, sample count and any missing coverage. Keep an overlap that still needs testing open. A clean sampled run describes only the tested intervals and configurations.
 
+For a held staff, [check the whole swing](held-props.md#check-the-whole-swing) through both steps. Record the highest hover as well as the closest approach to the floor. Check the shaft behind the trailing foot and the bracer under the cloak.
+
 ## Clear Both Knees and Heels
 
 Mark a surface region around each actual kneecap in the bind pose. Include the trouser shell and every triangle crossing the region boundary. Follow those same triangles after deformation. Track the visible kneecap separately with [joint landmarks](rigging.md#track-visible-joint-landmarks). A moving joint center cannot tell you whether the skin clears a boot cuff.

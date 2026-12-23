@@ -30,6 +30,10 @@ Use a separate sculpt when the drawing shows a rigid part at an angle, partly hi
 
 For example, on a tapered shield, the ruby sits high on the centerline of the broad upper section. Measure its distance to each rim at that height. Then check how far the outer rim recedes along the arm and compare the projected outline with the drawing. A shield facing the front camera can pass the ruby check and still fail the angle check.
 
+## Fit a Handheld Item
+
+Use [Grip, Rigidity and Ground Clearance](held-props.md) to choose the grip location and check the exported carry. Treat the far end as a measurement point during a free carry. A second driven contact is appropriate only when the action calls for support.
+
 ## Follow the Host's Mounting Rules
 
 - Rigid item. Define the mount in the character's local coordinates. Record its pivot, axis, orientation around that axis, scale and clearance. A held object often needs two anchors, such as a grip center and ground contact, plus a facing direction. Match the replacement's local socket to the mount. Check the hand closes around every supported size.

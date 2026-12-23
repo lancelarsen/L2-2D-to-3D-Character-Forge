@@ -37,6 +37,10 @@ For movement reviews, follow `references/stride-checks.md` in Character Forge. U
 
 Size close-ups from the camera's visible width and height. Check that the narrow knee view actually enlarges the joint. Confirm that detail cameras follow the moving target, full body restores framing and rest restores the approved neutral layers.
 
+## Review a Held Prop
+
+Use one playback time for the full figure, both sides of the grasp and the far end. For a low carry, keep the floor visible in the tip view with enough room for the jump. Measure from the lowest fitting to the same floor the feet use. Check the head and tip stay in frame as the camera turns. Verify that unequipping restores the open hand, arm swing and drape, clears the prop shadow and exits unavailable close-ups. Re-equip at the same phase. See `references/held-props.md` in Character Forge.
+
 ## Inspect a Jump
 
 Use the Forge guide `references/jump-checks.md`. Pause at crouch, takeoff, apex, touchdown and deepest landing compression. Scrub across each contact and the loop seam. Follow the head, beard and knees through the full height change at wide and narrow widths. Keep the hat and trailing cape in the full view. Verify the floor stays still for a standing jump and that the player applies vertical rise only once.

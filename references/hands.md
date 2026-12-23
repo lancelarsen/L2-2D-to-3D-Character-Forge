@@ -35,6 +35,8 @@ Stop here for a clay review. Read the palm, back, both edges and fingertip silho
 - **Casting or presenting.** Pose the empty hands around a temporary volume. Distinguish supporting from hovering. Open the thumb web, offset the fingertips and aim the two palms at the intended point. Remove the volume, inspect both gestures, then restore the effect. Keep hovering clearance through wrist movement. Check that the light, rings and trails do not conceal an error.
 - **Release.** Inspect halfway to the next pose. Allow fingers to uncurl and clear the prop, the other hand, cuffs, loose cloth and the body. Keep rings seated on the intended segment.
 
+For a power grip, [check the contact patches](held-props.md#close-the-hand) on the evaluated hand. Inspect the distal thumb weights and web crease if opposition looks pinched or the tip lags behind.
+
 ## Prove Articulation
 
 On an articulated humanoid master, place pivots through the volume of the digits. For each finger, flex the knuckle (MCP), middle joint (PIP) and end joint (DIP). For the thumb, provide a mobile base (CMC) with opposition, then the MCP and IP bends. Blend across the palm arch and thumb mound while keeping adjacent digits independent. Preserve [fixed segment lengths](rigging.md#verify-fixed-lengths). A single control may drive several joints if the skin actually bends at the right places.

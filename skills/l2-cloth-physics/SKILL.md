@@ -47,6 +47,10 @@ Check the saved surfaces twice at each pose. Measure the smallest signed clearan
 
 Start at settled rest with wind off. Repeat both checks at keys, midpoints, extremes, transitions, loop seams and after motion or wind stops without a reset. Refine the sampling around close calls. Repair the local fit and repeat both checks on the export. Follow "Measure Cloth Gaps and Clipping" in `references/cloth.md` and use `scripts/stride_checks.py --require-cloth` for animated garments.
 
+## Fit Cloth Around a Loaded Arm
+
+Check the inner cloak, lining and piping against the elbow, cuff and bracer even when a held staff clears every layer. A higher grip changes the sweep beneath the hand. Test the trailing shaft against the billowing hem during strides, crouch and landing. Adjust the arm path first. If the shoulder edge must gather, move its trim with it, retain the clasp and free hem, check for new air pockets and restore the original drape on removal. See `references/held-props.md` in Character Forge.
+
 ## Check the Cape Through a Stride
 
 Use `references/stride-checks.md` in Character Forge. Start with the fitted hair, collar and shoulder attachments. Spread the bend over several rows below the locks. Inspect the upper cape in profile for a shelf and the free hem from behind for a rigid edge. Measure pin drift and hem travel relative to the chest. Check the moving cloth, lining, trim and embroidery against hair tips, arms, both knees and each recovering heel at keys and midpoints.

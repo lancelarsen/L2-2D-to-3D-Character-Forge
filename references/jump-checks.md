@@ -30,6 +30,8 @@ For ballistic motion, choose a vertical track that represents the intended arc. 
 3. Measure [horizontal slide](motion.md#measure-foot-drift) on a fixed material point or small contact patch in ground coordinates. Start a new interval when the pivot changes and again when that foot lands. Keep each interval strictly below 2% of that foot's length. Record the worst foot, interval and time. The lowest vertex can change as the shoe rolls, so following that vertex index from frame to frame can hide slide.
 4. If only intermediate samples sink, add rotation and position keys locally around toe roll, release and impact. Recompute the foot target from the loaded tread and solve the leg again. Keep the floor and bone lengths fixed. If the sole itself folds, inspect weights and triangles across the toe hinge. Resample both sides of each repaired interval.
 
+For a carried staff, [measure tip height and grip stability](held-props.md#measure-a-low-carry). Keep the tip free to rise during launch, check for an impact between touchdown and maximum compression, then verify the original carry height returns.
+
 ## Clear Both Knees and the Outfit
 
 Use the [knee and heel inventory](stride-checks.md#clear-both-knees-and-heels). Follow the same kneecap surface patches and all crossing trouser triangles through both bends. Also check a wider region up the thigh. Check the other leg, both boot cuffs, hands, forearms, tunic, loose fronts, cape, lining, trim, book and pouches. Test both boots against the cape and its raised edges, and the full hem against the ground. Include weapons, staff tips and effects where present.
