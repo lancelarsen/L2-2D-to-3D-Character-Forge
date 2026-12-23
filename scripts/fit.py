@@ -225,6 +225,7 @@ def surface_checks(view, size, scale, tags):
 
 
 def run(path, out):
+    from skin_check import profile
     study = read(path)
     views = study["views"]
     require(len(views) > 0, "Supply at least one view")
@@ -254,7 +255,7 @@ def run(path, out):
     save(out / "rig.json", {"study_sha": sha(path), "asset": study.get("asset", ""),
                            "material": study.get("material", ""), "render_scale": scale,
                            "cameras": cams, "points": points, "uv_x_tags": tags,
-                           "spin": spin_settings(study, cams)})
+                           "spin": spin_settings(study, cams), "skin": profile(study)})
     (out / "study.tscn").write_text(godot_scene(cams, points), encoding="utf-8")
     print(f"Saved {len(cams)} cameras and {len(points)} landmark results in {out}")
     for name, p in points.items():

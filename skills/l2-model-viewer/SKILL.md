@@ -43,6 +43,8 @@ Use the Forge guide `references/jump-checks.md`. Pause at crouch, takeoff, apex,
 
 ## Release
 
+Run `$l2-character-skin` on each delivered skin-bearing model, including reduced web copies. Verify the saved skin evidence and review the same angles on the actual viewer in paint and motion. Check for stale compressed frames.
+
 Use one permanent Git repository for the viewer. Before opening Site source for a temporary release, run `python -B scripts/gallery.py --project "<project>" --prepare-checkout` from Character Forge. Open the printed worktree in Codex Sites and reuse it for this release. This shares Git history across threads while keeping edits separate. Follow "Share Git Storage for Temporary Viewer Checkouts" in `references/publishing.md`. After backup verification, remove only this turn's clean, finished worktree with `git worktree remove`. Never force removal.
 
 Check the saved viewer at high zoom. Inspect both hands with effects and equipment hidden where supported, then restore them. In Walk and Run, turn off wind and watch both knees from the front and both sides through a full stride. Flag hanging fabric that catches or bows forward with each step. Check that loose pieces, lining and trim flex. Confirm the fallback preserves visible folds and a complete grip.

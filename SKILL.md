@@ -23,6 +23,10 @@ Compare the uncovered 3D head to the hair-free drawing through at least ten dedi
 
 For a full character reconstruction or broad refit, follow the Forge guide in `references/static-passes.md`. Keep baseline 000 and at least ten distinct, individually critiqued base revisions. Keep the approved underlayer. Defer outfits, props, rigging and motion until the base passes. After 010 run `scripts/static_reviews.py` against the review history and continue repairs until every required percentage and visual check passes. Verify the specialist reports on the same export. Missing evidence blocks approval. Show the base beside the art first. Label incomplete work as a diagnostic. Preserve narrower requests.
 
+## Inspect Skin Automatically
+
+Run [Character Skin](skills/l2-character-skin/SKILL.md) on every character with exposed or covered skin, including creatures. Inventory the materials during reconstruction. Repeat on the exported base, after hair, outfits or rig changes, and on each delivered variant. Inspect a full turn and matched motion close-ups. Follow the [automatic scan and verification](references/skin.md). A standalone or custom export needs equivalent captures and review before delivery.
+
 ## Choose the Work
 
 For broad requests for new 2D character images, follow [Character Design](skills/l2-character-design/SKILL.md#choose-the-scope-and-check-delivery) through the [complete nine-part inventory](references/reference-set.md#account-for-all-nine-roles). Verify actual files and views. Include the minimal linen construction sheet, separate hands and feet, the styled portrait and a [matching study without hair](references/faces.md#head-without-hair). A fresh start keeps the approved identity and explicit design choices while excluding the rejected batch. Respect narrower requests.
@@ -37,6 +41,7 @@ Start from the latest approved asset. Identify the requested deliverable and rea
 | [Model Reconstruction](skills/l2-model-reconstruction/SKILL.md) | `$l2-model-reconstruction` | Build or refine a static editable 3D model from multiple drawings or photos. |
 | [Character Anatomy](skills/l2-character-anatomy/SKILL.md) | `$l2-character-anatomy` | Check body proportions, joint centers and surface detail against the reference and the exported model. |
 | [Character Hair](skills/l2-character-hair/SKILL.md) | `$l2-character-hair` | Sculpt, swap, simulate and compare hair, beards and manes. Check the roots, resting drape and recovery after motion. |
+| [Character Skin](skills/l2-character-skin/SKILL.md) | `$l2-character-skin` | Check skin color, seams, unwanted shadows and protected markings in a full turn and in motion. |
 | [Character Rigging](skills/l2-character-rigging/SKILL.md) | `$l2-character-rigging` | Fit or repair skeletons, skin weights, joints, foot pivots and rigid armor on an existing character. |
 | [Character Animation](skills/l2-character-animation/SKILL.md) | `$l2-character-animation` | Create, retime or repair character motion, including Walk, Run, Limp, Jump, stride controls, foot planting and gait transitions. |
 | [Cloth Physics](skills/l2-cloth-physics/SKILL.md) | `$l2-cloth-physics` | Fit and simulate cloth, capes, robes, belts, sashes or layered garments. |

@@ -2,7 +2,7 @@
 
 Turn 2D artwork into fully rigged, animated, game-ready characters and creatures.
 
-Start with a drawing or make a three-view sheet. The [Character Forge orchestrator](SKILL.md) coordinates ten specialist skills to build an editable model, fit a skeleton, animate it and check the exported result. The examples below use Godot and a browser viewer.
+Start with a drawing or make a three-view sheet. The [Character Forge orchestrator](SKILL.md) coordinates eleven specialist skills to build an editable model, fit a skeleton, animate it and check the exported result. The examples below use Godot and a browser viewer.
 
 [Create Your First 2D Image](#create-your-first-2d-image) · [Install in Codex](#install-in-codex) · [Choose a Skill](#choose-a-skill)
 
@@ -87,6 +87,8 @@ A full build gets [at least ten critical revisions after the baseline](reference
 
 Finish with a [symmetry check on the exported and delivered models](references/quality.md#recheck-symmetry-before-delivery). Compare paired parts at rest and under matching loads, including the full surface, shading and joint weights.
 
+The [skin check](references/skin.md) runs automatically during model review. Compare lit color, unlit color, clay and the skin mask before and after a repair. The gallery rechecks the same evidence before publishing.
+
 ## Choose a Skill
 
 Use `$l2-2d-to-3d-character-forge` to coordinate a complete build. For focused work, call a specialist directly. The orchestrator includes all ten workflows and the shared tools.
@@ -97,6 +99,7 @@ Use `$l2-2d-to-3d-character-forge` to coordinate a complete build. For focused w
 | [Model Reconstruction](skills/l2-model-reconstruction/SKILL.md) | `$l2-model-reconstruction` | Build or refine a static editable 3D model from multiple drawings or photos. |
 | [Character Anatomy](skills/l2-character-anatomy/SKILL.md) | `$l2-character-anatomy` | Check body proportions, joint centers and surface detail against the reference and the exported model. |
 | [Character Hair](skills/l2-character-hair/SKILL.md) | `$l2-character-hair` | Sculpt or compare hair, beards and manes, including attachment, flow, layering and tips in clay and paint. |
+| [Character Skin](skills/l2-character-skin/SKILL.md) | `$l2-character-skin` | Check skin color, seams, unwanted shadows and protected markings in a full turn and in motion. |
 | [Character Rigging](skills/l2-character-rigging/SKILL.md) | `$l2-character-rigging` | Fit or repair skeletons, skin weights, joints, foot pivots and rigid armor on an existing character. |
 | [Character Animation](skills/l2-character-animation/SKILL.md) | `$l2-character-animation` | Create, retime or repair character motion, including Walk, Run, Limp, Jump, stride controls, foot planting and gait transitions. |
 | [Cloth Physics](skills/l2-cloth-physics/SKILL.md) | `$l2-cloth-physics` | Fit and simulate cloth, capes, robes, belts, sashes or layered garments. |
@@ -115,7 +118,7 @@ python -m pip install -r requirements.txt
 python scripts/install_skills.py
 ```
 
-If you use a custom `CODEX_HOME`, substitute it for `$HOME/.codex`. Use Python 3.10 or newer with NumPy, Pillow and trimesh, and a graphical Godot 4 installation for capture. Restart Codex to load the skill. For updates, run `git pull --ff-only` in the skill folder, then rerun `python scripts/install_skills.py` and restart Codex. The installer copies the ten specialist folders beside the orchestrator. It checks for local changes before updating them.
+If you use a custom `CODEX_HOME`, substitute it for `$HOME/.codex`. Use Python 3.10 or newer with NumPy, Pillow and trimesh, and a graphical Godot 4 installation for capture. Restart Codex to load the skill. For updates, run `git pull --ff-only` in the skill folder, then rerun `python scripts/install_skills.py` and restart Codex. The installer copies the eleven specialist folders beside the orchestrator. It checks for local changes before updating them.
 
 To use a single workflow without the suite, copy its directory from `skills/` into your skills directory. Each specialist includes its own procedure. The shared scripts, viewer runtime and detailed references come with the full checkout. Character meshes, private projects and hosting credentials are unnecessary for installation.
 

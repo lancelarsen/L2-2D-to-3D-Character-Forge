@@ -1,0 +1,4 @@
+interface:
+  display_name: "L2 Character Skin"
+  short_description: "Inspect skin color, seams and baked shadows on 3D models"
+  default_prompt: "Use $l2-character-skin to inspect the exported character for skin artifacts and recheck any repairs."

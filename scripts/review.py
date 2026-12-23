@@ -16,6 +16,7 @@ import gallery
 import inspection
 import scores
 import static_reviews
+import skin_check
 
 
 def line_scan(region, mode, pixels, scale, threshold, mask=None):
@@ -198,6 +199,18 @@ def review(study_file, directory, verify=False, project=None, previous=None, loc
         title += " " + str(capture["project_version"])
     summary = {"title": title, "views": views,
                "capture": capture, "points": rig["points"], "scale": scale}
+    options = skin_check.profile(study)
+    if options["required"] or options.get("absent"):
+        fit.require(rig.get("skin") == options, "Refit the study for skin inspection")
+        if options.get("absent"):
+            fit.require(capture.get("skin", {}).get("absent") == options["absent"], "Recheck skin scope")
+        else:
+            fit.require(capture.get("skin", {}).get("frames"), "Missing skin captures")
+    if "skin" in rig:
+        fit.require(capture.get("skin"), "Recapture the skin inventory")
+    evidence = skin_check.inspect(directory, capture, audit)
+    if evidence:
+        summary["skin_evidence"] = evidence
     if study.get("anatomy") or "static_review" in study:
         scope = study.get("static_review", {"scope": "base"})
         fit.require(isinstance(scope, dict), "Expected static_review object")
