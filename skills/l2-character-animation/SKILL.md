@@ -23,6 +23,14 @@ Test both empty and equipped gestures through their transitions. Check thumb opp
 
 Review every loose panel through alternating knee lifts and a stop in still air. Check both sleeves, hems and trim for local bending and a free edge that changes shape. Watch each layer settle under gravity. Fitted cloth can crease with the joint.
 
+## Pose Free Hands During a Run
+
+For a human running gait, curl each free hand into a comfortable fist with the palm toward the torso. Roll around the forearm relative to the chest. Keep the wrist pivot and arm swing fixed. Bring spread fingers together as they curl and let the thumb settle outside the fingers. Check the thumb halfway through the transition as well as at both ends. A closed gauntlet needs only the roll.
+
+Check each hand separately. A weapon, shield, staff, spell or other active gesture keeps control of that hand until all its actions finish. Keep the Dragonkin's approved running motion. Confirm the rig and its palm axes before enabling this behavior on another character.
+
+Restore the original joint rotations before the mixer runs again. Use the Run blend weight, preserve manual choices and release the pose on leaving Run. Verify both sides with empty hands, one or both hands occupied and a hand switching tasks. At matched phases, compare grip, prop and wrist transforms with the setting on and off. Check hand clearance through the full stride.
+
 ## Carry a Staff
 
 Author the loaded arm swing separately and retain the original empty-hand tracks. Keep one grip location, fixed arm lengths and a comfortable wrist bend. Adjust the elbow path and shaft pitch together. Follow `references/held-props.md` in Character Forge.

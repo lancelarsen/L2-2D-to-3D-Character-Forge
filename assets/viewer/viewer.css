@@ -36,6 +36,14 @@ p{color:var(--mid);font-size:.875rem}
 #actions,#actionControls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #actionControls{margin-top:9px}
 #actionControls button,#airControl select{font-size:.875rem}
+#runOptions,#runOptions label{display:flex;align-items:center;gap:7px;color:#e1dbe5;font-size:.875rem;font-weight:600}
+#runOptions{margin-top:9px;flex-wrap:wrap;justify-content:space-between}
+#runOptions label{white-space:nowrap;cursor:pointer;padding:6px 0}
+#runHands{accent-color:var(--gold);margin:0;width:16px;height:16px;cursor:pointer}
+#runOptions .picker{flex:1 0 145px;max-width:182px}
+#runStyle{font-size:.875rem;padding:7px 26px 7px 9px}
+#runOptions svg{right:7px;width:16px}
+#runStyle:disabled{opacity:.55;cursor:default}
 #airControl{display:flex;align-items:center;gap:6px;font-weight:600;font-size:.875rem;color:#e1dbe5}
 #airControl select{padding:9px 24px 9px 8px}
 #airControl svg{right:6px;width:16px}

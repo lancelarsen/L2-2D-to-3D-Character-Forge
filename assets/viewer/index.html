@@ -125,6 +125,19 @@
      <input type="range" id="stride" min=".50" max="1.50" step=".01" value="1" aria-label="Stride Length">
      <output for="stride">100%</output>
     </label>
+    <div id="runOptions" hidden>
+     <label title="Apply the running pose to free hands. Turn it off to use the original animation.">
+      <input id="runHands" type="checkbox" checked><span id="runLabel">Auto Run Hands</span>
+     </label>
+     <span class="picker">
+      <select id="runStyle" aria-label="Running Arm Style" title="Running Arm Style">
+       <option value="fist">Inward Fists</option>
+       <option value="relaxed">Relaxed Inward</option>
+       <option value="open">Open Inward</option>
+      </select>
+      <svg><use href="#chevron"/></svg>
+     </span>
+    </div>
     <label id="windRate" hidden>Wind Velocity
      <input type="range" id="wind" min="0" max="3" step="0.1" value="1" aria-label="Wind Velocity">
      <output for="wind">1.0 m/s</output>

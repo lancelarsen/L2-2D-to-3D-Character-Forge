@@ -37,6 +37,10 @@ For movement reviews, follow `references/stride-checks.md` in Character Forge. U
 
 Size close-ups from the camera's visible width and height. Check that the narrow knee view actually enlarges the joint. Confirm that detail cameras follow the moving target, full body restores framing and rest restores the approved neutral layers.
 
+Show **Auto Run Hands** during Run when a free hand can use it. Start checked with **Inward Fists** selected. For articulated hands, offer **Relaxed Inward** and **Open Inward** in **Running Arm Style**. On a closed gauntlet, expose only the inward turn. Hide the control when both hands are busy and keep the Dragonkin's run unchanged.
+
+Turning the checkbox off restores the user's hand settings or the original clip. Test a paused frame, a live gait change, switching equipment on either side and a return to Run. Check that a copied link restores the style in viewers that support saved poses. Compare desktop and narrow layouts with the existing movement controls.
+
 ## Review a Held Prop
 
 Use one playback time for the full figure, both sides of the grasp and the far end. For a low carry, keep the floor visible in the tip view with enough room for the jump. Measure from the lowest fitting to the same floor the feet use. Check the head and tip stay in frame as the camera turns. Verify that unequipping restores the open hand, arm swing and drape, clears the prop shadow and exits unavailable close-ups. Re-equip at the same phase. See `references/held-props.md` in Character Forge.

@@ -11,6 +11,106 @@ import { jumpFrame } from "./jump.js";
 import { readWind, sampleWind } from "./wind.js";
 import { readBoneWind, attachBoneWind } from "./bone-wind.js";
 import { jumpPhase, remapStep } from "./travel.js";
+import { runHands } from "./run-hands.js";
+
+function handRig(gauntlet=false) {
+  function joint(parent, name, x=0,y=0,z=0) {
+    const node=new Object3D();
+    node.name=name;
+    node.position.set(x,y,z);
+    parent.add(node);
+    return node;
+  }
+  const root=new Object3D(), chest=joint(root,"Chest");
+  for (const side of ["L","R"]) {
+    const sign=side==="L" ? 1 : -1;
+    const forearm=joint(chest,"Forearm_"+side,sign*.2,0,0);
+    const wrist=joint(forearm,"Hand_"+side,0,-.2,0);
+    wrist.rotation.y=.5*sign;
+    if (gauntlet) joint(wrist,"Grip_"+side,0,0,.1);
+    else for (const [index,digit] of ["Thumb","Index","Middle","Ring","Little"].entries()) {
+      let parent=wrist;
+      for (let i=1; i<=3; i++) parent=joint(parent,digit+i+"_"+side,0,-.02,i===1 ? .01*(2-index) : 0);
+    }
+  }
+  const pose=side=>{
+    const values=[];
+    root.traverse(node=>{if (node.name.endsWith("_"+side)) values.push(...node.quaternion.toArray());});
+    return values;
+  };
+  return {root,pose};
+}
+
+test("free hands turn inward only with Run weight and restore the exact track samples",()=>{
+  const {root,pose}=handRig(), hands=runHands(root,"shadowmancer");
+  const left=pose("L"), right=pose("R");
+  hands.apply({},0);
+  assert.deepEqual(pose("L"),left);
+  hands.apply({},1);
+  const closed=pose("L");
+  assert.notDeepEqual(closed,left);
+  for (const side of ["L","R"]) {
+    const wrist=root.getObjectByName("Hand_"+side);
+    assert.ok(Math.abs(wrist.quaternion.w-1)<1e-9);
+    assert.ok(Math.abs(root.getObjectByName("Middle2_"+side).quaternion.z)>.6);
+  }
+  hands.restore();
+  assert.deepEqual(pose("L"),left);
+  assert.deepEqual(pose("R"),right);
+  for (const weight of [.1,.5,.9,1]) {
+    hands.apply({busyHands:{R:"cast"}},weight);
+    assert.deepEqual(pose("R"),right);
+    assert.notDeepEqual(pose("L"),left);
+    hands.restore();
+    assert.deepEqual(pose("L"),left);
+  }
+  hands.apply({runHands:false},1);
+  assert.deepEqual(pose("L"),left);
+  assert.deepEqual(pose("R"),right);
+  assert.equal(hands.available({busyHands:{R:"carry",L:"cast"}}),false);
+  hands.apply({busyHands:{L:"cast"}},1);
+  assert.deepEqual(pose("L"),left);
+  assert.notDeepEqual(pose("R"),right);
+  hands.restore();
+  hands.apply({},1);
+  assert.deepEqual(pose("L"),closed);
+});
+
+test("relaxed preserves animated curl, open releases it and unknown rigs keep their native gait",()=>{
+  const {root}=handRig();
+  for (const id of ["dragonkin","dragonborn","enchantress","wizard","other"]) assert.equal(runHands(root,id),null);
+  const index=root.getObjectByName("Index1_L");
+  index.rotation.z=-.31;
+  const original=index.quaternion.clone(), hands=runHands(root,"shadowmancer");
+  hands.apply({runStyle:"relaxed"},1);
+  assert.ok(index.quaternion.equals(original));
+  hands.restore();
+  hands.apply({runStyle:"open"},1);
+  assert.equal(index.quaternion.w,1);
+  hands.restore();
+  assert.ok(index.quaternion.equals(original));
+  for (const side of ["L","R"]) root.getObjectByName("Thumb2_"+side).removeFromParent();
+  assert.equal(runHands(root,"shadowmancer"),null);
+});
+
+test("each empty gauntlet is eligible separately and missing equipment data protects both grips",()=>{
+  const {root,pose}=handRig(true), hands=runHands(root,"warden");
+  assert.equal(hands.articulated,false);
+  assert.equal(hands.available({}),false);
+  const before={L:pose("L"),R:pose("R")};
+  for (const shield of ["kite","none"]) for (const weapon of ["sun","none"]) {
+    const view={gear:{shield,weapon}};
+    assert.equal(hands.available(view),shield==="none" || weapon==="none");
+    hands.apply(view,1);
+    for (const [side,item] of [["L",shield],["R",weapon]]) {
+      if (item==="none") assert.notDeepEqual(pose(side),before[side]);
+      else assert.deepEqual(pose(side),before[side]);
+    }
+    hands.restore();
+    assert.deepEqual(pose("L"),before.L);
+    assert.deepEqual(pose("R"),before.R);
+  }
+});
 
 test("jump duration follows the selected height and replay starts from a stable endpoint", () => {
   for (const height of [.1, .25, .3065625, .4, .6]) {

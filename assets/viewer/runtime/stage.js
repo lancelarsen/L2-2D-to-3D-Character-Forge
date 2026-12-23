@@ -12,6 +12,7 @@ import { readJump } from "./jump.js";
 import { poseFactor } from "./animation.js";
 import { strideRig, strideOffset } from "./stride-length.js";
 import { Stride } from "./animation.js";
+import { runHands } from "./run-hands.js";
 import { attachWind, readWind, windReach } from "./wind.js";
 import { actionStage, decodeCalm } from "./actions.js";
 
@@ -365,6 +366,7 @@ export async function create(canvas, motion, signal) {
     const extent = box.getSize(new Vector3());
     const unit = .141 / Math.max(extent.y, extent.x * 1.1, extent.z * 1.1);
     if (!Number.isFinite(unit) || unit <= 0) throw new Error("Invalid model size");
+    const hands = runHands(gltf.scene, motion.modelId);
     const orb = wizardOrb(gltf.scene);
     gltf.scene.scale.multiplyScalar(unit);
     const legs = strideRig(gltf.scene);
@@ -422,8 +424,9 @@ export async function create(canvas, motion, signal) {
     const camera = new OrthographicCamera(-1,1,1,-1,.001,.9);
     let w = 0, h = 0;
     return {
-      stats, maxWind, canJump:!!jump,
+      stats, maxWind, canJump:!!jump, hands,
       select(name, phase, blend) {
+        hands?.restore();
         legs.restore();
         spinning = name === "Spin";
         if (spinning) {
@@ -467,6 +470,7 @@ export async function create(canvas, motion, signal) {
           renderer.render(scene, camera);
           return view.phase;
         }
+        hands?.restore();
         legs.restore();
         const factor = legs.available ? view.stride ?? 1 : 1;
         const phase = jumping ? jump.draw(view, dt) : cycle.pose(view.phase, view.speed, view.playing, dt, factor);
@@ -491,6 +495,7 @@ export async function create(canvas, motion, signal) {
           }
           legs.apply(right,left,change*walkWeight+runChange*runWeight,runWeight,runPhase);
         }
+        hands?.apply(view,runWeight);
         floor(jumping ? 0 : cycle.distance*unit, jumping ? scale*view.length : 0);
         renderer.render(scene, camera);
         return phase;

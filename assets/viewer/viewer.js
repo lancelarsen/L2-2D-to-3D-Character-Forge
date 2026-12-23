@@ -254,6 +254,10 @@ function urlState() {
   }
   if (motion) {
     if (isSpin()) q.set("live","1");
+    if (motion.stage?.hands) {
+      if (!motion.runHands) q.set("runHands","0");
+      if (motion.stage.hands.articulated && motion.runStyle!=="fist") q.set("runStyle",motion.runStyle);
+    }
     const fields = fixedView() ? ["speed"] : isSpin() ? ["pitch","speed"] : ["yaw","pitch","speed","phase"];
     if (hasStride()) fields.push("stride");
     for (const key of fields) q.set(key, Number(motion[key].toFixed(4)));
@@ -439,6 +443,7 @@ function applyGear(selected) {
   if (state.current.motion.actions) sheet(selected.outfit==="linen" ? 1 : actionFor()?.sheet ?? 0);
   if (motion) {
     motion.gear = selected;
+    showRunHands();
     showActionControls();
     requestDraw();
     syncURL();
@@ -507,7 +512,31 @@ function updateAction(key,value) {
 $("#reverse").onclick = () => updateAction("reverse",!motion?.reverse);
 $("#effects").onclick = () => updateAction("hideFX",!motion?.hideFX);
 $("#air").onchange = e => updateAction("breeze",e.target.value);
+// Preserve manual choices across still views and model switches in this tab.
+const runPreferences = new WeakMap();
+function showRunHands() {
+  const hands = motion?.stage?.hands;
+  const active = state.view==="run" && hands?.available(motion);
+  $("#runOptions").hidden = !active;
+  if (!active) return;
+  $("#runHands").checked = motion.runHands;
+  $("#runLabel").textContent = hands.articulated ? "Auto Run Hands" : "Inward Fists";
+  $("#runStyle").parentElement.hidden = !hands.articulated;
+  $("#runStyle").value = motion.runStyle;
+  $("#runStyle").disabled = !motion.runHands;
+}
+function updateRunHands() {
+  if (state.view!=="run" || !motion?.stage?.hands?.available(motion)) return;
+  const prefs = {runHands:$("#runHands").checked, runStyle:$("#runStyle").value};
+  Object.assign(motion,prefs);
+  runPreferences.set(state.current,prefs);
+  showRunHands();
+  requestDraw();
+  syncURL();
+}
+$("#runHands").onchange = $("#runStyle").onchange = updateRunHands;
 function setTransport(active) {
+  showRunHands();
   showActionControls();
   const cycle = active && !isSpin() && !fixedView();
   $(".rail").hidden = fixedView();
@@ -663,6 +692,7 @@ async function loadModel(session, data) {
     const stage = await api.create(canvas, data, abort.signal);
     if (motion !== session) { stage.dispose(); return; }
     session.stage = stage;
+    showRunHands();
     if (!stage.hasCalm && session.breeze==="still") {
       session.breeze = "clip";
       message("Still air couldn’t load. Using the original cloth movement.");
@@ -686,6 +716,7 @@ async function loadModel(session, data) {
       }
     }
     showStats(stage.stats);
+    if (stage.hands) syncURL();
     stage.select(clipName(), session.phase, false);
     canvas.addEventListener("webglcontextlost", () => {
       if (motion === session) fallback(new Error("WebGL stopped. Select a movement to try again."));
@@ -733,6 +764,10 @@ function movement(gait, q, leg) {
       const value = q?.get("wind")?.trim();
       motion.wind = value && Number.isFinite(Number(value)) ? Math.round(Number(value)*10)/10 : 1;
     }
+    const prefs = q ? null : runPreferences.get(state.current);
+    const style = q?.get("runStyle") ?? prefs?.runStyle;
+    motion.runHands = prefs?.runHands ?? q?.get("runHands")!=="0";
+    motion.runStyle = ["relaxed","open"].includes(style) ? style : "fist";
     motion.stride = rangeSetting("stride",q);
     motion.height = rangeSetting("height",q);
     motion.length = rangeSetting("length",q);
@@ -780,7 +815,7 @@ function movement(gait, q, leg) {
   markView();
   const autoplay = !fixed && q?.get("paused")!=="1" && (!isSpin() || !matchMedia("(prefers-reduced-motion: reduce)").matches);
   setPlaying(leg ? motion.playing : autoplay);
-  if (fresh) loadModel(motion, state.current.motion);
+  if (fresh) loadModel(motion, {...state.current.motion,modelId:state.current.id});
   else if (motion.stage) motion.phase = motion.stage.select(clipName(), motion.phase, motion.playing);
   showRate();
   showStride();
