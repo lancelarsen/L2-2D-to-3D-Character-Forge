@@ -1,0 +1,4 @@
+interface:
+  display_name: "L2 Animal Anatomy"
+  short_description: "Check animal anatomy, stance, muzzle, ears and coat flow"
+  default_prompt: "Use $l2-animal-anatomy to compare this creature with its references and repair its anatomy and coat."

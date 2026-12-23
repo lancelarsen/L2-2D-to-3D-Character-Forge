@@ -31,6 +31,8 @@ Run [Character Skin](skills/l2-character-skin/SKILL.md) on every character with 
 
 ## Choose the Work
 
+For animals and nonhuman creatures, apply [Animal Anatomy](skills/l2-animal-anatomy/SKILL.md) with the other specialists. Check the muzzle, ear roots, paws, tail and coat against the species and approved art.
+
 For broad requests for new 2D character images, follow [Character Design](skills/l2-character-design/SKILL.md#choose-the-scope-and-check-delivery) through the [complete nine-part inventory](references/reference-set.md#account-for-all-nine-roles). Verify actual files and views. Include the minimal linen construction sheet, separate hands and feet, the styled portrait and a [matching study without hair](references/faces.md#head-without-hair). A fresh start keeps the approved identity and explicit design choices while excluding the rejected batch. Respect narrower requests.
 
 For character or creature design interviews, start with [Character Design](skills/l2-character-design/SKILL.md). Automatically show eight numbered image variations for each open visual choice before asking one question in chat. Carry the selected design into the next round.
