@@ -59,6 +59,8 @@ Check how the face widens from front to back. Follow “Check Cross-Sectional Cu
 
 Finish the hair-free head first. Sculpt the scalp, ear attachments, jaw underside and nape. Make the neck flow into the jaw and skull without a circular ledge or overlapping shells. Keep baked hair shadows and caps with the hairstyle. Compare skin tone, normals and surface response across the join under neutral and grazing light.
 
+Follow "Check the Jawline" in `references/faces.md`. Keep the approved jaw as a control. Compare the front taper and both jaw corners, then trace the underside from chin to throat in profile. Check for a shelf or notch from below and through both three-quarter turns. Recheck after nearby edits and on the exported mesh.
+
 Register the face separately from the figure. In bare clay, shape the skull, eye sockets, lids, cheeks, nose, lips, jaw and chin using front and profile landmarks. Keep pupils on the eyes. Keep permanent markings and anatomical horns in the bare comparison. Once the head passes, restore hair, facial hair and ornaments one layer at a time. Compare front, both shallow turns, three-quarter views, profiles and rear in paint and clay. Run `scripts/face_check.py` with the approved portrait, then fix, recapture and verify each feature on the saved mesh before rigging. Preserve the actual species, expression and intentional asymmetry.
 
 Use feature limits and visual identity to decide when to stop. Keep the baseline and tolerances fixed across attempts. Run `scripts/face_passes.py` with the plan, baseline and successive pass folders. After two attempts without fewer failures, check registration and change methods. Preserve the best verified version. Neither a fixed number of passes nor a plateau clears an outstanding issue.

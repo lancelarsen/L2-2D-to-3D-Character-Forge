@@ -18,6 +18,7 @@ class ExamplePlanTest(unittest.TestCase):
     def test_bare_head_template_has_matching_views(self):
         plan = read(Path(__file__).resolve().parents[1] / "assets/example-face.json")
         views = matched_views(plan)
+        self.assertEqual(plan["views"]["right_profile"]["profiles"]["jawline"]["edge"], "bottom")
         self.assertEqual(len(views), 4)
         self.assertEqual(set(plan["cameras"]), {*test_face_check.FACE_ANGLES, "rear"})
         self.assertEqual(set(plan["visual_only"]), set(plan["cameras"]) - set(views))
@@ -239,6 +240,16 @@ class BareHeadTest(unittest.TestCase):
                                            resolution="Estimate from the original styled portrait")
         save(path, notes)
         with self.assertRaisesRegex(ValueError, "identity"):
+            self.check_pair(styled)
+
+    def test_reject_unresolved_final_jawline(self):
+        styled = self.paired()
+        path = styled.after / "face-notes.json"
+        notes = read(path)
+        notes["checks"]["jawline"].update(decision="inferred",
+                                           resolution="The beard covers the corner in the final portrait.")
+        save(path, notes)
+        with self.assertRaisesRegex(ValueError, "jawline"):
             self.check_pair(styled)
 
     def test_empty_models_are_invalid(self):

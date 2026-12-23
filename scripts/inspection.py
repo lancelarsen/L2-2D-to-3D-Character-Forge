@@ -194,6 +194,11 @@ FACE_ANGLES = ("front", "left_turn", "right_turn", "left_three_quarter", "right_
 FACE_CHECKS = {
     "identity": "Compare age, expression, gaze and silhouette against the approved face at portrait and play scale.",
     "structure": "Read the brow, cheeks, jaw and chin in clay. Compare depth and both profile outlines.",
+    "jawline": (
+        "Trace each jaw from below the ear through the angle to the chin and back into the throat. "
+        "Compare bare profiles and turns in clay and paint with the drawing and the best approved pass. "
+        "Record the worst view, any step, pinch or false shadow, and the result after export."
+    ),
     "eyes": "Check each socket, lid, iris, pupil and catchlight from both sides. Look below the brow.",
     "nose": "Inspect bridge, tip, underside and nostril rims, or the corresponding snout or beak.",
     "mouth": "Trace the lip seam, corners, volume and chin transition. Look for doubled marks while turning.",

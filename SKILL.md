@@ -19,6 +19,8 @@ For a full build, broad refit or face reconstruction, [match the bare head first
 
 Compare the uncovered 3D head to the hair-free drawing through at least ten dedicated revisions. Require **at least 98% silhouette overlap on each of the four drawn views in both paint and clay**, all local checks and a visual likeness review. Then fit hair and facial hair and compare the result with the styled portrait. A prior render can only show what changed. Keep focused checks scoped and label them diagnostic.
 
+Give the [jawline](references/faces.md#check-the-jawline) its own finding on every face. Recheck the approved contour after edits to nearby features, skin, hair or rigging. A small step under the chin can escape a whole-head score.
+
 ## Verify the Base Before Advancing
 
 For a full character reconstruction or broad refit, follow the Forge guide in `references/static-passes.md`. Keep baseline 000 and at least ten distinct, individually critiqued base revisions. Keep the approved underlayer. Defer outfits, props, rigging and motion until the base passes. After 010 run `scripts/static_reviews.py` against the review history and continue repairs until every required percentage and visual check passes. Verify the specialist reports on the same export. Missing evidence blocks approval. Show the base beside the art first. Label incomplete work as a diagnostic. Preserve narrower requests.

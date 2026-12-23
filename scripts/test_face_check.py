@@ -66,6 +66,63 @@ class FaceTest(unittest.TestCase):
         save(self.plan, self.config)
         return measure(self.plan, self.before, self.after)
 
+    def test_jawline_needs_its_own_finding(self):
+        report = self.report()
+        self.assertIn("jawline", report["checks"])
+        notes = {"review_id": report["review_id"], "checks": {
+            k: {"decision": "pass", "observed": "Portrait observation about " + k}
+            for k in report["checks"] if k != "jawline"
+        }}
+        with self.assertRaisesRegex(ValueError, "Inspection IDs changed"):
+            verify(report, notes)
+        notes["checks"]["jawline"] = {
+            "decision": "fix", "observed": "A sharp step appears below the left jaw in profile."}
+        with self.assertRaisesRegex(ValueError, "jawline"):
+            verify(report, notes)
+
+    def test_jawline_underside_is_checked_in_both_finishes(self):
+        # The shoulder fills the last row. Stop in the gap above it.
+        self.view["profiles"]["jawline"] = {
+            "edge": "bottom", "points": [[7, 9], [11, 9]], "stop_y": 11,
+            "max_mean": 1, "max_increase": 1, "max_peak": 0.5,
+        }
+        side = self.im.copy()
+        side.paste((0, 0, 0, 0), (4, 7, 9, 9))
+        side.getchannel("A").save(self.root / "jaw-mask.png")
+        self.view["silhouette"] = {"mask": "jaw-mask.png"}
+        for folder in (self.before, self.after):
+            for suffix in (".png", "-clay.png"):
+                side.save(folder / ("front" + suffix))
+        clean = self.report()
+        self.assertFalse(clean["flags"])
+        for suffix, label in [("-clay.png", "/clay"), (".png", "")]:
+            with self.subTest(finish=suffix):
+                step = side.copy()
+                step.putpixel((7, 6), (0, 0, 0, 0))
+                step.save(self.after / ("front" + suffix))
+                result = self.report()
+                jaw = result["views"]["front"]["profiles"]["jawline"]
+                sample = (jaw["clay"] if label else jaw)["candidate"]
+                self.assertEqual(sample["worst_xy"], [10, 9])
+                self.assertEqual(sample["max"], 1)
+                self.assertAlmostEqual(sample["mean"], 0.2)
+                self.assertEqual(result["flags"], ["front/jawline" + label + ": peak exceeds limit"])
+                self.assertEqual((jaw if label else jaw["clay"])["candidate"]["max"], 0)
+                side.save(self.after / ("front" + suffix))
+
+    def test_bottom_edge_rejects_clipping_and_invalid_traces(self):
+        spec = self.view["profiles"]["jawline"] = {
+            "edge": "bottom", "points": [[7, 9], [11, 9]], "max_mean": 1, "max_increase": 1,
+        }
+        self.assertIn("front/jawline: clipped or missing outline", self.report()["flags"])
+        spec["stop_y"] = 9
+        with self.assertRaisesRegex(ValueError, "below"):
+            self.report()
+        spec["stop_y"] = 11
+        spec["points"].reverse()
+        with self.assertRaisesRegex(ValueError, "increasing x"):
+            self.report()
+
     def test_styled_portrait_alone_cannot_clear_head_review(self):
         report = self.report()
         self.assertIn("head_base", report["checks"])
@@ -413,6 +470,7 @@ class FaceTest(unittest.TestCase):
         audit.anatomy({"Visage": refs})
         self.assertFalse(audit.blockers)
         self.assertIn("face/Visage/attachments", audit.cases)
+        self.assertIn("face/Visage/jawline", audit.cases)
         self.assertNotIn("hand/Visage/gesture", audit.cases)
         with self.assertRaisesRegex(ValueError, "separate cameras"):
             audit.anatomy({"Other": {**refs, "left_turn": refs["front"]}})

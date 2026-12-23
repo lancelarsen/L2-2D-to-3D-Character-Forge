@@ -123,6 +123,14 @@
           "max_mean": 2,
           "max_increase": 0.5,
           "max_peak": 5
+        },
+        "jawline": {
+          "edge": "bottom",
+          "points": [[396, 195], [404, 200], [415, 204], [423, 204]],
+          "stop_y": 216,
+          "max_mean": 1.5,
+          "max_increase": 0.5,
+          "max_peak": 3
         }
       },
       "landmarks": {

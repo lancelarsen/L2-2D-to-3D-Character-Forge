@@ -141,18 +141,29 @@ def compare(errors, valid, x, y, limit, flags, key):
 
 
 def profile(images, frame, spec, flags, key):
-    """Compare one exposed silhouette edge to the approved polyline, row by row."""
+    """Compare an exposed edge, scanning rows for side edges and columns for the underside."""
     left, top, width, height = frame
     points = np.asarray(spec["points"], float)
+    boundary = spec["edge"]
+    require(boundary in ("right", "left", "bottom"), "Profile edge must be left, right or bottom")
+    underside = boundary == "bottom"
+    require(underside or "stop_y" not in spec, "stop_y applies only to a bottom edge")
+    # Transpose the scan, then report the worst point in the original sheet coordinates.
+    if underside:
+        stop = number(spec.get("stop_y", top + height), "stop_y", -math.inf)
+        require(top < stop <= top + height, "stop_y outside camera frame")
+        left, top, width, height = top, left, height, width
     require(
         points.ndim == 2
         and points.shape[1] == 2
         and len(points) >= 2
         and np.isfinite(points).all()
-        and (np.diff(points[:, 1]) > 0).all(),
-        "Trace profile points in increasing y order",
+        and (np.diff(points[:, 0 if underside else 1]) > 0).all(),
+        "Trace bottom points in increasing x order" if underside else "Trace profile points in increasing y order",
     )
-    require(spec["edge"] in ("right", "left"), "Profile edge must be left or right")
+    if underside:
+        points = points[:, ::-1]
+        require((points[:, 0] < stop).all(), "Place stop_y below the entire bottom trace")
     y = np.arange(math.ceil(points[0, 1]), math.floor(points[-1, 1]) + 1)
     x = np.interp(y, points[:, 1], points[:, 0])
     require(
@@ -167,6 +178,8 @@ def profile(images, frame, spec, flags, key):
     )
     errors, valid = [], []
     for image in images:
+        if underside:
+            image = image.swapaxes(0, 1)
         h, w = image.shape[:2]
         j = ((y + 0.5 - top) * h / height - 0.5).clip(0, h - 1)
         a = j.astype(int)
@@ -174,9 +187,14 @@ def profile(images, frame, spec, flags, key):
             np.minimum(a + 1, h - 1), :, 3
         ]
         rows = rows >= 127.5
-        if spec["edge"] == "right":
+        if underside and "stop_y" in spec:
+            # Exclude shoulders beneath the chin. A filled cut edge is still a failed scan.
+            end = math.floor((stop - left) * w / width)
+            require(end > 0, "Empty bottom scan")
+            rows = rows[:, :end]
+        if boundary != "left":
             rows = rows[:, ::-1]
-            edge = w - rows.argmax(axis=1)
+            edge = rows.shape[1] - rows.argmax(axis=1)
         else:
             edge = rows.argmax(axis=1)
         ok = rows.any(axis=1) & ~rows[:, 0]
@@ -184,10 +202,12 @@ def profile(images, frame, spec, flags, key):
             flags.append(f"{key}: clipped or missing outline")
         errors.append(abs(left + edge * width / w - x))
         valid.append(ok)
+    if underside:
+        x, y = y, x
     return compare(errors, valid, x, y, spec, flags, key)
 
 
-def features(view, source, images, flags, key):
+def features(view, source, images, flags, key, clay):
     frame = box(view.get("frame", [0, 0, source.shape[1], source.shape[0]]))
     result = {"regions": {}, "profiles": {}}
     require(view["regions"], f"{key}: supply registered features")
@@ -220,14 +240,18 @@ def features(view, source, images, flags, key):
                 flags.append(f"{label}: light area changed")
         result["regions"][name] = entry
     for name, spec in view.get("profiles", {}).items():
+        bottom = spec["edge"] == "bottom"
         require(
             all(
-                0 <= x <= source.shape[1] and 0 <= y < source.shape[0]
+                (0 <= x < source.shape[1] and 0 <= y <= source.shape[0]) if bottom else
+                (0 <= x <= source.shape[1] and 0 <= y < source.shape[0])
                 for x, y in spec["points"]
             ),
             "Trace outside reference",
         )
         result["profiles"][name] = profile(images, frame, spec, flags, f"{key}/{name}")
+        if bottom:
+            result["profiles"][name]["clay"] = profile(clay, frame, spec, flags, f"{key}/{name}/clay")
     return result
 
 
@@ -381,7 +405,7 @@ def measure(plan, baseline, candidate):
         reference = plan.parent / view["source"]
         with Image.open(reference) as im:
             source = np.asarray(im.convert("RGBA"))
-        row = features(view, source, images, result["flags"], key)
+        row = features(view, source, images, result["flags"], key, clay)
         row["silhouette"] = silhouette(view, source, {"paint": images, "clay": clay},
                                        plan.parent, result["flags"], key, kind, tail_masks,
                                        bare_head=bare_head)
@@ -471,7 +495,7 @@ def verify_saved(plan, baseline, candidate, notes, asset_sha=None, *, bare_head=
     observations = read(notes)
     verify(result, observations)
     if bare_head is not None:
-        for key in ("identity", "head_base", "attachments"):
+        for key in ("identity", "head_base", "jawline", "attachments"):
             require(observations["checks"][key]["decision"] == "pass",
                     f"Unresolved {key} on delivered head")
     return result["review_id"]
