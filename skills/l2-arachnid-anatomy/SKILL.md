@@ -13,9 +13,17 @@ Use with Animal Anatomy and Forge’s head, surface and static reviews. Match th
 - Check the upper shell and the entire jaw projection separately. Opposed orthographic outlines must include the same hanging fangs and palps. If a rear drawing omits them, keep the raw error and explain the controlling drawing in a separate construction guide. Never count the corrected projection as independent evidence.
 - Match the actual eyes by side and row. Do not infer the count from the number of legs. Check the small lateral eyes at grazing angles. Look for a hidden lens, a gap behind the rim or an eye interrupting another socket. Follow both fang arcs to the tips in profile and inspect the clearance to the palps.
 
+## Check the Footprint Before Sculpting
+
+For opposite orthographic views with different crops or scales, use the same pose, coat and isolated parts on both sides. Keep the same direction up the page. Supply each projected origin in pixels from the original upper-left crop edge and the uniform millimeters per pixel. Use binary white silhouettes on black.
+
+Run Forge’s `python -B scripts/arachnid/footprint.py pair above.png below.png --dorsal X Y MM_PER_PX --ventral X Y MM_PER_PX`. The check mirrors the underside once and measures the disagreement inside the shared crop. A conflict rules out 98% on both drawings under that registration. Check the cameras and foot placements, preserve the originals and offer a consistent turnaround for approval. A review result leaves the fit unproven. Never use the turnaround to score the model that generated it.
+
 ## Match Every Leg
 
 Target **98–99% silhouette overlap or better** for the body and each visible walking leg in paint and clay. Show the original beside each saved-model view. Give the full figure, body and legs separate scores with left and right identified. Preserve the gaps between legs. Mark a hidden segment as occluded. Keep a lifted foreleg distinct from a planted one. A pose study cannot clear a missed view of the neutral stance.
+
+If two legs share one drawn outline, label their combined score and show each isolated limb. For a small exposed tip, run `python -B scripts/arachnid/footprint.py margin INTERSECTION UNION` with raw pixel counts. Zero surplus means losing one overlapping pixel at fixed union would miss the target. Inspect the source crop for belly shadow, silk and occlusion. Keep the frozen trace and disclose any ambiguity.
 
 ## Check the Saved Stance
 
