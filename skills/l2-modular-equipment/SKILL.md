@@ -39,6 +39,10 @@ For a higher handhold, move the grip and any fitted wrap and bands together alon
 
 Follow the Forge guide `references/held-props.md`. Test the loaded arm as well as both ends of the prop in Walk, Run and Jump. Unequip and re-equip at the same phase to check finger poses, arm tracks, shoulder drape and shadows.
 
+## Protect a Grip During a Spell
+
+Keep the held item on its existing unscaled mount when the other hand casts. Compare the loaded wrist, fingers, grip frame and both ends against the unmodified carry at the same gait time. Recheck the grip in wrist space and the shaft in world space. Inspect the full sweep against the casting arm and clothing. Preserve the hovering gap during charge and detach the projectile at the release event. See `references/spellcasting.md` in Character Forge.
+
 ## Check Hair Against Equipment
 
 For a hat, collar, cape or shoulder piece, identify the locks that need to lift, tuck or rest on the new surface. Keep the approved skull, jaw and torso fixed. Fit any equipment-specific hair arrangement to the same attachment frame. Test hair alone, beard alone, both and neither with the item on and off. Verify the original free shape returns when the item is removed. For moving hair repeat the contact and release checks in Character Forge's `references/hair-contact.md`.

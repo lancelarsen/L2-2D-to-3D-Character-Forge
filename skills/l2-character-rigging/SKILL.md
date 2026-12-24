@@ -71,6 +71,12 @@ For an articulated humanoid, place three bending segments per finger. Give the t
 
 Give loose fabric independent motion across and down each panel. Check the lining and border for rigid weights. Run `scripts/deformation.py` on the evaluated finger exercise and the free fabric before approving the rig.
 
+## Rig a Casting Arm
+
+Use the wrist, middle knuckle and index-to-little span to build a palm frame. Check its sign on each side. Solve the desired world orientation in the moving parent's local frame. Split forearm roll from wrist extension, share the roll over the twist joints and preserve segment lengths. Adjust the elbow plane before adding wrist bend. Check both the wrist surface and the cuff rim at maximum extension.
+
+Limit the action to the free shoulder, elbow, twist controls, wrist and fingers. Restore the underlying rotations before each mixer update, including constant channels. Verify seeking, stopping midway and returning to the current gait without drift. Keep the opposite socket and fingers outside the mask. See `references/spellcasting.md` in Character Forge.
+
 ## Bind a Carried Item
 
 Trace the weights through every distal pad, especially a thumb tip that follows the wrist during opposition. Correct local weights and preserve a separate open hand. Use a reversible grip shape for soft compression. Check the posed normals, webbing and cuff after export.

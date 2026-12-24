@@ -61,6 +61,8 @@ For visible hair, beards or manes, use [Character Hair](skills/l2-character-hair
 
 For a held prop, follow [Grip, Rigidity and Ground Clearance](references/held-props.md). Fit the actual handhold and check the loaded arm and the far end through the requested motion. Verify the empty hand returns.
 
+For a spell or other one-handed action, follow [Cast With the Free Hand](references/spellcasting.md). Match the game's gesture at release. Protect the opposite grip at the same gait phase and inspect the exposed hand, cuff and cloak through the whole action. Include the release between playback frames.
+
 Keep the current stage open when the user says to pass it before moving on. Correct and remeasure the weakest view with protected features alongside it. A successful local repair, supporting contact or a documented drawing conflict cannot clear a failed reference limit. Report the raw failure and hold dependent work until it is resolved or the user changes the requirement.
 
 For a prompt, stop after design. For a static asset, start at reconstruction, inspect and deliver. For a gait repair on a supplied rig, inspect the failing frame first, then check rigging and animation. Only revisit cloth or equipment affected by the change. Skip unavailable or irrelevant stages and identify concrete blockers.

@@ -1,5 +1,7 @@
 # Hands from Reference to Motion
 
+For an aimed spell, [measure the open palm](spellcasting.md#measure-the-aiming-gesture) and review the turn from charge to release with the effect hidden.
+
 A hand can have five separate digits, a clean silhouette and constant bone lengths while looking like five bent cords on a ball. Review the shape, the gesture and the movement separately on **each hand**. Keep them in the first sculpt review and the last export review. Fix the underlying form while the fingers are still easy to edit.
 
 ## Establish the Shape

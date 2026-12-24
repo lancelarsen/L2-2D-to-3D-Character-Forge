@@ -1,6 +1,6 @@
 ---
 name: l2-character-animation
-description: Create, retime or repair character motion, including Walk, Run, Limp, Jump, stride controls, foot planting and gait transitions.
+description: Create, retime or repair character motion, including Walk, Run, Limp, Jump, spellcasting, free-hand gestures, foot planting and gait transitions.
 ---
 
 # Character Animation
@@ -22,6 +22,14 @@ For Limp, specify the affected side and severity. Shorten its loaded phase and a
 Test both empty and equipped gestures through their transitions. Check thumb opposition, finger bends, soft pad contact and wrist continuity without glow. Keep an intentional grip steady. Validate the rig’s articulation with a separate flex exercise.
 
 Review every loose panel through alternating knee lifts and a stop in still air. Check both sleeves, hems and trim for local bending and a free edge that changes shape. Watch each layer settle under gravity. Fitted cloth can crease with the joint.
+
+## Cast With the Free Hand
+
+Check each hand's current job. Leave the loaded arm and staff on their approved tracks. Layer the spell on the available arm after evaluating the gait. Give the spell priority over the running fist and idle clench until recovery. On completion, cancellation or interruption, restore the current underlying pose and respect any new hand assignment.
+
+For an open-palm fireball, gather with a cupped hand, draw back, then drive the elbow and roll the forearm. Extend all four fingers, separate the thumb and face the flat palm down the shot line before launch. Hold through release, recoil and ease back into the moving pose. Use the game's actual gesture and confirmation time. Check the hand without effects and confirm the outgoing path with effects on.
+
+Shift the cast through both steps, arm reversals, takeoff, apex, landing and the loop seam. Compare the grip with casting off at matching phases. Recheck the thumb against the bracer and the sleeve trim against the cloak after every arm adjustment. Follow `references/spellcasting.md` in Character Forge.
 
 ## Pose Free Hands During a Run
 

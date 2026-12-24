@@ -45,6 +45,12 @@ Turning the checkbox off restores the user's hand settings or the original clip.
 
 Use one playback time for the full figure, both sides of the grasp and the far end. For a low carry, keep the floor visible in the tip view with enough room for the jump. Measure from the lowest fitting to the same floor the feet use. Check the head and tip stay in frame as the camera turns. Verify that unequipping restores the open hand, arm swing and drape, clears the prop shadow and exits unavailable close-ups. Re-equip at the same phase. See `references/held-props.md` in Character Forge.
 
+## Review a Spell
+
+Use the existing playback and hand controls. Let the reviewer pause at charge and release, hide effects without changing the pose, scrub across launch and replay the cast during each supported gait. Keep the staff visible in a comparison view. Disable the cast when the required hand is occupied. Preserve the selected hand settings when the spell ends.
+
+Test a slow frame that crosses release, a direct seek past it, repeat seeks, loop, cancel, gait change and unequip. Compare the emitted path and restored poses at matching times. Verify close-ups, controls and saved views on wide and narrow screens. Record whether playback depends on viewer code or travels with the exported model. See `references/spellcasting.md` in Character Forge.
+
 ## Inspect a Jump
 
 Use the Forge guide `references/jump-checks.md`. Pause at crouch, takeoff, apex, touchdown and deepest landing compression. Scrub across each contact and the loop seam. Follow the head, beard and knees through the full height change at wide and narrow widths. Keep the hat and trailing cape in the full view. Verify the floor stays still for a standing jump and that the player applies vertical rise only once.

@@ -131,6 +131,12 @@ Verify grip contact and whole-hand penetration separately. Inspect the palm, thu
 
 Check the full shaft and both ends, then the changed hand, bracer and elbow paths against the body, belt gear and moving cloth. Review rest, both steps, Jump and supported wind and layer variants. Sample the exported keys and midpoints, refining near misses. Report the worst phases, uncovered cases and the restored empty-hand state.
 
+## Inspect Spellcasting
+
+Freeze the gather, draw, hand turn, exact release, follow-through and recovery. Hide the effect and inspect the palm face-on, edge-on and from behind. Measure each finger's extension, thumb gap and palm direction independently. Restore the effect and compare the first flight segment with the release direction. Confirm the projectile separates cleanly even on a skipped frame.
+
+At identical gait times compare the opposite wrist, every gripping digit, socket and both staff ends with casting off. Check both strides and Jump at takeoff, apex, touchdown and compression. Offset spell time against movement time and include wind, interruption and loop boundaries. Test the thumb against the cuff and the sleeve and bracer against the cloak separately. Inspect the closest deformed surfaces again after each fix. Use `references/spellcasting.md` in Character Forge and state exactly which samples and pairs passed.
+
 ## Inspect Motion
 
 For Jump, use the Forge guide `references/jump-checks.md`. Inspect both sides of toe release and first contact, the apex, deepest compression and settling. Check knee and thigh clearance with the outfit on, then hide the cape to inspect shoulder and sleeve coverage. Record sample counts separately for each test and wind setting. A stride report without `measurements.jump` leaves the jump phases unverified.
