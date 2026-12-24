@@ -53,6 +53,10 @@ Use the final deformed surfaces, including all skins sharing the same joints, co
 
 ## Verify the Player
 
-Sample the launch socket at the release time even when playback steps across it. Preserve the launch origin and outgoing direction in world space. After detachment, move the projectile independently of subsequent wrist motion. On seek, reconstruct the release at the matching gait time, including a wrapped stride. Clear stale effects on cancel or loop. Check the first flight segment against the intended aim before gravity changes the path.
+Sample the launch socket at the release time even when playback steps across it. Preserve the launch origin and outgoing direction in world space. After detachment, move the projectile independently of subsequent wrist motion. On seek, reconstruct the release at the matching gait time, including a wrapped stride. Clear stale effects on cancel or loop.
+
+For a straight fireball, start at the casting palm and travel parallel to the character's forward direction at release. Keep the hand's initial sideways offset and height. Leave gravity, aim assistance and chest sway out of this trajectory. Align the trailing flame with the reverse flight direction. To show distance, move the review camera to a three-quarter view. Keep the same shot in every view.
+
+Call `straight_flight` from [palm_aim.py](../scripts/palm_aim.py) with `origin`, `forward` and an ordered array of XYZ core centers starting at release. Use one coordinate system and unit throughout. Compare the maximum perpendicular error and launch offset against export precision and require positive travel at each step. Inspect a profile for drop and an overhead view for sideways drift. For a deliberately curved spell, compare the first segment with the intended aim and check the rest against its specified arc.
 
 Compare the saved player at wide and narrow sizes with effects off and on. Inspect the front, both sides, behind the hand and the closest contact angles. Retain the asset and player hashes, gait time, spell time, settings, minima, failed pairs and sample counts. Fix the worst frame and repeat adjacent frames and the full affected sweep. Report sampled coverage and omissions. Identify which motion is embedded in the asset and which runs only in the viewer.

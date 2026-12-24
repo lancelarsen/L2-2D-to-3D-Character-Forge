@@ -3,6 +3,30 @@
 import numpy as np
 
 
+def straight_flight(*, origin, forward, centers):
+    """Measure the core against a fixed launch ray, including the release sample."""
+    start, direction, path = (np.asarray(v) for v in (origin, forward, centers))
+    if (start.shape != (3,) or direction.shape != (3,) or path.ndim != 2
+            or path.shape[1] != 3 or len(path) < 2):
+        raise ValueError("Provide a launch point, direction and at least two XYZ samples")
+    if any(v.dtype.kind not in "iuf" or not np.isfinite(v).all() for v in (start, direction, path)):
+        raise ValueError("Flight coordinates must be finite numbers")
+    scale = np.linalg.norm(direction)
+    if not np.isfinite(scale) or scale == 0:
+        raise ValueError("Missing firing direction")
+    axis = direction / scale
+    offset = path.astype(float) - start
+    along = offset @ axis
+    drift = np.linalg.norm(offset - along[:, None] * axis, axis=1)
+    return {
+        "launch_offset": float(np.linalg.norm(offset[0])),
+        "max_drift": float(drift.max()),
+        "worst_index": int(drift.argmax()),
+        "min_step": float(np.diff(along).min()),
+        "distance": float(along[-1]),
+    }
+
+
 def measure(*, side, wrist, fingers, aim, forward):
     """Use right-handed world axes and the same length unit for all positions."""
     if side not in ("left", "right"):

@@ -29,6 +29,8 @@ Check each hand's current job. Leave the loaded arm and staff on their approved 
 
 For an open-palm fireball, gather with a cupped hand, draw back, then drive the elbow and roll the forearm. Extend all four fingers, separate the thumb and face the flat palm down the shot line before launch. Hold through release, recoil and ease back into the moving pose. Use the game's actual gesture and confirmation time. Check the hand without effects and confirm the outgoing path with effects on.
 
+For a straight fireball, lock the palm origin and character's forward direction at release. Keep the projectile level as the wizard moves. Aim the trail back along that same line. Check the full flight from the side and above.
+
 Shift the cast through both steps, arm reversals, takeoff, apex, landing and the loop seam. Compare the grip with casting off at matching phases. Recheck the thumb against the bracer and the sleeve trim against the cloak after every arm adjustment. Follow `references/spellcasting.md` in Character Forge.
 
 ## Pose Free Hands During a Run

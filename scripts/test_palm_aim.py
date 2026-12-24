@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from palm_aim import measure
+from palm_aim import measure, straight_flight
 
 
 class PalmAimTests(unittest.TestCase):
@@ -38,6 +38,25 @@ class PalmAimTests(unittest.TestCase):
                            ("forward", [0, 1, np.nan]), ("fingers", np.zeros((5, 4, 3)))):
             with self.subTest(key=key), self.assertRaises(ValueError):
                 measure(**{**self.data, key: value})
+
+    def test_straight_shot_from_offset_palm(self):
+        args = dict(origin=[4, 8, 1], forward=[0, 0, 3])
+        shot = straight_flight(**args, centers=[[4, 8, 1], [4, 8, 2], [4, 8, 5]])
+        self.assertEqual(shot["max_drift"], 0)
+        self.assertEqual(shot["distance"], 4)
+        self.assertGreater(shot["min_step"], 0)
+        # The final point is on target, but the shot started late, moved
+        # sideways and down, then reversed. Check the entire flight.
+        miss = straight_flight(**args, centers=[[4, 8, 2], [7, 4, 7], [4, 8, 5]])
+        self.assertEqual(miss["launch_offset"], 1)
+        self.assertEqual(miss["max_drift"], 5)
+        self.assertEqual(miss["worst_index"], 1)
+        self.assertLess(miss["min_step"], 0)
+
+    def test_incomplete_flight(self):
+        for bad in ([[0, 0, 1]], [[0, 0, 1], [0, np.nan, 2]]):
+            with self.assertRaises(ValueError):
+                straight_flight(origin=[0, 0, 1], forward=[0, 0, 1], centers=bad)
 
 
 if __name__ == "__main__":
