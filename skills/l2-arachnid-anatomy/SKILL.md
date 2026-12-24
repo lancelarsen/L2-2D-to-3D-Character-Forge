@@ -31,6 +31,12 @@ Inspect each coxa, trochanter, femur, patella, tibia, metatarsus and tarsus wher
 
 For a segmented static spider GLB with named nodes, run the Forge checkout’s `python -B scripts/arachnid/check.py model.glb plan.json` with NumPy, trimesh and rtree. Supply a Y-up plan in asset units. Map `legs` by L1 through L4 and R1 through R4. Each entry contains `root` (body node), `chain` (ordered mesh node names including joint inserts), `claws` (terminal node names) and `planted` (boolean). Also supply `palps` and `fangs` as two names each, `eyes` as names, `eye_count` from the source, `floor` and a positive `tolerance`. Sampled overlap is evidence of a seat, not proof of articulation. Investigate unresolved pairs in section. Inspect merged meshes manually.
 
+### Verify the Hook Pair
+
+A single low claw can hide a floating partner. When the drawing identifies the contacts, set `grounded_claws` on each leg to the exact list of planted claw node names or `[]` for a raised foot. Inspect each offset. Check the side, the sole and a view along the foot.
+
+For two physically separate hooks, give the leg a `claw_axis` perpendicular to the plane between them in world coordinates. For example, use `[0, 0, 1]` for hooks separated along Z. The checker projects all vertices onto this axis. A gap larger than the floor tolerance establishes separation at rest. If it fails, inspect the reported samples and sections. Intervals can overlap on a poorly chosen axis even when the tips are separate. With shared roots, inspect the free arcs separately. Without an axis, review any sampled overlaps and keep unsampled clearance unverified.
+
 ## Inspect Coat and Motion
 
 - Verify the bare shell first. Sample true surface roots and comb toward each distal segment. Use a finer, sparser guard layer. Inspect the eyes, underbelly, joint flexion zones and colored ridges before and after restoring setae. Check oblique light for floating tips and gaps.
