@@ -24,7 +24,7 @@ Preserve the neutral hand. Seat the palm against the actual handle, stagger the 
 
 Watch the bare hand draw the symbol with the effects hidden. Compare the thumb and each finger joint with the approved closed fist at the first mark, every turn and the final point. Check knuckle alignment, the thumb outside the folded fingers and the wrist through the turn. Look for fingers opening early or a thumb disappearing into the palm.
 
-Compare the cupped charge with the aiming gesture. At a flat-palm release inspect the palm plane, thumb web and each knuckle through the fingertip from the front and edge with the glow hidden. Keep natural finger spacing and wrist thickness. A straight fingertip path can hide a kink at the middle joint. If the heel of the hand hits the cuff, adjust the elbow and forearm together and check the shoulder drape again. See `references/spellcasting.md` in Character Forge.
+Compare the closed fist through the hold with the flat palm during the push. Inspect the palm plane, thumb web and each knuckle through the fingertip from the front and edge with the glow hidden. Keep natural finger spacing and wrist thickness. A straight fingertip path can hide a kink at the middle joint. If the heel of the hand hits the cuff, adjust the elbow and forearm together and check the shoulder drape again. See `references/spellcasting.md` in Character Forge.
 
 ## Examine the Region in Question
 

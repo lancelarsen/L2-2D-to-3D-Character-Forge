@@ -17,6 +17,7 @@ Use the approved mapping for the original wizard. For another character, confirm
 | Spell | Draw With the Fist | When the Stroke Finishes | Flat-Palm Push |
 |---|---|---|---|
 | Fireball | Close a circle. | Ignite the rim, then grow the fireball inside. | Send the core straight ahead with the flame trailing back. |
+| Charged Fireball | Close the same circle. | Hold the fist closed for three seconds from circle closure while the fire builds. | Release a fireball three times the usual diameter along the same straight path. |
 | Ice Bolt | Close a triangle with its peak up, like a mountain. | Light the three edges, then form the crystal inside. | Launch the crystal point first along the aim line. |
 | Lightning Bolt | Draw an angular Z with a sharp return and a downstroke like a lightning bolt. Leave the ends open. | Flash the zigzag, then gather arcs around its center. | Send the leader forward. Branches and flicker can move around its path. |
 | Wall of Force | Close a square. | Illuminate the corners, then form a smaller seal inside. | Expand it into an upright square in front of the caster and hold it there. |
@@ -25,7 +26,7 @@ Use the approved mapping for the original wizard. For another character, confirm
 2. Define a reachable plane in front of the casting shoulder. Let it follow the character during the stroke. Keep the drawing upright in the intended aiming frame when the camera or chest turns. Store the ordered points in this plane so running and jumping move the whole unfinished symbol together. Check orientation from the player's side as well as the facing camera.
 3. Drive the arm target and visible stroke from one path and one spell clock. Reveal only the portion already drawn. Ease speed around a vertex while still hitting it. Split wide glowing strips at sharp corners to avoid folded triangles and bright spikes. Rebuild the same partial stroke on backward seek.
 4. Solve to the knuckles. Include the rotated wrist-to-knuckle offset in the forearm reach, preserve both bone lengths and keep a stable elbow bend direction. Test the far corners before committing to the size and placement. If the wrist reaches a corner but the fist misses it, correct the hand offset. If the arm straightens too far, bring the plane closer or resize the symbol.
-5. Trigger the flare on the final point, including the open zigzag. Begin forming the core only after the flare starts. Let the completed outline and core rise with the cupped palm. The wizard's ice crystal initially intersected the rising fingers during charge, especially in Jump. Inspect that transition in profile and adjust the center and depth before the push.
+5. Trigger the flare on the final point, including the open zigzag. Begin forming the core only after the flare starts. Keep the wizard's fist closed as the spell forms inside the symbol. His player gesture goes directly from fist to forward push. Skip the palm-up windup. Inspect the transition in profile, especially during Jump.
 
 ### Check the Stroke Independently
 
@@ -39,8 +40,8 @@ Pass the approved fist's local finger quaternions as `closed_xyzw` and the same 
 
 | Phase | Motion | What to Inspect |
 |---|---|---|
-| Gather and Charge | After the stroke, relax the fist and turn the palm up under the forming spell. For a direct cast, start here. | Preserve a visible gap between the core and the pads. Inspect the fingertips and thumb web with the effect hidden. |
-| Draw | Bring the arm back slightly. Roll the forearm before the forward drive. | Check the inside elbow, sleeve trim and cloak edge. Peak contact can occur here while the release frame looks clean. |
+| Hold | Keep the fingers and thumb closed. Let the elbow draw back slightly while the spell forms. | Compare all finger joints with the approved fist from the last mark through the start of the push. Check that the palm stays turned inward. |
+| Push | Drive the forearm forward and begin opening the fist in the same motion. | Check the inside elbow, sleeve trim and cloak edge. Peak contact can occur here while the release frame looks clean. |
 | Aim | Extend the fingers through each joint, spread them naturally and open the thumb. Bring the palm upright and face it away from the caster. | Confirm the gesture early enough to satisfy the game. Inspect the knuckles, heel of the hand and cuff opening. |
 | Release | Push through the elbow with the palm flat and facing away from the caster. Keep it there through follow-through. | Check the last attached frame, the exact event and the first detached frame. Compare the palm normal with the first flight segment or the barrier's outward direction. |
 | Recover | Let the arm recoil, relax the fingers and blend back into the underlying movement. | Follow the bracer past the cloak and belt. Check the first restored frame, stop and loop seam. |
@@ -88,13 +89,15 @@ Check each spell's own path. Include shoulder lift at the highest vertex, the fa
 
 ## Verify the Player
 
-For selectable spells, reuse the viewer's playback controls. Switch during a partial trace, charge, release, flight, barrier hold and recovery. Keep gait time, spell time, pause, equipment and hand settings. Rebuild the selected stroke at that time, including any shape-specific arm movement. Remove the previous light, particles, outline and barrier. A cast that has already launched uses its saved release pose. Hiding effects must leave both arms and the gesture unchanged.
+For selectable spells, reuse the viewer's playback controls. Switch during a partial trace, charge, release, flight, barrier hold and recovery. Keep gait time, pause, equipment and hand settings. Preserve spell time for equal durations. When hold lengths differ, match progress through the hold and preserve time since the push or release. Rebuild the selected stroke and remove the previous light, particles, outline and barrier. A cast that has already launched uses its saved release pose. Hiding effects must leave both arms and the gesture unchanged.
+
+Time Charged Fireball from the last point of the circle to the first forward push. The full closed-fist interval is three seconds at normal speed, including the flare. Pause, scrub, change speed and loop to check that this uses playback time. Watch from a three-quarter angle where the fire leaves the fist visible. Compare the two cores at release and at equal flight times. Check for a 3× diameter, move the center forward enough to clear the fingers and keep the shot speed unchanged. Check the solid core separately from the glow and sparks.
 
 ### Follow a Projectile
 
 Sample the launch socket at the release time even when playback steps across it. Preserve the launch origin and outgoing direction in world space. After detachment, move the projectile independently of subsequent wrist motion. On seek, reconstruct the release at the matching gait time, including a wrapped stride. Clear stale effects on cancel or loop.
 
-For the wizard's three straight shots, start at the casting palm and travel parallel to the character's forward direction at release. Keep the hand's initial sideways offset and height. Leave gravity, aim assistance and chest sway out of this trajectory. Measure the core or leading point separately from sparks, ice fragments and forks. Align the wake with the reverse flight direction. To show distance, move the review camera to a three-quarter view. Keep the same shot in every view.
+For the wizard's straight shots, start just beyond the casting palm and travel parallel to the character's forward direction at release. Keep the hand's initial sideways offset and height. Leave gravity, aim assistance and chest sway out of this trajectory. Measure the core or leading point separately from sparks, ice fragments and forks. Align the wake with the reverse flight direction. To show distance, move the review camera to a three-quarter view. Keep the same shot in every view.
 
 Call `straight_flight` from [palm_aim.py](../scripts/palm_aim.py) with `origin`, `forward` and an ordered array of XYZ core centers starting at release. Use one coordinate system and unit throughout. Compare the maximum perpendicular error and launch offset against export precision and require positive travel at each step. Inspect a profile for drop and an overhead view for sideways drift. For a deliberately curved spell, compare the first segment with the intended aim and check the rest against its specified arc.
 

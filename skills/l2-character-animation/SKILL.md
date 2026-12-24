@@ -27,7 +27,9 @@ Review every loose panel through alternating knee lifts and a stop in still air.
 
 Check each hand's current job. Leave the loaded arm and staff on their approved tracks. Layer the spell on the available arm after evaluating the gait. Give the spell priority over the running fist and idle clench until recovery. On completion, cancellation or interruption, restore the current underlying pose and respect any new hand assignment.
 
-For a drawn spell, close the fist before the first mark. Drive the knuckles and the leading light along the same timed path. Keep the fingers closed through the last point. The wizard draws a circle for Fireball, a peak-up triangle for Ice Bolt, an open lightning-shaped Z for Lightning Bolt and a square for Wall of Force. Flare the completed stroke, then form the spell inside as the fist relaxes into a cupped hand.
+For a drawn spell, close the fist before the first mark. Drive the knuckles and the leading light along the same timed path. The wizard draws a circle for both Fireballs, a peak-up triangle for Ice Bolt, an open lightning-shaped Z for Lightning Bolt and a square for Wall of Force. Flare the completed stroke and form the spell inside it. Keep the fist closed until the forward push. Skip the palm-up pose to match the player's gesture.
+
+For Charged Fireball, hold the fist for three playback seconds from circle closure. Open directly into the outward push and release a fireball three times the normal diameter. Keep the flight speed and direction. Check the fist in profile during the hold and verify the enlarged core clears the opening hand.
 
 Draw back, drive the elbow forward and roll the forearm. Extend all four fingers, separate the thumb and push with a flat palm facing away from the caster. Match the game's confirmation interval before release. Hold through release, recoil and ease back into the moving pose. Check the whole gesture with effects hidden.
 
