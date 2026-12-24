@@ -1,0 +1,4 @@
+interface:
+  display_name: "L2 Fungal Anatomy"
+  short_description: "Check mushroom creature caps, gills and attachments"
+  default_prompt: "Use $l2-fungal-anatomy to compare this fungal creature with its drawings and inspect the attachment points on the saved model."

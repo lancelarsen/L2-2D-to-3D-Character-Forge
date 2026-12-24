@@ -33,6 +33,8 @@ Run [Character Skin](skills/l2-character-skin/SKILL.md) on every character with 
 
 For animals and nonhuman creatures, apply [Animal Anatomy](skills/l2-animal-anatomy/SKILL.md) with the other specialists. Check the muzzle, ear roots, paws, tail and coat against the species and approved art. For spiders and other arachnids, use [Arachnid Anatomy](skills/l2-arachnid-anatomy/SKILL.md) to distinguish the walking legs from the mouthparts and check the saved stance.
 
+For mushroom creatures, use [Fungal Anatomy](skills/l2-fungal-anatomy/SKILL.md) to trace the cap hierarchy, inspect gill forks and check each growth against its own host.
+
 For broad requests for new 2D character images, follow [Character Design](skills/l2-character-design/SKILL.md#choose-the-scope-and-check-delivery) through the [complete nine-part inventory](references/reference-set.md#account-for-all-nine-roles). Verify actual files and views. Include the minimal linen construction sheet, separate hands and feet, the styled portrait and a [matching study without hair](references/faces.md#head-without-hair). A fresh start keeps the approved identity and explicit design choices while excluding the rejected batch. Respect narrower requests.
 
 For character or creature design interviews, start with [Character Design](skills/l2-character-design/SKILL.md). Automatically show eight numbered image variations for each open visual choice before asking one question in chat. Carry the selected design into the next round.
