@@ -1,0 +1,4 @@
+interface:
+  display_name: "L2 Arachnid Anatomy"
+  short_description: "Check spider anatomy, leg contacts, eyes and setae"
+  default_prompt: "Use $l2-arachnid-anatomy to inspect this spider against its reference drawings and verify the saved geometry."

@@ -9,7 +9,8 @@ class InstallTests(unittest.TestCase):
     def test_install_repeat_and_protect_edits(self):
         with tempfile.TemporaryDirectory() as temp:
             dest = Path(temp)
-            self.assertEqual(install(dest), 12)
+            self.assertEqual(install(dest), len(list((ROOT / "skills").glob("l2-*"))))
+            self.assertTrue((dest / "l2-arachnid-anatomy/SKILL.md").is_file())
             self.assertTrue((dest / "l2-animal-anatomy/SKILL.md").is_file())
             self.assertTrue((dest / "l2-character-skin/SKILL.md").is_file())
             self.assertTrue((dest / "l2-character-anatomy/SKILL.md").is_file())
