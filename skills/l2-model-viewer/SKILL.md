@@ -49,7 +49,7 @@ Use one playback time for the full figure, both sides of the grasp and the far e
 
 Use the existing playback and hand controls. For multiple spells, add a selector beside Cast. Let the reviewer pause or scrub through the fist trace, flare, charge, palm push and recovery. Hiding effects must preserve the gesture. Keep the staff visible in a comparison view. Disable casting when the required hand is occupied. Preserve hand settings on return.
 
-Switch spells while playing and paused. Keep the same gait and spell times, rebuild the selected stroke and hide all remnants of the previous effect, including lights. Verify the loaded arm stays on its approved track. Frame the fingers closely during the trace and widen for a deployed wall. Restore the previous framing on recovery.
+Switch spells while playing and paused. Keep the same gait and spell times, rebuild the selected stroke and hide all remnants of the previous effect, including lights. Verify the loaded arm stays on its approved track. For Wall of Force, preserve the user's zoom and camera target through expansion, hold and fade. Let the wall extend beyond a close-up. Use a separate, manually selected wide view to inspect the full barrier.
 
 Test a slow frame that crosses release, a direct seek past it, repeat seeks, loop, cancel, gait change and unequip. Compare the emitted path and restored poses at matching times. Verify close-ups, controls and saved views on wide and narrow screens. Record whether playback depends on viewer code or travels with the exported model. See `references/spellcasting.md` in Character Forge.
 

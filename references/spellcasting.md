@@ -100,7 +100,9 @@ Call `straight_flight` from [palm_aim.py](../scripts/palm_aim.py) with `origin`,
 
 ### Check a Stationary Barrier
 
-Separate the push, expansion, settled hold and fade. Check that the wall forms ahead of the wizard and seats on the ground, even if he releases in midair. After deployment, compare all four world corners with the intended fixed square through the hold. Check center, orientation, size and bottom edge while the wrist recoils, the caster moves and the camera orbits. A fixed center alone can hide a rotating wall. Use an oblique view to show depth. Widen the close-up as the wall expands, then restore the reviewer's framing.
+Separate the push, expansion, settled hold and fade. Check that the wall forms ahead of the wizard and seats on the ground, even if he releases in midair. After deployment, compare all four world corners with the intended fixed square through the hold. Check center, orientation, size and bottom edge while the wrist recoils, the caster moves and the camera orbits. A fixed center alone can hide a rotating wall.
+
+Keep the wizard's normal camera tracking and the user's zoom throughout Wall of Force. The wall can grow past the edges of a close-up. At a fixed gait time, scrub across release and toggle effects. Check that zoom and target stay unchanged, including after manual zoom. Select a wide oblique view separately for corner and ground checks.
 
 ### Review the Delivered Version
 
