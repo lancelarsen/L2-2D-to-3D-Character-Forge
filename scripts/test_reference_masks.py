@@ -24,6 +24,15 @@ class ReferenceChecks(unittest.TestCase):
         self.assertEqual(compare("hand", mask, back, True)["status"], "conflict")
         self.assertEqual(compare("hand", mask, back, True)["intersection"], 88)
 
+    def test_body_and_leg_targets_are_separate_from_the_release_floor(self):
+        for kind in ("body", "leg"):
+            for n in (950, 960, 979, 980, 989, 990, 1000):
+                row = evaluate(kind, n, 1000)
+                self.assertEqual(row["target_met"], n >= 980)
+                self.assertEqual(row["stretch_met"], n >= 990)
+                self.assertEqual(row["status"] == "within_limit", n > 950)
+                self.assertNotIn("target_met", evaluate(kind, n, 1000, True))
+
     def test_invalid_masks(self):
         mask = Image.new("L", (20, 20))
         mask.putpixel((1, 1), 255)

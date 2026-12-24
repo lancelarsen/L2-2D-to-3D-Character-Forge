@@ -4,6 +4,12 @@ For character and creature work, follow the [anatomy checks](anatomy.md) for pro
 
 For every visible head in a full reconstruction or broad refit, [verify the uncovered head](faces.md#verify-the-bare-head-before-hair) against dedicated 2D art before fitting hair or facial hair. Keep its ten revisions separate from the [ten critical base revisions](static-passes.md#verify-the-review-history). Report silhouette error as 100 times one minus IoU. Resolve missing evidence or visible differences before approval.
 
+## Compare the Body and Legs
+
+Show every original beside the corresponding view of the saved model, at matched scale, with the per-view score. Measure the full figure, the trunk and the visible portion of each leg separately. Keep the same occlusion rule on the reference and the render. Call out an inferred depth, hidden joint or unmatched pose. Report missing measurements explicitly. A full-figure score cannot establish a leg match.
+
+Use `scripts/reference_masks.py leg` for a registered leg pair. The target starts at 98% and the stretch goal is 99%. A result over 99% also meets both. Preserve a stricter project request. Keep the original camera series when re-registering a conflicting drawing. Score separately posed studies as studies and never combine their best angles into one model score.
+
 ## Check Reference Consistency Before Modeling
 
 Complete the [pairwise landmark and garment review](view-alignment.md) before the first fit. Record the source measurements and the handoff verification separately from export comparisons.
@@ -143,7 +149,7 @@ Use the surface archive above and run `python scripts/symmetry.py samples.npz --
 
 ## Check the Joint Under the Surface
 
-Require **at most 2% silhouette error for the bare head, under 3% for the styled face and under 5% for each other part**. Aim for 2% on the body and styled face, and 3% on hair, beard, each hand, each foot and every individual finger and toe. Check every matched angle, side and pose separately in paint and clay. Never average away a failure. Measure individual digits with gaps intact. Inspect skin for mottling, seams and baked shadows from above, below and both sides. Resolve visual defects, likeness, digit separation and ground contact before clothing or rigging.
+Require **at most 2% silhouette error for the bare head, under 3% for the styled face and under 5% for each other part**. **Target 98–99% silhouette overlap or better for the body and each visible leg** in every matched view, for humans and creatures. Report the target separately from the minimum acceptance limit. Aim for 2% error on the styled face and 3% on hair, beard, each hand, each foot and every individual finger and toe. Check every matched angle, side and pose separately in paint and clay. Never average away a failure. Measure individual digits with gaps intact. Inspect skin for mottling, seams and baked shadows from above, below and both sides. Resolve visual defects, likeness, digit separation and ground contact before clothing or rigging.
 
 Continue correcting and retesting until each view and the separate local checks pass. Reopen each delivered variant before approving it.
 

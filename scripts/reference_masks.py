@@ -4,7 +4,7 @@ import json
 from PIL import Image, ImageOps
 
 # Percent error target and exclusive ceiling.
-LIMITS = {"body": (2, 5), "face": (2, 3),
+LIMITS = {"body": (2, 5), "leg": (2, 5), "face": (2, 3),
           **{name: (3, 5) for name in ("hair", "beard", "hand", "foot", "finger", "toe", "tail")}}
 
 
@@ -20,13 +20,20 @@ def evaluate(kind, intersection, union, opposing=False):
     # Jaccard distance obeys the triangle inequality. A compatible pair
     # still needs landmark review and two independent export comparisons.
     delta = 100 * (union - intersection)
-    return dict(kind=kind, intersection=intersection, union=union,
+    result = dict(kind=kind, intersection=intersection, union=union,
                 error_percent=delta / union, target_percent=target,
                 exclusive_limit_percent=ceiling,
                 worst_view_lower_bound_percent=delta / (union * divisor),
                 status=("conflict" if opposing else "repair")
                 if delta >= ceiling * union * divisor else
                 ("review" if opposing else "within_limit"))
+    # Reference-pair reports cannot measure an exported model. Keep existing
+    # registration receipts stable, including exact counts at each boundary.
+    if not opposing and kind in ("body", "leg"):
+        result.update(iou_percent=100 * intersection / union,
+                      target_iou_percent=98, stretch_iou_percent=99,
+                      target_met=delta <= target * union, stretch_met=delta <= union)
+    return result
 
 
 def compare(kind, first, second, opposing=False):

@@ -13,6 +13,10 @@ Use with Animal Anatomy and Forge’s head, surface and static reviews. Match th
 - Check the upper shell and the entire jaw projection separately. Opposed orthographic outlines must include the same hanging fangs and palps. If a rear drawing omits them, keep the raw error and explain the controlling drawing in a separate construction guide. Never count the corrected projection as independent evidence.
 - Match the actual eyes by side and row. Do not infer the count from the number of legs. Check the small lateral eyes at grazing angles. Look for a hidden lens, a gap behind the rim or an eye interrupting another socket. Follow both fang arcs to the tips in profile and inspect the clearance to the palps.
 
+## Match Every Leg
+
+Target **98–99% silhouette overlap or better** for the body and each visible walking leg in paint and clay. Show the original beside each saved-model view. Give the full figure, body and legs separate scores with left and right identified. Preserve the gaps between legs. Mark a hidden segment as occluded. Keep a lifted foreleg distinct from a planted one. A pose study cannot clear a missed view of the neutral stance.
+
 ## Check the Saved Stance
 
 Inspect each coxa, trochanter, femur, patella, tibia, metatarsus and tarsus where present. Trace each leg into the front body. Check every claw against the sole and floor. Check webs of intersecting legs from above and below. Distinguish load-bearing contacts from silk, grooming hairs and a raised probing foot.
