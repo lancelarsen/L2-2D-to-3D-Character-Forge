@@ -125,6 +125,24 @@ class GalleryTests(unittest.TestCase):
         item, = gallery.publish_files(self.site, [directory], self.project)
         self.assertNotIn("prompts", item)
 
+    def test_model_update_keeps_site_player_for_retained_encounters(self):
+        gallery.publish_files(self.site, [self.release("one")], self.project)
+        catalog = fit.read(self.catalog)
+        catalog["models"][0].update(encounter={"player": "models/one/player.js"}, motion={"src": "one.glb"})
+        fit.save(self.catalog, catalog)
+        runtime = {"index.html": b"<script data-l2-encounters></script>", "viewer.js": b"custom",
+                   "viewer.css": b"controls", "motion.js": b"motion"}
+        for name, content in runtime.items():
+            (self.catalog.parent / name).write_bytes(content)
+        gallery.publish_files(self.site, [self.release("two")], self.project)
+        self.assertEqual([m["id"] for m in fit.read(self.catalog)["models"]], ["one", "two"])
+        for name, content in runtime.items():
+            self.assertEqual((self.catalog.parent / name).read_bytes(), content)
+        gallery.publish_files(self.site, [self.release("one", "new")], self.project)
+        self.assertFalse((self.catalog.parent / "motion.js").exists())
+        self.assertEqual((self.catalog.parent / "viewer.js").read_bytes(),
+                         (gallery.TEMPLATE / "viewer.js").read_bytes())
+
     def test_gallery_replaces_one_entry_and_excludes_private_media(self):
         a, b = self.release("one"), self.release("two")
         gallery.publish_files(self.site, [a,b], self.project)

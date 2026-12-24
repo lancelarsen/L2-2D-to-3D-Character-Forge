@@ -677,6 +677,15 @@ def publish_files(site, entries, project, key=None, label=None):
         files = ["viewer.js", "viewer.css", "index.html"]
         if any("motion" in item for item in items.values()):
             files.append("motion.js")
+        # A hosted gallery can run a newer encounter player than the bundled
+        # template. Keep its matching UI and player together on model-only updates
+        # until the template also advertises support for these catalog entries.
+        page = target / "index.html"
+        marker = b"data-l2-encounters"
+        if (any(item.get("encounter") for item in items.values())
+                and page.is_file() and marker in page.read_bytes()
+                and marker not in (TEMPLATE / "index.html").read_bytes()):
+            files = [file for file in files if not (target / file).is_file()]
         for file in files:
             shutil.copyfile(TEMPLATE / file, work / file)
         out = target / "models"
@@ -690,7 +699,7 @@ def publish_files(site, entries, project, key=None, label=None):
             (work / slug).rename(dest)
         for file in files:
             (work / file).replace(target / file)
-        if had_motion and "motion.js" not in files:
+        if had_motion and not any("motion" in item for item in items.values()):
             (target / "motion.js").unlink(missing_ok=True)
         (work / "catalog.json").replace(index)
     print("Prepared", ", ".join(sorted(updated)), "for Site", manifest["project_id"], "with", len(items), "models")
