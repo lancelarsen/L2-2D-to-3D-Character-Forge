@@ -133,7 +133,9 @@ Check the full shaft and both ends, then the changed hand, bracer and elbow path
 
 ## Inspect Spellcasting
 
-Freeze the gather, draw, hand turn, exact release, follow-through and recovery. Hide the effect and inspect the palm face-on, edge-on and from behind. Measure each finger's extension, thumb gap and palm direction independently. Restore the effect and compare the first flight segment with the release direction. Confirm the projectile separates cleanly even on a skipped frame. For a straight shot, measure drift from the intended line throughout flight with `scripts/palm_aim.py`. Inspect profile and overhead views.
+For each drawn spell, compare the closed fist and leading light to the approved path using `scripts/spell_gesture.py`. Check every finger, corner and reversal. Verify stroke order, intended open or closed ends, then flare before charge. Review the core gap as the palm lifts, especially during Jump.
+
+Freeze the hand turn, exact release, follow-through and recovery. Hide the effect and inspect the palm face-on, edge-on and from behind. Measure each finger's extension, thumb gap and palm direction throughout the confirmation interval. Restore effects. Check detachment even across a skipped frame. Measure a straight projectile's first tangent and full flight against the aim line with `scripts/palm_aim.py`. Inspect profile and overhead views. For a stationary barrier, verify ground contact and fixed world corners after deployment.
 
 At identical gait times compare the opposite wrist, every gripping digit, socket and both staff ends with casting off. Check both strides and Jump at takeoff, apex, touchdown and compression. Offset spell time against movement time and include wind, interruption and loop boundaries. Test the thumb against the cuff and the sleeve and bracer against the cloak separately. Inspect the closest deformed surfaces again after each fix. Use `references/spellcasting.md` in Character Forge and state exactly which samples and pairs passed.
 

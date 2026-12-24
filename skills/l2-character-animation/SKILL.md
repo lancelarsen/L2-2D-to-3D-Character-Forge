@@ -27,9 +27,11 @@ Review every loose panel through alternating knee lifts and a stop in still air.
 
 Check each hand's current job. Leave the loaded arm and staff on their approved tracks. Layer the spell on the available arm after evaluating the gait. Give the spell priority over the running fist and idle clench until recovery. On completion, cancellation or interruption, restore the current underlying pose and respect any new hand assignment.
 
-For an open-palm fireball, gather with a cupped hand, draw back, then drive the elbow and roll the forearm. Extend all four fingers, separate the thumb and face the flat palm down the shot line before launch. Hold through release, recoil and ease back into the moving pose. Use the game's actual gesture and confirmation time. Check the hand without effects and confirm the outgoing path with effects on.
+For a drawn spell, close the fist before the first mark. Drive the knuckles and the leading light along the same timed path. Keep the fingers closed through the last point. The wizard draws a circle for Fireball, a peak-up triangle for Ice Bolt, an open lightning-shaped Z for Lightning Bolt and a square for Wall of Force. Flare the completed stroke, then form the spell inside as the fist relaxes into a cupped hand.
 
-For a straight fireball, lock the palm origin and character's forward direction at release. Keep the projectile level as the wizard moves. Aim the trail back along that same line. Check the full flight from the side and above.
+Draw back, drive the elbow forward and roll the forearm. Extend all four fingers, separate the thumb and push with a flat palm facing away from the caster. Match the game's confirmation interval before release. Hold through release, recoil and ease back into the moving pose. Check the whole gesture with effects hidden.
+
+Lock the launch point and forward direction for straight shots. Keep them level through the stride and aim the trail back along the same line. Inspect from the side and above. For a stationary wall, expand the seal ahead of the caster and keep the deployed corners fixed as the hand recovers.
 
 Shift the cast through both steps, arm reversals, takeoff, apex, landing and the loop seam. Compare the grip with casting off at matching phases. Recheck the thumb against the bracer and the sleeve trim against the cloak after every arm adjustment. Follow `references/spellcasting.md` in Character Forge.
 

@@ -47,7 +47,9 @@ Use one playback time for the full figure, both sides of the grasp and the far e
 
 ## Review a Spell
 
-Use the existing playback and hand controls. Let the reviewer pause at charge and release, hide effects without changing the pose, scrub across launch and replay the cast during each supported gait. Keep the staff visible in a comparison view. Disable the cast when the required hand is occupied. Preserve the selected hand settings when the spell ends.
+Use the existing playback and hand controls. For multiple spells, add a selector beside Cast. Let the reviewer pause or scrub through the fist trace, flare, charge, palm push and recovery. Hiding effects must preserve the gesture. Keep the staff visible in a comparison view. Disable casting when the required hand is occupied. Preserve hand settings on return.
+
+Switch spells while playing and paused. Keep the same gait and spell times, rebuild the selected stroke and hide all remnants of the previous effect, including lights. Verify the loaded arm stays on its approved track. Frame the fingers closely during the trace and widen for a deployed wall. Restore the previous framing on recovery.
 
 Test a slow frame that crosses release, a direct seek past it, repeat seeks, loop, cancel, gait change and unequip. Compare the emitted path and restored poses at matching times. Verify close-ups, controls and saved views on wide and narrow screens. Record whether playback depends on viewer code or travels with the exported model. See `references/spellcasting.md` in Character Forge.
 

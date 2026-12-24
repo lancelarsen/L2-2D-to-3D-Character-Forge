@@ -1,6 +1,6 @@
 # Cast With the Free Hand
 
-At fireball release the viewer should see an open palm aimed along the shot. During charge the palm can cup the flame. Freeze both moments with the fire hidden. If the fingers still point toward the floor at launch, the charge pose has carried too far into the throw.
+Watch the cast once with effects off. For a drawn spell, the hand alone should show which symbol the player draws, when the fist opens and where the palm pushes. Turn effects back on at the same times. The visible stroke should end at the knuckles, the completed outline should flare, and the spell should form inside it before release.
 
 ## Decide Which Hand Can Cast
 
@@ -10,14 +10,39 @@ Record anatomical left and right, forward and up, the target, the shot direction
 2. Apply the gesture only to the available arm. Let it take priority over automatic run fists, idle clenches and the selected resting palm direction. Continue evaluating the underlying gait. A hand can have several active owners. Clearing one must leave the others intact.
 3. Restore saved transforms before the next mixer evaluation. A constant track may skip a write. Test pausing, seeking backward, repeated seeks and interruption. On recovery, return to the current gait and hand settings, including any changes made during the cast. Do the same on cancellation and replay.
 
+## Trace the Symbol With a Closed Fist
+
+Use the approved mapping for the original wizard. For another character, confirm the gesture, stroke order and release behavior from that project's controls. Keep direct casts that skip tracing when the game calls for them.
+
+| Spell | Draw With the Fist | When the Stroke Finishes | Flat-Palm Push |
+|---|---|---|---|
+| Fireball | Close a circle. | Ignite the rim, then grow the fireball inside. | Send the core straight ahead with the flame trailing back. |
+| Ice Bolt | Close a triangle with its peak up, like a mountain. | Light the three edges, then form the crystal inside. | Launch the crystal point first along the aim line. |
+| Lightning Bolt | Draw an angular Z with a sharp return and a downstroke like a lightning bolt. Leave the ends open. | Flash the zigzag, then gather arcs around its center. | Send the leader forward. Branches and flicker can move around its path. |
+| Wall of Force | Close a square. | Illuminate the corners, then form a smaller seal inside. | Expand it into an upright square in front of the caster and hold it there. |
+
+1. Close the available hand before the first mark. Hold the approved fist, including the thumb, through the last point. Record the tracing landmark and any deliberate gap between the knuckles and the light. The wizard traces with the midpoint of the middle and ring knuckles on his left hand. His right hand carries the staff.
+2. Define a reachable plane in front of the casting shoulder. Let it follow the character during the stroke. Keep the drawing upright in the intended aiming frame when the camera or chest turns. Store the ordered points in this plane so running and jumping move the whole unfinished symbol together. Check orientation from the player's side as well as the facing camera.
+3. Drive the arm target and visible stroke from one path and one spell clock. Reveal only the portion already drawn. Ease speed around a vertex while still hitting it. Split wide glowing strips at sharp corners to avoid folded triangles and bright spikes. Rebuild the same partial stroke on backward seek.
+4. Solve to the knuckles. Include the rotated wrist-to-knuckle offset in the forearm reach, preserve both bone lengths and keep a stable elbow bend direction. Test the far corners before committing to the size and placement. If the wrist reaches a corner but the fist misses it, correct the hand offset. If the arm straightens too far, bring the plane closer or resize the symbol.
+5. Trigger the flare on the final point, including the open zigzag. Begin forming the core only after the flare starts. Let the completed outline and core rise with the cupped palm. The wizard's ice crystal initially intersected the rising fingers during charge, especially in Jump. Inspect that transition in profile and adjust the center and depth before the push.
+
+### Check the Stroke Independently
+
+Sample the first and last marks, each corner, the intervals between them and the fastest parts of the curve. In the drawing plane, compare against the approved shape and stroke order. Check radius around the intended center for the circle, edge order and apex for the triangle, equal sides and right angles for the square, and the open endpoints and direction changes for the bolt. Check closure only for closed paths. A wrong curve can drive both the hand and the light perfectly.
+
+Use `trace_fist` in [spell_gesture.py](../scripts/spell_gesture.py) with matched samples in the drawing plane's 3D frame. Supply `target_mm` from the approved stroke at each time, `ink_mm` from the visible leading edge and `knuckles_mm` from the posed hand. Each is an ordered array of XYZ points. Set `offset_mm` to the declared XYZ vector from knuckles to light, in the same frame. The wizard used a 27 mm forward offset. Keep any additional separation visible in the results.
+
+Pass the approved fist's local finger quaternions as `closed_xyzw` and the same ordered joints per sample as `fingers_xyzw`. Include the thumb, even when Auto Run Hands supplies a fist. Record the worst sample time and joint. A single curl value can hide an opening thumb.
+
 ## Move From Charge to Release
 
 | Phase | Motion | What to Inspect |
 |---|---|---|
-| Gather and Charge | Lift the elbow and turn the palm up. Let the fingers curl around the space beneath the effect. | Preserve a visible gap between the bright core and the pads. Inspect the fingertips and thumb web with the effect hidden. |
+| Gather and Charge | After the stroke, relax the fist and turn the palm up under the forming spell. For a direct cast, start here. | Preserve a visible gap between the core and the pads. Inspect the fingertips and thumb web with the effect hidden. |
 | Draw | Bring the arm back slightly. Roll the forearm before the forward drive. | Check the inside elbow, sleeve trim and cloak edge. Peak contact can occur here while the release frame looks clean. |
 | Aim | Extend the fingers through each joint, spread them naturally and open the thumb. Bring the palm upright and face it away from the caster. | Confirm the gesture early enough to satisfy the game. Inspect the knuckles, heel of the hand and cuff opening. |
-| Release | Reach through the elbow and hold the palm flat along the intended firing direction while the effect leaves. | Compare the palm normal with the first flight segment. Check the last attached frame, the exact event and the first detached frame. |
+| Release | Push through the elbow with the palm flat and facing away from the caster. Keep it there through follow-through. | Check the last attached frame, the exact event and the first detached frame. Compare the palm normal with the first flight segment or the barrier's outward direction. |
 | Recover | Let the arm recoil, relax the fingers and blend back into the underlying movement. | Follow the bracer past the cloak and belt. Check the first restored frame, stop and loop seam. |
 
 Use the shoulder and elbow to place the wrist within reach. Preserve bind lengths. Solve the hand orientation in the moving parent's frame and unwrap forearm twist continuously. Share the turn through the roll joints. If the thumb base catches the cuff, vary the elbow plane, forearm elevation and rotation around the shot line. Recheck the entire sleeve path after each adjustment. Raising the forearm can clear the thumb while driving the trim into the cloak.
@@ -37,11 +62,19 @@ Import `measure` from [palm_aim.py](../scripts/palm_aim.py) for each sampled pos
 
 For example, one game requires all four projected reaches to be at least 0.77. A thumb gap above 0.36 palm widths clears even an existing fingertip pinch. The forward dot product must reach 0.5 for firing. The detector needs at least 85 ms to confirm the open pose, plus frame sampling time. Read the target game's settings before applying these numbers.
 
-For a flat release, also check straightness, joint depth and aim against the art direction and the expected projectile path. Inspect the skinned hand edge-on. A landmark test cannot establish surface quality or headset recognition.
+For a flat release, also check straightness, joint depth and aim against the art direction and the intended push. Inspect the skinned hand edge-on. A horizontal palm under a flame can pass a finger extension check while pointing up. Confirm that the palm faces outward and the fingers point up for the wizard's push.
+
+Check consecutive samples leading into the exact release event, then the hold and recoil. Use `confirmed_hold` in [spell_gesture.py](../scripts/spell_gesture.py) with clip-relative `times_s` ending at release, a Boolean `open_mask` combining every required gesture test per frame and the permitted interval `max_gap_s`. Keep the input clock precision. Compare the returned seconds to the game's confirmation time, allowing only timestamp rounding at equality. A failed digit, pinch, wrong direction or observation gap breaks the hold.
+
+Check at input cadence and between animation keys. The wizard review sampled every 10 ms from 120 ms before release until 270 ms after. At that cadence, a missing observation 50 ms before release leaves at most 40 ms of confirmed hold. Check the post-release portion separately. Verify headset recognition separately.
 
 ## Protect the Loaded Arm
 
 Compare casting off, casting on and casting cancelled at the **same clip time, wind, equipment and hand settings**. For an unchanged grip, compare the opposite arm, wrist, every gripping digit, mount position and orientation, staff root, tip and crown. Require identical evaluated poses when they use the same deterministic tracks. For an exported conversion, record the measured numerical tolerance. Compare orientations as rotations because opposite quaternion signs can represent the same pose.
+
+Keep the original unscaled mount, grip height and loaded arm outside the cast controls. Save the approved carry before editing. Compare that baseline with each spell, including while tracing and switching spells. Comparing only the new player's on and off states can miss a change shared by both.
+
+Use `grip_delta` in [spell_gesture.py](../scripts/spell_gesture.py) on each matched frame. Both `baseline` and `candidate` take two dictionaries. In `positions_mm`, map names to world XYZ for the shoulder, elbow, wrist, mount, root and both staff ends. In `rotations_xyzw`, include the arm, mount and prop orientations and every local finger rotation. Check the expected joint list against the rig first. The helper compares the supplied names and reports the largest position and angle errors separately.
 
 Also check [contact and rigidity](held-props.md) in wrist space and tip clearance in world space. A staff can keep its shape while slipping in the palm. A hand can keep its grip while its whole arm moves off the approved track. Test both. Remove and restore the prop, try to cast while the free hand is busy and verify that the former hand pose returns.
 
@@ -51,12 +84,24 @@ Vary spell time independently of locomotion time. Sweep the cast through Idle, b
 
 Use the final deformed surfaces, including all skins sharing the same joints, corrective shapes and cloth tracks. Check the exposed hand and thumb against the cuff, hand against body and gear, sleeve and bracer separately against cloak and trim, and the entire staff against the moving figure. Include raised knees, loose cloth, hair and beard near the action. Keep intentional hidden joins separate from exposed intersections. Resolve close bounds on triangle interiors. Check the visible core gap separately from decorative sparks and glow.
 
+Check each spell's own path. Include shoulder lift at the highest vertex, the far reach, each reversal, fist opening, maximum wrist bend, push and recoil. Sample the closest phases again after a change. Keep distances to hand vertices or simplified effect bounds labeled as estimates. For a close clearance, check the actual crystal facets or barrier surface against the posed fingers.
+
 ## Verify the Player
+
+For selectable spells, reuse the viewer's playback controls. Switch during a partial trace, charge, release, flight, barrier hold and recovery. Keep gait time, spell time, pause, equipment and hand settings. Rebuild the selected stroke at that time, including any shape-specific arm movement. Remove the previous light, particles, outline and barrier. A cast that has already launched uses its saved release pose. Hiding effects must leave both arms and the gesture unchanged.
+
+### Follow a Projectile
 
 Sample the launch socket at the release time even when playback steps across it. Preserve the launch origin and outgoing direction in world space. After detachment, move the projectile independently of subsequent wrist motion. On seek, reconstruct the release at the matching gait time, including a wrapped stride. Clear stale effects on cancel or loop.
 
-For a straight fireball, start at the casting palm and travel parallel to the character's forward direction at release. Keep the hand's initial sideways offset and height. Leave gravity, aim assistance and chest sway out of this trajectory. Align the trailing flame with the reverse flight direction. To show distance, move the review camera to a three-quarter view. Keep the same shot in every view.
+For the wizard's three straight shots, start at the casting palm and travel parallel to the character's forward direction at release. Keep the hand's initial sideways offset and height. Leave gravity, aim assistance and chest sway out of this trajectory. Measure the core or leading point separately from sparks, ice fragments and forks. Align the wake with the reverse flight direction. To show distance, move the review camera to a three-quarter view. Keep the same shot in every view.
 
 Call `straight_flight` from [palm_aim.py](../scripts/palm_aim.py) with `origin`, `forward` and an ordered array of XYZ core centers starting at release. Use one coordinate system and unit throughout. Compare the maximum perpendicular error and launch offset against export precision and require positive travel at each step. Inspect a profile for drop and an overhead view for sideways drift. For a deliberately curved spell, compare the first segment with the intended aim and check the rest against its specified arc.
 
-Compare the saved player at wide and narrow sizes with effects off and on. Inspect the front, both sides, behind the hand and the closest contact angles. Retain the asset and player hashes, gait time, spell time, settings, minima, failed pairs and sample counts. Fix the worst frame and repeat adjacent frames and the full affected sweep. Report sampled coverage and omissions. Identify which motion is embedded in the asset and which runs only in the viewer.
+### Check a Stationary Barrier
+
+Separate the push, expansion, settled hold and fade. Check that the wall forms ahead of the wizard and seats on the ground, even if he releases in midair. After deployment, compare all four world corners with the intended fixed square through the hold. Check center, orientation, size and bottom edge while the wrist recoils, the caster moves and the camera orbits. A fixed center alone can hide a rotating wall. Use an oblique view to show depth. Widen the close-up as the wall expands, then restore the reviewer's framing.
+
+### Review the Delivered Version
+
+Compare the saved player at wide and narrow sizes with effects off and on. Inspect the front, both sides, behind the hand and the closest contact angles. Retain the asset and player hashes, spell, gait time, spell time, settings, minima, failed pairs and sample counts. Fix the worst frame and repeat adjacent frames and the full affected sweep. Report sampled coverage and omissions. Identify which motion is embedded in the asset and which runs only in the viewer. Keep game collision behavior and headset input tests separate from visual playback.

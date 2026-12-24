@@ -2,7 +2,7 @@
 
 A staff can stay perfectly straight while it slips through the palm, clips a boot or floats half a metre above the floor. Check contact, rigid motion and clearance independently.
 
-When the other hand casts, [compare the loaded arm with and without the action](spellcasting.md#protect-the-loaded-arm) at the same gait phase. Include the thumb, every finger and both staff ends.
+When the other hand casts, [compare the loaded arm with the approved carry](spellcasting.md#protect-the-loaded-arm) at the same gait phase. Include the thumb, every finger and both staff ends from the first mark through the push, recovery and cancellation.
 
 ## Choose the Grip and the Carry
 

@@ -20,7 +20,9 @@ Start with the approved reference and the actual saved model. For a review, expl
 
 Preserve the neutral hand. Seat the palm against the actual handle, stagger the finger curls and oppose the thumb. Check the thumb web, tip spacing, knuckle arcs and the opening through the fist. Inspect from both sides with the item hidden and restored. Measure contact patches on each intended pad and look for crossings between fingers. Several pads can touch a shaft while the grasp still looks loose. Follow `references/held-props.md` in Character Forge.
 
-## Check an Open Casting Hand
+## Check the Casting Hand
+
+Watch the bare hand draw the symbol with the effects hidden. Compare the thumb and each finger joint with the approved closed fist at the first mark, every turn and the final point. Check knuckle alignment, the thumb outside the folded fingers and the wrist through the turn. Look for fingers opening early or a thumb disappearing into the palm.
 
 Compare the cupped charge with the aiming gesture. At a flat-palm release inspect the palm plane, thumb web and each knuckle through the fingertip from the front and edge with the glow hidden. Keep natural finger spacing and wrist thickness. A straight fingertip path can hide a kink at the middle joint. If the heel of the hand hits the cuff, adjust the elbow and forearm together and check the shoulder drape again. See `references/spellcasting.md` in Character Forge.
 

@@ -51,6 +51,8 @@ Start at settled rest with wind off. Repeat both checks at keys, midpoints, extr
 
 Check the inner cloak, lining and piping against the elbow, cuff and bracer even when a held staff clears every layer. A higher grip changes the sweep beneath the hand. Test the trailing shaft against the billowing hem during strides, crouch and landing. Adjust the arm path first. If the shoulder edge must gather, move its trim with it, retain the clasp and free hem, check for new air pockets and restore the original drape on removal. See `references/held-props.md` in Character Forge.
 
+For a spell in the free hand, sweep each symbol separately. Check the cuff against the thumb during fist opening and the bracer and sleeve trim separately against the cloak at high corners, reversals, push and recoil. Vary spell time against both steps, Jump and crosswinds. Keep the loaded arm and staff on their approved tracks while adjusting the free elbow. See `references/spellcasting.md` in Character Forge.
+
 ## Check the Cape Through a Stride
 
 Use `references/stride-checks.md` in Character Forge. Start with the fitted hair, collar and shoulder attachments. Spread the bend over several rows below the locks. Inspect the upper cape in profile for a shelf and the free hem from behind for a rigid edge. Measure pin drift and hem travel relative to the chest. Check the moving cloth, lining, trim and embroidery against hair tips, arms, both knees and each recovering heel at keys and midpoints.

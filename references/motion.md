@@ -59,6 +59,8 @@ Compare peak-to-peak spans as fractions of pelvis travel across differently size
 
 ## Check Hand Clearance
 
+For a spell, [sweep the gesture against each gait](spellcasting.md#sample-the-moving-surfaces). Test the extreme points of each symbol and the transitions between a closed fist, cupped charge and flat-palm push.
+
 1. Save a complete cycle of each gait before editing. Capture the user's reported view and phase. Include both limp sides at every strength, jump takeoff through recovery, opposite arm swings, reversals, transitions and the last frame back to the first.
 2. Sample both hands and forearms against both thighs, knees, lower legs, hips, clothing and equipment. Include the thumb, every fingertip and claw. Evaluate actual triangles after corrective shapes, animation, skinning, stride adjustment and cloth motion. Test the base layer and each outfit, minimum, normal, intermediate and maximum controls, and still air and opposing winds. Check a normal playback loop as well as paused frames.
 3. Sample at playback rate or finer, including between keys. Subdivide fast and close passes or use swept collision tests. Use bounding boxes to rule out distant pairs. For candidates, check surface intersections and containment. Measure the closest separation or penetration in model units. A hand can disappear inside a thigh even when its wrist stays clear.

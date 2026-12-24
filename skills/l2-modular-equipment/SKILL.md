@@ -41,7 +41,9 @@ Follow the Forge guide `references/held-props.md`. Test the loaded arm as well a
 
 ## Protect a Grip During a Spell
 
-Keep the held item on its existing unscaled mount when the other hand casts. Compare the loaded wrist, fingers, grip frame and both ends against the unmodified carry at the same gait time. Recheck the grip in wrist space and the shaft in world space. Inspect the full sweep against the casting arm and clothing. Preserve the hovering gap during charge and detach the projectile at the release event. See `references/spellcasting.md` in Character Forge.
+Keep the held item on its existing unscaled mount at the approved grip height. Save the carry before editing. At matched gait times compare the loaded shoulder, elbow, wrist, every gripping digit, socket, root and both staff ends through the trace, push, recovery, spell switch and cancellation. Keep this arm outside the casting controls.
+
+Recheck the grip in wrist space and the shaft in world space. A rigid staff can still slip or move with a displaced arm. Inspect the whole sweep against the casting hand, clothing and ground. Repeat after unequip and re-equip. See `references/spellcasting.md` in Character Forge.
 
 ## Check Hair Against Equipment
 

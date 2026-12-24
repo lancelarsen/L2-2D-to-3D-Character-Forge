@@ -73,6 +73,8 @@ Give loose fabric independent motion across and down each panel. Check the linin
 
 ## Rig a Casting Arm
 
+For a drawn symbol, solve to the closed fist's knuckles in the casting plane. Include the rotated offset from wrist to tracing point in the forearm reach. Share the ordered path and spell time with the stroke. Preserve the elbow bend direction at each corner. Check the farthest point in every gait before sizing the symbol. Blend out of the fist only after the final mark.
+
 Use the wrist, middle knuckle and index-to-little span to build a palm frame. Check its sign on each side. Solve the desired world orientation in the moving parent's local frame. Split forearm roll from wrist extension, share the roll over the twist joints and preserve segment lengths. Adjust the elbow plane before adding wrist bend. Check both the wrist surface and the cuff rim at maximum extension.
 
 Limit the action to the free shoulder, elbow, twist controls, wrist and fingers. Restore the underlying rotations before each mixer update, including constant channels. Verify seeking, stopping midway and returning to the current gait without drift. Keep the opposite socket and fingers outside the mask. See `references/spellcasting.md` in Character Forge.
