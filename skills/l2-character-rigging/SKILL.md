@@ -73,11 +73,13 @@ Give loose fabric independent motion across and down each panel. Check the linin
 
 ## Rig a Casting Arm
 
-For a drawn symbol, solve to the closed fist's knuckles in the casting plane. Include the rotated offset from wrist to tracing point in the forearm reach. Share the ordered path and spell time with the stroke. Preserve the elbow bend direction at each corner. Check the farthest point in every gait before sizing the symbol. Blend out of the fist only after the final mark.
+For a drawn symbol, solve to the closed fist's knuckles in the casting plane. Include the rotated offset from wrist to tracing point in the forearm reach. Share the ordered path and spell time with the stroke. Preserve the elbow bend direction at each corner. Check the farthest point in every gait before sizing the symbol.
+
+Keep the approved local rotations of every casting digit, including the thumb, through the entire charge and the start of the push. Release the knuckle target as the elbow gathers. The wrist should travel with the body. Begin uncurling only as the arm drives forward. Use the same flat-palm target for standard and charged casts. Give the enlarged effect clearance by adjusting its distance from the palm along the aim line. Preserve the arm pose, finger lengths and socket scale.
 
 Use the wrist, middle knuckle and index-to-little span to build a palm frame. Check its sign on each side. Solve the desired world orientation in the moving parent's local frame. Split forearm roll from wrist extension, share the roll over the twist joints and preserve segment lengths. Adjust the elbow plane before adding wrist bend. Check both the wrist surface and the cuff rim at maximum extension.
 
-Limit the action to the free shoulder, elbow, twist controls, wrist and fingers. Restore the underlying rotations before each mixer update, including constant channels. Verify seeking, stopping midway and returning to the current gait without drift. Keep the opposite socket and fingers outside the mask. See `references/spellcasting.md` in Character Forge.
+Limit the action to the free shoulder, elbow, twist controls, wrist and fingers. Exclude the staff arm, its socket and all gripping digits. Check that shared parents and secondary constraints leave the loaded wrist on its approved path. Restore the underlying rotations before each mixer update, including constant channels. Verify seeking, cancelling mid-hold, changing charge during a push and returning to the current gait without drift. See `references/spellcasting.md` in Character Forge.
 
 ## Bind a Carried Item
 

@@ -51,7 +51,11 @@ List each spell once in the Spell selector. When spells share a charged mode, pl
 
 Use the existing playback and hand controls. Let the reviewer pause or scrub through the fist trace, flare, charge, palm push and recovery. Hiding effects must preserve the gesture. Keep the staff visible in a comparison view. Disable casting when the required hand is occupied. Preserve hand settings on return.
 
-Switch spells while playing and paused. Preserve gait time and the current gesture phase. When hold lengths differ, match progress through the hold and preserve elapsed flight time after release. Rebuild the stroke and clear the previous effect and lights. Verify the loaded arm stays on its approved track. For both versions of Wall of Force, preserve the user's zoom and camera target through expansion, hold and fade. Let the wall extend beyond a close-up. Use the same manually selected wide view to compare the full barriers.
+Change spells and toggle Charged while playing and paused. Keep gait time, the loaded arm and the staff grip unchanged. Preserve the fraction of the hold completed, then elapsed time since push or release. Toggle twice at a paused frame and verify the original pose, effect size and center return. Rebuild the stroke and clear the previous effect and lights.
+
+Check the first live cast as well as the scrubber. Time the closed fist from the last mark to push onset, including the flare. At normal speed the wizard holds for three seconds when charged. Verify a direct flat-palm push at every speed. Compare standard and charged releases at matched gait, pose and camera. Keep the extra clearance for the larger effect separate from the hand's release point.
+
+For both versions of Wall of Force, preserve the user's zoom and camera target through expansion, hold and fade. Let the wall extend beyond a close-up. Use the same manually selected wide view to compare the full barriers.
 
 Test a slow frame that crosses release, a direct seek past it, repeat seeks, loop, cancel, gait change and unequip. Compare the emitted path and restored poses at matching times. Verify close-ups, controls and saved views on wide and narrow screens. Record whether playback depends on viewer code or travels with the exported model. See `references/spellcasting.md` in Character Forge.
 

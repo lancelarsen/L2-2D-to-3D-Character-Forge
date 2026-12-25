@@ -2,7 +2,7 @@ import unittest
 from copy import deepcopy
 
 import numpy as np
-from spell_gesture import confirmed_hold, grip_delta, trace_fist
+from spell_gesture import charge_release, confirmed_hold, grip_delta, trace_fist
 
 
 class SpellGestureTests(unittest.TestCase):
@@ -104,6 +104,66 @@ class SpellGestureTests(unittest.TestCase):
         self.assertAlmostEqual(
             confirmed_hold(times_s=np.delete(times, 5), open_mask=[True] * 10, max_gap_s=0.01), 0.04
         )
+
+
+class ChargeReleaseTests(unittest.TestCase):
+    def cast(self, hold=300):
+        release = hold + 42
+        closed = np.tile([0., 0., 0., 1.], (15, 1))
+        return dict(
+            times_s=np.arange(234, 234 + release + 28, dtype=np.float32) / 100,
+            push_index=hold, release_index=release, max_gap_s=.01,
+            closed_xyzw=closed, fingers_xyzw=np.tile(-closed, (hold + 1, 1, 1)),
+            open_mask=np.arange(release + 28) >= release - 12,
+        )
+
+    def test_only_the_closed_hold_gets_longer(self):
+        for hold in (100, 300):
+            result = charge_release(**self.cast(hold))
+            self.assertAlmostEqual(result["hold_s"], hold / 100, places=6)
+            self.assertAlmostEqual(result["push_s"], .42, places=6)
+            self.assertEqual(result["finger"]["degrees"], 0)
+            self.assertIsNone(result["early_open_sample"])
+            self.assertTrue(result["open_at_release"])
+            self.assertAlmostEqual(result["confirmed_s"], .12, places=6)
+            self.assertAlmostEqual(result["follow_s"], .27, places=6)
+
+    def test_one_open_thumb_during_hold_or_at_either_boundary(self):
+        for sample in (0, 151, 300):
+            data = self.cast()
+            data["fingers_xyzw"][sample, 14] = [0, 0, 1, 1]
+            result = charge_release(**data)
+            self.assertAlmostEqual(result["finger"]["degrees"], 90)
+            self.assertEqual(result["finger"]["joint"], 14)
+            self.assertEqual(result["finger"]["sample"], sample)
+
+    def test_premature_open_pinch_and_early_recoil_are_independent(self):
+        data = self.cast()
+        release = data["release_index"]
+        mask = data["open_mask"]
+        mask[80] = True
+        mask[release - 5] = mask[release + 3] = False
+        result = charge_release(**data)
+        self.assertEqual(result["early_open_sample"], 80)
+        self.assertTrue(result["open_at_release"])
+        self.assertAlmostEqual(result["confirmed_s"], .04, places=6)
+        self.assertAlmostEqual(result["follow_s"], .02, places=6)
+        mask[release] = False
+        result = charge_release(**data)
+        self.assertFalse(result["open_at_release"])
+        self.assertEqual((result["confirmed_s"], result["follow_s"]), (0, 0))
+
+    def test_incomplete_charge_cannot_pass_on_duration_alone(self):
+        data = self.cast()
+        for update in ({"push_index": 0}, {"push_index": 300.5}, {"release_index": 300},
+                       {"release_index": len(data["times_s"]) - 1},
+                       {"fingers_xyzw": data["fingers_xyzw"][:-1]},
+                       {"open_mask": data["open_mask"][1:]}):
+            with self.subTest(field=next(iter(update))), self.assertRaises(ValueError):
+                charge_release(**{**data, **update})
+        data["times_s"][151:] += .01
+        with self.assertRaisesRegex(ValueError, "coverage after sample 150"):
+            charge_release(**data)
 
 
 if __name__ == "__main__":

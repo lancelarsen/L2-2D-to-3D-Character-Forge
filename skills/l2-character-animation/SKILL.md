@@ -1,6 +1,6 @@
 ---
 name: l2-character-animation
-description: Create, retime or repair character motion, including Walk, Run, Limp, Jump, spellcasting, free-hand gestures, foot planting and gait transitions.
+description: Create, retime or repair character motion, including Walk, Run, Limp, Jump, standard and charged spellcasting, free-hand gestures, held prop grips, foot planting and gait transitions.
 ---
 
 # Character Animation
@@ -27,13 +27,13 @@ Review every loose panel through alternating knee lifts and a stop in still air.
 
 Check each hand's current job. Leave the loaded arm and staff on their approved tracks. Layer the spell on the available arm after evaluating the gait. Give the spell priority over the running fist and idle clench until recovery. On completion, cancellation or interruption, restore the current underlying pose and respect any new hand assignment.
 
-For a drawn spell, close the fist before the first mark. Drive the knuckles and the leading light along the same timed path. The wizard draws a circle for both Fireballs, a peak-up triangle for Ice Bolt, an open lightning-shaped Z for Lightning Bolt and a square for Wall of Force. Flare the completed stroke and form the spell inside it. Keep the fist closed until the forward push. Skip the palm-up pose to match the player's gesture.
+For a drawn spell, close the fist before the first mark. Drive the knuckles and the leading light along the same timed path. In both modes the wizard draws a circle for Fireball, a peak-up triangle for Ice Bolt, an open lightning-shaped Z for Lightning Bolt and a square for Wall of Force. Start the flare and the hold together on the final mark, including the last tip of the open bolt. Form the spell inside the symbol.
 
-Keep regular and charged versions of all four spells. For a charged cast, hold the fist closed for three playback seconds from the last mark, including the final tip of the open lightning stroke. Open directly into the outward push. Triple the projectile's linear size while preserving speed and direction. Check the fist in profile and the enlarged core against the opening fingers. For Wall of Force, triple the side length and keep the base on the ground.
+For the wizard, change only the time between the last mark and the start of the push. Hold the approved fist for one playback second normally or three seconds when charged. Include the flare in that time. Keep every finger and the thumb closed through push onset while the elbow draws back slightly. Continue the gait, staff swing, hair and cloth throughout the hold.
 
-Draw back, drive the elbow forward and roll the forearm. Extend all four fingers, separate the thumb and push with a flat palm facing away from the caster. Match the game's confirmation interval before release. Hold through release, recoil and ease back into the moving pose. Check the whole gesture with effects hidden.
+Drive the elbow forward and open the hand in one motion. Skip the palm-up windup. Extend all four fingers, separate the thumb and push with a flat palm facing away from the caster. Satisfy the game's open-hand confirmation interval before release. Keep the palm flat through follow-through, then recoil and blend back into the moving pose. Review in profile with effects hidden. Both wizard pushes take 0.42 seconds.
 
-Lock the launch point and forward direction for straight shots. Keep them level through the stride and aim the trail back along the same line. Inspect from the side and above. For a stationary wall, expand the seal ahead of the caster and keep the deployed corners fixed as the hand recovers.
+For charged casts, triple each linear dimension of the released effect. Keep the hand pose and launch speed unchanged. Allow room for the enlarged core along the aim line and check it against the opening fingers. Lock the launch point and forward direction for straight shots. Keep them level through the stride and aim the trail back along the same line. Inspect from the side and above. For Wall of Force, triple the side length when charged, keep the base on the ground and hold the deployed corners fixed as the hand recovers.
 
 Shift the cast through both steps, arm reversals, takeoff, apex, landing and the loop seam. Compare the grip with casting off at matching phases. Recheck the thumb against the bracer and the sleeve trim against the cloak after every arm adjustment. Follow `references/spellcasting.md` in Character Forge.
 

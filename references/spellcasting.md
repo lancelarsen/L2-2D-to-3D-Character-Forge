@@ -41,6 +41,24 @@ Pass the approved fist's local finger quaternions as `closed_xyzw` and the same 
 
 ## Move From Charge to Release
 
+### Time the Closed Fist and the Push
+
+The last mark starts the hold. For the wizard, count the flare and the growth of the spell inside that hold. Keep the thumb and all four fingers in the approved fist through the first instant of forward drive. The elbow can gather, the body can move and the staff can follow its carry. Start opening the hand as the arm drives forward. Go straight to the outward palm without a palm-up pose or a pause between opening and pushing.
+
+These times apply to all four wizard spells. Use the target game's gesture and clock for a different caster.
+
+| Event | Standard | Charged |
+|---|---:|---:|
+| First mark with fist closed | 0.72 s | 0.72 s |
+| Last mark and start of flare | 2.34 s | 2.34 s |
+| Start of push | 3.34 s | 5.34 s |
+| Flat-palm release | 3.76 s | 5.76 s |
+| End of playback | 5.80 s | 7.80 s |
+
+Extend only the one-second hold to three seconds. Both pushes take 0.42 seconds. Keep the stroke, push, flight speed and recovery at their usual pace. Compare the two versions by event. For instance, 2.84 s and 3.84 s show the respective halfway points of the hold. Compare releases at 3.76 s and 5.76 s with the same gait phase and camera. Let the gait run continuously during live playback.
+
+### Inspect the Hand in Profile
+
 | Phase | Motion | What to Inspect |
 |---|---|---|
 | Hold | Keep the fingers and thumb closed. Let the elbow draw back slightly while the spell forms. | Compare all finger joints with the approved fist from the last mark through the start of the push. Check that the palm stays turned inward. |
@@ -70,13 +88,50 @@ For a flat release, also check straightness, joint depth and aim against the art
 
 Check consecutive samples leading into the exact release event, then the hold and recoil. Use `confirmed_hold` in [spell_gesture.py](../scripts/spell_gesture.py) with clip-relative `times_s` ending at release, a Boolean `open_mask` combining every required gesture test per frame and the permitted interval `max_gap_s`. Keep the input clock precision. Compare the returned seconds to the game's confirmation time, allowing only timestamp rounding at equality. A failed digit, pinch, wrong direction or observation gap breaks the hold.
 
-Check at input cadence and between animation keys. The wizard review sampled every 10 ms from 120 ms before release until 270 ms after. At that cadence, a missing observation 50 ms before release leaves at most 40 ms of confirmed hold. Check the post-release portion separately. Verify headset recognition separately.
+Check at input cadence and between animation keys. The wizard review sampled every 10 ms from 120 ms before release until 270 ms after. At that cadence, a failed observation 50 ms before release leaves at most 40 ms of confirmed hold. Check the post-release portion separately. Verify headset recognition separately.
+
+### Check the Hold and Release Together
+
+Use `charge_release` in [spell_gesture.py](../scripts/spell_gesture.py) after the stroke check. This measures a stationary fist even when the elbow draws back or the torso moves. For each cast, collect one continuous sequence from the exact last mark through the intended open follow-through.
+
+1. Use clip-relative `times_s` starting at the last mark. Include the exact push onset and release. Supply their zero-based `push_index` and `release_index`. Set `max_gap_s` to the planned sampling interval. Resample a missing interval before passing the cast.
+2. Supply the approved fist as `closed_xyzw` and every local digit rotation from the last mark through push onset, inclusive, as `fingers_xyzw`. Use the same rig order as `trace_fist`. The wizard uses 15 joints including all three thumb joints. Keep the wrist free to follow the arm.
+3. Build `open_mask` for **all** samples from measured finger reach, thumb separation and outward palm direction using the game's thresholds. Check full flatness, aim and the absence of a palm-up windup separately. Compare the [staff hand](#protect-the-loaded-arm) at every sample, including the extended hold.
+
+For example, with the wizard's samples starting at the last mark, the charged push and release fall at indices 300 and 342. Use measured event indices if the cadence changes. Here `palms` contains the results of `measure` for every pose and `local_digits` holds the corresponding joint rotations.
+
+```python
+from spell_gesture import charge_release
+
+push, release = 300, 342
+result = charge_release(
+    times_s=times, push_index=push, release_index=release, max_gap_s=0.01,
+    closed_xyzw=approved_fist, fingers_xyzw=local_digits[:push + 1],
+    open_mask=[
+        min(p["reach"]) >= 0.77 and p["thumb_gap_widths"] > 0.36 and p["forward_dot"] >= 0.5
+        for p in palms
+    ],
+)
+```
+
+Check the returned measurements against the project requirements. A complete sample sequence can still contain a bad pose.
+
+| Evidence | Required Result |
+|---|---|
+| `hold_s`, `push_s` | Match the approved durations separately. A late release cannot make up for a short hold. |
+| `finger`, `early_open_sample` | Record the largest local rotation error, its sample time and joint name. Require the approved closed pose within tolerance and no early open sample. |
+| `open_at_release`, `confirmed_s` | Require a valid outward palm at release and enough consecutive valid time immediately before it. A pinch or wrong-facing hand restarts confirmation. |
+| `follow_s` | Sustain the palm through the planned follow-through. Report the first break even if the fingers reopen. |
+
+For the wizard, 10 ms spacing gives 101 closed samples on the standard hold and 301 on the charged hold, counting both endpoints. The review allows at most 0.001° of local finger drift and flags a palm normal with an upward component above 0.70 between the final mark and release. In the last 50 ms before release through 270 ms after it, check for less than 0.01° of aim error and inspect finger straightness and depth. These are checks on the evaluated wizard rig. A different rig or input device needs its own tolerances.
 
 ## Protect the Loaded Arm
 
 Compare casting off, casting on and casting cancelled at the **same clip time, wind, equipment and hand settings**. For an unchanged grip, compare the opposite arm, wrist, every gripping digit, mount position and orientation, staff root, tip and crown. Require identical evaluated poses when they use the same deterministic tracks. For an exported conversion, record the measured numerical tolerance. Compare orientations as rotations because opposite quaternion signs can represent the same pose.
 
-Keep the original unscaled mount, grip height and loaded arm outside the cast controls. Save the approved carry before editing. Compare that baseline with each spell, including while tracing and switching spells. Comparing only the new player's on and off states can miss a change shared by both.
+Keep the original unscaled mount, grip height and loaded arm outside the cast controls. Save the approved carry before editing. Compare that baseline with each spell. Comparing only the new player's on and off states can miss a change shared by both.
+
+For the wizard, evaluate the right arm at the current gait time with casting off, turn the left-hand cast on, then cancel it at that same gait time. Repeat through both hold boundaries, the middle of the extra two seconds, the push, release, recoil, charge toggle and loop. At the charged release compare with the carry at the gait time reached at 5.76 s. Comparing with the carry reached at 3.76 s can mistake normal staff swing for drift. Require zero change on identical deterministic tracks. Keep the full carry moving even when the casting fingers are still.
 
 Use `grip_delta` in [spell_gesture.py](../scripts/spell_gesture.py) on each matched frame. Both `baseline` and `candidate` take two dictionaries. In `positions_mm`, map names to world XYZ for the shoulder, elbow, wrist, mount, root and both staff ends. In `rotations_xyzw`, include the arm, mount and prop orientations and every local finger rotation. Check the expected joint list against the rig first. The helper compares the supplied names and reports the largest position and angle errors separately.
 
@@ -92,11 +147,15 @@ Check each spell's own path. Include shoulder lift at the highest vertex, the fa
 
 ## Verify the Player
 
-For selectable spells, reuse the viewer's playback controls. Switch during a partial trace, charge, release, flight, barrier hold and recovery. Keep gait time, pause, equipment and hand settings. Preserve spell time for equal durations. When hold lengths differ, match progress through the hold and preserve time since the push or release. Rebuild the selected stroke and remove the previous light, particles, outline and barrier. A cast that has already launched uses its saved release pose. Hiding effects must leave both arms and the gesture unchanged.
+List each spell once. Place **Charged** between **Spell** and **Cast** and keep it available before casting. Start unchecked on a fresh visit. Save both choices in shared views and restore earlier charged links. Keep the setting when changing spells or stopping. Check the keyboard, touch, accessible label and scrub range in both modes.
 
-Time each charged spell from the last mark to the start of the push. Include the flare in the three seconds. The lightning stroke ends at its final tip and stays open. Measure the first live cast as well as scrubbing. Keep the effect lights in the scene at zero intensity when idle to avoid recompiling materials mid-cast. Keep the visible playback clock independent of the physics step limit. Pause, hide the tab, change speed and loop to check timing.
+Switch spells and toggle charge while paused and playing during a partial trace, charge, release, flight, barrier hold and recovery. Keep gait time, pause, equipment and hand settings. Preserve spell time for equal durations. When hold lengths differ, match progress through the hold and preserve time since the push or release. Rebuild the selected stroke and remove the previous light, particles, outline and barrier. A cast that has already launched uses its saved release pose. Hiding effects must leave both arms and the gesture unchanged.
 
-Compare each charged spell with its regular version at the same gesture phase, gait and camera angle. Check for a 3× linear size at release. Measure the fireball diameter, ice facets and active lightning branches separately from the glow. Scale the width of camera-facing ribbons along with their paths. Keep the launch clear of the fingers and the flight speed unchanged. Limit the wake to the distance already traveled.
+Time the first live cast as well as scrubbing. At 0.5×, 1× and 1.25× speed, the wizard's three playback seconds take 6.0, 3.0 and 2.4 seconds of visible, unpaused time. Interpolate event crossings between presented frames and report the displayed duration separately. Keep effect lights in the scene at zero intensity when idle to avoid recompiling materials mid-cast. Keep the visible playback clock independent of the physics step limit. Pause, hide the tab, change speed and loop to check timing.
+
+Compare each charged spell with its regular version at the same gesture phase, gait and camera angle. Check for a 3× linear size at release. Measure the fireball diameter, ice facets and active lightning branches separately from the glow. Scale the width of camera-facing ribbons along with their paths. Limit the wake to the distance already traveled.
+
+Save the unscaled palm anchor at release. When a larger effect needs more clearance, move its center forward along the aim line while keeping the hand, grip and lateral offset unchanged. Recompute that distance from the saved anchor on every mode switch. Toggle twice and check that the original center returns exactly. Scaling the arm or repeatedly adding an offset can shift the launch or bury the effect in the fingers.
 
 ### Follow a Projectile
 
