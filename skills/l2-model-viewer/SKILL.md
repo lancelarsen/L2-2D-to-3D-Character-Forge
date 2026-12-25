@@ -47,7 +47,9 @@ Use one playback time for the full figure, both sides of the grasp and the far e
 
 ## Review a Spell
 
-Use the existing playback and hand controls. For multiple spells, add a selector beside Cast. Let the reviewer pause or scrub through the fist trace, flare, charge, palm push and recovery. Hiding effects must preserve the gesture. Keep the staff visible in a comparison view. Disable casting when the required hand is occupied. Preserve hand settings on return.
+List each spell once in the Spell selector. When spells share a charged mode, place a Charged checkbox between the selector and Cast. Start unchecked unless a saved view specifies a charged cast. Keep the setting when switching spells or stopping a cast. Verify that saved links restore both controls and that keyboard and touch users can change either one independently.
+
+Use the existing playback and hand controls. Let the reviewer pause or scrub through the fist trace, flare, charge, palm push and recovery. Hiding effects must preserve the gesture. Keep the staff visible in a comparison view. Disable casting when the required hand is occupied. Preserve hand settings on return.
 
 Switch spells while playing and paused. Preserve gait time and the current gesture phase. When hold lengths differ, match progress through the hold and preserve elapsed flight time after release. Rebuild the stroke and clear the previous effect and lights. Verify the loaded arm stays on its approved track. For both versions of Wall of Force, preserve the user's zoom and camera target through expansion, hold and fade. Let the wall extend beyond a close-up. Use the same manually selected wide view to compare the full barriers.
 
