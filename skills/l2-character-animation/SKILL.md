@@ -29,7 +29,7 @@ Check each hand's current job. Leave the loaded arm and staff on their approved 
 
 For a drawn spell, close the fist before the first mark. Drive the knuckles and the leading light along the same timed path. The wizard draws a circle for both Fireballs, a peak-up triangle for Ice Bolt, an open lightning-shaped Z for Lightning Bolt and a square for Wall of Force. Flare the completed stroke and form the spell inside it. Keep the fist closed until the forward push. Skip the palm-up pose to match the player's gesture.
 
-For Charged Fireball, hold the fist for three playback seconds from circle closure. Open directly into the outward push and release a fireball three times the normal diameter. Keep the flight speed and direction. Check the fist in profile during the hold and verify the enlarged core clears the opening hand.
+Keep regular and charged versions of all four spells. For a charged cast, hold the fist closed for three playback seconds from the last mark, including the final tip of the open lightning stroke. Open directly into the outward push. Triple the projectile's linear size while preserving speed and direction. Check the fist in profile and the enlarged core against the opening fingers. For Wall of Force, triple the side length and keep the base on the ground.
 
 Draw back, drive the elbow forward and roll the forearm. Extend all four fingers, separate the thumb and push with a flat palm facing away from the caster. Match the game's confirmation interval before release. Hold through release, recoil and ease back into the moving pose. Check the whole gesture with effects hidden.
 

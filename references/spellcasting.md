@@ -19,8 +19,11 @@ Use the approved mapping for the original wizard. For another character, confirm
 | Fireball | Close a circle. | Ignite the rim, then grow the fireball inside. | Send the core straight ahead with the flame trailing back. |
 | Charged Fireball | Close the same circle. | Hold the fist closed for three seconds from circle closure while the fire builds. | Release a fireball three times the usual diameter along the same straight path. |
 | Ice Bolt | Close a triangle with its peak up, like a mountain. | Light the three edges, then form the crystal inside. | Launch the crystal point first along the aim line. |
+| Charged Ice Bolt | Close the same triangle. | Hold the fist for three seconds as the crystal grows. | Launch a crystal three times the usual size, point first. |
 | Lightning Bolt | Draw an angular Z with a sharp return and a downstroke like a lightning bolt. Leave the ends open. | Flash the zigzag, then gather arcs around its center. | Send the leader forward. Branches and flicker can move around its path. |
+| Charged Lightning Bolt | Finish the zigzag at the bottom tip. | Hold the fist for three seconds from the last mark. | Triple the span and thickness of the arcs. Keep the leader on course. |
 | Wall of Force | Close a square. | Illuminate the corners, then form a smaller seal inside. | Expand it into an upright square in front of the caster and hold it there. |
+| Charged Wall of Force | Close the same square. | Hold the fist for three seconds as the seal grows. | Triple both the width and height of the wall. Keep its base on the ground. |
 
 1. Close the available hand before the first mark. Hold the approved fist, including the thumb, through the last point. Record the tracing landmark and any deliberate gap between the knuckles and the light. The wizard traces with the midpoint of the middle and ring knuckles on his left hand. His right hand carries the staff.
 2. Define a reachable plane in front of the casting shoulder. Let it follow the character during the stroke. Keep the drawing upright in the intended aiming frame when the camera or chest turns. Store the ordered points in this plane so running and jumping move the whole unfinished symbol together. Check orientation from the player's side as well as the facing camera.
@@ -91,7 +94,9 @@ Check each spell's own path. Include shoulder lift at the highest vertex, the fa
 
 For selectable spells, reuse the viewer's playback controls. Switch during a partial trace, charge, release, flight, barrier hold and recovery. Keep gait time, pause, equipment and hand settings. Preserve spell time for equal durations. When hold lengths differ, match progress through the hold and preserve time since the push or release. Rebuild the selected stroke and remove the previous light, particles, outline and barrier. A cast that has already launched uses its saved release pose. Hiding effects must leave both arms and the gesture unchanged.
 
-Time Charged Fireball from the last point of the circle to the first forward push. The full closed-fist interval is three seconds at normal speed, including the flare. Pause, scrub, change speed and loop to check that this uses playback time. Watch from a three-quarter angle where the fire leaves the fist visible. Compare the two cores at release and at equal flight times. Check for a 3× diameter, move the center forward enough to clear the fingers and keep the shot speed unchanged. Check the solid core separately from the glow and sparks.
+Time each charged spell from the last mark to the start of the push. Include the flare in the three seconds. The lightning stroke ends at its final tip and stays open. Measure the first live cast as well as scrubbing. Keep the effect lights in the scene at zero intensity when idle to avoid recompiling materials mid-cast. Keep the visible playback clock independent of the physics step limit. Pause, hide the tab, change speed and loop to check timing.
+
+Compare each charged spell with its regular version at the same gesture phase, gait and camera angle. Check for a 3× linear size at release. Measure the fireball diameter, ice facets and active lightning branches separately from the glow. Scale the width of camera-facing ribbons along with their paths. Keep the launch clear of the fingers and the flight speed unchanged. Limit the wake to the distance already traveled.
 
 ### Follow a Projectile
 
@@ -106,6 +111,8 @@ Call `straight_flight` from [palm_aim.py](../scripts/palm_aim.py) with `origin`,
 Separate the push, expansion, settled hold and fade. Check that the wall forms ahead of the wizard and seats on the ground, even if he releases in midair. After deployment, compare all four world corners with the intended fixed square through the hold. Check center, orientation, size and bottom edge while the wrist recoils, the caster moves and the camera orbits. A fixed center alone can hide a rotating wall.
 
 Keep the wizard's normal camera tracking and the user's zoom throughout Wall of Force. The wall can grow past the edges of a close-up. At a fixed gait time, scrub across release and toggle effects. Check that zoom and target stay unchanged, including after manual zoom. Select a wide oblique view separately for corner and ground checks.
+
+For the wizard, compare the 2.15 m and 6.45 m squares in that same wide view. Raise the center to half the new height as the wall expands. After deployment, measure all four corners in world space, including both bottom corners at ground level.
 
 ### Review the Delivered Version
 
