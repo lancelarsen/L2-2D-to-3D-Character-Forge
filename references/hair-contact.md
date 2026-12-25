@@ -1,6 +1,6 @@
 # Hair and Beard Contact
 
-Use this check for long locks that should rest on a body or garment. A short curl, a designed arch, a gap between locks and a free end can all be correct. Decide which surfaces should bear weight before fitting. Include the state of the clothes, head, gravity and wind in every comparison.
+Use this check for locks that should rest on the scalp, around either ear, on the nape, or against a body or garment. Follow each side from the root past the ear to the neck. Check the longest unsupported span at rest and after movement, as well as intersections. Keep both ears visible where the drawing shows them. A short curl, a designed arch, a gap between locks and a free end can all be correct. Decide which surfaces should bear weight before fitting. Include the state of the clothes, head, gravity and wind in every comparison.
 
 ## Keep the Face Fixed
 

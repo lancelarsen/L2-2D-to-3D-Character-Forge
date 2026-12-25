@@ -53,11 +53,17 @@ Compare close-up and full-length masks at the registered resolution. Check the b
 
 ## Hair Physics
 
+Apply [cloth physics](../l2-cloth-physics/SKILL.md) to every 3D hairstyle, beard and mane by default. Include swaps, repairs and head studies. Give each loose lock a moving guide or bind it to a simulated parent. Keep secured hair close to its anchors. Protect the approved brows and lashes. Account for each visible group in the export. A rigid sculpt, a visibility toggle or a camera turn alone leaves motion unfinished.
+
+Test in still air first, then add a gentle, varying breeze. Use the same solver for head turns, starts, stops, Walk, Run, Jump and other supported actions. A head study can use measured or representative head trajectories while the body is missing. Label that preview and repeat the checks with the real rig, shoulders and outfit when available. Reopen the delivered viewer or animated asset and verify that motion plays there. Keep still-only work scoped when the user explicitly requests it.
+
 Keep the approved still model and work on a separate copy. Record scale, rest curves, root frames, visible lock groups, the bare review ID and both removable layers. Preserve the face, skin, brows and scalp. Bind fine strands, lining and ridges to the lock they follow. Keep the hair and beard independently removable and test all four combinations.
 
 ### Establish the Resting Drape
 
-Start with wind off. Identify which inner locks should bear on the shoulders and back and which beard sections should touch the chest. Include the outer surface of any outfit. A curl can bridge a hollow or swing free below a contact. Keep those breaks, the thickness of the hair and the natural lift at the ends. Leave room for deliberate styling, short locks and a body that slopes away.
+Start with wind off. Map the scalp behind both ears, the ear roots and rims, and the nape as separate contact regions. Let the inner locks settle over the head under gravity. Preserve the exposed ear shape and the openings in the drawing. Inspect close views from both sides, behind and below. Measure along each supported stretch, including the transition from a pinned root to a free curl. Check the largest unsupported span as well as minimum clearance. A single clear point can hide a long floating section. Correct the lock path and its contacts before increasing wind.
+
+Identify which inner locks should bear on the shoulders and back and which beard sections should touch the chest. Include the outer surface of any outfit. A curl can bridge a hollow or swing free below a contact. Keep those breaks, the thickness of the hair and the natural lift at the ends. Leave room for deliberate styling, short locks and a body that slopes away.
 
 Fit the hanging mass under gravity with the scalp and jaw attachments fixed. Test support and penetration separately. A floating lock can clear a collider and still fail. Do not treat the old sculpt as the equilibrium until it passes. Inspect both profiles, obliques and the underside in color and clay. Check whether a dark opening is air or shadow on the lining.
 
@@ -71,7 +77,7 @@ For a measured repair, follow `references/hair-contact.md` in Character Forge. U
 
 Use the fixed time steps, inertia, damping, gravity, wind and contact handling in Character Forge's `references/cloth.md`. Simulate short chains or narrow strips along the major locks. Pin the roots in scalp or jaw space. Constrain segment lengths and restore each lock's original bends and twist. Use the verified hanging shape for recovery and let contacts release and reform. Ease stiffness toward the ends so adjacent curls can lag and settle independently. Keep the crown stable, the moustache subtle and the heavier beard slower than loose hair. Adjust for the actual style.
 
-Test against the jaw, neck, shoulders, chest, back and any fitted clothing or headwear. Distinguish buried roots and intentional overlaps from new penetration. Keep free tips clear, preserve front-to-back order at crossings and check the visible surface after skinning. Correct the binding, contacts or stiffness if curls stretch, flatten or cut through the body. Leave the approved anatomy alone.
+Test against the scalp, both ears, jaw, neck, shoulders, chest, back and any fitted clothing or headwear. Distinguish buried roots and intentional overlaps from new penetration. Keep free tips clear, preserve front-to-back order at crossings and check the visible surface after skinning. Correct the binding, contacts or stiffness if curls stretch, flatten or cut through the body. Leave the approved anatomy alone.
 
 A closed rest mesh and stable guides can still hide folded triangles in motion. Check area, edge stretch and triangle orientation on the deformed surface at peaks and reversals. Compare in the local attachment frame and inspect flagged faces to distinguish a real fold from a rotating lock. Near a steep shoulder or neck edge, blend contact weights by distance in 3D. Abrupt changes from one depth sample to the next can pull adjacent vertices in opposite directions.
 
