@@ -21,6 +21,8 @@ Compare the uncovered 3D head to the hair-free drawing through at least ten dedi
 
 Give the [jawline](references/faces.md#check-the-jawline) its own finding on every face. Recheck the approved contour after edits to nearby features, skin, hair or rigging. A small step under the chin can escape a whole-head score.
 
+Require a separate [local curvature review](references/faces.md#check-local-profile-curvature) on every bare head. Check both sides, oblique turns and the crown again after proportion changes, simplification and export. A good width or overlap score can hide a dent.
+
 ## Verify the Base Before Advancing
 
 For a full character reconstruction or broad refit, follow the Forge guide in `references/static-passes.md`. Keep baseline 000 and at least ten distinct, individually critiqued base revisions. Keep the approved underlayer. Defer outfits, props, rigging and motion until the base passes. After 010 run `scripts/static_reviews.py` against the review history and continue repairs until every required percentage and visual check passes. Verify the specialist reports on the same export. Missing evidence blocks approval. Show the base beside the art first. Label incomplete work as a diagnostic. Preserve narrower requests.

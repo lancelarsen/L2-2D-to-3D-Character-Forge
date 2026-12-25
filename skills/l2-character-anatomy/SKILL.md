@@ -30,6 +30,8 @@ Compare the closed fist through the hold with the flat palm during the push. Ins
 
 For curved paired anatomy, compare registered sections at adjacent levels. Measure the forward taper, depth of the widest point and curvature on each side. Use “Check Cross-Sectional Curvature” in the Forge guide `references/faces.md` and its `scripts/section_curvature.py` helper. Distinguish an inferred contour from a measured reference.
 
+Check local curvature separately along both bare head profiles, turns, crown and nape. Follow “Check Local Profile Curvature” in `references/faces.md`. Split traces at intentional breaks. Repeat after changing proportions or mesh density.
+
 For a muscular torso, check both profiles and a low three-quarter view in clay. Follow the paired pectorals from the sternum to the upper arms. Check the lower edges, armpits and transition into the deltoids for isolated bulges. Judge the rear silhouette with and without clothing. Separate pelvic depth from fabric thickness and the volume of a tail root before changing any of them.
 
 - **Uncovered head.** Compare the matched styled and hair-free studies. Check the skull profile, both ear roots relative to the eyes and jaw, the curve under the chin and the nape into the shoulders. Check from below if the jaw hides the throat. Mark any inferred contours.

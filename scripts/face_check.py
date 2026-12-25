@@ -7,6 +7,7 @@ import math
 from pathlib import Path
 
 import numpy as np
+import profile_curvature
 from PIL import Image, ImageDraw
 from reference_masks import LIMITS, TAIL_ANGLES, TAIL_PAIRS, evaluate
 from fit import read, require, save, sha
@@ -176,7 +177,7 @@ def profile(images, frame, spec, flags, key):
         ),
         "Trace outside camera frame",
     )
-    errors, valid = [], []
+    errors, valid, traces = [], [], []
     for image in images:
         if underside:
             image = image.swapaxes(0, 1)
@@ -201,10 +202,17 @@ def profile(images, frame, spec, flags, key):
         if not np.all(ok):
             flags.append(f"{key}: clipped or missing outline")
         errors.append(abs(left + edge * width / w - x))
+        traces.append((-1 if boundary == "left" else 1) * edge * width / w)
         valid.append(ok)
+    stations = y
     if underside:
         x, y = y, x
-    return compare(errors, valid, x, y, spec, flags, key)
+    result = compare(errors, valid, x, y, spec, flags, key)
+    if "arc" in spec and np.all(valid):
+        arc = profile_curvature.compare(stations, *traces, spec["arc"])
+        flags.extend(f"{key}: {issue}" for issue in arc["issues"])
+        result["arc"] = arc
+    return result
 
 
 def features(view, source, images, flags, key, clay):
@@ -250,7 +258,7 @@ def features(view, source, images, flags, key, clay):
             "Trace outside reference",
         )
         result["profiles"][name] = profile(images, frame, spec, flags, f"{key}/{name}")
-        if bottom:
+        if bottom or "arc" in spec:
             result["profiles"][name]["clay"] = profile(clay, frame, spec, flags, f"{key}/{name}/clay")
     return result
 
@@ -495,7 +503,7 @@ def verify_saved(plan, baseline, candidate, notes, asset_sha=None, *, bare_head=
     observations = read(notes)
     verify(result, observations)
     if bare_head is not None:
-        for key in ("identity", "head_base", "jawline", "attachments"):
+        for key in ("identity", "head_base", "curvature", "jawline", "attachments"):
             require(observations["checks"][key]["decision"] == "pass",
                     f"Unresolved {key} on delivered head")
     return result["review_id"]

@@ -91,6 +91,32 @@ For a naturally hairless character with no facial hair or other covering, use on
 
 The checker compares saved evidence. Confirm visually that the construction study depicts the same character, the captures show the intended layers, and the export still resembles the drawing.
 
+## Check Local Profile Curvature
+
+Record a `curvature` finding for every head. Use the drawing and the best approved mesh in a fixed frame. Inspect both profiles, front, rear, turns between them and a view over the crown. Trace forehead to brow, temples to cheeks, crown to occiput, nape and the jaw underside in separate segments. Follow the equivalent anatomy for other species. Split at designed ridges, cavities and changes of direction. Isolate the skin around attachments and check assembled joins separately. Exclude hidden sections from art scores and identify inferred surfaces.
+
+For each uninterrupted smooth arc, choose a sample interval and neighborhood that resolve the smallest visible defect. Measure the drawing and approved mesh before setting limits. Allow for pixel quantization. Check a second, wider neighborhood for broad ripples. Inspect flat facets in raking light. Where an edge should advance continuously, check how far it retreats from its previous extreme.
+
+Add an `arc` object to the corresponding left, right or bottom profile in the face plan. This illustrative example assumes increasing outward projection.
+
+```json
+{"radius": 3, "trend": "rising", "max_retreat": 1, "max_dent": 1, "max_turn": 18}
+```
+
+`face_check.py` samples at one reference pixel per step. Radius counts samples on **each** side. Dent is the largest inward displacement from the chord, in reference pixels. Turn is the absolute angle between adjacent chords in degrees. Left edges use decreasing X as outward. Use `falling` for a receding edge. Use `either` and omit `max_retreat` for an arc with an intentional extremum. Review both paint and clay. Missing or clipped samples fail. Local failures block approval even if average error passes.
+
+For subpixel checks use the isolated triangle surface in model units. From the Forge scripts directory, pass increasing Y stations and an outward XZ vector. Rotate the sampling frame for crown and transverse sections. Keep the same units and station locations for both exports.
+
+```python
+from profile_curvature import compare, envelope
+
+old = envelope(old_vertices, old_faces, stations, direction)
+new = envelope(new_vertices, new_faces, stations, direction)
+report = compare(stations, old, new, limits)
+```
+
+Inspect the worst station and its neighbors in clay, paint and wireframe. A switch between overlapping surfaces can mimic a crease. Resolve sampling gaps and attachment cutouts before editing. Preserve intentional features, pin approved landmarks and joins, and add edge density only where the silhouette needs it. Rerun the same traces and cross sections on the saved base and delivered rig. Record the worst values, locations, evidence and disposition of exceptions. Check nearby angles in motion.
+
 ## Check Cross-Sectional Curvature
 
 Two sculpts can share a front outline and still widen at different depths. When matching paired curved surfaces, check where each side begins to widen, where it reaches full width and how it rolls back. For temples, cut horizontally under the attachment, at the brow arch, above the outer eye and just above the ear. For cheeks, muzzles, limbs or armor, orient the cuts to the local anatomy. Use this check during fitting and repeat it after reduction and on the final export.

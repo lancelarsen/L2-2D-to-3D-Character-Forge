@@ -66,6 +66,16 @@ class FaceTest(unittest.TestCase):
         save(self.plan, self.config)
         return measure(self.plan, self.before, self.after)
 
+    def test_local_turn_fails_even_when_mean_passes(self):
+        spec = self.view["profiles"]["right"]
+        spec["arc"] = dict(radius=2, trend="rising", max_dent=.1, max_turn=10, max_retreat=.1)
+        self.assertIn("curvature", self.report()["checks"])
+        self.im.putpixel((9, 5), (0, 0, 0, 0))
+        self.im.save(self.after / "front-clay.png")
+        flags = self.report()["flags"]
+        self.assertTrue(any("right/clay: turn" in f for f in flags))
+        self.assertFalse(any("right: " in f for f in flags))
+
     def test_jawline_needs_its_own_finding(self):
         report = self.report()
         self.assertIn("jawline", report["checks"])
