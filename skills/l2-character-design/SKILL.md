@@ -5,6 +5,10 @@ description: Generate complete 2D character reference sets, including anatomy cl
 
 # Character Design
 
+## Check Every Object and Creature
+
+Require **strictly greater than 95% silhouette IoU at every required angle** for each object, prop and creature. Keep stricter specialist thresholds. Freeze a consistent multi-view study first. Preserve original scores when resolving contradictory art. Repeat full-set passes on the reopened export until every view and visual check passes together. Exactly 95%, missing views and averages fail. Follow Character Forge's `references/object-accuracy.md` and run `scripts/object_views.py` or its exact equivalent.
+
 For a full reference set, generate the **separate hair-free 2D head sheet** as soon as the styled portrait is approved. Attach that portrait as the identity reference. If an older set lacks the construction sheet, fill the gap before handing it to the 3D artist. Use Character Forge’s `references/faces.md` for the prompt. Respect a request for one picture or prompt.
 
 For a build reference, use `$l2-character-anatomy` to mark the crown, chin, shoulder line, pelvis, joints and ground or their species equivalents. Supply an unobstructed study for ambiguous landmarks. Keep intentional stylization explicit. Follow the Forge guide in `references/anatomy.md`.

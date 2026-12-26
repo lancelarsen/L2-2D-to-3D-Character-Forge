@@ -5,6 +5,10 @@ description: Build interchangeable props, armor, shields, weapons and accessorie
 
 # Modular Equipment
 
+## Check Every Object and Creature
+
+Require **strictly greater than 95% silhouette IoU at every required angle** for each object, prop and creature. Keep stricter specialist thresholds. Freeze a consistent multi-view study first. Preserve original scores when resolving contradictory art. Repeat full-set passes on the reopened export until every view and visual check passes together. Exactly 95%, missing views and averages fail. Follow Character Forge's `references/object-accuracy.md` and run `scripts/object_views.py` or its exact equivalent.
+
 Build or reuse one complete body before fitting any outfit. Save it independently with simple undergarments or the creature’s natural covering. Keep all anatomy and skin beneath armor, robes, gloves and boots. Fit every outfit to the same proportions and, when rigged, the same skeleton. Use reversible visibility masks for covered surfaces.
 
 Define each slot, owner, mount frame, rest transform, allowed items and empty state. Record what stays visible when an item is removed. Separate the body, costume, fasteners, removable gear and optional effects. Complete hidden surfaces before allowing removal.

@@ -5,6 +5,10 @@ description: Audit 3D assets and animated exports for reference mismatches, symm
 
 # 3D Inspection
 
+## Check Every Object and Creature
+
+Require **strictly greater than 95% silhouette IoU at every required angle** for each object, prop and creature. Keep stricter specialist thresholds. Freeze a consistent multi-view study first. Preserve original scores when resolving contradictory art. Repeat full-set passes on the reopened export until every view and visual check passes together. Exactly 95%, missing views and averages fail. Follow Character Forge's `references/object-accuracy.md` and run `scripts/object_views.py` or its exact equivalent.
+
 First compare the source drawings to one another. Follow Character Forge’s `references/view-alignment.md` and verify the saved handoff with `scripts/view_alignment.py --verify` and independent landmark picks. Report source conflicts separately from model errors. Inspect both three-quarter renders for inferred depth.
 
 ## Reject False Likeness Passes

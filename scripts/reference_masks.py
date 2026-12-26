@@ -4,7 +4,7 @@ import json
 from PIL import Image, ImageOps
 
 # Percent error target and exclusive ceiling.
-LIMITS = {"body": (2, 5), "leg": (2, 5), "face": (2, 3),
+LIMITS = {"object": (2, 5), "creature": (2, 5), "body": (2, 5), "leg": (2, 5), "face": (2, 3),
           **{name: (3, 5) for name in ("hair", "beard", "hand", "foot", "finger", "toe", "tail")}}
 
 
@@ -29,7 +29,7 @@ def evaluate(kind, intersection, union, opposing=False):
                 ("review" if opposing else "within_limit"))
     # Reference-pair reports cannot measure an exported model. Keep existing
     # registration receipts stable, including exact counts at each boundary.
-    if not opposing and kind in ("body", "leg"):
+    if not opposing and kind in ("object", "creature", "body", "leg"):
         result.update(iou_percent=100 * intersection / union,
                       target_iou_percent=98, stretch_iou_percent=99,
                       target_met=delta <= target * union, stretch_met=delta <= union)

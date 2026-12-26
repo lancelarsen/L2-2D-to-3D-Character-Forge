@@ -5,6 +5,10 @@ description: Build or refine a static editable 3D model from multiple drawings o
 
 # Model Reconstruction
 
+## Check Every Object and Creature
+
+Require **strictly greater than 95% silhouette IoU at every required angle** for each object, prop and creature. Keep stricter specialist thresholds. Freeze a consistent multi-view study first. Preserve original scores when resolving contradictory art. Repeat full-set passes on the reopened export until every view and visual check passes together. Exactly 95%, missing views and averages fail. Follow Character Forge's `references/object-accuracy.md` and run `scripts/object_views.py` or its exact equivalent.
+
 Before blocking out or refitting from multiple drawings, follow `references/view-alignment.md` in Character Forge. Remeasure the most important visible points independently. Run `scripts/view_alignment.py` with `--verify` on the actual sources. If evidence is missing, do the drawing pass first. Resolve mismatches in 2D before touching the affected geometry.
 
 ## Build the Profile in Clay

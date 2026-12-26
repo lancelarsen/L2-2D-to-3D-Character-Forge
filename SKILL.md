@@ -5,6 +5,10 @@ description: Coordinate a multi-view 2D-to-3D character or creature build or rev
 
 # L2 2D to 3D Character Forge
 
+## Check Every Object and Creature
+
+Require **strictly greater than 95% silhouette IoU at every required angle** for each object, prop and creature. Keep stricter specialist thresholds. Freeze a consistent multi-view study first. Preserve original scores when resolving contradictory art. Repeat full-set passes on the reopened export until every view and visual check passes together. Exactly 95%, missing views and averages fail. Follow [Object and Creature Accuracy](references/object-accuracy.md) and run `scripts/object_views.py` or its exact equivalent.
+
 ## Restart a Rejected Head
 
 If a user requests a fresh sculpt, preserve the rejected export as a benchmark. Start a separate lineage from an anatomical base and record its provenance. Transfer only explicitly protected features. Freeze the front and profile masters, camera scale and feature measurements before fitting. Keep derived construction guides separate from independent painted evidence.
