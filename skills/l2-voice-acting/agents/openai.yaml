@@ -1,0 +1,4 @@
+interface:
+  display_name: "L2 Voice Acting"
+  short_description: "Direct character emotion, intonation and pacing"
+  default_prompt: "Use $l2-voice-acting to direct this line in the approved voice and check the performance by ear."

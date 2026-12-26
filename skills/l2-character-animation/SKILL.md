@@ -9,6 +9,8 @@ Use `$l2-character-anatomy` on representative frames and control extremes. Check
 
 Start from a verified rig. Map the actual support sequence for the species or mechanism. Replace human heel strikes and alternating steps with its contact events. Identify forward, ground, scale, cycle duration, left and right contacts, toe release and total travel. Keep a clean copy of each approved clip. Adapt motion to body proportions, mass, carried equipment and personality.
 
+For spoken performances, use `$l2-voice-acting` for the dialogue. Align the jaw, gaze and gesture to the words and breaths in the edited audio. In interactive scenes, test a delayed response so the character waits for the player before reacting.
+
 Check the neutral figure and matching left and right bind lengths before recreating gestures. Use the signature pose sheet for attitude and contact. Fit the hands to props or spell sockets without changing segment lengths. Preserve the neutral bind when applying a posed reference.
 
 ## Author the Motion

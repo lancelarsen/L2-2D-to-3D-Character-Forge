@@ -1,6 +1,6 @@
 ---
 name: l2-2d-to-3d-character-forge
-description: Coordinate a multi-view 2D-to-3D character or creature build or revision across design, reconstruction, anatomy, hair, rigging, animation, cloth, equipment, inspection and viewer delivery. Use for end-to-end work or requests spanning several stages.
+description: Coordinate a multi-view 2D-to-3D character or creature build or revision across design, reconstruction, anatomy, hair, rigging, animation, voice acting, cloth, equipment, inspection and viewer delivery. Use for end-to-end work or requests spanning several stages.
 ---
 
 # L2 2D to 3D Character Forge
@@ -52,6 +52,7 @@ Start from the latest approved asset. Identify the requested deliverable and rea
 | [Character Skin](skills/l2-character-skin/SKILL.md) | `$l2-character-skin` | Check skin color, seams, unwanted shadows and protected markings in a full turn and in motion. |
 | [Character Rigging](skills/l2-character-rigging/SKILL.md) | `$l2-character-rigging` | Fit or repair skeletons, skin weights, joints, foot pivots and rigid armor on an existing character. |
 | [Character Animation](skills/l2-character-animation/SKILL.md) | `$l2-character-animation` | Create, retime or repair character motion, including Walk, Run, Limp, Jump, stride controls, foot planting and gait transitions. |
+| [Voice Acting](skills/l2-voice-acting/SKILL.md) | `$l2-voice-acting` | Cast a voice or direct an approved speaker. Shape emotion, intonation and pacing around the player's actions. |
 | [Cloth Physics](skills/l2-cloth-physics/SKILL.md) | `$l2-cloth-physics` | Fit and simulate cloth, capes, robes, belts, sashes or layered garments. |
 | [Modular Equipment](skills/l2-modular-equipment/SKILL.md) | `$l2-modular-equipment` | Build interchangeable props, armor, shields, weapons and accessories. Fit a natural grip on a staff or other held item. Verify rigid mounts, clearance in motion and unequipped states. |
 | [3D Inspection](skills/l2-3d-inspection/SKILL.md) | `$l2-3d-inspection` | Audit 3D assets and animated exports for reference mismatches, symmetry, clipping, surface loss, broken joints and regressions. |
@@ -68,6 +69,8 @@ For a spell or other one-handed action, follow [Cast With the Free Hand](referen
 [Check both hands](references/spellcasting.md#check-the-hold-and-release-together) through each standard and charged cast. Verify every digit through the hold, a sustained open palm at release and the [original staff grip](references/spellcasting.md#protect-the-loaded-arm) at matched gait times. Inspect the hand, cuff and cloak through the whole action, including releases between frames. Check flying spells and stationary barriers separately.
 
 Keep the current stage open when the user says to pass it before moving on. Correct and remeasure the weakest view with protected features alongside it. A successful local repair, supporting contact or a documented drawing conflict cannot clear a failed reference limit. Report the raw failure and hold dependent work until it is resolved or the user changes the requirement.
+
+For dialogue, use [Voice Acting](skills/l2-voice-acting/SKILL.md). Reuse the approved voice and check emotion, pacing and pronunciation by ear. For a voice-only request, deliver the audio without changing the rig or publishing a viewer.
 
 For a prompt, stop after design. For a static asset, start at reconstruction, inspect and deliver. For a gait repair on a supplied rig, inspect the failing frame first, then check rigging and animation. Only revisit cloth or equipment affected by the change. Skip unavailable or irrelevant stages and identify concrete blockers.
 

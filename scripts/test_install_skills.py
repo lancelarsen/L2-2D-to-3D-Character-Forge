@@ -15,6 +15,7 @@ class InstallTests(unittest.TestCase):
             self.assertTrue((dest / "l2-character-skin/SKILL.md").is_file())
             self.assertTrue((dest / "l2-character-anatomy/SKILL.md").is_file())
             self.assertTrue((dest / "l2-character-hair/SKILL.md").is_file())
+            self.assertTrue((dest / "l2-voice-acting/SKILL.md").is_file())
             self.assertEqual(install(dest), 0)
             for folder in dest.iterdir():
                 for name in FILES:
