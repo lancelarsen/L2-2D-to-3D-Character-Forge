@@ -20,6 +20,7 @@ import fit
 import inspection
 import static_reviews
 import skin_check
+import garment_check
 import viewer_github
 
 TEMPLATE = Path(__file__).resolve().parent.parent / "assets" / "viewer"
@@ -105,6 +106,12 @@ def verified(directory, project):
                 "Expected the current saved model")
     fit.require(fit.sha(directory / "rig.json") == capture["rig_sha"], "Camera study changed")
     inspection.check_resources(capture, project)
+    inventory = fit.read(directory / "rig.json").get("garments")
+    garment_sha = garment_check.inspect(directory, capture, inventory)
+    fit.require(data.get("garment_evidence") == garment_sha, "Garment review changed")
+    if garment_sha:
+        fit.require(all("garment/"+key in plan["checks"] for key in inventory),
+                    "Missing garment review")
     evidence = skin_check.inspect(directory, capture)
     fit.require(data.get("skin_evidence") == evidence, "Skin review changed")
     if evidence:

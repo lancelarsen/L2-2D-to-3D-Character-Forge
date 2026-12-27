@@ -5,6 +5,9 @@ description: Fit and simulate sleeves, pants, capes, robes, belts, sashes or lay
 
 # Cloth Physics
 
+For every outfit, automatically run Character Forge’s `references/garment-clearance.md` procedure on the saved mesh and viewer copy. Check the entire garment against its moving supports at rest, at every key and halfway between keys. Include binding, embroidery, fasteners and openings. Block release on buried samples, missing clips, broken seams or visible gaps.
+
+
 For every 3D hairstyle, beard and mane, follow [Character Hair](../l2-character-hair/SKILL.md#hair-physics). Apply gravity, inertia, wind and collision constraints to the locks. Check scalp and ear contact before clothing. Replay Walk, Run and Jump with moving supports and verify natural settling in calm air.
 
 For multiview garments, complete the drawing review in Character Forge’s `references/view-alignment.md` before fitting cloth. Follow each seam from clasp to hem in all visible projections. Compare cuff axes, underlayer coverage and hem heights. Resolve a conflicting cut on the drawings before simulation.

@@ -17,6 +17,7 @@ import inspection
 import scores
 import static_reviews
 import skin_check
+import garment_check
 
 
 def line_scan(region, mode, pixels, scale, threshold, mask=None):
@@ -199,6 +200,11 @@ def review(study_file, directory, verify=False, project=None, previous=None, loc
         title += " " + str(capture["project_version"])
     summary = {"title": title, "views": views,
                "capture": capture, "points": rig["points"], "scale": scale}
+    inventory = garment_check.profile(study)
+    fit.require(inventory == rig.get("garments"), "Refit the garment inventory")
+    garment_sha = garment_check.inspect(directory, capture, inventory, audit)
+    if garment_sha:
+        summary["garment_evidence"] = garment_sha
     options = skin_check.profile(study)
     if options["required"] or options.get("absent"):
         fit.require(rig.get("skin") == options, "Refit the study for skin inspection")

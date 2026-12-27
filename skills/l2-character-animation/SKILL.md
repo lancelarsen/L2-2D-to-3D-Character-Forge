@@ -5,6 +5,9 @@ description: Create, retime or repair character motion, including Walk, Run, Lim
 
 # Character Animation
 
+For every outfit, automatically run Character Forge’s `references/garment-clearance.md` procedure on the saved mesh and viewer copy. Check the entire garment against its moving supports at rest, at every key and halfway between keys. Include binding, embroidery, fasteners and openings. Block release on buried samples, missing clips, broken seams or visible gaps.
+
+
 Use `$l2-character-anatomy` on representative frames and control extremes. Check joint centers, fixed segment lengths and local volume against the neutral model. Compare the two sides at equivalent loads. Follow the Forge guide in `references/anatomy.md`.
 
 Start from a verified rig. Map the actual support sequence for the species or mechanism. Replace human heel strikes and alternating steps with its contact events. Identify forward, ground, scale, cycle duration, left and right contacts, toe release and total travel. Keep a clean copy of each approved clip. Adapt motion to body proportions, mass, carried equipment and personality.

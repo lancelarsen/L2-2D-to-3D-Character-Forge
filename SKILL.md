@@ -5,6 +5,10 @@ description: Coordinate a multi-view 2D-to-3D character or creature build or rev
 
 # L2 2D to 3D Character Forge
 
+## Check Clothing Automatically
+
+Inventory garments even on a lightly dressed base. Run [Garment Clearance](references/garment-clearance.md) after any body, outfit, weight, motion or export change. Include seams, trim and both sides of every attachment. Verify the saved model and viewer copy at rest and throughout motion. Stop on any unresolved contact or missing evidence.
+
 ## Check Every Object and Creature
 
 Require **strictly greater than 95% silhouette IoU at every required angle** for each object, prop and creature. Keep stricter specialist thresholds. Freeze a consistent multi-view study first. Preserve original scores when resolving contradictory art. Repeat full-set passes on the reopened export until every view and visual check passes together. Exactly 95%, missing views and averages fail. Follow [Object and Creature Accuracy](references/object-accuracy.md) and run `scripts/object_views.py` or its exact equivalent.
