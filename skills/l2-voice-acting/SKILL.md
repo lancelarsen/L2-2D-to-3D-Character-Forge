@@ -1,6 +1,6 @@
 ---
 name: l2-voice-acting
-description: Cast and direct spoken character dialogue. Use for voice auditions, saved voices, emotion, intonation, pronunciation, alternate reads, flat or mechanical pacing, emphasis within phrases and timing speech to player actions. For input recognition or microphone setup, use the project's input workflow.
+description: Cast, direct and edit spoken character dialogue. Use for voice auditions, saved voices, emotion, intonation, pronunciation, alternate reads, combining takes (voice comping), flat or mechanical pacing, emphasis within phrases and timing speech to player actions. For input recognition or microphone setup, use the project's input workflow.
 ---
 
 # Voice Acting
@@ -46,7 +46,7 @@ In English, let familiar words and small connecting words run together lightly. 
 | The shaking stops. | Now | Wait for that change. Give the cue a short, distinct beat. |
 | The pupil is ready to move. | open your hand. | Glide through "open your" and give the vowel in "hand" more time. Leave room for the word to finish. |
 
-Keep "open your hand" connected in one cue. If "Now" runs into it, give "Now" a separate cue in the same performance. Leave a pause when the speaker is waiting for something. Elsewhere, a change in pitch or vowel length can carry the thought forward without silence.
+Keep "open your hand" connected. Give "Now" its own timing cue if it gets lost. A separate cue can lift the pitch without adding a pause. Let the speaker wait for the flame to settle before "Now", then carry the instruction forward in one breath.
 
 ## Record and Time the Line
 
@@ -66,14 +66,26 @@ python scripts/voice_check.py voice/voice.json voice/scene/script.json --line "S
 
 For an interactive lesson, separate the instruction, wait and response. Let the player's confirmed action trigger the next cue. Check delayed, missed and repeated inputs for interruptions or premature praise. For a fixed animation, align to the visible event and measure the spoken onset in the final audio. Hand the edited timings to character animation for mouth, eyes, breath and gesture. Recheck sync after any cut. Keep a voice-only request scoped to audio.
 
+## Combine the Best Parts of Different Takes
+
+When you have several takes of the same approved voice, listen to each full read at a similar volume. Start with the strongest complete performance. Try combining takes when another read makes a specific moment more believable or fixes a misread. Honor requests for a single or unedited take.
+
+1. **Choose by thought.** Mark what the speaker notices and where their intention changes. Keep connected words together. Check the words you actually hear in each selection. Two identical scripts can produce different spoken words. A mistake late in a take can leave an excellent opening.
+2. **Find the join by ear.** Listen past both ends of the proposed cut. Switch in a natural pause or between breaths. Keep the breath that leads into the next thought and leave the last consonant intact. Use short fades in the quiet space if needed. Avoid doubled breaths, overlapping speech and cuts through sustained sounds.
+3. **Match the sound.** Adjust the level around the join first. Listen for a jump in microphone distance, tone or background noise. Use gentle EQ only if it helps. Preserve the change in energy that motivated the edit. A quiet reassurance can grow into a confident command.
+4. **Compare the whole line.** Play across the join, then listen at normal speed without watching the edit. Compare with the strongest complete take at matched loudness. Can you hear what the speaker reacted to? If you can hear the switch, move the cut or keep a longer phrase from one take. Keep the accurate single take if the edit adds nothing.
+
+The Evoker sounded reassuring on "Steady" in the first take, then misread a pronoun later. The second take got the command right. We kept the opening through "Steady" and switched takes while he waited for the flame to settle. Keeping "Now open your hand" together and trimming the pause before "and" let him finish the command in one breath.
+
+Save the edit separately with the character. For each phrase, note the source file, its start and end times in that file and where it lands in the edit. An edit script with short comments can capture why you chose each phrase and how you adjusted timing, tone and levels. Keep the voice reference and original takes intact.
+
 ## Listen and Correct
 
 1. Listen at normal speed with the script and visuals hidden. Which word stood out? Where did the pace change? What did the speaker notice? Compare what you heard with the intended meaning and approved voice. Then check the exact words, names and endings against the script.
 2. Diagnose the first miss. If the words sound evenly spaced, shorten the lead-in and let the stressed syllable last longer. If the pitch stays flat, try a lift or fall on that vowel. Play adjacent lines together. If each has the same rise, pause and emphatic finish, let an unfinished thought carry forward and vary where the reply lands.
-3. Change one thing you can hear, then replay it. If slowing down leads to an unintended whisper, ask for a gentle, supported speaking tone. If the whole line comes out shouted, put the urgency on the action cue. Prefer a connected take. Follow the audio tool's correction limits. Never replace an uncertain or blocked generation.
-4. A single speed change keeps the same relative rhythm. On an edit copy, ease into and out of local timing changes. Check for pitch drift, stretched S sounds and clipped consonants. When reusing part of a take, match the tone, breath and background across the join.
-5. Play the changed phrase from each reading back to back, then play the whole line. Check that the same person seems to be speaking on both sides of an edit. Match listening levels while preserving the contrast within a take. Pitch and loudness measurements can locate a change. Judge its emotional effect by ear.
-6. Listen through the final export. Check distortion, silence, duration and playback in each delivered format. Verify the full scene only when requested and available. Call out uncertain words, timing or untested sync.
+3. Change one thing you can hear, then replay it. If slowing down leads to an unintended whisper, ask for a gentle, supported speaking tone. If the whole line comes out shouted, put the urgency on the action cue. Check [existing takes](#combine-the-best-parts-of-different-takes) before recording again. Follow the audio tool's correction limits. Never replace an uncertain or blocked generation.
+4. A single speed change keeps the same relative rhythm. On an edit copy, ease into and out of local timing changes. Check for pitch drift, stretched S sounds and clipped consonants. Compare the changed phrase back to back at similar levels. Pitch and loudness measurements can locate a change. Judge its emotional effect by ear.
+5. Listen through the final export against the exact script. Check for dropped, repeated or substituted words around every cut. Check distortion, silence, duration and playback in each delivered format. Verify the full scene only when requested and available. Call out uncertain words, timing or untested sync.
 
 Keep the final recording, source takes, request and edit notes with the character. Explain what changed and which performance remains proposed. Share the requested audio and keep provider receipts, continuation files and private character records out of the shared skill.
 
