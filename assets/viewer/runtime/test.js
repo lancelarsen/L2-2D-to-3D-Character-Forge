@@ -1,3 +1,29 @@
+import { inspectionSurface } from "./lighting.js";
+
+test("inspection keeps painted skin stable and other materials intact", () => {
+  const skin = { name: "paint" }, metal = { name: "metal" };
+  const part = { material: [skin, metal], castShadow: true, receiveShadow: true };
+  inspectionSurface(part, ["paint"]);
+  assert.equal(part.castShadow, false);
+  assert.equal(part.receiveShadow, false);
+  assert.equal(metal.onBeforeCompile, undefined);
+  const shader = { fragmentShader: "#include <opaque_fragment>" };
+  skin.onBeforeCompile(shader);
+  assert.match(shader.fragmentShader, /^outgoingLight = diffuseColor\.rgb .*\n#include <opaque_fragment>$/);
+  assert.throws(() => skin.onBeforeCompile({ fragmentShader: "" }), /Unsupported/);
+  const other = { material: metal, castShadow: true, receiveShadow: true };
+  inspectionSurface(other);
+  assert.equal(other.castShadow || other.receiveShadow, false);
+  assert.equal(metal.onBeforeCompile, undefined);
+});
+
+test("studio previews keep shadow maps and fake contact shadows off", () => {
+  for (const file of ["stage.js", "wind.js", "actions.js"]) {
+    const source = readFileSync(new URL(file, import.meta.url), "utf8");
+    assert.doesNotMatch(source, /(?:castShadow|receiveShadow|shadowMap\.enabled)\s*=\s*true|ShadowMaterial/);
+  }
+});
+
 import assert from "node:assert/strict";
 import { advance, decodeCalm } from "./actions.js";
 import { test } from "node:test";

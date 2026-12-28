@@ -2,7 +2,7 @@
 import { jumpPhase, remapStep, travelStage } from "./travel.js";
 import {
   AdditiveBlending, AnimationMixer, CanvasTexture, DirectionalLight, HemisphereLight,
-  Mesh, MeshBasicMaterial, OrthographicCamera, PlaneGeometry, PointLight, Sprite,
+  OrthographicCamera, PointLight, Sprite,
   SpriteMaterial, Vector3
 } from "three";
 
@@ -113,17 +113,6 @@ function studio(scene, rig) {
     scene.add(light);
   }
   scene.add(new HemisphereLight(0xfff6ee,0xbca393,1.61));
-  const soft = radial([[0,1],[.25,.76],[.5,.36],[.8,.07],[1,0]]);
-  const shadows = [];
-  for (const side of [0,-1,1]) {
-    const mesh = new Mesh(new PlaneGeometry(side ? .36 : 1.53,side ? .54 : 1.07),
-      new MeshBasicMaterial({color:0,map:soft,transparent:true,depthWrite:false,opacity:side ? .88 : .59}));
-    mesh.rotation.x = -Math.PI/2;
-    mesh.position.set(.253*side,-.001,.05*Math.abs(side));
-    mesh.renderOrder = -5;
-    scene.add(mesh);
-    shadows.push(mesh);
-  }
   const effects = rig.children.filter(o => o.name.startsWith("FX_"));
   const halo = radial([[0,.95],[.11,.75],[.29,.31],[.55,.095],[.85,.014],[1,0]]);
   function glow(node,color,size,opacity,position) {
@@ -172,16 +161,7 @@ function studio(scene, rig) {
     scene.add(light);
     return light;
   });
-  const feet = ["R","L"].map(k => rig.getObjectByName(k+"_Toes"));
-  return (time, visible, outfitOnly, traveling) => {
-    shadows.forEach((o,i) => {
-      o.visible = !outfitOnly && (i>0 || !traveling);
-      const toe = feet[i-1];
-      if (!toe) return;
-      toe.getWorldPosition(o.position);
-      o.material.opacity = .88*Math.exp(-11*Math.max(0,o.position.y-.047));
-      o.position.y=.001;
-    });
+  return (time, visible, outfitOnly) => {
     for (const o of effects) o.visible = visible && !outfitOnly && o.scale.x > .001;
     glints.forEach((g,i) => g.material.opacity = .52+.23*Math.sin(4*time+2*i));
     for (const light of lights) {

@@ -5,6 +5,10 @@ description: Coordinate a multi-view 2D-to-3D character or creature build or rev
 
 # L2 2D to 3D Character Forge
 
+## Build Without Shadows
+
+Keep construction art, turntables, paint, clay, rig previews and before/after comparisons shadow-free. Disable shadow casting and receiving, ambient occlusion and floor shadows. Check exposed skin in motion against its unlit color. Reject moving dark bands or baked lighting stains. Follow [Shadow-Free Review](references/skin.md#shadow-free-review) before handing off a model.
+
 ## Check Clothing Automatically
 
 Inventory garments even on a lightly dressed base. Run [Garment Clearance](references/garment-clearance.md) after any body, outfit, weight, motion or export change. Include seams, trim and both sides of every attachment. Verify the saved model and viewer copy at rest and throughout motion. Stop on any unresolved contact or missing evidence.

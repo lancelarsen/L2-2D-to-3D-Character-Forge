@@ -161,7 +161,7 @@ function splitMesh(mesh,binding,track) {
   }
   const cloth=new Mesh(geo,mesh.material.clone());
   cloth.material.side=DoubleSide;
-  cloth.castShadow=cloth.receiveShadow=true;
+  cloth.castShadow=cloth.receiveShadow=false;
   cloth.frustumCulled=false;
   // Keep the fitted garment for the standing pose. Hide its simulated
   // copy with the source, including shadows, even while changing gait.

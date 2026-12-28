@@ -1,7 +1,8 @@
+import { inspectionSurface } from "./lighting.js";
 import {
   AnimationMixer, CanvasTexture, DirectionalLight, HemisphereLight, LoadingManager,
-  Mesh, MeshBasicMaterial, OrthographicCamera, PCFShadowMap, PlaneGeometry,
-  PMREMGenerator, RepeatWrapping, Scene, ShadowMaterial, SRGBColorSpace,
+  Mesh, MeshBasicMaterial, OrthographicCamera, PlaneGeometry,
+  PMREMGenerator, RepeatWrapping, Scene, SRGBColorSpace,
   Vector3, WebGLRenderer, Box3, Group, SphereGeometry, Sprite, SpriteMaterial,
   AdditiveBlending, BufferGeometry, BufferAttribute, Line, LineBasicMaterial, MeshMatcapMaterial
 } from "three";
@@ -40,13 +41,6 @@ function setView(camera, {yaw, pitch, x, y, zoom, wind, height, length}, aspect,
 function lightStudio(scene, renderer) {
   const key = new DirectionalLight(0xffeddb, 2.15);
   key.position.set(-.21, .46, .27);
-  key.castShadow = true;
-  key.shadow.mapSize.set(1024, 1024);
-  key.shadow.radius = 4;
-  Object.assign(key.shadow.camera, {near:.1, far:1, top:.16, bottom:-.16, left:-.16, right:.16});
-  key.shadow.camera.updateProjectionMatrix();
-  key.shadow.bias = -.00018;
-  key.shadow.normalBias = .00022;
   const rim = new DirectionalLight(0xebedff, 1.45);
   rim.position.set(.21, .19, -.25);
   scene.add(new HemisphereLight(0xfff7f0, 0xa39bb9, 1.25), key, rim);
@@ -73,7 +67,7 @@ function texture(size, paint) {
   return new CanvasTexture(canvas);
 }
 
-function studioFloor(scene, rig) {
+function studioFloor(scene) {
   const geometry = new PlaneGeometry(1, 1).rotateX(-Math.PI/2);
   function patch(material, width, height) {
     const mesh = new Mesh(geometry, material);
@@ -116,21 +110,6 @@ function studioFloor(scene, rig) {
     map:grain, alphaMap:soft, transparent:true, depthWrite:false, opacity:.83
   }), tile*2, -.0002);
   floor.renderOrder = -3;
-  const cast = patch(new ShadowMaterial({
-    color:0x09070b, transparent:true, opacity:.36, depthWrite:false
-  }), .32, -.0001);
-  cast.receiveShadow = true;
-  cast.renderOrder = -2;
-  const feet = ["L","R"].map(side => {
-    const foot = rig.getObjectByName("Foot_" + side);
-    const toe = rig.getObjectByName("Toe_" + side);
-    const shade = patch(new MeshBasicMaterial({
-      color:0x09070b, alphaMap:soft, transparent:true, depthWrite:false
-    }), .026, 0);
-    shade.renderOrder = -1;
-    shade.visible = !!foot;
-    return {foot, toe, shade, a:new Vector3(), b:new Vector3()};
-  });
   const marks = [-1,1].map(() => {
     const mark = patch(new MeshBasicMaterial({
       color:0xedc98b, transparent:true, opacity:.55, depthWrite:false
@@ -146,17 +125,6 @@ function studioFloor(scene, rig) {
     // V increases toward -Z on this plane, so a negative offset carries
     // the pattern under the planted boot, opposite the direction of travel.
     grain.offset.y = -(distance % tile) / tile;
-    for (const {foot, toe, shade, a, b} of feet) {
-      if (!foot) continue;
-      foot.getWorldPosition(a);
-      if (toe) toe.getWorldPosition(b);
-      else { b.copy(a); b.z += .012; }
-      const lift = Math.max(0, Math.min(a.y-.0115, b.y-.004));
-      shade.position.set((a.x+b.x)/2, 0, (a.z+b.z)/2);
-      shade.rotation.y = Math.atan2(b.x-a.x, b.z-a.z);
-      shade.scale.set(.025+lift, 1, .043+lift);
-      shade.material.opacity = .86*Math.exp(-lift*120);
-    }
   };
 }
 
@@ -332,12 +300,12 @@ export async function create(canvas, motion, signal) {
       const count = obj.geometry.attributes.position.count;
       stats.vertices += count;
       stats.triangles += (obj.geometry.index?.count ?? count) / 3;
-      obj.castShadow = true;
-      obj.receiveShadow = true;
+      inspectionSurface(obj, motion.stableMaterials);
       // A rest-pose bounding sphere can reject a raised foot at high zoom.
       obj.frustumCulled = false;
     });
     const equip = fitGear(meshes, motion.gear, stats);
+    motion.decorate?.(gltf);
     // Frame the original kit once. A taller optional hat or staff must
     // not shrink the original character or recenter a paused close-up.
     equip();
@@ -417,10 +385,9 @@ export async function create(canvas, motion, signal) {
     }
     renderer = new WebGLRenderer({canvas, context:gl, alpha:true, antialias:true});
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = PCFShadowMap;
+    renderer.shadowMap.enabled = false;
     env = lightStudio(scene, renderer);
-    const floor = studioFloor(scene, gltf.scene);
+    const floor = studioFloor(scene);
     const camera = new OrthographicCamera(-1,1,1,-1,.001,.9);
     let w = 0, h = 0;
     return {

@@ -14,6 +14,10 @@ Inspect the host viewer and its project binding. Preserve the existing audience 
 
 Associate a reference with its pose and layer state. Keep construction, detail and action studies distinct. Preserve the current model's approved primary image when generating new 2D studies. Compare only like poses and equipment states. Rebind the primary artwork when its matching model is ready or when specifically requested.
 
+## Build Without Shadows
+
+Keep the gallery, saved spins and live movement free of cast, self and contact shadows. Disable shadow maps, floor blobs and ambient occlusion. For painted skin, use stable diffuse color when a moving light or reflection changes the apparent pigment. Recheck a fixed patch in the delivered viewer during orbit, playback and paused scrubbing.
+
 ## Verify the Base Before Advancing
 
 For a full character reconstruction or broad refit, follow the Forge guide in `references/static-passes.md`. Keep baseline 000 and at least ten distinct, individually critiqued base revisions. Keep the approved underlayer. Defer outfits, props, rigging and motion until the base passes. After 010 run `scripts/static_reviews.py` against the review history and continue repairs until every required percentage and visual check passes. Verify the specialist reports on the same export. Missing evidence blocks approval. Show the base beside the art first. Label incomplete work as a diagnostic. Preserve narrower requests.

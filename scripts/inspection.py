@@ -192,7 +192,7 @@ FACE_ANGLES = ("front", "left_turn", "right_turn", "left_three_quarter", "right_
                "left_profile", "right_profile")
 
 FACE_CHECKS = {
-    "identity": "Compare age, expression, gaze and silhouette against the approved face at portrait and play scale.",
+    "identity": "Compare age, expression, gaze and silhouette against the approved face at portrait and play scale. Verify shadow-free lighting in static views, orbit and playback. Reject dark bands that move across skin.",
     "structure": "Read the brow, cheeks, jaw and chin in clay. Compare depth and both profile outlines.",
     "curvature": (
         "Trace smooth arcs on both bare profiles, turns, crown, temples and nape. "

@@ -11,7 +11,7 @@ For a full reference set, also show the [head with and without hair](faces.md#he
 ## Fixed Instructions
 
 ```text
-Create a single 2D reference sheet for 3D modeling. Show exactly three full views of the same subject in one horizontal row. Use three equal columns with clear space between them. Keep the entire subject, base and accessories inside each column. Use a plain contrasting background, soft even lighting and crisp edges. Omit text, borders, cast shadows on the backdrop and extra detail panels.
+Create a single 2D reference sheet for 3D modeling. Show exactly three full views of the same subject in one horizontal row. Use three equal columns with clear space between them. Keep the entire subject, base and accessories inside each column. Use a plain contrasting background, even diffuse lighting and crisp edges. Keep the subject, floor and backdrop free of shadows. Omit cast shadows, self-shadows, contact shadows, ambient occlusion, dramatic lighting, text, borders and extra detail panels. Preserve natural contours and deliberate markings.
 
 Use level orthographic cameras with parallel projection, zero pitch and zero roll. Center each camera at the same height. Lock the design and pose. Move the camera around the subject's vertical axis at one fixed scale. Align the ground plane, top and corresponding landmarks across all three columns.
 
