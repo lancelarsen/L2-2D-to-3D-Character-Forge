@@ -15,6 +15,14 @@ Fit, capture and review the model as usual. The Godot capture detects skin by no
 
 The capture saves a complete 15° turn and eight raised or lowered views. `review.py` scans the paint, unlit color, clay and mask in `skin/`, records `skin-results.json` and adds mandatory sheets to the inspection plan. For each sheet, document the observed areas and how you resolved potential defects. Check full-size frames, including any areas missed by the peaks. A missing pass, changed image, stale export or unresolved finding blocks verification. The gallery checks the evidence again when reopening the review.
 
+## Color Transitions Across Joins
+
+At fixed exposure, trace unlit RGB along the center and two flanking paths through adjacent regions. For example, follow the scalp through the nape to the upper back and across both shoulders. Extend each path beyond the seam and beyond the ends of any markings. Compare the same paths in the art, previous export and candidate. Look for a step, a sudden shift in hue or a bright or dark band where the reference changes gradually. Check other joins such as wrists, ankles and tail roots the same way.
+
+The automatic `transition` signal compares each smoothed RGB sample to the midpoint of samples on opposite sides along both image axes at two distances. It flags deviations of at least 10 levels in any channel on a 0 to 255 scale. It skips strips that cross a mask boundary. A gradual linear change cancels. An abrupt change in slope can register even when colors agree exactly at the weld.
+
+Inspect beyond the strongest peaks. Check raw color against clay and paint to distinguish pigment changes from geometry or lighting. Protect deliberate patterns and inspect the adjacent skin separately. Record the same regions before and after. Blend only the affected base pigment, preserve natural form and verify the rear, side and oblique views during rotation and movement.
+
 ## Other Renderers
 
 For a custom renderer or a rigged web copy, render the same four PNGs against transparency. Mark visible skin white on black. Use a separate optional white-on-black `protect` mask for intentional patterns that you also inspect visually. Keep the same camera and pose across passes. Frame each study tightly enough to show skin at every angle. Make separate studies for the body, the uncovered head and other close-ups. Custom shaders must supply actual unlit output.

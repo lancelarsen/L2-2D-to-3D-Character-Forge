@@ -41,6 +41,8 @@ For a full character reconstruction or broad refit, follow the Forge guide in `r
 
 ## Inspect Skin Automatically
 
+Trace skin color continuously across connected regions, especially the scalp, nape and both shoulders. Verify the slopes on each side of every join even when the colors agree at the seam.
+
 Run [Character Skin](skills/l2-character-skin/SKILL.md) on every character with exposed or covered skin, including creatures. Inventory the materials during reconstruction. Repeat on the exported base, after hair, outfits or rig changes, and on each delivered variant. Inspect a full turn and matched motion close-ups. Follow the [automatic scan and verification](references/skin.md). A standalone or custom export needs equivalent captures and review before delivery.
 
 ## Choose the Work

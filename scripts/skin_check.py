@@ -25,6 +25,31 @@ def profile(study):
     return {**selection, "required": bool(study.get("anatomy") or "pattern" in selection)}
 
 
+def transition_map(raw, valid, step):
+    """Score bends in unlit color ramps on continuous strips of exposed skin."""
+    # Sample both directions so a bright band and a dark seam get equal scrutiny.
+    # A constant slope cancels. Each strip must stay inside the mask, including
+    # the transverse smoothing footprint, even when a protected line is narrow.
+    radius = max(1, step // 3)
+    blurred = np.asarray(raw.convert("RGB").filter(ImageFilter.BoxBlur(radius)),
+                         dtype=np.float32)
+    safe = np.asarray(Image.fromarray(valid.astype("uint8")).filter(
+        ImageFilter.MinFilter(2*radius+1)), dtype=bool)
+    score = np.zeros(valid.shape, dtype=np.float32)
+    for axis in (0, 1):
+        rgb = blurred.swapaxes(0, axis)
+        out = score.swapaxes(0, axis)
+        invalid = np.pad((~safe.swapaxes(0, axis)).cumsum(axis=0), ((1, 0), (0, 0)))
+        for reach in (step, 2*step):
+            if len(out) <= 2*reach:
+                continue
+            strip = invalid[2*reach+1:] == invalid[:-2*reach-1]
+            bend = rgb[reach:-reach] - .5*(rgb[:-2*reach] + rgb[2*reach:])
+            segment = out[reach:-reach]
+            np.maximum(segment, np.abs(bend).max(axis=2), out=segment, where=strip)
+    return score
+
+
 def signals(paint, raw, clay, mask):
     """Compare short and long spatial scales within each connected skin area."""
     yy, xx = np.nonzero(mask)
@@ -68,7 +93,9 @@ def signals(paint, raw, clay, mask):
             local[max(0, y-r):y+r+1, max(0, x-r):x+r+1] = -np.inf
         return {"p95": round(float(np.percentile(values[inner], 95)), 2),
                 "pixels": int(np.count_nonzero(inner & (values >= threshold))), "peaks": peaks}
-    return dict(samples=int(inner.sum()), color=measure(color, 12), cast=measure(chroma, 10),
+    crop = Image.fromarray(np.asarray(raw.convert("RGB"))[bounds])
+    transition = transition_map(crop, valid, step)
+    return dict(transition=measure(transition, 10), samples=int(inner.sum()), color=measure(color, 12), cast=measure(chroma, 10),
                 clay=measure(shape, 14), light=measure(light-np.maximum(color, 0), 12))
 
 

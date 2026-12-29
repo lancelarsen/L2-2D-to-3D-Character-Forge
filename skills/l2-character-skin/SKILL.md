@@ -9,6 +9,10 @@ description: Inspect exposed or covered skin on 3D characters and creatures. Use
 
 Inspect skin under shadow-free, even light. Track the same patch through a full turn, movement and wardrobe changes. Check behind horns and ears, under the chin, along straps and between limbs. Preserve intended pigmentation and anatomical form. Reject shadows that sweep across skin or persist as baked stains.
 
+## Check Color Across Joins
+
+Follow the unlit color from the scalp down the neck into each shoulder, or across equivalent joins on other creatures. Check the center and both sides, including the ends of markings. Review the automatic `transition` peaks against the art and clay. Matching edge vertices can still hide a band on either side. Preserve anatomical variation and intentional pigment when blending. Recheck the same paths on the exported rig at rest and in motion.
+
 ## Check Every Export
 
 Run automatically when building or revising a character with skin, even when hair or an outfit covers it. Compare the approved base, the saved asset and the actual viewer copy. For a focused repair, keep the same cameras and protect every approved feature. For a report only, preserve the live model.

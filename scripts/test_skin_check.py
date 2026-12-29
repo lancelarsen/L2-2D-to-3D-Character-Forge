@@ -37,6 +37,22 @@ class SkinTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Too little skin"):
             skin_check.signals(mark, mark, flat, mask & False)
 
+    def test_color_transitions(self):
+        # A linear ramp and a hidden marking should produce no false alarms.
+        mask = np.ones((120, 120), dtype=bool)
+        ramp = np.repeat(np.arange(120, dtype=np.uint8)[:, None], 120, axis=1)
+        flat = Image.fromarray(ramp + 60).convert("RGB")
+        self.assertFalse(skin_check.signals(flat, flat, flat, mask)["transition"]["peaks"])
+        for band in (30, -30):
+            rgb = np.asarray(flat).copy()
+            rgb[52:68, :, 0] = rgb[52:68, :, 0].astype(int) + band
+            mark = Image.fromarray(rgb)
+            for view in (mark, mark.transpose(Image.Transpose.TRANSPOSE)):
+                self.assertTrue(skin_check.signals(view, view, flat, mask)["transition"]["peaks"])
+            visible = mask.copy()
+            visible[52:68] = False
+            self.assertFalse(skin_check.signals(mark, mark, flat, visible)["transition"]["peaks"])
+
     def test_review_and_gallery_recheck(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

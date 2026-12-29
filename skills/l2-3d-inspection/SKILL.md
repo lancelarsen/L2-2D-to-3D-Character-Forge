@@ -50,6 +50,8 @@ For a character with interchangeable clothes, reload the saved body without any 
 
 ## Inspect the Surface
 
+Check the skin report's `transition` peaks and inspect the full paths through visible joins. Record any unexplained color step, band or reversal and its before and after measurements. Verify the center and both sides with the same framing, including oblique views. Block approval while an unintended band remains.
+
 Automatically run `$l2-character-skin` on the exposed base and each delivered variant. Inspect every skin sheet, record the evidence behind each decision and repeat after repairs. See `references/skin.md` in the suite.
 
 Run `python scripts/mesh_integrity.py model.glb` from the suite on every saved export. Require a watertight mesh, zero open edges, zero degenerate triangles and consistent face winding for every solid. Check the close-up in paint and clay with covering parts hidden and restored. A closed mesh can still have a spike. Fit each visible contour only to the part that creates it. See `references/quality.md` in the suite.
