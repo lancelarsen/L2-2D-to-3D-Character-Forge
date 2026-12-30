@@ -16,6 +16,8 @@ Associate a reference with its pose and layer state. Keep construction, detail a
 
 ## Build Without Shadows
 
+Keep intentional effects independently switchable. For a translucent character, test the underlying structure, surface and moving mist alone and together against light and dark backgrounds. Inspect for doubled features and changes in draw order during orbit. For a glow, follow the emitting part through departure, return and reset. Disable the effect for color and shape measurements.
+
 Keep the gallery, saved spins and live movement free of cast, self and contact shadows. Disable shadow maps, floor blobs and ambient occlusion. For painted skin, use stable diffuse color when a moving light or reflection changes the apparent pigment. Recheck a fixed patch in the delivered viewer during orbit, playback and paused scrubbing.
 
 ## Verify the Base Before Advancing
@@ -23,6 +25,10 @@ Keep the gallery, saved spins and live movement free of cast, self and contact s
 For a full character reconstruction or broad refit, follow the Forge guide in `references/static-passes.md`. Keep baseline 000 and at least ten distinct, individually critiqued base revisions. Keep the approved underlayer. Defer outfits, props, rigging and motion until the base passes. After 010 run `scripts/static_reviews.py` against the review history and continue repairs until every required percentage and visual check passes. Verify the specialist reports on the same export. Missing evidence blocks approval. Show the base beside the art first. Label incomplete work as a diagnostic. Preserve narrower requests.
 
 ## Present the Current Model
+
+Distinguish continuous 3D orbit from a captured Spin. For free rotation or a reported jump between angles, load the same exported geometry and materials throughout. Pause motion and move only the camera through the problem angle in small increments, forward and back. Check frame selection, level of detail, visibility switches, texture filtering and transparency before changing the sculpt. Label an image sequence as sampled views and keep it available for comparison. Never present interpolated stills as continuous geometry.
+
+For a close-up request, restore the actual head or part bounds for that variant. Test a direct link on a narrow screen and verify that reset returns to the whole figure. For an attack, compare the player view with a fixed side view at the same phase and speed. Hold framing through release so a camera move cannot disguise range, sliding or a pause.
 
 For a reported defect, save a direct link with the character, layer, camera, zoom, clip and paused phase. Reopen the same view before and after the repair. Include the reverse angle or underside when a limb or garment hides the join. Check the downloaded model against the inspected revision, then play through the surrounding motion.
 

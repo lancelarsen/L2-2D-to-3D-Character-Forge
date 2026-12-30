@@ -7,11 +7,17 @@ description: Build or refine a static editable 3D model from multiple drawings o
 
 ## Check Every Object and Creature
 
+For a stricter required minimum per view, set the plan's top-level `minimum_iou_percent` to that percentage. Read "Run the Check" in Forge's `references/object-accuracy.md`. Repeat the affected local tests on the reopened export. An updated construction guide cannot replace a failing measurement against the original.
+
 Require **strictly greater than 95% silhouette IoU at every required angle** for each object, prop and creature. Keep stricter specialist thresholds. Freeze a consistent multi-view study first. Preserve original scores when resolving contradictory art. Repeat full-set passes on the reopened export until every view and visual check passes together. Exactly 95%, missing views and averages fail. Follow Character Forge's `references/object-accuracy.md` and run `scripts/object_views.py` or its exact equivalent.
 
 Before blocking out or refitting from multiple drawings, follow `references/view-alignment.md` in Character Forge. Remeasure the most important visible points independently. Run `scripts/view_alignment.py` with `--verify` on the actual sources. If evidence is missing, do the drawing pass first. Resolve mismatches in 2D before touching the affected geometry.
 
 ## Build the Profile in Clay
+
+Use one physical form through the turn. For a nose, follow the same opening, rim, wing and inner wall from below through profile to front. Check the far opening as it disappears. Inspect sections for duplicate cavities, a painted second rim or a pinched bridge. A camera change must leave the neutral mesh, pigment, pose and visibility rules fixed. Confirm the repair in a second renderer with viewer corrections off.
+
+For a hard shell with soft parts, establish straight edges, parallel faces, corner radii, lid arc and pivot in sections before adding grain or flesh. Verify closed dimensions, then isolate each moving insert. Keep the shell rigid through opening and travel unless the design explicitly changes its shape.
 
 For opposing orthographic head drawings, run Forge's `scripts/head_consistency.py` with the project's per-view outline target before fitting. Use `--min-iou 99` for 99%. Preserve the master pair and identify conflicting landmarks in the secondary views. Check the nostril rim and mouth seam in both projections and at an intermediate angle. Keep the surface continuous where an edit meets a protected region.
 

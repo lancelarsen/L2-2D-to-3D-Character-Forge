@@ -20,6 +20,10 @@ First compare the source drawings to one another. Follow Character Forge’s `re
 
 ## Reject False Likeness Passes
 
+Test the user's complaint independently of the score. Reopen the reported angle at the original scale, pause the pose, and compare the reference, previous asset and candidate. Check a small turn to either side. For a perforated surface such as a rib cage, measure the occupied pixels with holes intact and inspect the openings separately. Label any filled outer contour as a diagnostic. An unchanged outline can hide a buried detail, lost gap or duplicated inner edge.
+
+When a user gives a stricter overlap requirement, enforce it on every applicable view. For object and creature plans set `minimum_iou_percent` in `scripts/object_views.py` input. Where an approved angle must keep its overlap, supply that view's `protected_render` as described in "Run the Check" in Forge's `references/object-accuracy.md`. Keep raw scores for the original art separate from any corrected construction target. Show what changed in the worst view and what happened to the best approved view. See Forge's `references/revision-review.md`.
+
 Compare same-scale artwork, prior clay and candidate clay at full size. Inspect the nasal wing and nostril arch, eyelid contact, cheek plane and inner ear in profile and an intermediate rotation. Check both sides under a second light. Record specific defects, edits, regressions and remaining gaps per revision. Reopen the exported mesh for final verification.
 
 Report silhouette overlap separately for each camera. Also measure independent internal landmarks, feature curves and protected-region drift against frozen references. Identify inferred depth or curvature when no measured 3D reference exists. Never translate outline overlap into a percentage of facial likeness. Reject a visibly wrong result even when numerical tests pass.

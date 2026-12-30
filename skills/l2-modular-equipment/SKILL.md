@@ -26,6 +26,10 @@ For a full character reconstruction or broad refit, follow the Forge guide in `r
 
 ## Fit the Mount
 
+Trace each strap as a continuous strip from anchor through hardware to its return or free end. Measure width across the surface perpendicular to the strap path at the front, side, back and buckle. Perspective can narrow the projection. Preserve a uniform physical width when specified. Account for each buckle, keeper, crossing stud and strap tail separately. Check that a hanging load reaches a supported strap, then hide the harness and inspect the skin beneath it.
+
+For a mirrored pair, select the approved side and compare placement, depth and contact as well as shape. Verify the setting follows the host without a raised spacer. Recheck with the garment moving and the hardware rigid.
+
 Keep sleeve and pants adjustments independent. Move each garment's seams, lining, pockets and cuffs with it. Preserve approved pieces and compare their shape and weights after each swap. Check that a raised arm clears the vest and a bent knee clears the straps and boots. Follow the fit checks in `references/cloth.md`.
 
 Check each outfit on its own as well as over the underlayer. Keep hanging hems, belt ends and sashes clear of both knees through Walk and Run. After each swap, check that loose side panels cannot swing across a rising knee.

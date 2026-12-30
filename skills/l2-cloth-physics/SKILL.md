@@ -40,6 +40,10 @@ For a required long front, constrain the sewn edge and let the cloth fold locall
 
 ## Drape and Movement
 
+If a cape stays tucked inward, isolate the bare panel in still air. Display the pin weights, rest shape, collision surface and free edge. Release unintended restraints before adjusting mass or bend resistance. Compare the inner gap, lower flare and recovery after a step. Restore lining, embroidery and rigid fasteners one at a time to find what locks the fold.
+
+For layered or torn robes, trace each outer tip back past the next layer to the collar and underarm. Inspect from behind and below for crossings higher than the visible tear. Vary split depth and spacing from the approved art. Test the cloth with translucent effects hidden, then check the combined edges in motion. Identify a static drape as such.
+
 Start a shoulder cape with the actual clasps and a center attachment if supported by its design. Leave the rest free. Fit a robe close through the waist and thighs with local clearance around the moving leg. Avoid an inflated circular collision volume. Keep belt ends clear of the raised knee. Check each side panel against the trailing heel and adjacent plates.
 
 Use a coarse simulation mesh, joint lattice or baked tracks according to the target device. Keep stretching low. Gradually relax bending resistance near the hem for a soft trailing edge. Bind lining, embroidery and trim to the local folds. Keep rigid fasteners seated. Check the visible surface after interpolation, including the reverse side.

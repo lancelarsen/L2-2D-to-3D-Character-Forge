@@ -40,6 +40,10 @@ For each fitted tail cutout, bind the stitches to the hem. Blend the movement of
 
 ## Bind and Stress the Rig
 
+For an exposed skeleton, follow forearm bones through the wrist into the hand in neutral, twist and grip. Inspect the gaps from the palm and back without sleeves. Use the visible joint surfaces to place pivots. Keep neighboring bones rigid and preserve intended joint space.
+
+For detachable parts, record each piece's parent, local bind transform and equipped owner. Release from the evaluated pose with continuous world position and orientation. On return, check each piece against its original socket before handing control back to the rig. Repeat after a different hit direction and with another loadout. Look for duplicates, missing gear and accumulated offsets.
+
 Use continuous weights for skin and cloth. Keep a rigid shell and its metal edging together. Weight flexible trim to its local cloth surface. Limit blending to concealed overlaps. A shin plate should follow the shin all the way down to the ankle guard. Let overlapping guards articulate over the boot. Test deep bends, toe-off, twist and both sides of the stride with removable layers hidden and shown.
 
 Lock the hip sockets in pelvis space. Solve fixed-length limbs with a stable knee direction. When a target is out of reach, adjust the shared body position or contact timing. Check that a single thigh never slides out of its socket. Preserve head follow-through, grip transforms and equipment pivots.

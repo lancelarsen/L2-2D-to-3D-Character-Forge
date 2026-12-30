@@ -15,6 +15,8 @@ Start with the player's last action, who can hear the speaker and what the speak
 
 ## Direct the Change of Thought
 
+For a recurring teacher, audition a short exchange in context. Play the first instruction, an interrupted attempt, a correction and a successful retry back to back. Keep the same speaker and vary the reaction to what just happened. Check that the crucial action word is audible above the effect and that repeated lessons do not all land on the same beat. Keep any demonstration-only player voice on its own track. Label prerecorded responses and confirm which cues actually come from live input.
+
 Give the actor something to react to. Imagine the apprentice's fingers trembling as the flame flickers. The flame steadies and the teacher sees an opening. Translate those events into audible choices.
 
 | Intention | Direction to Try |

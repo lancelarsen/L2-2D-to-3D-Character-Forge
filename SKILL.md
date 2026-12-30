@@ -5,6 +5,14 @@ description: Coordinate a multi-view 2D-to-3D character or creature build or rev
 
 # L2 2D to 3D Character Forge
 
+## Resume From the User's Last Decision
+
+Start with the requested character, variant, source study and last accepted export. A thread can contain several characters. Follow the latest correction for each feature. Keep the approved front while repairing the profile, for example. A selected outfit can supply new proportions only when the user chose it for that purpose. Treat a request to see progress as a request to show the current model and its open issues.
+
+For a correction, use [Review a Revision](references/revision-review.md). Reproduce the defect before changing the asset. Show the same view of the artwork, previous result and candidate. For object and creature masks, [set the requested minimum and protect approved views](references/object-accuracy.md#run-the-check). Respect a stop point, a pause and a request to work on just one feature. A published revision can still have an open accuracy goal.
+
+For miniature or relief printing, confirm the requested output and use [Prepare a Print Study](references/revision-review.md#prepare-a-print-study). Keep simulation and viewer work scoped to requests for those outputs.
+
 ## Build Without Shadows
 
 Keep construction art, turntables, paint, clay, rig previews and before/after comparisons shadow-free. Disable shadow casting and receiving, ambient occlusion and floor shadows. Check exposed skin in motion against its unlit color. Reject moving dark bands or baked lighting stains. Follow [Shadow-Free Review](references/skin.md#shadow-free-review) before handing off a model.

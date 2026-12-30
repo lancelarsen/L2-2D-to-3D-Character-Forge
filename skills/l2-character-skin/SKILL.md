@@ -21,6 +21,10 @@ Start with the approved skin palette. Inventory all skin-bearing materials and m
 
 ## Separate Color From Shape
 
+For markings and freckles, separate placement, edge softness, ink color and surrounding skin texture. Compare the unlit interior, the antialiased edge and a clean strip outside it at native resolution. Track the same marks across a seam and through a turn. Inspect bilateral motifs independently. Preserve intended irregular freckles.
+
+When removing a stain, compare texture on each side at equal scale before and after smoothing. Inspect forearms, thighs and shoulders with straps off and back on. Watch for a rectangular paint boundary, a clipped half-mark or a smooth patch where fine grain disappeared. Match the neighboring skin without copying an entire patch of markings.
+
 1. Freeze camera, pose, lights and exposure. Render matching lit paint, unlit base color including vertex tints, neutral clay without texture or normal maps, and a visible skin mask. Inspect a complete turn at least every 15 degrees plus views from above and below. Add close-ups every 5 degrees around suspicious marks. Restore each covering piece separately.
 2. Use the automatic Forge review or the independent scan in `references/skin.md`. Check the mask against the actual visible skin. Review all flagged areas and any uncovered surfaces at full resolution. A number can highlight a mark, but cannot establish artistic intent.
 3. Reproduce each suspect mark with the light moved, shadows disabled and nearby parts hidden. Isolate the texture, vertex tint, normal and material IDs. A fixed mark in unlit color points to the color source. A mark only in paint needs lighting and material checks. A mark in clay needs a section, normal and depth check. Examine seams on both sides in the same light. Distinguish normal anatomical shading from copied occlusion.

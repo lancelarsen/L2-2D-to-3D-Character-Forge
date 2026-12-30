@@ -19,6 +19,8 @@ If the portrait and construction drawings show different arrangements, compare t
 
 ## Establish the Hairline and Flow
 
+Separate acceptance of the locks from acceptance of their roots. Hide the outer sweep and inspect the first visible row at each temple, behind both ears and around horns. Compare how much scalp and horn ridge remain visible in every matched view. When one curl is selected for both sides, reflect its shape in the head frame, reseat the roots on the receiving side and recompute contact. Keep the approved face fixed. Test removal, still-air settling, movement and recovery on that same export.
+
 Use matched styled and hair-free head sheets. Keep the anatomical scalp on the body. Group every style’s cap, roots, locks, cards, facial hair and accessories separately on the same head rig. Save the skull shape, ear and horn landmarks, hairline and attachment frame once. Fit each style to that frame. Remove, swap and restore the available styles, checking that no cap or shadow remains and that the face, ear roots, nape and skin weights stay unchanged.
 
 - Identify the style and the reference that controls it. Separate the way the earlier model was sculpted from the current design. A hat can hide an entire crown. Mark that area as unknown on the older model.

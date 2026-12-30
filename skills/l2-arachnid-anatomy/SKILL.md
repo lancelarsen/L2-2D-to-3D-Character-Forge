@@ -39,6 +39,10 @@ For two physically separate hooks, give the leg a `claw_axis` perpendicular to t
 
 ## Inspect Coat and Motion
 
+For a springing attack, follow the body center and each foot through compression, last contact, flight and landing in one fixed side view. Check that forward travel starts with the push. Look for an upward hop followed by level sliding. Compare the timing of abdomen lag, leg compression, rebound and hair sweep with the contact frames.
+
+For a silk attack, distinguish the moving emitter, first impact and attached web. Follow the same leading strand through the handoff in side and player views. Test sticky points during camera movement. Check secondary impacts against those anchors, then tension, stretch, tear and recoil. If the fangs pull strands away, inspect the break and cleanup on a second replay.
+
 - Verify the bare shell first. Sample true surface roots and comb toward each distal segment. Use a finer, sparser guard layer. Inspect the eyes, underbelly, joint flexion zones and colored ridges before and after restoring setae. Check oblique light for floating tips and gaps.
 - Trace every silk strand continuously from the intended spinneret to its anchor. A resting animal may have none. Keep the thread out of body masks and contact counts.
 - For motion requests, record per-leg world-space lift, plant and slip in a complete loop, turn, lunge and recovery. Test an alternating four-leg pattern as a hypothesis only. Check support, belly clearance, crossed leg paths and palp clearance at both extremes. A planted still cannot establish a working gait.

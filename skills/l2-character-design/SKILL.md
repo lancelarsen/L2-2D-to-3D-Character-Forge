@@ -19,6 +19,8 @@ For a build reference, use `$l2-character-anatomy` to mark the crown, chin, shou
 
 ## Choose the Scope and Check Delivery
 
+For a print-only miniature or relief, identify the final scale and separate the geometry that carries weight from small painted details. Check fragile tips and rear attachments. Follow "Prepare a Print Study" in Forge's `references/revision-review.md`. For a drawing request, deliver the study without claiming a printable file.
+
 When the user asks broadly for new 2D character images or references, generate the complete set even without a 3D request. For example, “make new images for our original wizard” uses the existing design and calls for all nine references below. Honor a narrower list, count, scene, edit, prompt or interview. If the user names several sheets, include every one.
 
 Before generating, track every applicable role. When the user asks to start over, recover the original identity and their explicit design choices. Exclude the discarded batch from generation inputs. A style reference contributes only the named feature. For example, carry the linen cut across characters without copying the donor's anatomy.
@@ -90,6 +92,10 @@ Show both sheets together. Compare visible eye and nose positions, the ear roots
 Use the reference step in `$l2-character-hair` for hairstyles, beards and manes. Show the part, direction, overlaps, silhouette gaps and ends consistently across the portrait views. When a hat obscures the crown, show it uncovered as well.
 
 ## Create the Turnaround
+
+For a rotation, specify the subject's forward axis, which side faces the camera and which shoulder comes nearer. Track chin over sternum, hand on hilt, pouch side and blade direction together. Check that the whole figure turned as one piece. A generated angle can change the pose or swap sides. Label it a proposed drawing until checked. Use the approved mesh for a literal camera orbit when available.
+
+For a local edit, name the exact source revision, the visible marks to change and the parts to protect. A circle can leave its center unselected. Inspect the filled region and keep nearby fingers, hardware and silhouettes outside it. If unchanged pixels are required, compare the original and result at native size with Forge's `scripts/protected_edit.py` or equivalent. Inspect both the changed area and the protected remainder. A prompt cannot establish pixel identity. See "Verify a Local Image Edit" in `references/revision-review.md`.
 
 Start with a fixed camera instruction and a separate subject brief. If the user wants only a prompt, deliver the two blocks and stop. If they want art, generate the sheet with the available image tool and review the result before modeling.
 

@@ -7,6 +7,10 @@ description: Design, reconstruct or inspect fictional mushroom and fungal creatu
 
 ## Read the Organism
 
+When a rounded rim looks angular, compare the outline between neighboring peaks at several heights and oblique angles. Smooth the local kink while preserving the selected tilt, uneven lobes and overlap order. Record the visible underside depth beneath each cap in the approved front, rear and low views. A change in placement can expose too many gills even when the isolated cap fits.
+
+For a straight-looking underside, trace a few primary gills from stem to rim. Compare the upward sweep, first fork position, daughter spacing and open gaps with the drawing. Check how much of each curve the rim hides. Inspect the gaps between neighboring roots in the same cameras before increasing strand count.
+
 Trace the load path from each distinct cap through its stalk to the ground. Use the chosen artwork to distinguish primary caps from buds, satellites, detached props and surface flecks. Record the intended count and handedness. Follow one cap around the turn by its attachment and neighbors, even where its rim disappears behind another. Keep a top view for overlap order and a low view for the undersides.
 
 At each cap, trace the apex, rim thickness, section through the stalk and the junction beneath. Match the illustrated underside. For forked gills, follow a primary ridge to its daughters in clay under grazing light. Check for folded triangles, detached strips, intersecting tips and gaps at the junction. Pores and teeth need their own depth checks. Avoid imposing gills on those designs.

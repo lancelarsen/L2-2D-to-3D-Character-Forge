@@ -28,6 +28,10 @@ Compare the closed fist through the hold with the flat palm during the push. Ins
 
 ## Examine the Region in Question
 
+When the face looks short or wide, compare crown to chin and cheek width against the same full-body reference first. Then register the pupils and measure the vertical intervals to nose base, mouth seam and chin, plus widths at temples, cheeks and jaw. Show the signed differences. Lengthening the chin alone can leave the nose and mouth too high. Preserve the eye line and recheck the neck and shoulders when the head goes back on.
+
+For an ear repair, distinguish the free rim from the attachment. Trace the upper join, groove behind the ear and lower root on both sides. If reusing an earlier ear, register only that part against the current skull. Check the blend in front, back and grazing views before accepting the donor shape.
+
 For curved paired anatomy, compare registered sections at adjacent levels. Measure the forward taper, depth of the widest point and curvature on each side. Use “Check Cross-Sectional Curvature” in the Forge guide `references/faces.md` and its `scripts/section_curvature.py` helper. Distinguish an inferred contour from a measured reference.
 
 Check local curvature separately along both bare head profiles, turns, crown and nape. Follow “Check Local Profile Curvature” in `references/faces.md`. Split traces at intentional breaks. Repeat after changing proportions or mesh density.
