@@ -5,6 +5,8 @@ description: Coordinate a multi-view 2D-to-3D character or creature build or rev
 
 # L2 2D to 3D Character Forge
 
+Before creating temporary files, [start a modeling job](references/model-temp.md#start-a-job). Use its folder for rendering, tools, viewer staging and backup retries. Keep source assets and deliverables in the owning project.
+
 ## Resume From the User's Last Decision
 
 Start with the requested character, variant, source study and last accepted export. A thread can contain several characters. Follow the latest correction for each feature. Keep the approved front while repairing the profile, for example. A selected outfit can supply new proportions only when the user chose it for that purpose. Treat a request to see progress as a request to show the current model and its open issues.
@@ -148,10 +150,10 @@ Verify the private destination before sending files and confirm the resulting co
 
 ### Clean Up After Backup
 
-1. Keep temporary downloads, staging copies and test restores in a dedicated folder. Track what this turn creates. Protect originals, working files, approved evidence, deliverables and anything another thread uses, even inside an ignored folder.
+1. [Record the disposable files](references/model-temp.md#record-the-disposable-files) and finished viewer worktrees before backup. Protect originals, working files, approved evidence, deliverables and anything another thread uses, even inside an ignored folder.
 2. Before cleanup, verify every required commit on GitHub, including any viewer release backup. Compare the source inventory and checksums with the files selected for backup. Verify any release archives and finish any required restore checks. If a backup is incomplete or unverified, keep the temporary files and report the gap.
 3. Recheck the exact resolved paths and contents against the recorded inventory immediately before removal. Skip changed or unexpected files and paths that cross links, junctions or other reparse points. Remove only unchanged disposable files from this turn and their empty folders. Never sweep a workspace or shared cache.
-4. Confirm removal. For large cleanups, measure free space before and after. Report the measured change and any paths left behind with the reason.
+4. [Run cleanup after verification](references/model-temp.md#clean-up-after-verification), including in the success path of a deferred backup. Confirm removal. For large cleanups, measure free space before and after. Report the measured change and any paths left behind with the reason.
 
 ## Check the Viewer Destination
 

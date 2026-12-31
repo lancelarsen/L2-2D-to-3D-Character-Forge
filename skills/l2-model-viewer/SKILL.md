@@ -5,6 +5,8 @@ description: Build or update a local 2D and 3D model viewer, camera and motion c
 
 # Model Viewer
 
+Start each release with the Character Forge procedure in `references/model-temp.md`. Use one job folder for temporary viewer worktrees, browser tests and Sites packaging. Include the archive and finished worktree in the reviewed cleanup after all required backups pass, even when a retry finishes the backup later.
+
 For every outfit, automatically run Character Forge’s `references/garment-clearance.md` procedure on the saved mesh and viewer copy. Check the entire garment against its moving supports at rest, at every key and halfway between keys. Include binding, embroidery, fasteners and openings. Block release on buried samples, missing clips, broken seams or visible gaps.
 
 

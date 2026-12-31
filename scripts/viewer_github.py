@@ -4,10 +4,10 @@ import os
 from pathlib import Path
 import re
 import subprocess
-import tempfile
 import uuid
 
 from fit import require
+import model_temp
 
 
 def command(site, *args):
@@ -84,7 +84,7 @@ def prepare_checkout(settings):
     manifest = json.loads(command(root, "git", "show", commit + ":.openai/hosting.json"))
     require(settings.get("project_id") and manifest["project_id"] == settings["project_id"],
             "Wrong committed Site identity")
-    site = Path(tempfile.gettempdir()).resolve() / ("l2-viewer-" + uuid.uuid4().hex)
+    site = model_temp.staging_parent() / ("l2-viewer-" + uuid.uuid4().hex)
     require(not site.is_relative_to(root), "Use a temporary directory outside the viewer")
     try:
         command(root, "git", "worktree", "add", "--detach", str(site), commit)

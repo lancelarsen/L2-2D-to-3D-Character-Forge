@@ -11,6 +11,7 @@ from unittest.mock import patch
 
 import fit
 import gallery
+import model_temp
 import viewer_github
 
 
@@ -27,6 +28,8 @@ class ViewerWorktreeTests(unittest.TestCase):
         stack = ExitStack()
         self.addCleanup(stack.close)
         stack.enter_context(patch.object(tempfile, "gettempdir", return_value=str(self.root)))
+        stack.enter_context(patch.object(model_temp, "PREFERENCES", self.root / "temp.json"))
+        stack.enter_context(patch.object(model_temp.os, "environ", {**model_temp.os.environ, model_temp.WORK: ""}))
         stack.enter_context(patch.object(gallery, "PREFERENCES", self.root / "sites.json"))
         self.project = self.root / "character"
         self.owner = self.root / "viewer"
@@ -52,6 +55,37 @@ class ViewerWorktreeTests(unittest.TestCase):
         with patch.object(sys, "argv", args), redirect_stdout(output):
             gallery.main()
         return Path(output.getvalue().strip())
+
+    def test_preferred_root_and_job_cleanup(self):
+        scratch = self.root / "model temp"
+        scratch.mkdir()
+        fit.save(model_temp.PREFERENCES, {"root": str(scratch)})
+        independent = self.prepare()
+        self.assertEqual(independent.parent, scratch)
+        job = model_temp.start()
+        with patch.object(model_temp.os, "environ", model_temp.environment(job)):
+            stage = self.prepare()
+        self.assertEqual(stage.parent, job)
+        bundle = job / "site.tar"
+        bundle.write_bytes(b"release")
+        args = job, [bundle], [stage]
+        stamp = model_temp.fingerprint(model_temp.inventory(*args))
+        ignored = stage / "build"
+        ignored.mkdir()
+        with self.assertRaises(ValueError):
+            model_temp.cleanup(*args, stamp)
+        ignored.rmdir()
+        index = stage / "dist/index.html"
+        index.write_text("Changed")
+        with self.assertRaises(ValueError):
+            model_temp.cleanup(*args, stamp)
+        self.assertTrue(bundle.exists())
+        git(stage, "restore", "--", "dist/index.html")
+        model_temp.cleanup(*args, stamp)
+        self.assertFalse(job.exists())
+        self.assertNotIn(stage.name, git(self.owner, "worktree", "list"))
+        self.assertTrue(independent.exists())
+        self.assertTrue(self.owner.exists())
 
     def test_two_releases_share_objects_and_isolate_files_and_indexes(self):
         original = self.owner / "dist/index.html"
