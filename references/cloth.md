@@ -1,5 +1,11 @@
 # Cloth in Motion
 
+## Use Zero Stiffness for Fabric
+
+Follow the [zero stiffness default](../skills/l2-cloth-physics/SKILL.md#start-every-fabric-with-zero-stiffness) for every fabric layer. Record zero bend and zero shape recovery for the solver, guide lattice, lining and trim. Inspect effective forces as well as slider values. A hidden tether to the fitted mesh can hold a panel rigid even at zero bend. Preserve length with constraints and let weight load the seams. Use mass, drag and contact to distinguish cloth types.
+
+Check at the seam, a quarter of the way down, the middle and the tips. In calm air, displace a loose fold and release it, then accelerate and stop its support. Compare the exported trajectories of neighboring strips and their trim. Investigate rigid movement, a motionless upper region or a spring back to the pattern. Distinguish a fully settled garment from an idle loop driven by continued support motion.
+
 A robe can look right in the front view and still pass through a boot on the next step. Keep the original cast. Work on a separate rig and save the same front, profile, rear, low and three-quarter views before changing the fit.
 
 ## Fit Sleeves and Pants Independently
@@ -60,7 +66,7 @@ For a tailed character, [cut and stitch the opening](tails.md#cut-and-stitch-eac
 
 Inventory **every textile** in the dressed model, including any tabs, side panels, sleeves, hanging ribbons, wraps, lining, sashes and narrow decorative strips. Give each independently moving piece a name. Record material weight, fastening, free area, collision neighbors, trim, movement test and fallback. Keep the inventory with the model so an omitted panel is visible at review.
 
-Classify each region by how it is worn. Fitted cloth follows the body and creases at flexion. Gathered cloth compresses near its fastening. Loose cloth bends, lags and settles under gravity. A stiff backing or sewn reinforcement needs a visible reason in the design. Keep rigid hardware separate. A garment can include several of these regions.
+Classify each region by how it is worn. Fitted cloth follows the body and creases at flexion. Gathered cloth compresses near its fastening. Loose cloth bends, lags and settles under gravity. Treat sewn reinforcement as an attached layer, with the same zero stiffness default. Keep rigid hardware separate. A garment can include several of these regions.
 
 Trace each garment from its fastenings to its free edges. Mark the lining, braid, cuffs, loose ornaments and the cloth underneath. Keep the same material coordinates through every pose. A raised embroidered badge needs to follow the fold under it.
 
@@ -86,7 +92,7 @@ Use this procedure only when the user or an approved design requires a long fron
 ## Make the Layers Move Together
 
 1. Fit the body and the grip first. Measure the real sole, knee and elbow paths on the saved rig. Include a bent knee, the trailing heel, a deep landing and a twisted torso. Keep the body and carried objects as collision shapes.
-2. Fit a coarse simulation mesh or joint lattice to each cut. Preserve the original folds as local offsets. Simulate gravity, inertia, bending and drag at fixed time steps. Anchor only the sewn or pinned areas. Let broad folds travel toward the hem and give the loose corners a faster response. Keep enough stiffness along the weave to prevent stretching.
+2. Fit a coarse simulation mesh or joint lattice to each cut. Use the fitted folds as initial conditions. Simulate gravity, inertia and drag at fixed time steps. Anchor only the sewn or pinned areas. Let broad folds travel toward the hem and give the loose corners a faster response. Constrain stretch along the weave without fixing the angles between adjacent faces.
 3. Solve from the body out. Give the next layer the thickness of the previous one plus room for the raised trim. Check both legs separately. Share contact motion across neighboring folds so a knee cannot punch a hole between two samples. Check the outside after smoothing and skinning.
 4. Start with zero wind. Let each loose piece settle under its own attachment when the body stops. Sweep the supported wind range and check a value between samples. Keep the same world direction when the camera turns.
 5. Warm up looped motion until it repeats. Compare position and velocity where the last sample meets the first. For a standing jump, keep both feet planted during the crouch. [Check the cape and its trim](jump-checks.md#let-hair-beard-and-cape-settle) as the hem lags on takeoff, rises on descent and settles after the feet land. Use the same clock for the body, cloth and ground.
@@ -107,7 +113,7 @@ Export the actual deformed surface after playback, including baking, skinning, c
 python scripts/deformation.py cloth walk.json --expect front sleeveL sleeveR --min-degrees BEND --hem-degrees HEM
 ```
 
-Use the panel names from the inventory. Replace `BEND` and `HEM` with positive angular limits in degrees. Set them before revision using a rigid control, measured capture noise and an accepted moving sample with the same cut. Group pieces with similar stiffness and test other materials separately. Keep the same sample paths, excitation and limits for retests. If a threshold has no approved control, report it as diagnostic.
+Use the panel names from the inventory. Replace `BEND` and `HEM` with positive angular limits in degrees. Set them before revision using a rigid control, measured capture noise and an accepted moving sample with the same cut. These angles measure visible changes in shape. They are independent of the zero stiffness setting. Group pieces with similar cut and weight and test other materials separately. Keep the same sample paths, excitation and limits for retests. If a threshold has no approved control, report it as diagnostic.
 
 The checker compares each material line to frame zero using unit edge directions after removing the best rigid rotation. It measures the RMS angular change in that line. The report gives the strongest lengthwise column and the free hem separately, with the 95th percentile over frames and the peak frame. Both must clear their limits. Translation, rotation and uniform scaling alone cannot pass. A bending strip with a frozen border fails the hem check. Test a known free fold as a positive control.
 

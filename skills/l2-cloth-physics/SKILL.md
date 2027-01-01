@@ -5,6 +5,14 @@ description: Fit and simulate sleeves, pants, capes, robes, belts, sashes or lay
 
 # Cloth Physics
 
+## Start Every Fabric With Zero Stiffness
+
+Default to **zero fabric stiffness** for every garment, including heavy cloth, sheer layers, lining, trim and embroidery. Set bending, crease recovery, rest-pose springs and shape matching to zero throughout the free fabric. Check inherited presets, guide chains and the exported motion for hidden restoring forces. Only use a stiffer fabric when the user explicitly requests it.
+
+Keep seams attached and preserve fabric length with distance constraints. Let gravity, mass, inertia, drag, contact and friction distinguish the materials. Keep buckles, armor and other rigid parts separate. Hair uses its own curl settings.
+
+Test with the wind off. Release an offset fold, move the support and stop it. Watch the whole drop from seam to tip. Check for a frozen upper section, a rigid border or a snap back to the original cut. Free layers should lag independently and settle. When a floating character needs continuous drift, drive it from the hover or another declared force. Record the actual settings and verify motion on the exported vertices.
+
 For every outfit, automatically run Character Forge’s `references/garment-clearance.md` procedure on the saved mesh and viewer copy. Check the entire garment against its moving supports at rest, at every key and halfway between keys. Include binding, embroidery, fasteners and openings. Block release on buried samples, missing clips, broken seams or visible gaps.
 
 
@@ -40,13 +48,13 @@ For a required long front, constrain the sewn edge and let the cloth fold locall
 
 ## Drape and Movement
 
-If a cape stays tucked inward, isolate the bare panel in still air. Display the pin weights, rest shape, collision surface and free edge. Release unintended restraints before adjusting mass or bend resistance. Compare the inner gap, lower flare and recovery after a step. Restore lining, embroidery and rigid fasteners one at a time to find what locks the fold.
+If a cape stays tucked inward, isolate the bare panel in still air. Display the pin weights, rest shape, collision surface and free edge. Release unintended restraints before adjusting mass or drag. Compare the inner gap, lower flare and recovery after a step. Restore lining, embroidery and rigid fasteners one at a time to find what locks the fold.
 
 For layered or torn robes, trace each outer tip back past the next layer to the collar and underarm. Inspect from behind and below for crossings higher than the visible tear. Vary split depth and spacing from the approved art. Test the cloth with translucent effects hidden, then check the combined edges in motion. Identify a static drape as such.
 
 Start a shoulder cape with the actual clasps and a center attachment if supported by its design. Leave the rest free. Fit a robe close through the waist and thighs with local clearance around the moving leg. Avoid an inflated circular collision volume. Keep belt ends clear of the raised knee. Check each side panel against the trailing heel and adjacent plates.
 
-Use a coarse simulation mesh, joint lattice or baked tracks according to the target device. Keep stretching low. Gradually relax bending resistance near the hem for a soft trailing edge. Bind lining, embroidery and trim to the local folds. Keep rigid fasteners seated. Check the visible surface after interpolation, including the reverse side.
+Use a coarse simulation mesh, joint lattice or baked tracks according to the target device. Keep stretching low. Keep bending resistance at zero from the first free row through the hem. Bind lining, embroidery and trim to the local folds. Keep rigid fasteners seated. Check the visible surface after interpolation, including the reverse side.
 
 ## Check Gaps and Clipping at Rest and in Motion
 
