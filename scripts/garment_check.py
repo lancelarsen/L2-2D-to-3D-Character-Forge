@@ -4,6 +4,7 @@ import json
 import math
 from pathlib import Path
 import numpy as np
+import garment_support
 
 
 def measure(surface, body, garment, triangles, *, dense=True):
@@ -47,7 +48,11 @@ def profile(study):
                 or len(layers["absent"].strip()) < 12):
             raise ValueError("Explain why the character has no garment surfaces")
         return layers
-    for name, clips in layers.items():
+    for name, definition in layers.items():
+        if not isinstance(definition,dict):
+            raise ValueError("Expected garment clip counts and fit zones")
+        clips=definition.copy()
+        garment_support.policy(clips.pop("fit",None))
         if (not name.strip() or not isinstance(clips, dict) or clips.get("rest") != 1
                 or any(not key.strip() or type(n) is not int or n < 1 for key,n in clips.items())):
             raise ValueError("Declare rest and the full sample count for each clip per garment")
@@ -64,7 +69,17 @@ def inspect(directory, capture, inventory, audit=None):
     asset = (capture.get("draft") or {}).get("script_sha") or capture.get("asset_sha")
     if not asset or data.get("asset_sha") != asset or set(data["layers"]) != set(inventory):
         raise ValueError("Stale asset or incomplete garment evidence")
-    for layer,clips in inventory.items():
+    for layer,definition in inventory.items():
+        clips=definition.copy()
+        # Old signed rigs can still be reopened. All new fits and reviews
+        # go through profile(), which mandates a physical support inventory.
+        if "fit" in clips:
+            zones=clips.pop("fit")
+            evidence=data.get("support_zones",{}).get(layer)
+            garment_support.inspect(zones,clips,evidence)
+            if audit is not None:
+                audit.cases["support/"+layer]=dict(require_pass=True,evidence=evidence,
+                    inspect="Inspect the largest stand-off from both profiles and below. Check the pinned-to-free transition.")
         report = data["layers"][layer]
         if set(clips) != set(report):
             raise ValueError(f"{layer}: missing or unexpected poses")

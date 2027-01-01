@@ -13,7 +13,11 @@ Keep seams attached and preserve fabric length with distance constraints. Let gr
 
 Test with the wind off. Release an offset fold, move the support and stop it. Watch the whole drop from seam to tip. Check for a frozen upper section, a rigid border or a snap back to the original cut. Free layers should lag independently and settle. When a floating character needs continuous drift, drive it from the hover or another declared force. Record the actual settings and verify motion on the exported vertices.
 
-For every outfit, automatically run Character Forge’s `references/garment-clearance.md` procedure on the saved mesh and viewer copy. Check the entire garment against its moving supports at rest, at every key and halfway between keys. Include binding, embroidery, fasteners and openings. Block release on buried samples, missing clips, broken seams or visible gaps.
+## Catch Floating Cloth Automatically
+
+Run Character Forge’s `references/garment-clearance.md` procedure on the saved mesh and decoded viewer copy. Measure clipping and excessive separation independently. For each layer declare its fitted zones, actual underlying surfaces, P95 and peak gap limits in millimeters, and where any free portion begins. Check both sides, both edges, the field between them, binding, fringe and embroidery. Use the same material points at rest, every key, every midpoint and motion extremes. Block release on missing coverage, buried samples, broken seams, excessive gaps or visible lift.
+
+When a sash or facing sticks out, isolate it with the layer it should touch. Inspect the side and reverse oblique at rest. Check the pattern offset, stitch placement and skin weights before changing stiffness. A zero-stiffness strip can still float if its upper guides hold it away from its carrier. Fit it over the actual folds, transfer the carrier’s motion at stitched points, and blend back to independent guides below the last stitch. Carry binding and loose thread roots with their edge. Recheck the exact failing camera and confirm the free ends still move relative to each other with the wind off.
 
 
 For every 3D hairstyle, beard and mane, follow [Character Hair](../l2-character-hair/SKILL.md#hair-physics). Apply gravity, inertia, wind and collision constraints to the locks. Check scalp and ear contact before clothing. Replay Walk, Run and Jump with moving supports and verify natural settling in calm air.
