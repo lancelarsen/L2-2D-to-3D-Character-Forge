@@ -1,5 +1,7 @@
 # Cast With the Free Hand
 
+For the released projectile, trail and hit response, follow [Animated Effects From Release to Impact](animated-effects.md). Keep the approved drawing and casting gesture intact during an effects pass.
+
 Watch the cast once with effects off. For a drawn spell, the hand alone should show which symbol the player draws, when the fist opens and where the palm pushes. Turn effects back on at the same times. The visible stroke should end at the knuckles, the completed outline should flare, and the spell should form inside it before release.
 
 ## Decide Which Hand Can Cast

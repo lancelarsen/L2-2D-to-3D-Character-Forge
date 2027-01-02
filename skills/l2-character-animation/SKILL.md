@@ -1,6 +1,6 @@
 ---
 name: l2-character-animation
-description: Create, retime or repair character motion, including Walk, Run, Limp, Jump, standard and charged spellcasting, free-hand gestures, held prop grips, foot planting and gait transitions.
+description: Create, retime or repair character motion and animated visual effects. Use for Walk, Run, Limp, Jump, foot planting, gait transitions, held prop grips, free-hand gestures, standard and charged spells, projectile trails, fire, sparks and impact bursts.
 ---
 
 # Character Animation
@@ -31,6 +31,12 @@ For Limp, specify the affected side and severity. Shorten its loaded phase and a
 Test both empty and equipped gestures through their transitions. Check thumb opposition, finger bends, soft pad contact and wrist continuity without glow. Keep an intentional grip steady. Validate the rig’s articulation with a separate flex exercise.
 
 Review every loose panel through alternating knee lifts and a stop in still air. Check both sleeves, hems and trim for local bending and a free edge that changes shape. Watch each layer settle under gravity. Fitted cloth can crease with the joint.
+
+## Animate Projectile and Impact Effects
+
+For character VFX, read `references/animated-effects.md` in Character Forge using the location under Shared Tools. For an effects-only pass, keep the approved rig and timing fixed. Compare the same frames with effects off and on.
+
+Follow the emitter from its socket into world space at release. Base the trail on the path already traveled. Start the burst once at confirmed contact and let its layers age independently. Check the hit, a miss, a repeat and a reset at game speed from the side and the player's view. Separate what the exported asset plays from what needs a runtime shader or controller.
 
 ## Cast With the Free Hand
 
