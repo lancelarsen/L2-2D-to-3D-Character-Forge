@@ -7,6 +7,7 @@ import math
 from pathlib import Path
 
 import numpy as np
+import painted_symmetry
 import profile_curvature
 from PIL import Image, ImageDraw
 from reference_masks import LIMITS, TAIL_ANGLES, TAIL_PAIRS, evaluate
@@ -407,6 +408,13 @@ def measure(plan, baseline, candidate):
                         images.append(a)
                     else:
                         clay.append(a)
+        if key == "front" and kind == "face" and "painted_symmetry" in config:
+            filename = stem + "-raw.png"
+            alignment = painted_symmetry.compare(
+                config["painted_symmetry"], baseline / filename, candidate / filename, size
+            )
+            result["painted_symmetry"] = alignment
+            result["flags"].extend("front paint: " + flag for flag in alignment["flags"])
         if key not in views:
             continue
         view = views[key]

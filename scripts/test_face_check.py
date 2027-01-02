@@ -66,6 +66,23 @@ class FaceTest(unittest.TestCase):
         save(self.plan, self.config)
         return measure(self.plan, self.before, self.after)
 
+    def test_painted_shift_without_mesh_drift(self):
+        self.config["painted_symmetry"] = dict(axis_px=6, search_px=2, bands={"tip": [2, 8, 0, 3, .5, 2]})
+        raw = Image.new("RGB", self.im.size, (32, 32, 32))
+        for x in (5, 6):
+            raw.putpixel((x, 4), (240, 160, 100))
+        raw.save(self.before / "front-raw.png")
+        raw.save(self.after / "front-raw.png")
+        matched = self.report()
+        self.assertFalse(matched["flags"])
+        shifted = Image.new("RGB", raw.size, (32, 32, 32))
+        shifted.paste(raw, (1, 0))
+        shifted.save(self.after / "front-raw.png")
+        bad = self.report()
+        self.assertIn("front paint: tip: off center", bad["flags"])
+        self.assertNotEqual(matched["review_id"], bad["review_id"])
+        self.assertEqual(bad["painted_symmetry"]["candidate"]["features"]["tip"]["offset_px"], 1)
+
     def test_local_turn_fails_even_when_mean_passes(self):
         spec = self.view["profiles"]["right"]
         spec["arc"] = dict(radius=2, trend="rising", max_dent=.1, max_turn=10, max_retreat=.1)

@@ -134,6 +134,32 @@ python scripts/section_curvature.py skin.npz --levels 10 15 20 --stations -8 -4 
 
 These coordinates illustrate the command. Record the actual levels and stations with the asset. For each side, `peak_depth` spans the first and last maximum, and `front_fraction` uses the last station. Interior `curvature` samples use signed inverse circumradius in inverse length units, positive for an outward bulge. Keep station spacing fixed since small intervals can resolve mesh noise. Supply `--peak-window MIN MAX`, `--front-limit FRACTION`, `--curvature-floor MIN` or `--symmetry-limit DISTANCE` only when justified. The last limit checks paired widths at every station. The command exits 1 for flagged measurements and 2 for invalid input. Without thresholds it is a diagnostic. Save the JSON, reference assumptions, profiles and residuals with the exact mesh revision.
 
+## Check Painted Feature Symmetry
+
+For every bilateral face, use an untilted orthographic front capture with a neutral gaze. Project the local mesh plane into the image. Keep that axis fixed for both revisions. A bright stroke can shift while the sculpt stays centered. Compare clay, unlit base color multiplied by vertex tint, and the normal viewer. Check both three-quarter turns and profiles. Exclude intentional gaze, unilateral scars and other documented design exceptions from mirror scoring. Record their reference and inspect them for drift.
+
+Include a `painted_symmetry` section in the face plan. Supply `<front stem>-raw.png` beside each registered front render. The face checker includes the unlit captures in the review ID and flags candidate failures. Older plans without this section do not test painted alignment. For a focused check, save just the inner object in a JSON file and run `python -B scripts/painted_symmetry.py bands.json before-raw.png after-raw.png`.
+
+```json
+{
+  "painted_symmetry": {
+    "axis_px": 400,
+    "search_px": 14,
+    "bands": {
+      "bridge": [260, 320, 0, 18, 1, 6],
+      "pupils": [240, 261, 70, 116, 1, 12],
+      "lip bow": [380, 397, 0, 30, 1, 8]
+    }
+  }
+}
+```
+
+Each band gives top row, exclusive bottom row, inner and exclusive outer distances from the axis, maximum absolute offset in pixels, and maximum mean absolute channel difference at the fixed axis on a 0–255 scale. Coordinates start at the left image edge. Use a pixel edge or pixel center. Set limits from the approved design and capture resolution before testing. Keep the search window inside visible skin or the intended feature. The example coordinates apply only to the example framing.
+
+Measure brows, iris centers and eye lights, bridge, nose tip, nostrils, philtrum, lip bow, lower lip, corners and paired markings separately where present. Use multiple bands for long or curved features. The lowest mirror error estimates local displacement in half-pixel steps. Positive values point toward image right. Inspect the residual at the original axis too. Flat, ambiguous, clipped or edge-of-search results need investigation. A centered score cannot establish likeness or prove a detail survived. Check feature contrast, landmark placement and reference identity before accepting a change.
+
+If only paint drifts, correct the responsible material layer in local surface coordinates. Preserve approved expression, pores, line weight, geometry, attachments and skin weights. Rerun the same bands after export and review protected areas at native resolution.
+
 ## Check for Defects Hidden by Averages
 
 - Pick a small, evenly colored control patch near each complicated blend. Keep it clear of deliberate marks and silhouette edges. Inspect its worst pixel in the exported paint and set a local `max_peak` from the drawing and nearby valid skin, fur or plating. A single dark speck can disappear in the mean. If it vanishes in clay, inspect vertex colors, UV seams and any mask that excluded painted details. Where a filter has no valid color samples, fill from nearby valid material before blending.

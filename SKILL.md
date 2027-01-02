@@ -49,6 +49,8 @@ Require a separate [local curvature review](references/faces.md#check-local-prof
 
 For a full character reconstruction or broad refit, follow the Forge guide in `references/static-passes.md`. Keep baseline 000 and at least ten distinct, individually critiqued base revisions. Keep the approved underlayer. Defer outfits, props, rigging and motion until the base passes. After 010 run `scripts/static_reviews.py` against the review history and continue repairs until every required percentage and visual check passes. Verify the specialist reports on the same export. Missing evidence blocks approval. Show the base beside the art first. Label incomplete work as a diagnostic. Preserve narrower requests.
 
+For every bilateral face, [check painted feature symmetry](references/faces.md#check-painted-feature-symmetry) on the reopened export, including after local color corrections. Measure unlit paint against the mesh center even if geometry and silhouette checks pass.
+
 ## Inspect Skin Automatically
 
 Trace skin color continuously across connected regions, especially the scalp, nape and both shoulders. Verify the slopes on each side of every join even when the colors agree at the seam.

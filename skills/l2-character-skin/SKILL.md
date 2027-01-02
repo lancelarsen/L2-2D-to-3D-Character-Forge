@@ -13,6 +13,10 @@ Inspect skin under shadow-free, even light. Track the same patch through a full 
 
 Follow the unlit color from the scalp down the neck into each shoulder, or across equivalent joins on other creatures. Check the center and both sides, including the ends of markings. Review the automatic `transition` peaks against the art and clay. Matching edge vertices can still hide a band on either side. Preserve anatomical variation and intentional pigment when blending. Recheck the same paths on the exported rig at rest and in motion.
 
+## Check Facial Paint Against the Mesh
+
+After pigment edits, run the painted feature symmetry check in Forge’s `references/faces.md` on the unlit front export. Inspect the texture and vertex tints separately when a highlight, pupil, lip seam or paired marking drifts. Protect intentional differences and recheck the adjacent skin, expression and markings after corrections.
+
 ## Check Every Export
 
 Run automatically when building or revising a character with skin, even when hair or an outfit covers it. Compare the approved base, the saved asset and the actual viewer copy. For a focused repair, keep the same cameras and protect every approved feature. For a report only, preserve the live model.
