@@ -4,10 +4,19 @@ Run this check automatically after fitting clothes or changing anatomy, animatio
 
 ## Inventory and Coverage
 
-Declare `garments` in the study. Each layer needs clip counts and a `fit` inventory. Include every key, midpoint, transition and extreme. For runtime controls include both sides, maximum reach, minimum and maximum stride, wind, jump apex, takeoff and landing. A static layer needs one rest frame. If a character has no clothing use `{"garments":{"absent":"The bare study has no clothing or equipment."}}`.
+Declare `garments` in the study. Each layer needs clip counts, a `fit` inventory and a [seam inventory](#verify-moving-seams). Include every key, midpoint, transition and extreme. For runtime controls include both sides, maximum reach, minimum and maximum stride, wind, jump apex, takeoff and landing. A static layer needs one rest frame. If a character has no clothing use `{"garments":{"absent":"The bare study has no clothing or equipment."}}`.
 
 ```json
-{"garments":{"left facing":{"rest":1,"Walk":197,"fit":{"inner seam":{"carrier":"left front pleat","p95_mm":6,"peak_mm":8},"free":"The unstitched tail starts below the waist."}}}}
+{"garments":{"left facing":{
+  "rest":1, "Walk":6,
+  "fit":{"inner edge":{"carrier":"left front pleat","p95_mm":6,"peak_mm":8},
+         "free":"The unstitched tail starts below the waist."},
+  "seams":{
+    "joins":{"upper edge":{"a":{"mesh":"facing","ids":[4,5,6]},
+                           "b":{"mesh":"pleat","ids":[19,18,17]},"limit_mm":0.02}},
+    "clips":{"Walk":{"keys":[0,0.4,1],"extra":[0.9],"loop":true,"motion":"sampled"}}
+  }
+}}}
 ```
 
 Identify the surfaces under each layer. Include skin behind straps, trim and thread, the tail opening, moving arms and thighs. Test against other clothing in physical layer order. Keep the inward-facing underside of thick fabric in the test. If export merges parts, preserve their face ranges or test the complete combined piece and inspect each region individually.
@@ -45,10 +54,50 @@ for clip, frames in poses.items():
         garment_support.sample(1000 * surface.contact(carrier, cloth[indices])[0])
         for carrier, cloth in frames
     ]
-report.setdefault("support_zones", {}).setdefault("left facing", {})["inner seam"] = zone
+report.setdefault("support_zones", {}).setdefault("left facing", {})["inner edge"] = zone
 ```
 
 The fit and review steps require a zone plan. Review and gallery verification check each declared zone through `garment_check.inspect`. Custom pipelines call `garment_support.inspect(fit, clip_counts, zones)` directly and bind the report to the two export hashes. Save the fixed index list and time per sample. Inspect the smallest separation and the largest gap separately from both profiles and below. A single lifted corner can fail the peak limit while the median and P95 look fine.
+
+## Verify Moving Seams
+
+Map both sides of every join on the export. Distinguish sewn boundaries, overlapping fabric supported by another layer, decorative thread roots and intentionally free cuts. Check support gaps, body clearance and seam closure separately. A nearest point can jump to a different fold while the original stitch slides. Zero bending stiffness cannot join two detached boundaries.
+
+1. **Find the opening.** Save the failing camera, clip, time and side. Hide mist and lining, isolate the two panels and look underneath from both rear angles. Check clay and the finished materials. A bright highlight, transparent fabric and exposed skin need different fixes.
+2. **Correct the pattern.** If the slit exists at rest, check the cut and anchor placement. Weld compatible boundaries. Where material is missing, add a shaped insert. Advance one edge at a time along the two boundaries to bridge different vertex counts. Include every turn and the ends of the opening. Check both sides of the insert separately. Preserve grain, thickness, shading and the approved pieces around it.
+3. **Match motion at the stitches.** Use shared simulation points or identical material constraints. For duplicate vertices copy the actual bind position, influences, normalized weights, morphs and cloth tracks. Check the decoded values after packing and optimization. Interpolate lining, embroidery and thread roots from their parent material points. Release the free fabric below the final stitch. Check independent movement in still air.
+4. **Check for damage.** Reject collapsed or flipped faces and crossings with nearby panels, trim, lining, the body or the insert itself. Inspect the swept neighborhood. Exclude only the intended shared contacts from collision failures. For linear vertex motion, the three quadratic Bézier controls of each triangle’s projected signed area give a conservative lower bound. Subdivide uncertain intervals. A closed seam can still fold through a neighboring panel.
+5. **Replay the failed case.** Keep the old failure and a repaired control. Compare both arms or legs from the original view, below and behind. Replay at full speed and frame by frame, with effects off and on. Record the worst pair, time, gap, views and free edge travel. Compare protected parts and tracks with the approved asset.
+
+### Measure Each Join
+
+Give every new layer a `seams` inventory. List each join once, on the layer that owns it. Use `{"absent":"Single uncut panel with no sewn edges."}` only when applicable. For inserts, list both joins on each side. Pair vertices in the same material order. Each consecutive pair must be a real boundary edge with exactly one opposing edge. A weld uses the same mesh and IDs on both sides and must have two opposite incident faces per edge. Repeat the first point at the end of a closed perimeter. Use separate submesh names for split boundaries. For a nonmatching stitch layout, split the paired edges at the union of the material breakpoints in the measuring adapter. Derive the added positions from the original edge endpoints at each pose.
+
+Set `limit_mm` from the scale and export precision before fitting. Use the smallest justified tolerance for coincident stitches. Keep intentional offsets in the fitted zone checks. Check the same physical points even when the seam runs parallel to another fold. The checker measures the full 3D displacement, including slip along the surface. One loose stitch fails the join.
+
+Supply the union of all driving keys in seconds. Include both ends of a loop in a common frame with root travel removed. Add extremes, reversals, release and settling times to `extra`. Include blends and returns to calm without a reset as separate sequences. For a static layer use `"clips": {}` and supply rest. Use these times for all checks on that layer.
+
+```python
+import garment_seams
+
+plan = layer["seams"]
+poses = {"rest": [(0, rest_vertices)]}
+for clip, spec in plan["clips"].items():
+    poses[clip] = [(t, final_vertices(clip, t)) for t in garment_seams.times(spec)]
+# Mesh names map to triangle arrays in faces and final XYZ arrays in each pose.
+evidence = garment_seams.measure(plan, faces, poses, mm_per_unit=1000)
+counts = {name: len(frames) for name, frames in poses.items()}
+garment_seams.inspect(plan, counts, evidence)
+report.setdefault("seams", {})["left facing"] = evidence
+```
+
+Use 1000 for metres and 1 for millimetres. For large clips stream the frames and use the counts from the inventory. The review and gallery checks verify the asset, pairing, schedule, limits, per-pose peak and loop closure. Supply separate evidence for each distinct delivered mesh. A decoded viewer copy may reuse a measurement only after verifying identical geometry, motion and playback.
+
+### Distinguish Continuous and Sampled Coverage
+
+Use `linear` only after verifying that the **final vertex positions** are affine between the declared keys. A linear animation sampler driving joint rotations is insufficient. On a straight edge, displacement between corresponding points interpolates the endpoint displacement vectors. Their maximum length bounds the entire edge. The same argument applies across a linear time interval. Check the keys and verify the interpolated poses against the export. The midpoint check can disprove an incorrect linear assumption. It cannot prove the interpolation rule.
+
+Use `sampled` for rotations, nonlinear skinning, procedural motion and live cloth. Replay every output frame and add probes around fast movement and near misses. Report sampled coverage unless a swept bound establishes the intervening motion too. Where a conservative relative speed bound is available, add half the interval duration times that bound to the larger endpoint gap. Subdivide any interval whose bound exceeds the tolerance. Preserve the bound and its derivation with the inspection. Never certify unseen motion from a clean rest frame or average gap.
 
 ## Repair and Repeat
 

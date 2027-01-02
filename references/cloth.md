@@ -34,6 +34,8 @@ Fitted cloth should compress at the bend and relax on extension. Check the actua
 
 ## Measure Cloth Gaps and Clipping
 
+Run the [moving seam check](garment-clearance.md#verify-moving-seams) on the same export. A sleeve can clear the body and sit close to the shoulder while a slit still opens behind it. Pair the material edges and check the entire join through motion.
+
 A cloak can clear the arm everywhere and still hover above the sleeve. On the wizard, the median gap along the inside shoulder edge was 74.8 mm. After the cloth settled around the sleeve, the same 150 points per side measured 10.01 mm at rest. Those figures describe one cut at one scale.
 
 Before fitting, mark the attachment lines, supported areas, designed openings and free panels on each side. Name the actual support under each area. A cloak may rest on a sleeve, raised trim or a strap. Measure over the dressed surface. Set the minimum clearance and the allowed spread of gaps in millimetres from the approved drawing, material thickness, ease and measurement precision. Give the clasp, shoulder edge and elbow separate limits when they need different room.

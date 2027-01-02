@@ -1,6 +1,6 @@
 ---
 name: l2-cloth-physics
-description: Fit and simulate sleeves, pants, capes, robes, belts, sashes or layered garments. Check for floating cloth, gaps and clipping at rest and in motion.
+description: Fit and simulate sleeves, pants, capes, robes, belts, sashes or layered garments. Repair gaps, floating layers and clipping. Verify that sewn edges stay closed through motion and wind.
 ---
 
 # Cloth Physics
@@ -19,6 +19,15 @@ Run Character Forge’s `references/garment-clearance.md` procedure on the saved
 
 When a sash or facing sticks out, isolate it with the layer it should touch. Inspect the side and reverse oblique at rest. Check the pattern offset, stitch placement and skin weights before changing stiffness. A zero-stiffness strip can still float if its upper guides hold it away from its carrier. Fit it over the actual folds, transfer the carrier’s motion at stitched points, and blend back to independent guides below the last stitch. Carry binding and loose thread roots with their edge. Recheck the exact failing camera and confirm the free ends still move relative to each other with the wind off.
 
+## Keep Sewn Edges Closed Through Motion
+
+Trace every sewn edge on both sides of the saved garment. Mark where each seam ends and the fabric hangs free. A close support surface can hide an open seam. Run the paired edge check in Character Forge’s `references/garment-clearance.md` with `scripts/garment_seams.py` alongside the support and collision checks. Include every layer in the seam inventory, even when it has no sewn edges.
+
+Check the cut at rest under the shoulder and from behind. If cloth is missing, match the actual open boundaries. Weld matching edges or sew in a shaped insert that follows every edge on both panels. Transfer the exact local motion at each stitch, including lining and trim roots. Keep the approved neighboring pieces and free lengths independent. Leave bending stiffness at zero.
+
+Track the same material pairs at rest, every key, midpoint, extreme, transition and loop wrap in each delivered clip. Include calm air, wind reversals and settling. Reject a single open or sliding stitch. For nonlinear playback refine between samples and state the coverage. Replay both sides in the original failing view, low rear views and clay, with effects hidden and restored. Keep the failed case as a regression test.
+
+## Fit the Garment to the Character
 
 For every 3D hairstyle, beard and mane, follow [Character Hair](../l2-character-hair/SKILL.md#hair-physics). Apply gravity, inertia, wind and collision constraints to the locks. Check scalp and ear contact before clothing. Replay Walk, Run and Jump with moving supports and verify natural settling in calm air.
 

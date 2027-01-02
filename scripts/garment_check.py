@@ -5,6 +5,7 @@ import math
 from pathlib import Path
 import numpy as np
 import garment_support
+import garment_seams
 
 
 def measure(surface, body, garment, triangles, *, dense=True):
@@ -53,9 +54,11 @@ def profile(study):
             raise ValueError("Expected garment clip counts and fit zones")
         clips=definition.copy()
         garment_support.policy(clips.pop("fit",None))
+        seams=clips.pop("seams",None)
         if (not name.strip() or not isinstance(clips, dict) or clips.get("rest") != 1
                 or any(not key.strip() or type(n) is not int or n < 1 for key,n in clips.items())):
             raise ValueError("Declare rest and the full sample count for each clip per garment")
+        garment_seams.policy(seams,clips)
     return layers
 
 
@@ -72,7 +75,8 @@ def inspect(directory, capture, inventory, audit=None):
     for layer,definition in inventory.items():
         clips=definition.copy()
         # Old signed rigs can still be reopened. All new fits and reviews
-        # go through profile(), which mandates a physical support inventory.
+        # go through profile(), which requires support and seam inventories.
+        seams=clips.pop("seams",None)
         if "fit" in clips:
             zones=clips.pop("fit")
             evidence=data.get("support_zones",{}).get(layer)
@@ -80,6 +84,13 @@ def inspect(directory, capture, inventory, audit=None):
             if audit is not None:
                 audit.cases["support/"+layer]=dict(require_pass=True,evidence=evidence,
                     inspect="Inspect the largest stand-off from both profiles and below. Check the pinned-to-free transition.")
+        if "seams" in definition:
+            evidence=data.get("seams",{}).get(layer)
+            garment_seams.inspect(seams,clips,evidence)
+            if evidence and audit is not None:
+                audit.cases["seams/"+layer]=dict(require_pass=True,evidence=evidence,
+                    inspect="Replay both sides at the largest opening and the loop. Inspect from below, "
+                            "with effects hidden and restored. Check the free edges still move.")
         report = data["layers"][layer]
         if set(clips) != set(report):
             raise ValueError(f"{layer}: missing or unexpected poses")

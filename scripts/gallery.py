@@ -112,6 +112,8 @@ def verified(directory, project):
     if garment_sha:
         fit.require(all("garment/"+key in plan["checks"] for key in inventory),
                     "Missing garment review")
+        fit.require(all("seams/"+key in plan["checks"] for key, layer in inventory.items()
+                        if "joins" in layer.get("seams", {})), "Missing moving seam review")
     evidence = skin_check.inspect(directory, capture)
     fit.require(data.get("skin_evidence") == evidence, "Skin review changed")
     if evidence:

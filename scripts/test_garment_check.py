@@ -56,7 +56,8 @@ class GarmentTest(unittest.TestCase):
         limits={"inner edge":{"carrier":"chest pleat","p95_mm":6,"peak_mm":8},
                 "free":"Below the last stitch at the waist"}
         counts={"rest":1,"Hover":3}
-        spec=check.profile({"garments":{"sash":dict(counts,fit=limits)}})
+        spec=check.profile({"garments":{"sash":dict(counts,fit=limits,
+            seams={"absent":"Single unsewn test strip over a pleat"})}})
         row=check.measure(self.s,self.p,self.p+[0.,0.,4.],self.t)
         poses={k:[support.sample([4.]*100) for _ in range(n)] for k,n in counts.items()}
         zones={"inner edge":{"carrier":"chest pleat","poses":poses}}

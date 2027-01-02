@@ -106,6 +106,34 @@ class GalleryTests(unittest.TestCase):
             "decision":decision, "observed":"Test fixture with a single front camera."}}))
         return folder
 
+    def test_required_seam_review_cannot_be_omitted(self):
+        directory = self.release("sewn")
+        # Simulate accepted numerical evidence. The pass on the matching
+        # visual seam replay is a separate requirement.
+        plan = fit.read(directory/"inspection/plan.json")
+        notes = fit.read(directory/"inspection/notes.json")
+        plan["checks"]["garment/coat"] = {}
+        notes["checks"]["garment/coat"] = dict(decision="pass", observed="The coat clears both elbows in the wind.")
+        rig = directory/"rig.json"
+        fit.save(rig, {"garments": {"coat": {"seams": {"joins": {"back": {}}}}}})
+        data = json.loads((directory/"review.html").read_text().split(" = ", 1)[1][:-1])
+        data["capture"]["rig_sha"] = fit.sha(rig)
+        data["garment_evidence"] = "accepted"
+        fit.save(directory/"capture.json", data["capture"])
+        for page in ("inspection.html","review.html"):
+            (directory/page).write_text("const data = "+json.dumps(data)+";")
+        plan["comparison_sha256"] = notes["comparison_sha256"] = fit.sha(directory/"review.html")
+        def verify():
+            fit.save(directory/"inspection/plan.json", plan)
+            fit.save(directory/"inspection/notes.json", notes)
+            return gallery.verified(directory, self.project)
+        with patch.object(gallery.garment_check, "inspect", return_value="accepted"):
+            with self.assertRaisesRegex(ValueError, "Missing moving seam review"):
+                verify()
+            plan["checks"]["seams/coat"] = {"require_pass": True}
+            notes["checks"]["seams/coat"] = dict(decision="pass", observed="Back joins stay closed on both sleeves during the loop.")
+            self.assertEqual(verify()["garment_evidence"], "accepted")
+
     def test_art_prompts_follow_only_the_approved_sheet_offline_and_online(self):
         directory = self.release("one")
         data = gallery.verified(directory, self.project)
